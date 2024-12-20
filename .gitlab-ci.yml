@@ -157,3 +157,14 @@ debugTests:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
     - when: always
+
+debugIntegrationTests:
+  image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
+  interruptible: true
+  stage: test
+  when: manual
+  script:
+    - ./scripts/run_browserstack.sh
+  artifacts:
+    paths:
+      - reports/
