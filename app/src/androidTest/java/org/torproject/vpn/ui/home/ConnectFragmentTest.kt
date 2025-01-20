@@ -1,12 +1,7 @@
 package org.torproject.vpn.ui.home
 
-import android.Manifest
-import android.content.pm.PackageManager
-import android.net.VpnService
-import android.os.Build
 import android.util.Log
 import androidx.appcompat.widget.AppCompatImageButton
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onView
@@ -29,8 +24,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import androidx.test.uiautomator.UiDevice
-import androidx.test.uiautomator.UiObject
-import androidx.test.uiautomator.UiSelector
 import com.google.android.material.appbar.CollapsingToolbarLayout
 import java.util.Locale
 import junit.framework.TestCase.assertEquals
@@ -53,11 +46,13 @@ import org.junit.runners.MethodSorters
 import org.torproject.vpn.MainActivity
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.exitselection.data.ExitNodeAdapter
+import org.torproject.vpn.utils.ConnectHelper
 import org.torproject.vpn.utils.CustomInteractions.tryResolve
 import org.torproject.vpn.utils.CustomMatchers.withCollapsibleToolbarTitle
 import org.torproject.vpn.utils.CustomViewActions
 import org.torproject.vpn.utils.NetworkUtils
 import org.torproject.vpn.utils.PreferenceHelper
+import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.VpnStatusObservable
 import tools.fastlane.screengrab.Screengrab
 import tools.fastlane.screengrab.UiAutomatorScreenshotStrategy
@@ -77,7 +72,7 @@ class ConnectFragmentTest {
     @JvmField
     val localeTestRule = LocaleTestRule()
 
-    var device: UiDevice? = null
+    private var device: UiDevice? = null
 
     @Before
     fun setup() {
@@ -97,7 +92,7 @@ class ConnectFragmentTest {
     @Test
     fun test01ExperimentalDialog() {
         val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
-
+        preferenceHelper.clear()
         assertTrue(
             "PreferenceHelper.shouldShowGuide should be true",
             preferenceHelper.shouldShowGuide
@@ -115,8 +110,9 @@ class ConnectFragmentTest {
 
     @Test
     fun test02InitialState() {
+        val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
+        preferenceHelper.shouldShowGuide = false
         onView(withId(R.id.tv_connect_action_btn)).check(matches(isCompletelyDisplayed()))
-        onView(withId(R.id.cl_selection_exit_inner)).check(matches(isCompletelyDisplayed()))
         onView(withId(R.id.toolbar)).check(matches(isCompletelyDisplayed()))
 
         onView(withId(R.id.toolbar)).check(matches(hasDescendant(withText(R.string.app_name))))
@@ -128,6 +124,8 @@ class ConnectFragmentTest {
 
     @Test
     fun test03ClickAppsCardAndBack() {
+        val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
+        preferenceHelper.shouldShowGuide = false
         onView(withId(R.id.cl_apps_card)).perform(click())
         onView(isAssignableFrom(CollapsingToolbarLayout::class.java)).check(
             matches(
@@ -148,6 +146,9 @@ class ConnectFragmentTest {
 
     @Test
     fun test04ClickConnectionCardAndBack() {
+        val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
+        preferenceHelper.shouldShowGuide = false
+        VpnStatusObservable.update(ConnectionState.INIT)
         onView(withId(R.id.cl_connection_card)).perform(click())
         onView(isAssignableFrom(CollapsingToolbarLayout::class.java)).check(
             matches(
@@ -170,53 +171,13 @@ class ConnectFragmentTest {
 
     @Test
     fun test05Connect() {
-        // determine required permissions
-        var needsNotificationPermission = false
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(
-                    ApplicationProvider.getApplicationContext(),
-                    Manifest.permission.POST_NOTIFICATIONS
-                ) != PackageManager.PERMISSION_GRANTED
-            ) {
-                needsNotificationPermission = true
-            }
-        }
-        val needsVpnPermission =
-            VpnService.prepare(ApplicationProvider.getApplicationContext()) != null
-
-        // start VPN
-        onView(withId(R.id.tv_connect_action_btn)).perform(click())
-
-        if (needsNotificationPermission) {
-            // handle Notification permission dialog
-            val okButton: UiObject = device!!.findObject(UiSelector().text("Allow"))
-            okButton.click()
-        }
-
-        if (needsVpnPermission) {
-            // handle VPN permission dialog
-            val okButton = device!!.findObject(
-                UiSelector().packageName("com.android.vpndialogs").resourceId("android:id/button1")
-            )
-            okButton.click()
-        }
-
-        onView(
-            withId(R.id.toolbar)
-        ).check(matches(hasDescendant(withText(R.string.state_connecting))))
-        onView(withId(R.id.tv_connect_action_btn)).check(matches(withText(R.string.action_cancel)))
-        Screengrab.screenshot("connect_fragment_connecting_state")
-
-        tryResolve(
-            onView(withId(R.id.toolbar)),
-            matches(hasDescendant(withText(R.string.state_connected))),
-            120
-        )
-        Screengrab.screenshot("connect_fragment_connected_state")
+        ConnectHelper.connect(device, true)
     }
 
     @Test
     fun test06ReinitializeConnectedUIState() {
+        val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
+        preferenceHelper.shouldShowGuide = false
         if (!VpnStatusObservable.isVPNActive()) {
             onView(withId(R.id.tv_connect_action_btn)).perform(click())
             tryResolve(
@@ -241,6 +202,8 @@ class ConnectFragmentTest {
 
     @Test
     fun test07Disconnect() {
+        val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
+        preferenceHelper.shouldShowGuide = false
         if (!VpnStatusObservable.isVPNActive()) {
             onView(withId(R.id.tv_connect_action_btn)).perform(click())
             tryResolve(
@@ -263,6 +226,8 @@ class ConnectFragmentTest {
 
     @Test
     fun test08ReinitializeDisconnectedState() {
+        val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
+        preferenceHelper.shouldShowGuide = false
         if (VpnStatusObservable.isVPNActive()) {
             onView(withId(R.id.tv_connect_action_btn)).perform(click())
             tryResolve(
@@ -289,6 +254,7 @@ class ConnectFragmentTest {
 
     @Test
     fun test09CountrySelection() {
+        ConnectHelper.connect(device, false)
         onView(withId(R.id.cl_selection_exit_inner)).perform(click())
         onView(withId(R.id.rv_exit_nodes)).check(matches(isDisplayed()))
         Screengrab.screenshot("exit_selection_all_apps_selected")
@@ -327,19 +293,6 @@ class ConnectFragmentTest {
         onView(withId(R.id.imageView6)).check(matches(withContentDescription("us")))
 
         Screengrab.screenshot("connect_fragment_US_selected")
-    }
-
-    @Test
-    fun test10CountrySelectionGeoIP() {
-        onView(withId(R.id.imageView6)).check(matches(withContentDescription("us")))
-
-        // start VPN
-        onView(withId(R.id.tv_connect_action_btn)).perform(click())
-        tryResolve(
-            onView(withId(R.id.toolbar)),
-            matches(hasDescendant(withText(R.string.state_connected))),
-            120
-        )
 
         val geoIPLocale = NetworkUtils.getGeoIPLocale()
         Log.d("TEST", "geoIP locale: $geoIPLocale")
