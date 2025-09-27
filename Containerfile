@@ -16,10 +16,10 @@ RUN install -d $ANDROID_HOME && \
     apt-get --quiet update --yes && \
     DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get -y install tzdata && \
     apt-get --quiet install --yes apt-utils wget tar unzip lib32stdc++6 lib32z1 \
-    build-essential curl git pkg-config libssl-dev openjdk-25-jdk python3 jq
+    build-essential curl git pkg-config libssl-dev openjdk-21-jdk python3 jq
 
 #Java
-ENV JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 \
+ENV JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
     PATH="${JAVA_HOME}/bin:${PATH}"
 
 # Update new packages
