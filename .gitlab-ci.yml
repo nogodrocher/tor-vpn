@@ -10,12 +10,15 @@ variables:
   DOCKER_DRIVER: overlay
   GITLAB_ADVANCED_SAST_ENABLED: 'true'
   DS_GRADLE_RESOLUTION_POLICY: 'none'
+  # default image tag used by jobs unless overridden by rules
+  IMAGE_TAG: 'main'
 
 include:
   - template: Jobs/Dependency-Scanning.gitlab-ci.yml
   - template: Jobs/SAST.gitlab-ci.yml
 
-build-container-image:
+# Build the container image on schedule and push to :main
+build-container-image-schedule:
   variables:
     TAG: main # non-tag build will be unset, set to 'latest' in script
   stage: build_image
@@ -31,35 +34,60 @@ build-container-image:
       when: always
     - when: never
 
-# build to catch Containerfile issues on change
-build-container-image-check:
+# Build container image for MRs/branches when Containerfile changes
+# set to tag = commit SHA
+# Do not try to push the container when its a merge request event
+build-container-image:
   stage: build_image
   image:
     name: "containers.torproject.org/tpo/tpa/base-images/podman:trixie"
   script:
-    - export TMPDIR=$(pwd)/.tmp
     - set -euo pipefail
-    # Try building the image but do NOT push. Pull base updates to be realistic.
-    - podman build --pull=always -f Containerfile -t test:${CI_COMMIT_SHA} . | tee build-image-check.log
+    - export TMPDIR=$(pwd)/.tmp
+    - export BRANCH_TAG="${CI_COMMIT_REF_SLUG}"
+    # Always try to build; fail fast on build errors
+    - podman build --pull=always -f Containerfile -t ${CI_REGISTRY_IMAGE}:${BRANCH_TAG} .
+    # We want branch pipelines (same project) and downstream jobs run in the new
+    # image.
+    # Pipelines that run in a forked project push to the fork's registry, and
+    # downstream jobs in the fork use the new image so it is tested
+    # MRs that are from forked jobs should run in the target project
+    # (merged-results/parent project MR pipelines), but skip push
+    - |
+      IS_FORK_MR_IN_TARGET=false
+      if [ "${CI_PIPELINE_SOURCE:-}" = "merge_request_event" ] && \
+         [ -n "${CI_MERGE_REQUEST_SOURCE_PROJECT_ID:-}" ] && \
+         [ -n "${CI_MERGE_REQUEST_TARGET_PROJECT_ID:-}" ] && \
+         [ "${CI_MERGE_REQUEST_SOURCE_PROJECT_ID}" != "${CI_MERGE_REQUEST_TARGET_PROJECT_ID}" ] && \
+         [ "${CI_PROJECT_ID}" = "${CI_MERGE_REQUEST_TARGET_PROJECT_ID}" ]; then
+        IS_FORK_MR_IN_TARGET=true
+      fi
+      # Always create the dotenv file; only populate it when we pushed, GitLab may
+      # otherwise complain about the missing artifact
+      echo -n > image_tag.env
+
+      if [ "$IS_FORK_MR_IN_TARGET" = "true" ]; then
+        echo "MR in TARGET project from a fork: build-only, skipping push."
+        # Do NOT emit dotenv; downstream jobs will fall back to :main
+      else
+        echo "Pushing image ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA}"
+        podman login -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}" "${CI_REGISTRY}"
+        podman push "${CI_REGISTRY_IMAGE}:${BRANCH_TAG}"
+        echo "IMAGE_TAG=${BRANCH_TAG}" > image_tag.env
+      fi
   artifacts:
-    when: on_failure
-    paths:
-      - build-image-check.log
+    reports:
+      dotenv: image_tag.env
   rules:
-    # Don't run this in scheduled pipelines (the scheduled job below already does a real build+push)
-    - if: '$CI_PIPELINE_SOURCE == "schedule"'
-      when: never
-    # Run whenever the Containerfile changes (pushes, merge requests, etc.)
-    - changes:
-        - Containerfile
-      when: always
-    # Default: don't run
+    - if: '$CI_PIPELINE_SOURCE != "schedule"'
+      changes: [ "Containerfile" ]
+      when: on_success
     - when: never
 
 # Basic android and gradle stuff
 # Check linting
 lintDebug:
-  image: "containers.torproject.org/tpo/applications/vpn:main"
+  image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
   interruptible: true
   stage: test
   script:
@@ -71,7 +99,7 @@ lintDebug:
 
 # Make Project
 assembleDebug:
-  image: "containers.torproject.org/tpo/applications/vpn:main"
+  image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
   interruptible: true
   stage: build
   script:
@@ -110,7 +138,7 @@ publish:
 
 # Run all tests, if any fails, interrupt the pipeline(fail it)
 debugTests:
-  image: "containers.torproject.org/tpo/applications/vpn:main"
+  image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
   interruptible: true
   stage: test
   script:
