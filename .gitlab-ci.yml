@@ -15,7 +15,7 @@ include:
   - template: Jobs/Dependency-Scanning.gitlab-ci.yml
   - template: Jobs/SAST.gitlab-ci.yml
 
-build-docker-image:
+build-container-image:
   variables:
     TAG: main # non-tag build will be unset, set to 'latest' in script
   stage: build_image
@@ -32,7 +32,7 @@ build-docker-image:
     - when: never
 
 # build to catch Containerfile issues on change
-build-docker-image-check:
+build-container-image-check:
   stage: build_image
   image:
     name: "containers.torproject.org/tpo/tpa/base-images/podman:trixie"
