@@ -31,6 +31,31 @@ build-docker-image:
       when: always
     - when: never
 
+# build to catch Containerfile issues on change
+build-docker-image-check:
+  stage: build_image
+  image:
+    name: "containers.torproject.org/tpo/tpa/base-images/podman:trixie"
+  script:
+    - export TMPDIR=$(pwd)/.tmp
+    - set -euo pipefail
+    # Try building the image but do NOT push. Pull base updates to be realistic.
+    - podman build --pull=always -f Containerfile -t test:${CI_COMMIT_SHA} . | tee build-image-check.log
+  artifacts:
+    when: on_failure
+    paths:
+      - build-image-check.log
+  rules:
+    # Don't run this in scheduled pipelines (the scheduled job below already does a real build+push)
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    # Run whenever the Containerfile changes (pushes, merge requests, etc.)
+    - changes:
+        - Containerfile
+      when: always
+    # Default: don't run
+    - when: never
+
 # Basic android and gradle stuff
 # Check linting
 lintDebug:
