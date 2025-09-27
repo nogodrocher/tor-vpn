@@ -54,26 +54,31 @@ build-container-image:
     # MRs that are from forked jobs should run in the target project
     # (merged-results/parent project MR pipelines), but skip push
     - |
-      IS_FORK_MR_IN_TARGET=false
-      if [ "${CI_PIPELINE_SOURCE:-}" = "merge_request_event" ] && \
-         [ -n "${CI_MERGE_REQUEST_SOURCE_PROJECT_ID:-}" ] && \
-         [ -n "${CI_MERGE_REQUEST_TARGET_PROJECT_ID:-}" ] && \
-         [ "${CI_MERGE_REQUEST_SOURCE_PROJECT_ID}" != "${CI_MERGE_REQUEST_TARGET_PROJECT_ID}" ] && \
-         [ "${CI_PROJECT_ID}" = "${CI_MERGE_REQUEST_TARGET_PROJECT_ID}" ]; then
-        IS_FORK_MR_IN_TARGET=true
+      # Default: do not push in MR pipelines
+      SHOULD_PUSH=false
+
+      echo "Project path: $CI_PROJECT_PATH"
+      if [ "${CI_PIPELINE_SOURCE:-}" != "merge_request_event" ]; then
+         echo "Not a merge request pipeline: safe to push."
+         SHOULD_PUSH=true
+      elif [ "${CI_PROJECT_PATH:-}" != "tpo/applications/vpn" ]; then
+           # We’re in a fork (source project), so CI_REGISTRY_IMAGE is the fork’s registry
+           echo "MR pipeline running in fork project: safe to push to fork registry."
+           SHOULD_PUSH=true
+      else
+         echo "MR pipeline running in target project, or merged result: skipping push"
       fi
       # Always create the dotenv file; only populate it when we pushed, GitLab may
       # otherwise complain about the missing artifact
       echo -n > image_tag.env
 
-      if [ "$IS_FORK_MR_IN_TARGET" = "true" ]; then
-        echo "MR in TARGET project from a fork: build-only, skipping push."
-        # Do NOT emit dotenv; downstream jobs will fall back to :main
-      else
-        echo "Pushing image ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA}"
+      if [ "$SHOULD_PUSH" = "true" ]; then
+        echo "Pushing image ${CI_REGISTRY_IMAGE}:${BRANCH_TAG}"
         podman login -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}" "${CI_REGISTRY}"
         podman push "${CI_REGISTRY_IMAGE}:${BRANCH_TAG}"
         echo "IMAGE_TAG=${BRANCH_TAG}" > image_tag.env
+      else
+        echo "Skipping push."
       fi
   artifacts:
     reports:
