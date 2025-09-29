@@ -16,6 +16,7 @@ import org.torproject.vpn.ui.bridgebot.BridgeBotFragment
 import org.torproject.vpn.ui.bridgesettings.model.BridgeSettingsFragmentViewModel
 import org.torproject.vpn.ui.home.ConnectFragment.Companion.TRIGGER_ACTION_CONNECT
 import org.torproject.vpn.utils.PreferenceHelper
+import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
 import org.torproject.vpn.utils.navigateSafe
 
 class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), ClickHandler,
@@ -33,6 +34,7 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
         super.onCreate(savedInstanceState)
         viewModel = ViewModelProvider(this)[BridgeSettingsFragmentViewModel::class.java]
         viewModel.load()
+        applyDefaultContainerSharedElementTransition()
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

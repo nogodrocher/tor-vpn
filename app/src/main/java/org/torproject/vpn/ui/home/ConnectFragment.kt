@@ -24,6 +24,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.FragmentNavigatorExtras
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import org.torproject.onionmasq.logging.LogObservable
@@ -173,9 +174,40 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                                     startNotificationRequestForResult.launch(Manifest.permission.POST_NOTIFICATIONS)
                                 }
                             }
-                            ACTION_EXIT_NODE_SELECTION -> findNavController().navigateSafe(R.id.action_navigation_appRouting_to_ExitNodeSelection)
-                            ACTION_APPS -> findNavController().navigateSafe(R.id.action_navigation_connect_to_appRoutingFragment)
-                            ACTION_CONNECTION -> findNavController().navigateSafe(R.id.action_navigation_connect_to_BridgesSettingsFragment)
+                            ACTION_EXIT_NODE_SELECTION -> {
+                                val shared = FragmentNavigatorExtras(
+                                    binding.clSelectionExitInner to "exit_node_selection_container_transform"
+                                )
+                                findNavController().navigate(
+                                    R.id.action_navigation_appRouting_to_ExitNodeSelection,
+                                    null,
+                                    null,
+                                    shared
+                                )
+                            }
+                            ACTION_APPS -> {
+                                val shared = FragmentNavigatorExtras(
+                                    binding.includeStats.clAppsCard to "apps_container_transform"
+                                )
+                                findNavController().navigate(
+                                    R.id.action_navigation_connect_to_appRoutingFragment,
+                                    null,
+                                    null,
+                                    shared
+                                )
+                            }
+                            ACTION_CONNECTION ->{
+
+                                val shared = FragmentNavigatorExtras(
+                                    binding.includeStats.clConnectionCard to "connection_container_transform"
+                                )
+                                findNavController().navigate(
+                                    R.id.action_navigation_connect_to_BridgesSettingsFragment,
+                                    null,
+                                    null,
+                                    shared
+                                )
+                            }
                             else -> {
                                 //other cases of navigation.
                             }

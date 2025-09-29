@@ -18,6 +18,7 @@ import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentExitSelectionBinding
 import org.torproject.vpn.ui.exitselection.data.ExitNodeAdapter
 import org.torproject.vpn.ui.exitselection.model.ExitSelectionFragmentViewModel
+import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
 
 class ExitSelectionFragment : Fragment() {
     companion object {
@@ -28,6 +29,11 @@ class ExitSelectionFragment : Fragment() {
     private lateinit var adapter: ExitNodeAdapter
     private var _binding: FragmentExitSelectionBinding? = null
     private val binding get() = _binding!!
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        applyDefaultContainerSharedElementTransition()
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,

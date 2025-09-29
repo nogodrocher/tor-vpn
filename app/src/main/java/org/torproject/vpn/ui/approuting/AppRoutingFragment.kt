@@ -1,5 +1,6 @@
 package org.torproject.vpn.ui.approuting
 
+
 import android.os.Bundle
 import android.view.View
 import android.view.View.GONE
@@ -20,6 +21,7 @@ import org.torproject.vpn.ui.approuting.data.TorAppsAdapter
 import org.torproject.vpn.ui.approuting.model.AppRoutingViewModel
 import org.torproject.vpn.ui.base.view.BaseDialogFragment
 import org.torproject.vpn.utils.PreferenceHelper
+import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
 import org.torproject.vpn.vpn.VpnStatusObservable
 
 class AppRoutingFragment : Fragment(R.layout.fragment_app_routing) {
@@ -27,6 +29,11 @@ class AppRoutingFragment : Fragment(R.layout.fragment_app_routing) {
     private lateinit var viewModel: AppRoutingViewModel
     private var appListAdapter: AppListAdapter? = null
     private lateinit var preferenceHelper: PreferenceHelper
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        applyDefaultContainerSharedElementTransition()
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

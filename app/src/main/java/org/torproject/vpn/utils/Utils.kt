@@ -8,6 +8,7 @@ import android.animation.TimeAnimator
 import android.animation.ValueAnimator
 import android.content.Context
 import android.content.res.Resources
+import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.os.Looper
@@ -23,7 +24,9 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
+import com.google.android.material.transition.MaterialContainerTransform
 import kotlinx.coroutines.flow.StateFlow
 import org.torproject.vpn.R
 import org.torproject.vpn.vpn.DataUsage
@@ -58,21 +61,24 @@ fun getVerticalBiasChangeAnimator(
     animator.duration = animationDuration
 
     animator.addUpdateListener { valueAnimator ->
-        view.updateLayoutParams<ConstraintLayout.LayoutParams> { verticalBias = (valueAnimator.animatedValue as Float)}
+        view.updateLayoutParams<ConstraintLayout.LayoutParams> { verticalBias = (valueAnimator.animatedValue as Float) }
     }
     return animator
 }
 
-fun getVisibilityAnimator(view: View,
-                          startVisibility: Int,
-                          endVisibility: Int,
-                          lifecycle: Lifecycle): Animator? {
+fun getVisibilityAnimator(
+    view: View,
+    startVisibility: Int,
+    endVisibility: Int,
+    lifecycle: Lifecycle
+): Animator? {
     if (startVisibility == endVisibility) {
         return null
     }
 
     if ((startVisibility != View.VISIBLE && startVisibility != View.INVISIBLE && startVisibility != View.GONE) ||
-        (endVisibility != View.VISIBLE && endVisibility != View.INVISIBLE && endVisibility != View.GONE)) {
+        (endVisibility != View.VISIBLE && endVisibility != View.INVISIBLE && endVisibility != View.GONE)
+    ) {
         throw IllegalArgumentException("animated start or end visibility is neither VISIBLE, INVISIBLE or GONE")
     }
 
@@ -83,6 +89,7 @@ fun getVisibilityAnimator(view: View,
             view.visibility = View.VISIBLE
             animator = ValueAnimator.ofFloat(1f, 0f)
         }
+
         View.GONE, View.INVISIBLE -> {
             view.alpha = 0f
             view.visibility = View.VISIBLE
@@ -173,7 +180,7 @@ fun getFormattedDate(timestamp: Long, locale: Locale?): String? {
     return sdf.format(timestamp)
 }
 
-fun updateDataUsage(dataUsage: StateFlow<DataUsage>, downstream: Long, upstream: Long): DataUsage{
+fun updateDataUsage(dataUsage: StateFlow<DataUsage>, downstream: Long, upstream: Long): DataUsage {
     val lastDataUsage: DataUsage = dataUsage.value
     val updatedDataUsage = DataUsage()
     updatedDataUsage.downstreamData = downstream
@@ -187,7 +194,7 @@ fun updateDataUsage(dataUsage: StateFlow<DataUsage>, downstream: Long, upstream:
 }
 
 fun formatBits(bits: Long): String {
-   return if (bits < 1000000) {
+    return if (bits < 1000000) {
         String.format("%.2f Kbit", bits / 1000.0)
     } else if (bits < 1000000000) {
         String.format("%.2f Mbit", bits / 1000000.0)
@@ -235,7 +242,7 @@ fun getFlagByCountryCode(context: Context, countryCode: String?): Drawable? {
         return null
     }
 
-    val drawableName =  "flag_${firstLetter.toString(16)}_${secondLetter.toString(16)}"
+    val drawableName = "flag_${firstLetter.toString(16)}_${secondLetter.toString(16)}"
     val resID: Int = context.resources.getIdentifier(drawableName, "drawable", context.packageName)
     return try {
         ContextCompat.getDrawable(context, resID)
@@ -246,7 +253,7 @@ fun getFlagByCountryCode(context: Context, countryCode: String?): Drawable? {
 
 fun getCountryByCode(context: Context, code: String?): String {
     if (code != null) {
-        return  Locale("", code).displayCountry
+        return Locale("", code).displayCountry
     }
     return context.getString(R.string.unknown)
 }
@@ -261,7 +268,8 @@ fun readAsset(context: Context, fileName: String): String {
 
 fun applyInsetsToGuideLineBottom(
     view: Guideline,
-    defaultBottomPixels: Float = 0.0f) {
+    defaultBottomPixels: Float = 0.0f
+) {
     ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
         val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
         val params = v.layoutParams as ConstraintLayout.LayoutParams
@@ -320,3 +328,19 @@ fun applyInsetsToViewPadding(
     }
 }
 
+fun Fragment.applyDefaultContainerSharedElementTransition() {
+    val duration = resources.getInteger(R.integer.default_transition_anim_duration).toLong()
+    val containerColor = resources.getColor(R.color.surface)
+    sharedElementEnterTransition = MaterialContainerTransform().apply {
+        this.duration = duration
+        scrimColor = Color.TRANSPARENT
+        drawingViewId = R.id.nav_host_fragment_activity_main
+        setAllContainerColors(containerColor)
+    }
+    sharedElementReturnTransition = MaterialContainerTransform().apply {
+        this.duration = duration
+        scrimColor = Color.TRANSPARENT
+        drawingViewId = R.id.nav_host_fragment_activity_main
+        setAllContainerColors(containerColor)
+    }
+}
