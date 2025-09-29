@@ -37,8 +37,8 @@ allprojects {
         }
         maven {
             // artifacts can be accessed at
-            url 'https://gitlab.torproject.org/api/v4/projects/1192/packages/maven'
-            name "GitLab Private"
+            url = 'https://gitlab.torproject.org/api/v4/projects/1192/packages/maven'
+            name = "GitLab Private"
             credentials(HttpHeaderCredentials) {
                 name = 'Private-Token'
                 value = properties.getProperty('gitLabPrivateToken')
@@ -48,8 +48,8 @@ allprojects {
             }
         }
         maven {
-            url 'https://gitlab.torproject.org/api/v4/projects/1192/packages/maven'
-            name "GitLab CI"
+            url = 'https://gitlab.torproject.org/api/v4/projects/1192/packages/maven'
+            name = "GitLab CI"
             credentials(HttpHeaderCredentials) {
                 name = 'Job-Token'
                 value = System.getenv("CI_JOB_TOKEN")
@@ -63,6 +63,6 @@ allprojects {
     }
 }
 
-task clean(type: Delete) {
-    delete rootProject.buildDir
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
 }
