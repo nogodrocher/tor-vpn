@@ -29,8 +29,8 @@ if [ ! -d "translation" ]; then
 fi
 
 cd translation
-git pull
-git checkout $TRANSLATION_HASH
+git fetch
+git checkout -f $TRANSLATION_HASH
 cd ../..
 
 # Get and build onionmasq
