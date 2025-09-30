@@ -34,7 +34,7 @@ class VpnNotificationManager(val context: Context) {
     fun buildForegroundServiceNotification(): Notification {
         val notificationBuilder = initNotificationBuilderDefaults()
         notificationBuilder
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setSmallIcon(R.drawable.notification)
             .setWhen(System.currentTimeMillis())
             .setContentTitle(context.getString(R.string.app_name))
             .setContentIntent(getContentPendingIntent())
@@ -87,7 +87,7 @@ class VpnNotificationManager(val context: Context) {
 
         val notificationBuilder = initNotificationBuilderDefaults()
         notificationBuilder
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setSmallIcon(R.drawable.notification)
             .setWhen(startTime)
             .setUsesChronometer(showChronometer)
             .setShowWhen(showChronometer)
