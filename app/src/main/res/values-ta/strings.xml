@@ -49,7 +49,6 @@
     <string name="general_description">பொது அமைப்புகளை உள்ளமைக்கவும்</string>
     <string name="title_guide">இந்த பயன்பாடு மிகவும்\n சோதனை</string>
     <string name="guide_bullet_text_2">இது பயன்பாட்டின் முன் வெளியீட்டு பதிப்பாகும், மேலும் முக்கியமான செயல்பாடுகளுக்கு பயன்படுத்த பாதுகாப்பானது அல்ல.</string>
-    <string name="stats_combined">↓%2$s %1$s/s ஃ ↑%4$s%3$s/s</string>
     <string name="error_detail_message">TOR VPN TOR நெட்வொர்க்குடன் இணைக்க முடியவில்லை.</string>
     <string name="connection_description">TOR உடன் எவ்வாறு இணைப்பது என்பதை உள்ளமைக்கவும்</string>
     <string name="exit_location">வெளியேறும் இடம்</string>

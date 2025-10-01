@@ -33,7 +33,6 @@
     <string name="kill_switch_description">Tor ネットワークにアクセスできない場合にアプリによるインターネット接続をブロックする</string>
     <string name="quickstart">自動接続</string>
     <string name="stats_delta">%1$s/秒</string>
-    <string name="stats_combined">ダウンロード%2$s %1$s/秒 - アップロード %4$s %3$s/秒</string>
     <string name="error_something_went_wrong">問題が発生しました</string>
     <string name="kill_switch">キルスイッチ</string>
     <string name="quickstart_description">起動時に自動的に Tor ネットワークに接続する</string>

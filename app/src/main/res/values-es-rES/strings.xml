@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="stats_delta">%1$s/s</string>
     <string name="app_name">Tor VPN</string>

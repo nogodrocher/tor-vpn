@@ -36,7 +36,6 @@
     <string name="guide_bullet_head_2">Aber tu nichts Riskantes</string>
     <string name="guide_bullet_text_2">Dies ist eine Vorabversion der App, die für heikle Aktivitäten nicht geeignet ist.</string>
     <string name="stats_delta">%1$s/s</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="title_guide">Diese App ist sehr \nexperimentell</string>
     <string name="tor_logs_description">Tor-Logs ansehen und kopieren</string>
     <string name="error_something_went_wrong">Etwas ist schiefgegangen</string>

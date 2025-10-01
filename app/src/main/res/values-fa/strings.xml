@@ -92,7 +92,6 @@
     <string name="circuit_app_description">مدار %1$s</string>
     <string name="bootstrap_at">خودراه‌اندازی در: ‎%1$s</string>
     <string name="action_reload_circuits">بارگذاری مجدد مدارها</string>
-    <string name="stats_combined">↓%2$s %1$s/ثانیه - ↑%4$s %3$s/ثانیه</string>
     <string name="new_connection_hop">%1$s-&gt;%2$s: هاپ %3$d: %4$s (%5$s)</string>
     <string name="label_some_protected">برخی محافظت شده‌اند</string>
     <string name="error_detail_message">Tor VPN نتوانست به شبکهٔ Tor متصل شود.</string>

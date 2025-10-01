@@ -189,6 +189,5 @@
     <string name="start_testing">পরীক্ষা শুরু করুন</string>
     <string name="beta_report_bugs">সমস্যা রিপোর্ট করুন</string>
     <string name="beta_report_bugs_description">আপনি যদি কোন সমস্যা খুঁজে পান, তাহলে আমাদের ডেভেলপারদের কাছে রিপোর্ট করে সাহায্য করতে পারেন।</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="idle_toolbar_title">Tor ভিপিএন</string>
 </resources>

@@ -8,7 +8,6 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import android.text.format.Formatter
 import androidx.core.app.NotificationCompat
 import org.torproject.vpn.MainActivity
 import org.torproject.vpn.R
@@ -103,12 +102,11 @@ class VpnNotificationManager(val context: Context) {
     }
 
     private fun getDataUsageText(dataUsage: DataUsage): String {
-        val received = formatBits(dataUsage.downstreamDataPerSec)
-        val sent = formatBits(dataUsage.upstreamDataPerSec)
-	// Totals should be shown as bytes, not bits
-        val receivedOverall = formatBits(dataUsage.downstreamData * 8 )
-        val sentOverall = formatBits(dataUsage.upstreamData * 8 )
-        return context.getString(R.string.stats_combined, received, receivedOverall, sent, sentOverall);
+        return String.format("↓%s %s - ↑%s %s",
+            dataUsage.formattedDownstreamData,
+            dataUsage.formattedDownstreamDataPerSec,
+            dataUsage.formattedUpstreamData,
+            dataUsage.formattedUpstreamDataPerSec)
     }
 
     private fun getContentPendingIntent(): PendingIntent? {

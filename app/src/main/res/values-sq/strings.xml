@@ -30,7 +30,6 @@
     <string name="action_protect_all_apps">Mbroji krejt aplikacionet</string>
     <string name="tor_logs_description">Shihni dhe kopjoni regjistrat tuaj Tor</string>
     <string name="routed_over_country">Kaluar përmes %1$s</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="use_a_bridge_info">Urat ju ndihmojnë të hyni në mënyrë të siguruar në rrjetin Tor në vende ku Tor-i është i bllokuar. Në varësi të vendit ku gjendeni, një urë mund të punojë më mirë se një tjetër.</string>
     <string name="bridge_option_obfs4_built">obfs4 (e brendshme)</string>
     <string name="snowflake_built_in">Snowflake (e brendshme)</string>

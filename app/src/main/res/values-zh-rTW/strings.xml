@@ -4,7 +4,6 @@
     <string name="up">上</string>
     <string name="action_protect_all_apps">保護所有應用程式</string>
     <string name="tor_logs_description">查看並複製您的 Tor 日誌</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="action_connect">連線</string>
     <string name="connection_description">配置如何連接到 Tor</string>
     <string name="label_not_protected">無保護</string>

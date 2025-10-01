@@ -110,7 +110,6 @@
     <string name="connection_description">Конфигуриши како да се повежеш на Тор</string>
     <string name="guide_bullet_text_1">Не заборави да пријавиш било коју грешку коју пронађеш нашим програмерима.</string>
     <string name="guide_bullet_text_2">Ово је претходна верзија апликације и није безбедна за коришћење у осетљивим активностима.</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="title_guide">Ова апликација је веома\nекспериментална</string>
     <string name="idle_toolbar_title">Тор ВПН</string>
     <string name="notification_channel_name">Тор VPN обавештења</string>

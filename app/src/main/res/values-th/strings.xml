@@ -87,7 +87,6 @@
     <string name="app_routing_tor_apps">ขับเคลื่อนโดย Tor</string>
     <string name="app_routing_system_apps">แอประบบ</string>
     <string name="notification_channel_description">แสดงการอัปเดตเกี่ยวกับ TorVPN</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="guide_bullet_text_2">นี่เป็นแอปเวอร์ชันก่อนวางจำหน่าย และไม่ปลอดภัยสำหรับการใช้ในกิจกรรมที่มีความละเอียดอ่อน</string>
     <string name="connect_automatically_description">เชื่อมต่อกับเครือข่าย Tor โดยอัตโนมัติเมื่อเปิดใช้งาน</string>
     <string name="action_protect_all_apps">ปกป้องแอปทั้งหมด</string>

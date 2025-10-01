@@ -36,7 +36,6 @@
     <string name="guide_bullet_head_1">Αναφορά σφαλμάτων</string>
     <string name="guide_bullet_text_2">Αυτή είναι μια έκδοση προέκδοσης της εφαρμογής και δεν είναι ασφαλής για χρήση για ευαίσθητες δραστηριότητες.</string>
     <string name="stats_delta">%1$s/δευτ</string>
-    <string name="stats_combined">↓%2$s %1$s/δευτ - ↑%4$s %3$s/δευτ</string>
     <string name="error_something_went_wrong">Κάτι δεν πήγε καλά</string>
     <string name="error_detail_message">Το Tor VPN δεν μπόρεσε να συνδεθεί στο δίκτυο Tor.</string>
     <string name="error_view_logs">Προβολή αρχείων καταγραφών Tor</string>

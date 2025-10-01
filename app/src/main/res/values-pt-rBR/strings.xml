@@ -54,7 +54,6 @@
     <string name="guide_bullet_head_2">Mas não faça nada arriscado</string>
     <string name="guide_bullet_text_1">Não se esqueça de relatar quaisquer bugs que encontrar aos nossos desenvolvedores.</string>
     <string name="stats_delta">%1$s/s</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="error_view_logs">Ver registros do Tor</string>
     <string name="connection_description">Configure como se conectar ao Tor</string>
     <string name="kill_switch_description">Impedir que apps se conectem à Internet se a rede Tor não puder ser acessada</string>

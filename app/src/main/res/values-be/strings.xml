@@ -10,7 +10,6 @@
     <string name="tor_logs_description">Прагляд і капіраванне журналаў Tor</string>
     <string name="routed_over_country">Маршрутызацыя праз %1$s</string>
     <string name="this_browser">Гэты браўзер</string>
-    <string name="stats_combined">↓%2$s %1$s/с - ↑%4$s %3$s/с</string>
     <string name="action_connect">Падлучыцца</string>
     <string name="idle_toolbar_title">Tor VPN</string>
     <string name="circuits">Ланцугі</string>

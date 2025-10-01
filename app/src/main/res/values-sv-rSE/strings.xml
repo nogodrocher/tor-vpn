@@ -105,7 +105,6 @@
     <string name="obfs4" translatable="false">obfs4</string>
     <string name="stats_up" translatable="false">%1$s</string>
     <string name="connect_automatically_description">Anslut till Tor-nätverket automatiskt när det startas</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="connection_description">Konfigurera hur du ansluter till Tor</string>
     <string name="about_tor_vpn">Om Tor VPN</string>
     <string name="default_icon_and_name">Standardikon och namn</string>

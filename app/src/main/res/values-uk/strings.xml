@@ -43,7 +43,6 @@
     <string name="reload_app_circuits">Оновити цю схему?</string>
     <string name="up">Вивантажено</string>
     <string name="routed_over_country">Спрямовано через %1$s</string>
-    <string name="stats_combined">↓%2$s %1$s/с - ↑%4$s %3$s/с</string>
     <string name="idle_toolbar_title">Tor VPN</string>
     <string name="circuits">Схеми</string>
     <string name="guide_got_it">Зрозуміло</string>

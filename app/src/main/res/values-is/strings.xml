@@ -25,7 +25,6 @@
     <string name="tor_logs_description">Skoða og afrita atvikaskrár þínar fyrir Tor</string>
     <string name="routed_over_country">Beint yfir %1$s</string>
     <string name="this_browser">Þessi vafri</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="idle_toolbar_title">Tor VPN</string>
     <string name="circuits">Rásir</string>
     <string name="apps">Forrit</string>

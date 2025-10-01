@@ -129,7 +129,6 @@
     <string name="connect_automatically_description">თვითდაკავშირება Tor-ქსელთან გაშვებისას</string>
     <string name="routed_over_country">ამისამართებს %1$s</string>
     <string name="about_description_long">Tor VPN საცდელი სახის VPN-პროგრამაა, რომელსაც გთავაზობთ %1$s, შემმუშავებლები Tor-ისა და Tor-ბრაუზერისა – მსოფლიოში ყველაზე მძლავრი საშუალებებისა ინტერნეტში პირადულობისა და თავისუფლების დასაცავად.</string>
-    <string name="stats_combined">↓%2$s %1$s/წმ - ↑%4$s %3$s/წმ</string>
     <string name="error_view_logs">Tor-აღრიცხვების ნახვა</string>
     <string name="connection_description">გამართეთ, როგორ დაუკავშირდეს Tor</string>
     <string name="launcher_hint">აირჩიეთ ხატულა და სახელი მთავარი ეკრანზე, პროგრამების არესა თუ შეტყობინებებში გამოსაჩენად.</string>

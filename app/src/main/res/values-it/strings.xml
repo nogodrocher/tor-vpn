@@ -27,7 +27,6 @@
     <string name="up">Upload</string>
     <string name="tor_logs_description">Vedi e copia i tuoi registri di Tor</string>
     <string name="this_browser">Questo browser</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="error_view_logs">Vedi registri di Tor</string>
     <string name="tor_logs">Registri di Tor</string>
     <string name="connection_description">Configura come connetterti a Tor</string>

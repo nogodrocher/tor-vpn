@@ -30,7 +30,6 @@
     <string name="notification_channel_description">Mostra les actualitzacions de Tor VPN.</string>
     <string name="app_routing_browsers">Navegadors</string>
     <string name="tor_logs_description">Veure i copiar els registres de Tor</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="always_on_vpn_description">Obre les preferències de sistema d\'Android</string>
     <string name="error_something_went_wrong">S\'ha produït un problema</string>
     <string name="stats_delta">%1$s/s</string>

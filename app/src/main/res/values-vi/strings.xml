@@ -6,7 +6,6 @@
     <string name="stats_delta">%1$s/s</string>
     <string name="error_something_went_wrong">Có điều gì đó sai sót đã xảy ra</string>
     <string name="error_detail_message">VPN Tor đã không thể kết nối tới mạng lưới Tor Network.</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="action_connect">Kết nối</string>
     <string name="action_try_again">Thử lại</string>
     <string name="kill_switch_description">Chặn các app ứng dụng khỏi việc kết nối tới internet nếu như mạng lưới Tor Network không thể truy cập được</string>

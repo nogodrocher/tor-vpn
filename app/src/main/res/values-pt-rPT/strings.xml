@@ -108,7 +108,6 @@
     <string name="failed_connection_closed">%1$s-&gt;%2$s: FALHOU: %3$s</string>
     <string name="reload_app_circuits">Atualizar este circuito?</string>
     <string name="about_description">Saiba mais sobre Tor VPN</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="about_description_long">Tor VPN é uma aplicação VPN experimental criada por %1$s, programadores do Tor e Tor Browser—as ferramentas mais poderosas do mundo para privacidade e liberdade \'\'on-line\'\'.</string>
     <string name="app_routing_show_apps">Mostrar %1$s aplicações</string>
     <string name="snowflake_built_in">Snowflake (incorporado)</string>

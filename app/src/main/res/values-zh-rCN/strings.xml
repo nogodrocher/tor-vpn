@@ -39,7 +39,6 @@
     <string name="connection">连接</string>
     <string name="connection_description">配置 Tor 连接方式</string>
     <string name="stats_delta">%1$s/s</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="quickstart">自动连接</string>
     <string name="quickstart_description">启动时自动连接 Tor 网络</string>
     <string name="exit_location_automatic">每个线路随机</string>

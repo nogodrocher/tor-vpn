@@ -68,7 +68,6 @@
     <string name="always_on_vpn_description">Отвори системните настройки на Андроид</string>
     <string name="guide_bullet_head_1">Съобщаване за дефекти</string>
     <string name="guide_bullet_head_2">Но не правете нищо рисковано</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="error_detail_message">Тор ВЧМ не можа да се свърже с мрежата Тор.</string>
     <string name="error_view_logs">Преглед на дневници</string>
     <string name="exit_location">Местоположение за изход</string>

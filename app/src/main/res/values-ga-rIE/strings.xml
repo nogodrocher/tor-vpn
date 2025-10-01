@@ -50,7 +50,6 @@
     <string name="general_description">Cumraigh socruithe ginearálta</string>
     <string name="title_guide">Tá an app seo thar a bheith \nturgnamhach</string>
     <string name="stats_delta">%1$s/s</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="error_detail_message">Níorbh fhéidir le Tor VPN ceangal le líonra Tor.</string>
     <string name="error_view_logs">Féach ar logaí Tor</string>
     <string name="quickstart_description">Ceangail le líonra Tor go huathoibríoch nuair a sheoltar é</string>

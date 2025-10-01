@@ -76,7 +76,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
 
     // Total data
     val dataUsageDownstream: StateFlow<String> = dataUsage.map { data ->
-	return@map application.getString(R.string.stats_down, formatBytes(data.downstreamData))
+	return@map application.getString(R.string.stats_down, data.formattedDownstreamData)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
@@ -84,7 +84,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
     )
 
     val dataUsageUpstream: StateFlow<String> = dataUsage.map { data ->
-	application.getString(R.string.stats_up, formatBytes(data.upstreamData))
+	application.getString(R.string.stats_up, data.formattedUpstreamData)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
@@ -93,7 +93,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
 
     // Rate
     val dataUsageDownstreamRate: StateFlow<String> = dataUsage.map { data ->
-      return@map "+${formatByteRateToBitRate(data.downstreamDataPerSec)}"
+      return@map "+${data.formattedDownstreamDataPerSec}"
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
@@ -101,7 +101,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
     )
 
     val dataUsageUpstreamRate: StateFlow<String> = dataUsage.map { data ->
-      return@map "+${formatByteRateToBitRate(data.upstreamDataPerSec)}"
+      return@map "+${data.formattedUpstreamDataPerSec}"
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,

@@ -48,7 +48,6 @@
     <string name="stats_down" translatable="false">%1$s</string>
     <string name="guide_bullet_head_2">Ancak riskli bir şey yapmayın</string>
     <string name="guide_bullet_text_2">Bu sürüm uygulamanın yayın öncesi sürümü ve önemli işlerde kullanmak için güvenli değil.</string>
-    <string name="stats_combined">↓%2$s %1$s/s - ↑%4$s %3$s/s</string>
     <string name="error_something_went_wrong">Bir sorun çıktı</string>
     <string name="error_detail_message">Top VPN Tor ağı ile bağlantı kuramadı.</string>
     <string name="connection">Bağlantı</string>

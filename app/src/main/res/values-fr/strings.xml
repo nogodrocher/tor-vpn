@@ -6,7 +6,6 @@
     <string name="notification_channel_description">Affiche les mises à jour relatives au RPV Tor VPN.</string>
     <string name="action_try_again">Réessayer</string>
     <string name="action_start">Démarrer le RPV/VPN</string>
-    <string name="stats_combined">↓%2$s %1$s/s – ↑%4$s %3$s/s</string>
     <string name="guide_bullet_text_1">N’oubliez pas de signaler les bogues que vous trouvez à notre équipe de développement.</string>
     <string name="stats_delta">%1$s/s</string>
     <string name="new_connection">%1$s-&gt;%2$s : NOUVELLE connexion à %3$s (appli %4$d)</string>

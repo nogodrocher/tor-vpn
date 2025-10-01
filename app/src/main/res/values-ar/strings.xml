@@ -44,7 +44,6 @@
     <string name="always_on_vpn">اتصال VPN دائم</string>
     <string name="action_open_app">افتح %1$s</string>
     <string name="apps_description_all_protected">كافة التطبيقات مُؤمَّنة</string>
-    <string name="stats_combined">↓%2$s %1$s/ثا - ↑%4$s %3$s/ثا</string>
     <string name="unknown">مجهول</string>
     <string name="circuits">المسارات</string>
     <string name="bridges">الجسور</string>
