@@ -136,7 +136,7 @@
     <string name="add_new_bridge">Add new bridges</string>
     <string name="add_bridge">Add bridges</string>
     <string name="bridge_address">Enter bridge address</string>
-    <string name="bridge_address_description">Paste bridge addresses you already know</string>
+    <string name="bridge_address_description">Add one or more bridges provided by a trusted person or organization. In addition to vanilla bridges, Tor VPN supports the following pluggable transports:</string>
     <string name="bridge_addresses">Bridge addresses</string>
     <string name="action_paste_bridges">Paste your bridge addresses here</string>
     <string name="manual_bridge">Manual selection</string>

@@ -41,9 +41,9 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            android:paddingStart="16dp"
-            android:paddingTop="24dp"
-            android:paddingEnd="16dp"
+            android:paddingStart="@dimen/default_padding"
+            android:paddingTop="@dimen/default_padding"
+            android:paddingEnd="@dimen/default_padding"
             android:paddingBottom="24dp">
 
             <androidx.constraintlayout.widget.Guideline
@@ -52,19 +52,49 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 app:layout_constraintGuide_percent="0.8" />
+
             <TextView
                 android:id="@+id/tv_description"
                 style="@style/dialog_title_small"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="@dimen/compact_padding"
                 android:gravity="start"
-                android:paddingBottom="@dimen/default_padding"
                 android:text="@string/bridge_address_description"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintHorizontal_bias="0"
                 app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_bridge_type"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="@dimen/default_padding"
+                app:singleSelection="true"
+                app:selectionRequired="false"
+                app:layout_constraintTop_toBottomOf="@id/tv_description"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_snowflake"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/on_surface_variant"
+                    app:chipStrokeColor="@color/outline_variant"
+                    android:text="@string/snowflake" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_obfs4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/on_surface_variant"
+                    app:chipStrokeColor="@color/outline_variant"
+                    android:text="@string/obfs4" />
+
+            </com.google.android.material.chip.ChipGroup>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/cl_editText"
@@ -72,7 +102,7 @@
                 android:layout_height="0dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tv_description"
+                app:layout_constraintTop_toBottomOf="@id/chip_group_bridge_type"
                 app:layout_constraintBottom_toBottomOf="@+id/center_horizontal_guideline"
                 android:layout_marginHorizontal="16dp">
 
