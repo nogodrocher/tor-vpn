@@ -171,7 +171,7 @@ class AppListAdapter(
             val isRoutingEnabled = appItem.isRoutingEnabled == true
             binding.ivCircuit.isVisible = isRoutingEnabled
             binding.smItemSwitch.isChecked = isRoutingEnabled
-            binding.tvTitle.setOnClickListener {
+            binding.root.setOnClickListener {
                 if (appItem.appId != null && appItem.uid != null) {
                     val action =
                         AppRoutingFragmentDirections.actionNavigationAppRoutingToAppDetailFragment(
