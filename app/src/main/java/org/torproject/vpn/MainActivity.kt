@@ -59,8 +59,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        manuallyAdjustBottomNavItemIconsSize()
-
         handleIntentAction()
 
             binding.navView.addOnLayoutChangeListener { view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
@@ -94,31 +92,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onSupportNavigateUp(): Boolean {
         return navController.navigateUp() || super.onSupportNavigateUp()
-    }
-
-    private fun manuallyAdjustBottomNavItemIconsSize() {
-        //There's default primary color tint that needs to be removed
-        binding.navView.itemIconTintList = null;
-
-        //loop over each menuItem to change it's icons' width and height
-        val menuView = binding.navView.getChildAt(0) as ViewGroup
-        for (i in 0 until menuView.childCount) {
-
-            val iconView =
-                menuView.getChildAt(i)
-                    .findViewById<View>(com.google.android.material.R.id.navigation_bar_item_icon_view)
-            val layoutParams = iconView.layoutParams
-            val displayMetrics = resources.displayMetrics
-            layoutParams.height = TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_DIP, 28f,
-                displayMetrics
-            ).toInt()
-            layoutParams.width = TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_DIP, 60f,
-                displayMetrics
-            ).toInt()
-            iconView.layoutParams = layoutParams
-        }
     }
 
     private fun hideBottomNavigationView(view: BottomNavigationView, animate: Boolean = true) {

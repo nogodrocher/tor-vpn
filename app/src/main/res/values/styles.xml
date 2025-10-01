@@ -351,4 +351,10 @@
         <item name="strokeWidth">2dp</item>
     </style>
 
+
+    <style name="bottomNavIndicator" parent="@style/Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/secondary_container</item>
+        <item name="iconTint">@color/on_surface</item>
+    </style>
+
 </resources>
