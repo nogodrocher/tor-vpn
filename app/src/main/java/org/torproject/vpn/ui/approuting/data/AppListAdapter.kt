@@ -1,5 +1,6 @@
 package org.torproject.vpn.ui.approuting.data
 
+import android.annotation.SuppressLint
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -95,6 +96,7 @@ class AppListAdapter(
         notifyItemChanged(0)
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     fun update(list: List<AppItemModel>) {
         val mutableList = list
             .map { it.copy() }
@@ -117,6 +119,7 @@ class AppListAdapter(
 
     inner class ShowAppsViewHolder(val binding: AppShowAppsViewBinding) :
         RecyclerView.ViewHolder(binding.root) {
+        @SuppressLint("NotifyDataSetChanged")
         fun bind(appItem: AppItemModel) {
             val ctx = binding.root.context
             if (isExpanded) {

@@ -2,7 +2,6 @@
 <resources>
     <string name="action_configure">هيِّء</string>
     <string name="action_connect">اتصل</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="telegram_bot_subtitle">الرسالة %s</string>
     <string name="qs_error">خطأ في الاتصال</string>
     <string name="qs_show_error">أظهِر الخطأ</string>
@@ -171,9 +170,6 @@
     <string name="default_icon_and_name">الأيقونة والاسم الافتراضي</string>
     <string name="no_bridge">لا يستخدم الجسور</string>
     <string name="the_internet">الانترنت</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="copied_clipboard">نُسخَت إلى الحافظة</string>
     <string name="add_bridge">أضِف جسورا</string>
     <string name="view_support_docs">اعرض مستندات الدعم</string>

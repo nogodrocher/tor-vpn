@@ -22,7 +22,6 @@
     <string name="tor_logs_description">查看并复制 Tor 日志</string>
     <string name="always_on_vpn">始终运行 VPN</string>
     <string name="always_on_vpn_description">打开 Android 系统设置</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="action_configure">配置</string>
     <string name="app_name">Tor VPN</string>
     <string name="action_connect">连接</string>
@@ -52,8 +51,6 @@
     <string name="kill_switch_description">如果无法连接到 Tor 网络，阻止应用连接互联网</string>
     <string name="exit_location">出口位置</string>
     <string name="reload_app_circuits">刷新此线路？</string>
-    <string name="stats_up" translatable="false">%1$s</string>
-    <string name="stats_down" translatable="false">%1$s</string>
     <string name="guard">守卫节点</string>
     <string name="action_open_app">打开 %1$s</string>
     <string name="action_reload_circuits">重新加载线路</string>
@@ -168,7 +165,6 @@
     <string name="default_icon_and_name">默认图标和名称</string>
     <string name="no_bridge">不使用网桥</string>
     <string name="the_internet">互联网</string>
-    <string name="obfs4" translatable="false">obfs4</string>
     <string name="copied_clipboard">已复制到剪贴板</string>
     <string name="add_bridge">添加网桥</string>
     <string name="view_support_docs">查看支持文档</string>

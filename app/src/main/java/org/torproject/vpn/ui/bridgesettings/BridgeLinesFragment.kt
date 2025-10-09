@@ -109,7 +109,7 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
     }
 
     private fun handleBridgeLine(binding: FragmentBridgelinesBinding, value: String) {
-        val trimmedLine = value.trim { it <= ' ' }
+        val trimmedLine = value.trim()
         if (isValidBridgeLine(trimmedLine)) {
             viewModel.addBridgeLine(trimmedLine)
             addChipView(binding, trimmedLine)

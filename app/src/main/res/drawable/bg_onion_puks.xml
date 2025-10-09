@@ -1,5 +1,6 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="360dp"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:width="360dp" tools:ignore="VectorRaster"
     android:height="560dp"
     android:viewportWidth="360"
     android:viewportHeight="560">

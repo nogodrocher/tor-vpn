@@ -11,7 +11,6 @@
     <string name="state_connecting">Bezig met verbinden…</string>
     <string name="state_disconnecting">Verbinding aan het verbreken</string>
     <string name="state_disconnected">Niet verbonden</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="app_name">Tor VPN</string>
     <string name="action_protect_all_apps">Bescherm alle apps</string>
     <string name="label_not_protected">Niet beschermd</string>
@@ -80,7 +79,4 @@
     <string name="advanced">Geavanceerd</string>
     <string name="privacy_policy">Privacybeleid</string>
     <string name="connect_automatically">Automatisch verbinden</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="stats_up" translatable="false">%1$s</string>
 </resources>

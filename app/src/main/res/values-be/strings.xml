@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="reload_app_circuits_description">Новыя ланцугі будуць устанаўлівацца толькі для гэтага прыкладання. У выніку некаторыя прыкладанні і вэб-сайты могуць не пазнаць вас і выйсці з сваіх сэрвісаў.</string>
     <string name="failed_connection">%1$s-&gt;%2$s: Не атрымалася ўсталяваць злучэнне з %3$s: %4$s (праграма %5$d)</string>
     <string name="failed_connection_closed">%1$s-&gt;%2$s: АДМОВАНА: %3$s</string>
@@ -136,9 +135,6 @@
     <string name="advanced">Пашыраныя</string>
     <string name="privacy_policy">Палітыка прыватнасці</string>
     <string name="connect_automatically_description">Аўтаматычнае падлучэнне да сеткі Tor пры запуску</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="copied_clipboard">Скапіявана ў буфер абмену</string>
     <string name="add_bridge">Дадаць масты</string>
     <string name="start_again">Пачаць зноў</string>

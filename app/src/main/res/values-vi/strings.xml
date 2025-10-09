@@ -35,7 +35,6 @@
     <string name="app_routing_tor_apps">Các app ứng dụng được Tor hỗ trợ vận hành</string>
     <string name="tor_logs">Nhật ký Log Tor</string>
     <string name="tor_logs_description">Xem và sao chép các nhật ký log Tor của bạn</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="error_view_logs">Xem nhật ký log Tor</string>
     <string name="quickstart">Tự động kết nối</string>
     <string name="quickstart_description">Tự động kết nối tới mạng lưới Tor Network khi khởi chạy</string>
@@ -158,9 +157,6 @@
     <string name="connect_automatically_description">Tự động kết nối tới mạng lưới Tor Network khi khởi chạy</string>
     <string name="advanced">Nâng cao</string>
     <string name="app_icon">Biểu tượng ứng dụng</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="add_bridge">Thêm cầu Bridge</string>
     <string name="about_support_action">Quyên góp ngay</string>
     <string name="learn_more">Tìm hiểu thêm</string>

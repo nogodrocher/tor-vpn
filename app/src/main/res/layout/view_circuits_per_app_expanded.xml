@@ -34,7 +34,6 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:paddingEnd="@dimen/compact_padding"
-            android:paddingRight="@dimen/compact_padding"
             android:paddingVertical="6dp"
             tools:text="Firefox"
             app:layout_constraintStart_toEndOf="@+id/iv_hops_top"
@@ -198,8 +197,6 @@
             android:layout_height="wrap_content"
             android:paddingVertical="6dp"
             android:paddingEnd="@dimen/compact_padding"
-            android:paddingRight="@dimen/compact_padding"
-
             app:layout_constraintStart_toEndOf="@id/iv_hops_top"
             app:layout_constraintTop_toBottomOf="@id/tv_exit_node"
             app:layout_constraintEnd_toEndOf="parent"

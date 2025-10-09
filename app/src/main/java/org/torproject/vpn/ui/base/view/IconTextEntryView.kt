@@ -9,6 +9,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import kotlinx.coroutines.flow.StateFlow
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.IconTextEntryViewBinding
+import androidx.core.content.withStyledAttributes
 
 /**
  * Configuration entry used in ConfigureFragment and ConnectionFragment
@@ -37,24 +38,29 @@ class IconTextEntryView : ConstraintLayout {
 
     private fun init(attrs: AttributeSet?, defStyle: Int) {
         // Load attributes
-        val a = context.obtainStyledAttributes(
+        context.withStyledAttributes(
             attrs, R.styleable.IconTextEntryView, defStyle, 0
-        )
-        binding.tvTitle.text = a.getString(R.styleable.IconTextEntryView_text)
-        binding.tvSubtitle.text = a.getString(R.styleable.IconTextEntryView_secondaryText)
-        binding.ivIcon.setImageDrawable(a.getDrawable(R.styleable.IconTextEntryView_drawable))
-        val hideDrawable = a.getBoolean(R.styleable.IconTextEntryView_hideDrawable, false)
-        if (hideDrawable) {
-            binding.ivIcon.visibility = View.GONE
-            val padding = resources.getDimensionPixelOffset(R.dimen.compact_padding);
-            binding.tvTitle.setPadding(padding,0, padding,0)
-            binding.tvSubtitle.setPadding(padding, 0, padding, 0)
-        } else {
-            binding.ivIcon.visibility = View.VISIBLE
+        ) {
+            binding.tvTitle.text = getString(R.styleable.IconTextEntryView_text)
+            binding.tvSubtitle.text = getString(R.styleable.IconTextEntryView_secondaryText)
+            binding.ivIcon.setImageDrawable(getDrawable(R.styleable.IconTextEntryView_drawable))
+            val hideDrawable = getBoolean(R.styleable.IconTextEntryView_hideDrawable, false)
+            if (hideDrawable) {
+                binding.ivIcon.visibility = View.GONE
+                val padding = resources.getDimensionPixelOffset(R.dimen.compact_padding);
+                binding.tvTitle.setPadding(padding, 0, padding, 0)
+                binding.tvSubtitle.setPadding(padding, 0, padding, 0)
+            } else {
+                binding.ivIcon.visibility = View.VISIBLE
+            }
+            binding.smItemSwitch.visibility = if (getBoolean(
+                    R.styleable.IconTextEntryView_hideSwitch,
+                    true
+                )
+            ) View.GONE else View.VISIBLE
+            binding.smItemSwitch.isChecked =
+                getBoolean(R.styleable.IconTextEntryView_checked, false)
         }
-        binding.smItemSwitch.visibility = if (a.getBoolean(R.styleable.IconTextEntryView_hideSwitch, true)) View.GONE else View.VISIBLE
-        binding.smItemSwitch.isChecked = a.getBoolean(R.styleable.IconTextEntryView_checked, false)
-        a.recycle()
     }
 
     fun setOnCheckedChangeListener(listener: OnCheckedChangeListener?) {

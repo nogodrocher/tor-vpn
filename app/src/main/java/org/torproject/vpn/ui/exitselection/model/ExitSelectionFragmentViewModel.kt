@@ -40,7 +40,7 @@ class ExitSelectionFragmentViewModel(application: Application) : AndroidViewMode
             }
         } else {
             for (countryCode in exitNodeCountries) {
-                val locale = Locale("", countryCode.uppercase())
+                val locale = Locale.Builder().setRegion(countryCode.uppercase()).build()
                 addExitNodeCountryToMap(countryMap, locale, exitNodeCountry)
             }
         }

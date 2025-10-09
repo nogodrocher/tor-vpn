@@ -254,8 +254,7 @@
             android:layout_marginStart="10dp"
             android:layout_marginEnd="4dp"
             android:layout_marginBottom="@dimen/compact_padding"
-            android:onClick="@{handler.onLearnMoreClicked}"
-            />
+            android:onClick="@{handler::onLearnMoreClicked}" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_start_testing"
@@ -269,8 +268,7 @@
             android:layout_marginStart="4dp"
             android:layout_marginEnd="10dp"
             android:layout_marginBottom="@dimen/compact_padding"
-            android:onClick="@{handler.onStartTestingClicked}"
-            />
+            android:onClick="@{handler::onStartTestingClicked}" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

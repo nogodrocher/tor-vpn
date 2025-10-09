@@ -9,6 +9,7 @@ import androidx.core.content.ContextCompat.startActivity
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.application
 import androidx.lifecycle.asFlow
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -104,7 +105,7 @@ class AppDetailFragmentViewModel(application: Application) : AndroidViewModel(ap
             val launchIntent: Intent? = packageManager?.getLaunchIntentForPackage(it)
             launchIntent?.let { intent ->
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                startActivity(getApplication(), intent, null)
+                application.startActivity(intent, null)
             } ?: kotlin.run {
                 Toast.makeText(getApplication(), "Couldn't find launcher activity for ${appName.value}", Toast.LENGTH_SHORT).show()
             }

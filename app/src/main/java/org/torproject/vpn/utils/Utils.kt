@@ -6,6 +6,7 @@ import android.animation.ArgbEvaluator
 import android.animation.ObjectAnimator
 import android.animation.TimeAnimator
 import android.animation.ValueAnimator
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Resources
 import android.graphics.Color
@@ -195,11 +196,11 @@ fun updateDataUsage(dataUsage: StateFlow<DataUsage>, downstream: Long, upstream:
 
 fun formatBits(bits: Long): String {
     return if (bits < 1000000) {
-        String.format("%.2f Kbit", bits / 1000.0)
+        "%.2f Kbit".format( bits / 1000.0)
     } else if (bits < 1000000000) {
-        String.format("%.2f Mbit", bits / 1000000.0)
+        "%.2f Mbit".format( bits / 1000000.0)
     } else {
-        String.format("%.2f Gbit", bits / 1000000000.0)
+        "%.2f Gbit".format( bits / 1000000000.0)
     }
 }
 
@@ -243,6 +244,7 @@ fun getFlagByCountryCode(context: Context, countryCode: String?): Drawable? {
     }
 
     val drawableName = "flag_${firstLetter.toString(16)}_${secondLetter.toString(16)}"
+    @SuppressLint("DiscouragedApi") // TODO: "Maintain pair of available flags and country codes in a file to avoid this"
     val resID: Int = context.resources.getIdentifier(drawableName, "drawable", context.packageName)
     return try {
         ContextCompat.getDrawable(context, resID)
@@ -253,7 +255,7 @@ fun getFlagByCountryCode(context: Context, countryCode: String?): Drawable? {
 
 fun getCountryByCode(context: Context, code: String?): String {
     if (code != null) {
-        return Locale("", code).displayCountry
+        return Locale.Builder().setRegion(code).build().displayCountry
     }
     return context.getString(R.string.unknown)
 }
@@ -330,7 +332,7 @@ fun applyInsetsToViewPadding(
 
 fun Fragment.applyDefaultContainerSharedElementTransition() {
     val duration = resources.getInteger(R.integer.default_transition_anim_duration).toLong()
-    val containerColor = resources.getColor(R.color.surface)
+    val containerColor = ContextCompat.getColor(requireContext(),R.color.surface)
     sharedElementEnterTransition = MaterialContainerTransform().apply {
         this.duration = duration
         scrimColor = Color.TRANSPARENT

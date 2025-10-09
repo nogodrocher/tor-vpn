@@ -112,7 +112,11 @@ class TorVpnService : VpnService() {
         Log.d(TAG, "service: onStartCommand")
 
         val notification: Notification = notificationManager.buildForegroundServiceNotification()
-        ServiceCompat.startForeground(this, VpnNotificationManager.NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            ServiceCompat.startForeground(this, VpnNotificationManager.NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED)
+        } else {
+            startForeground(VpnNotificationManager.NOTIFICATION_ID, notification)
+        }
         foregroundServiceCallback?.onServiceForegroundCalled()
         foregroundServiceCallback = null
 

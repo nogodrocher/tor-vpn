@@ -1,5 +1,6 @@
 package org.torproject.vpn.ui.logging.data
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
@@ -40,6 +41,7 @@ class LoggingListAdapter: RecyclerView.Adapter<RecyclerView.ViewHolder>() {
         (holder as LogListItemViewHolder).bind(items[position], position)
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     fun update(list: List<LogItem>) {
         items = list.toMutableList()
         notifyDataSetChanged()

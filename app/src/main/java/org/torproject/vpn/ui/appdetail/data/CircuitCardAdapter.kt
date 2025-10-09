@@ -1,5 +1,6 @@
 package org.torproject.vpn.ui.appdetail.data
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View.GONE
 import android.view.View.VISIBLE
@@ -31,6 +32,7 @@ class CircuitCardAdapter(val appName: String, val preferenceHelper: PreferenceHe
         (holder as CircuitCardViewHolder).bind(items[position])
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     fun update(list: List<CircuitCountryCodes>) {
         val mutableList = list.toMutableList()
         if (items != mutableList) {

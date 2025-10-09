@@ -24,7 +24,6 @@
     <string name="apps_description_all_protected">Alle Anwendungen verschlüsselt</string>
     <string name="tor_logs">Tor-Logs</string>
     <string name="always_on_vpn">Immer eingeschaltetes VPN</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="action_save">Speichern</string>
     <string name="app_routing_browsers">Browser</string>
     <string name="action_refresh_circuits">Kanäle aktualisieren</string>
@@ -167,9 +166,6 @@
     <string name="default_icon_and_name">Standardsymbol und Name</string>
     <string name="no_bridge">Keine Brücken benutzen</string>
     <string name="the_internet">Das Internet</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="copied_clipboard">In Zwischenablage kopiert</string>
     <string name="add_bridge">Brücken hinzufügen</string>
     <string name="view_support_docs">Support-Dokumente anzeigen</string>

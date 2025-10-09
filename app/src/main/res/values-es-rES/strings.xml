@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="stats_delta">%1$s/s</string>
     <string name="app_name">Tor VPN</string>
     <string name="action_cancel">Cancelar</string>
@@ -37,8 +36,6 @@
     <string name="tor_logs_description">Ver y copiar tus registros de Tor</string>
     <string name="guide_bullet_head_2">Pero no hagas nada arriesgado</string>
     <string name="guide_bullet_text_2">Esta es una versión anterior al lanzamiento de la aplicación y no está lista para usarla para actividades delicadas.</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="error_something_went_wrong">Algo salió mal</string>
     <string name="error_view_logs">Ver registros de Tor</string>
     <string name="connection">Conexión</string>
@@ -168,7 +165,6 @@
     <string name="advanced">Avanzado</string>
     <string name="default_icon_and_name">Icono y nombre predeterminados</string>
     <string name="about_tor_vpn">Acerca de Tor VPN</string>
-    <string name="obfs4" translatable="false">obfs4</string>
     <string name="add_bridge">Añadir puentes</string>
     <string name="copied_clipboard">Copiado al portapapeles</string>
     <string name="no_bridge">No se están usando puentes</string>

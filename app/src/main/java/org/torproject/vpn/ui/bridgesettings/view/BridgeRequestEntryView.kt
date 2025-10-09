@@ -15,6 +15,7 @@ import kotlinx.coroutines.launch
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.BridgeRequestEntryViewBinding
 import org.torproject.vpn.utils.getLifeCycleOwner
+import androidx.core.content.withStyledAttributes
 
 /**
  * BridgeRequestEntry used in Bridges settings screen
@@ -43,14 +44,15 @@ class BridgeRequestEntryView : ConstraintLayout {
 
     private fun init(attrs: AttributeSet?, defStyle: Int) {
         // Load attributes
-        val a = context.obtainStyledAttributes(
+        context.withStyledAttributes(
             attrs, R.styleable.BridgeRequestEntryView, defStyle, 0
-        )
-        binding.tvTitle.text = a.getString(R.styleable.BridgeRequestEntryView_text)
-        binding.tvSubtitle.text = a.getString(R.styleable.BridgeRequestEntryView_secondaryText)
-        binding.ivArrow.isVisible = a.getBoolean(R.styleable.BridgeRequestEntryView_external, true)
-        binding.ivIcon.setImageDrawable(a.getDrawable(R.styleable.BridgeRequestEntryView_drawable))
-        a.recycle()
+        ) {
+            binding.tvTitle.text = getString(R.styleable.BridgeRequestEntryView_text)
+            binding.tvSubtitle.text = getString(R.styleable.BridgeRequestEntryView_secondaryText)
+            binding.ivArrow.isVisible =
+                getBoolean(R.styleable.BridgeRequestEntryView_external, true)
+            binding.ivIcon.setImageDrawable(getDrawable(R.styleable.BridgeRequestEntryView_drawable))
+        }
     }
 
     fun setSpannableForSecondaryText(spannable: Spannable) {

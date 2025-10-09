@@ -54,10 +54,7 @@
     <string name="action_stop">Zatrzymaj VPN</string>
     <string name="guide_bullet_head_2">Ale nie rób nic ryzykownego</string>
     <string name="guide_bullet_head_1">Zgłoś błędy</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="guide_bullet_text_1">Nie zapomnij zgłosić wszelkich znalezionych błędów naszym programistom.</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="connection_description">Skonfiguruj sposób łączenia się z siecią Tor</string>
     <string name="stats_delta">%1$s/s</string>
     <string name="error_something_went_wrong">Coś poszło nie tak</string>
@@ -171,7 +168,6 @@
     <string name="default_icon_and_name">Domyślna ikona i nazwa</string>
     <string name="no_bridge">Bez używania mostków</string>
     <string name="the_internet">Internet</string>
-    <string name="obfs4" translatable="false">obfs4</string>
     <string name="copied_clipboard">Skopiowano do schowka</string>
     <string name="add_bridge">Dodaj mostki</string>
     <string name="view_support_docs">Wyświetl dokumenty pomocy technicznej</string>

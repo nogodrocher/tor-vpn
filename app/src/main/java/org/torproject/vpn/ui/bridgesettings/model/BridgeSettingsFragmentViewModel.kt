@@ -29,6 +29,7 @@ import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.resolveActivityForUri
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
+import androidx.core.net.toUri
 
 class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -248,15 +249,15 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
     }
 
     fun getTelegramIntent(): Intent {
-        return Intent(Intent.ACTION_VIEW, Uri.parse(TELEGRAM_BOT_URI))
+        return Intent(Intent.ACTION_VIEW, TELEGRAM_BOT_URI.toUri())
     }
 
     fun getEmailBotIntent(): Intent {
-        return Intent(Intent.ACTION_VIEW, Uri.parse(EMAIL_BOT_URI))
+        return Intent(Intent.ACTION_VIEW, EMAIL_BOT_URI.toUri())
     }
 
     fun getWebBotIntent(): Intent {
-        return Intent(Intent.ACTION_VIEW, Uri.parse(WEB_BOT_URI))
+        return Intent(Intent.ACTION_VIEW, WEB_BOT_URI.toUri())
     }
 
     private fun updateVPNSettings() {

@@ -74,7 +74,7 @@
                 android:text="@string/error_view_logs"
                 android:onClick="@{()-> viewModel.viewLogsClicked()}"
                 android:padding="16dp"
-                android:textFontWeight="600"
+                android:textFontWeight="600" tools:ignore="UnusedAttribute"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tv_error_description" />

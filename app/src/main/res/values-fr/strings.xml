@@ -34,8 +34,6 @@
     <string name="guide_bullet_head_1">Signaler des bogues</string>
     <string name="guide_bullet_head_2">Mais ne faites rien de risqué</string>
     <string name="guide_bullet_text_2">Cette préversion de l’appli n’est pas adaptée aux activités sensibles.</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="error_something_went_wrong">Un problème est survenu</string>
     <string name="error_detail_message">Le RPV Tor VPN n’a pas pu se connecter au Réseau Tor.</string>
     <string name="error_view_logs">Afficher les journaux de Tor</string>
@@ -73,7 +71,6 @@
     <string name="connect_direct_to_tor">Connexion directe à Tor</string>
     <string name="circuit_app_description">Circuit pour %1$s</string>
     <string name="title_guide">Cette appli est totalement\nexpérimentale</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="use_a_bridge_info">Les ponts vous aident à accéder au Réseau Tor en toute sécurité là où Tor est bloqué. Selon l’endroit où vous vous trouvez, un pont peut fonctionner mieux qu’un autre.</string>
     <string name="none">Aucun</string>
     <string name="bridges">Ponts</string>
@@ -141,7 +138,6 @@
     <string name="connect_automatically">Connexion automatique</string>
     <string name="connect_automatically_description">Se connecter automatiquement au Réseau Tor au lancement</string>
     <string name="advanced">Avancé</string>
-    <string name="obfs4" translatable="false">obfs4</string>
     <string name="app_routing_show_apps">Afficher %1$s applis</string>
     <string name="apps_description">Choisir les applis à acheminer avec Tor</string>
     <string name="general_description">Configurer les paramètres généraux</string>

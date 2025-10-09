@@ -19,9 +19,9 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.TimeInterpolator
 import android.animation.ValueAnimator
+import android.annotation.SuppressLint
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.DecelerateInterpolator
-import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.SimpleItemAnimator
 import org.torproject.vpn.ui.appdetail.data.CircuitCardAdapter
@@ -111,7 +111,7 @@ class CircuitCardItemAnimator : SimpleItemAnimator() {
             moves.addAll(mPendingMoves)
             mMovesList.add(moves)
             mPendingMoves.clear()
-            val mover: Runnable = Runnable {
+            val mover = Runnable {
                 for (moveInfo: MoveInfo in moves) {
                     animateMoveImpl(
                         moveInfo.holder, moveInfo.fromX, moveInfo.fromY,
@@ -123,7 +123,7 @@ class CircuitCardItemAnimator : SimpleItemAnimator() {
             }
             if (removalsPending) {
                 val view = moves[0].holder.itemView
-                ViewCompat.postOnAnimationDelayed(view, mover, removeDuration)
+                view.postOnAnimationDelayed(mover, removeDuration)
             } else {
                 mover.run()
             }
@@ -134,7 +134,7 @@ class CircuitCardItemAnimator : SimpleItemAnimator() {
             changes.addAll(mPendingChanges)
             mChangesList.add(changes)
             mPendingChanges.clear()
-            val changer: Runnable = Runnable {
+            val changer = Runnable {
                 for (change: ChangeInfo in changes) {
                     animateChangeImpl(change)
                 }
@@ -143,7 +143,7 @@ class CircuitCardItemAnimator : SimpleItemAnimator() {
             }
             if (removalsPending) {
                 val holder = changes[0].oldHolder
-                ViewCompat.postOnAnimationDelayed(holder!!.itemView, changer, removeDuration)
+                holder?.itemView?.postOnAnimationDelayed(changer, removeDuration)
             } else {
                 changer.run()
             }
@@ -154,7 +154,7 @@ class CircuitCardItemAnimator : SimpleItemAnimator() {
             additions.addAll(mPendingAdditions)
             mAdditionsList.add(additions)
             mPendingAdditions.clear()
-            val adder: Runnable = Runnable {
+            val adder = Runnable {
                 for (holder: RecyclerView.ViewHolder in additions) {
                     animateAddImpl(holder)
                 }
@@ -165,9 +165,9 @@ class CircuitCardItemAnimator : SimpleItemAnimator() {
                 val removeDuration = if (removalsPending) removeDuration else 0
                 val moveDuration = if (movesPending) moveDuration else 0
                 val changeDuration = if (changesPending) changeDuration else 0
-                val totalDelay = removeDuration + Math.max(moveDuration, changeDuration)
+                val totalDelay = removeDuration + moveDuration.coerceAtLeast(changeDuration)
                 val view = additions[0].itemView
-                ViewCompat.postOnAnimationDelayed(view, adder, totalDelay)
+                view.postOnAnimationDelayed(adder, totalDelay)
             } else {
                 adder.run()
             }
@@ -529,6 +529,7 @@ class CircuitCardItemAnimator : SimpleItemAnimator() {
         dispatchFinishedWhenDone()
     }
 
+    @SuppressLint("Recycle")
     private fun resetAnimation(holder: RecyclerView.ViewHolder) {
         if (sDefaultInterpolator == null) {
             sDefaultInterpolator = ValueAnimator().interpolator

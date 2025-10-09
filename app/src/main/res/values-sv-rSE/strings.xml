@@ -15,7 +15,6 @@
     <string name="state_connected">Ansluten</string>
     <string name="state_connecting">Ansluter …</string>
     <string name="state_disconnecting">Kopplar från</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="telegram">Telegram</string>
     <string name="web">Webb</string>
     <string name="tor_logs">Tor-loggar</string>
@@ -101,9 +100,6 @@
     <string name="app_icon">Programikon</string>
     <string name="connect_automatically">Anslut automatiskt</string>
     <string name="use_a_bridge_info">Broar hjälper dig att säkert komma åt Tor-nätverket på platser där Tor är blockerat. Beroende på var du är kan en bro fungera bättre än en annan.</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="connect_automatically_description">Anslut till Tor-nätverket automatiskt när det startas</string>
     <string name="connection_description">Konfigurera hur du ansluter till Tor</string>
     <string name="about_tor_vpn">Om Tor VPN</string>

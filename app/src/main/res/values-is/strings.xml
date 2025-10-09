@@ -40,7 +40,6 @@
     <string name="exit_location_automatic">Tilviljunarkennt á hverja rás</string>
     <string name="new_connection_hop">%1$s-&gt;%2$s: hopp %3$d: %4$s (%5$s)</string>
     <string name="closed_connection">%1$s-&gt;%2$s: lokaði tengingu</string>
-    <string name="stats_down" translatable="false">%1$s</string>
     <string name="exit_location_description">Á meðan verið er að nota Tor, munu vefsvæði og forrit halda að þú sért að tengjast frá sama landi og útgangsendurvarpinn er staddur í, þangað sem síðasta hoppið í Tor-rásunum þínum beinist.</string>
     <string name="app_routing_other_apps">Önnur forrit</string>
     <string name="apps_description_all_protected">Öll forrit vernduð</string>
@@ -65,7 +64,6 @@
     <string name="bootstrap_at">Ræsiferli á: %1$s</string>
     <string name="kill_switch_description">Komdu í veg fyrir að forrit tengist við internetið ef ekki næst í Tor-netkerfið</string>
     <string name="guide_bullet_head_1">Tilkynna villur</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="action_reload_circuits">Endurlesa rásir</string>
     <string name="title_guide">Þetta forrit er á \nmiklu tilraunastigi</string>
     <string name="notification_channel_description">Sýnir uppfærslur á Tor VPN.</string>
@@ -73,7 +71,6 @@
     <string name="app_routing_browsers">Vafrar</string>
     <string name="action_open_app">Opna %1$s</string>
     <string name="guide_bullet_text_2">Þetta er forútgáfa sem ekki er örugg fyrir viðkvæma notkun.</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="use_a_bridge_info">Brýr hjálpa þér við að fá öruggan aðgang að Tor-netkerfinu á stöðum þar sem lokað er á Tor. Það fer eftir því hvar þú ert hvaða brú virkar betur en einhver önnur.</string>
     <string name="bridge_option_obfs4_built">obfs4 (innbyggt)</string>
     <string name="snowflake_built_in">Snowflake (innbyggt)</string>
@@ -169,7 +166,6 @@
     <string name="app_routing_hide_apps">Fela %1$s forrit</string>
     <string name="the_internet">Internetið</string>
     <string name="app_routing_show_apps">Birta %1$s forrit</string>
-    <string name="obfs4" translatable="false">obfs4</string>
     <string name="copied_clipboard">Afritað á klippiborð</string>
     <string name="add_bridge">Bæta við brúm</string>
     <string name="about_support_action">Styrkja núna</string>

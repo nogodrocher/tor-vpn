@@ -24,6 +24,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import org.torproject.vpn.R
 import org.torproject.vpn.vpn.ConnectionState
+import androidx.core.graphics.createBitmap
 
 /**
  * State indicator View for Connect fragment.
@@ -82,7 +83,7 @@ class GradientGlowView @JvmOverloads constructor(
         if (this::bitmap.isInitialized) {
             bitmap.recycle()
         }
-        bitmap = Bitmap.createBitmap(width, 1, Bitmap.Config.ARGB_8888)
+        bitmap = createBitmap(width, 1)
         bitmapCanvas = Canvas(bitmap)
         colorConfig.prepare()
     }

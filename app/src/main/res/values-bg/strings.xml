@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="qs_error">Грешка при свързване</string>
     <string name="manual_bridge">Ръчен избор</string>
     <string name="help">Помощ</string>
@@ -161,9 +160,6 @@
     <string name="connect_automatically">Автоматично свъзрване</string>
     <string name="connect_automatically_description">Автоматично свързване към мрежата на Tor при стартиране</string>
     <string name="advanced">Разширени</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="app_name_garden">Garden</string>
     <string name="copied_clipboard">Копирано</string>
     <string name="add_bridge">Добавяне на мостове</string>

@@ -62,7 +62,6 @@
     <string name="failed_connection_closed">%1$s-&gt;%2$s: ΑΠΕΤΥΧΕ: %3$s</string>
     <string name="reload_app_circuits">Ανανέωση αυτού του κυκλώματος;</string>
     <string name="action_reload_circuits">Επαναφόρτωση κυκλωμάτων</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="routed_over_country">Δρομολογήθηκε μέσω %1$s</string>
     <string name="idle_toolbar_title">Tor VPN</string>
     <string name="circuits">Κυκλώματα</string>
@@ -163,9 +162,6 @@
     <string name="advanced">Για προχωρημένους</string>
     <string name="privacy_policy">Πολιτική απορρήτου</string>
     <string name="open_source_licenses">Άδειες ανοιχτού κώδικα</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="the_internet">Το Διαδίκτυο</string>
     <string name="about_tor_vpn">Σχετικά με το Tor VPN</string>
     <string name="default_icon_and_name">Προεπιλεγμένο εικονίδιο και όνομα</string>

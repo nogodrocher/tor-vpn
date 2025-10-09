@@ -20,6 +20,7 @@ import org.torproject.vpn.ui.bridgebot.model.BridgeBotFragmentViewModel
 import org.torproject.vpn.utils.getDpInPx
 import org.torproject.vpn.utils.getVerticalBiasChangeAnimator
 import org.torproject.vpn.utils.getVisibilityAnimator
+import androidx.core.view.isVisible
 
 class BridgeBotFragment: Fragment(R.layout.fragment_bridgebot), ClickHandler, OnSharedPreferenceChangeListener {
 
@@ -75,7 +76,7 @@ class BridgeBotFragment: Fragment(R.layout.fragment_bridgebot), ClickHandler, On
     }
 
     private fun showBotResults(){
-        if (binding.llBridgeResultConatiner.visibility == VISIBLE) {
+        if (binding.llBridgeResultConatiner.isVisible) {
             return
         }
         val animatorSet = AnimatorSet()

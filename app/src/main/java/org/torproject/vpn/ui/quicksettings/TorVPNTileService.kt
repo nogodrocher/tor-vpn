@@ -85,6 +85,7 @@ class TorVPNTileService : TileService() {
         startIntent.action = action
         startIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            @Suppress("DEPRECATION")
             this.startActivityAndCollapse(startIntent)
         } else {
             val flags = PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE

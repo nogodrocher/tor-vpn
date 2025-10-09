@@ -25,7 +25,6 @@
     <string name="exit_location_automatic">Her devre için rastgele</string>
     <string name="up">Giden</string>
     <string name="down">Gelen</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="this_browser">Bu tarayıcı</string>
     <string name="this_app">Bu uygulama</string>
     <string name="tor_powered_app">Tor kullanan uygulama</string>
@@ -39,13 +38,11 @@
     <string name="action_protect_all_apps">Tüm uygulamaları koru</string>
     <string name="apps_description_all_protected">Tüm uygulamalar korunuyor</string>
     <string name="tor_logs">Tor günlüğü</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="apps">Uygulamalar</string>
     <string name="tor_logs_description">Tor günlüklerinizi görüntüleyin ve kopyalayın</string>
     <string name="always_on_vpn">Her zaman açık VPN</string>
     <string name="always_on_vpn_description">Android sistem ayarlarını aç</string>
     <string name="guide_bullet_head_1">Hataları bildir</string>
-    <string name="stats_down" translatable="false">%1$s</string>
     <string name="guide_bullet_head_2">Ancak riskli bir şey yapmayın</string>
     <string name="guide_bullet_text_2">Bu sürüm uygulamanın yayın öncesi sürümü ve önemli işlerde kullanmak için güvenli değil.</string>
     <string name="error_something_went_wrong">Bir sorun çıktı</string>
@@ -169,7 +166,6 @@
     <string name="default_icon_and_name">Varsayılan simge ve ad</string>
     <string name="no_bridge">Köprüler kullanılmıyor</string>
     <string name="the_internet">İnternet</string>
-    <string name="obfs4" translatable="false">obfs4</string>
     <string name="copied_clipboard">Panoya kopyalandı</string>
     <string name="add_bridge">Köprüler ekleyin</string>
     <string name="app_name_garden">Bahçe</string>

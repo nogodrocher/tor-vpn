@@ -15,7 +15,6 @@
     <string name="this_browser">Ky shfletues</string>
     <string name="action_open_app">Hap %1$s</string>
     <string name="guard">Guard</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="action_try_again">Riprovoni</string>
     <string name="state_disconnected">E shkëputur</string>
     <string name="app_routing_browsers">Shfletues</string>
@@ -167,9 +166,6 @@
     <string name="default_icon_and_name">Ikonë dhe emër parazgjedhje</string>
     <string name="no_bridge">Pa përdorim urash</string>
     <string name="connect_automatically">Lidhu vetvetiu</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="add_bridge">Shtoni ura</string>
     <string name="copied_clipboard">U kopjua në të papastër</string>
     <string name="about_support_action">Dhuroni që tani</string>

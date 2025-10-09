@@ -7,6 +7,8 @@ import android.view.View
 import androidx.constraintlayout.widget.ConstraintLayout
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.RadioButtonItemViewBinding
+import androidx.core.content.withStyledAttributes
+import androidx.core.view.isVisible
 
 /**
  * Custom radio button item view used in BridgeSettingsFragment
@@ -37,20 +39,21 @@ class RadioButtonItemView : ConstraintLayout {
 
     private fun init(attrs: AttributeSet?, defStyle: Int) {
         // Load attributes
-        val a = context.obtainStyledAttributes(
+        context.withStyledAttributes(
             attrs, R.styleable.RadioButtonItemView, defStyle, 0
-        )
-        
-        binding.tvTitle.text = a.getString(R.styleable.RadioButtonItemView_title)
-        binding.tvSubtitle.text = a.getString(R.styleable.RadioButtonItemView_subtitle)
-        
-        val showEditIcon = a.getBoolean(R.styleable.RadioButtonItemView_showEditIcon, false)
-        binding.ivEditIcon.visibility = if (showEditIcon) View.VISIBLE else View.GONE
-        binding.view2.visibility = if (showEditIcon) View.VISIBLE else View.GONE
+        ) {
 
-        binding.radioButton.isChecked = a.getBoolean(R.styleable.RadioButtonItemView_checked, false)
-        
-        a.recycle()
+            binding.tvTitle.text = getString(R.styleable.RadioButtonItemView_title)
+            binding.tvSubtitle.text = getString(R.styleable.RadioButtonItemView_subtitle)
+
+            val showEditIcon = getBoolean(R.styleable.RadioButtonItemView_showEditIcon, false)
+            binding.ivEditIcon.visibility = if (showEditIcon) View.VISIBLE else View.GONE
+            binding.view2.visibility = if (showEditIcon) View.VISIBLE else View.GONE
+
+            binding.radioButton.isChecked =
+                getBoolean(R.styleable.RadioButtonItemView_checked, false)
+
+        }
         
         // Set click listener for the entire view to toggle radio button
         binding.root.setOnClickListener {
@@ -104,7 +107,7 @@ class RadioButtonItemView : ConstraintLayout {
         }
 
     var showEditIcon: Boolean
-        get() = binding.ivEditIcon.visibility == View.VISIBLE
+        get() = binding.ivEditIcon.isVisible
         set(value) {
             binding.ivEditIcon.visibility = if (value) View.VISIBLE else View.GONE
         }

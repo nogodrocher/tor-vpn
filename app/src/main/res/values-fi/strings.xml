@@ -24,7 +24,6 @@
     <string name="kill_switch">Tappokytkin</string>
     <string name="this_browser">Tämä selain</string>
     <string name="action_open_app">Avaa %1$s</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="circuits">Ketjut</string>
     <string name="guide_got_it">Selvä</string>
     <string name="unknown">Tuntematon</string>
@@ -139,7 +138,4 @@
     <string name="advanced">Lisäasetukset</string>
     <string name="reload_app_circuits">Virkistetäänkö tämä piiri?</string>
     <string name="refresh_all_circuits">Virkistetäänkö kaikki piirit?</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="stats_up" translatable="false">%1$s</string>
 </resources>

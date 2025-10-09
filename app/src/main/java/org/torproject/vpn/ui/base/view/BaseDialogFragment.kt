@@ -12,6 +12,7 @@ import org.torproject.onionmasq.OnionMasq
 import org.torproject.onionmasq.errors.ProxyStoppedException
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentDialogBinding
+import androidx.core.graphics.drawable.toDrawable
 
 class BaseDialogFragment : DialogFragment(R.layout.fragment_dialog) {
 
@@ -42,14 +43,14 @@ class BaseDialogFragment : DialogFragment(R.layout.fragment_dialog) {
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        val binding = FragmentDialogBinding.inflate(LayoutInflater.from(requireContext()))
+        val binding = FragmentDialogBinding.inflate(layoutInflater)
 
         bind(requireArguments().getInt(VIEW_TYPE), binding)
         val builder = AlertDialog.Builder(requireActivity())
         builder.setView(binding.root)
         val dialog = builder.create()
         dialog.window?.apply {
-            setBackgroundDrawable(ColorDrawable(TRANSPARENT))
+            setBackgroundDrawable(TRANSPARENT.toDrawable())
             requestFeature(Window.FEATURE_NO_TITLE)
         }
 

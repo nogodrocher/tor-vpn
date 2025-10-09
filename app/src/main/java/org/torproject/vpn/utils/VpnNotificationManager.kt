@@ -1,6 +1,5 @@
 package org.torproject.vpn.utils
 
-import android.annotation.TargetApi
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -8,6 +7,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
 import org.torproject.vpn.MainActivity
 import org.torproject.vpn.R
@@ -142,7 +142,7 @@ class VpnNotificationManager(val context: Context) {
         return notificationManager
     }
 
-    @TargetApi(26)
+    @RequiresApi(26)
     private fun createNotificationChannel(notificationManager: NotificationManager) {
         val name: CharSequence = context.getString(R.string.notification_channel_name)
         val description = context.getString(R.string.notification_channel_description)

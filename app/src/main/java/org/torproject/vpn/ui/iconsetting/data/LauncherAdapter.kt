@@ -1,5 +1,6 @@
 package org.torproject.vpn.ui.iconsetting.data
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
@@ -22,9 +23,10 @@ class LauncherAdapter(
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        (holder as LauncherAdapter.AppItemViewItemViewHolder).bind(list[position])
+        (holder as AppItemViewItemViewHolder).bind(list[position])
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     fun update(list: List<LauncherModel>) {
         this.list = list
         notifyDataSetChanged()

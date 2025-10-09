@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="general">সাধারণ</string>
     <string name="error_something_went_wrong">কিছু একটা সমস্যা হয়েছে</string>
     <string name="connection">সংযোগ</string>
@@ -51,9 +50,6 @@
     <string name="open_source_licenses">ওপেন সোর্স লাইসেন্স</string>
     <string name="app_icon">অ্যাপের আইকন</string>
     <string name="advanced">অ্যাডভান্স</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="stats_up" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
     <string name="app_routing_system_apps">সিস্টেম অ্যাপস</string>
     <string name="tor_logs_description">টর লগ দেখুন ও কপি করুন</string>
     <string name="signal">সিগন্যাল</string>

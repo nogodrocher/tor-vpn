@@ -53,7 +53,6 @@
     <string name="exit_location_automatic">Випадково на схему</string>
     <string name="new_connection_hop">%1$s-&gt;%2$s: пересилання %3$d: %4$s (%5$s)</string>
     <string name="closed_connection">%1$s-&gt;%2$s: закрите з\'єднання</string>
-    <string name="stats_down" translatable="false">%1$s</string>
     <string name="exit_location_description">Під час використання Tor веб-сайти та програми вважатимуть, що ви під\'єднуєтеся з тієї ж країни, що й вихідний ретранслятор, який є останнім стрибком у кожному з ваших каналів Tor.</string>
     <string name="down">Завантажено</string>
     <string name="tor_powered_app">Застосунок на основі Tor</string>
@@ -69,11 +68,9 @@
     <string name="new_connection">%1$s-&gt;%2$s: НОВЕ з\'єднання з %3$s (застосунок %4$d)</string>
     <string name="bootstrap_at">Завантажувач за адресою: %1$s</string>
     <string name="kill_switch_description">Блокувати застосунки від під\'єднання до інтернету, якщо мережа Tor недоступна</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="action_reload_circuits">Перезавантажити схеми</string>
     <string name="title_guide">Цей застосунок \nекспериментальний</string>
     <string name="guide_bullet_text_2">Це попередня перед випускова версія застосунку, тому її небезпечно використовувати для конфіденційних дій.</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="use_a_bridge_info">Мости допомагають безпечно отримати доступ до мережі Tor в місцях, де Tor заблоковано. Залежно від того, де ви перебуваєте, один міст може працювати краще, ніж інший.</string>
     <string name="bridge_option_obfs4_built">obfs4 (вбудований)</string>
     <string name="snowflake_built_in">Snowflake (вбудований)</string>
@@ -171,7 +168,6 @@
     <string name="default_icon_and_name">Усталена піктограма та назва</string>
     <string name="no_bridge">Без використання мостів</string>
     <string name="the_internet">Інтернет</string>
-    <string name="obfs4" translatable="false">obfs4</string>
     <string name="copied_clipboard">Скопійовано в буфер обміну</string>
     <string name="add_bridge">Додати мости</string>
     <string name="view_support_docs">Переглянути документи підтримки</string>

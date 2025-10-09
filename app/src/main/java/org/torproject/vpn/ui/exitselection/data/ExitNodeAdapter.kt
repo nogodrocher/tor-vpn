@@ -1,5 +1,6 @@
 package org.torproject.vpn.ui.exitselection.data
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.lifecycle.LifecycleOwner
@@ -18,6 +19,7 @@ class ExitNodeAdapter(liveDataList: LiveData<List<ExitNodeCellModel>>, viewLifec
     private lateinit var preferenceHelper: PreferenceHelper
 
     init {
+        @SuppressLint("NotifyDataSetChanged")
         liveDataList.observe(viewLifecycleOwner) { list ->
             items = list.toMutableList()
             notifyDataSetChanged()

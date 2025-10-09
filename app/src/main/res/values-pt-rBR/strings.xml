@@ -11,7 +11,6 @@
     <string name="action_stop">Parar VPN</string>
     <string name="action_connect">Conectar</string>
     <string name="action_reconnect">Reconectar</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="tor_logs">Registros do Tor</string>
     <string name="action_copy_logs">Copiar registros</string>
     <string name="state_disconnected">Desconectado</string>
@@ -168,9 +167,6 @@
     <string name="no_bridge">Não usar pontes</string>
     <string name="app_routing_hide_apps">Ocultar %1$s app(s)</string>
     <string name="the_internet">A Internet</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="add_bridge">Adicionar pontes</string>
     <string name="copied_clipboard">Copiado para a área de transferência</string>
     <string name="learn_more">Saiba mais</string>

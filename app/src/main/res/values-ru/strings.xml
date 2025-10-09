@@ -30,8 +30,6 @@
     <string name="guide_bullet_head_2">Но не делайте ничего рискованного</string>
     <string name="guide_bullet_text_1">Не забывайте сообщать нашим разработчикам о любых найденных ошибках.</string>
     <string name="guide_bullet_text_2">Это предварительная версия приложения, и ее небезопасно использовать для конфиденциальных действий.</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="stats_delta">%1$s/с</string>
     <string name="error_something_went_wrong">Что-то пошло не так</string>
     <string name="error_detail_message">Tor VPN не удалось подключиться к сети Tor.</string>
@@ -73,7 +71,6 @@
     <string name="connect_direct_to_tor">Подключайтесь напрямую к Tor</string>
     <string name="circuit_app_description">Цепочка для %1$s</string>
     <string name="title_guide">Это приложение \nэкспериментальное</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="use_a_bridge_info">Мосты помогают вам безопасно получить доступ к сети Tor в местах, где Tor заблокирован. В зависимости от вашего местонахождения, один мост может работать лучше другого.</string>
     <string name="bridge_option_obfs4_built">obfs4 (встроенный)</string>
     <string name="snowflake_built_in">Snowflake (встроенный)</string>
@@ -171,7 +168,6 @@
     <string name="current_state">Текущее состояние:</string>
     <string name="app_routing_hide_apps">Скрыть %1$s приложения</string>
     <string name="the_internet">Интернет</string>
-    <string name="obfs4" translatable="false">obfs4</string>
     <string name="copied_clipboard">Скопировано в буфер обмена</string>
     <string name="add_bridge">Добавить мосты</string>
     <string name="view_support_docs">Просмотр документов поддержки</string>

@@ -1,5 +1,6 @@
 package org.torproject.vpn.ui.approuting.data
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.navigation.findNavController
@@ -29,6 +30,7 @@ class TorAppsAdapter(list: List<AppItemModel> = emptyList()) : RecyclerView.Adap
         return items.size
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     fun update(list: List<AppItemModel>) {
         if (list == items) {
             return

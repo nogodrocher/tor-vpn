@@ -6,10 +6,11 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.util.Log
+import androidx.core.net.toUri
 
 fun resolveActivityForUri(packageManager: PackageManager, uriString: String): ActivityInfo? {
     val intent =
-        Intent(Intent.ACTION_VIEW, Uri.parse(uriString))
+        Intent(Intent.ACTION_VIEW, uriString.toUri())
     try {
         val resolveInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             packageManager.resolveActivity(

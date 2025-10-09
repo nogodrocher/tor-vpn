@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="action_connect">Connetti</string>
     <string name="action_configure">Configura</string>
     <string name="action_cancel">Annulla</string>
@@ -164,9 +163,6 @@
     <string name="privacy_policy">Poliza sulla privacy</string>
     <string name="connect_automatically">Connetti automaticamente</string>
     <string name="connect_automatically_description">Connetti alla rete Tor automaticamente all\'apertura</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="default_icon_and_name">Nome e icona predefiniti</string>
     <string name="the_internet">L\'Internet</string>
     <string name="no_bridge">Non utilizzando ponti</string>

@@ -18,7 +18,6 @@
     <string name="action_cancel">لغو</string>
     <string name="state_disconnecting">درحال قطع‌شدن</string>
     <string name="app_routing_browsers">مرورگرها</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="up">ارسالی</string>
     <string name="action_protect_all_apps">محافظت از همهٔ برنامه‌ها</string>
     <string name="tor_logs_description">مشاهده و تهیهٔ رونوشت از گزارش‌های Tor شما</string>
@@ -163,9 +162,6 @@
     <string name="connect_automatically_description">اتصال خودکار به شبکهٔ Tor هنگام اجرا</string>
     <string name="advanced">پیشرفته</string>
     <string name="connect_automatically">اتصال به‌صورت خودکار</string>
-    <string name="stats_up" translatable="false">%1$s</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
     <string name="default_icon_and_name">آیکن و نام پیش‌فرض</string>
     <string name="about_tor_vpn">دربارهٔ Tor VPN</string>
     <string name="no_bridge">بدون استفاده از پل</string>

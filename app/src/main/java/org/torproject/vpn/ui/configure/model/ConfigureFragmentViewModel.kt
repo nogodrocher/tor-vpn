@@ -50,7 +50,7 @@ class ConfigureFragmentViewModel(application: Application) : AndroidViewModel(ap
                 return automaticExitNode
             }
             return preferenceHelper.exitNodeCountry?.let { countryCode ->
-                Locale("", countryCode).displayCountry
+                Locale.Builder().setRegion(countryCode).build().displayCountry
             } ?: automaticExitNode
         }
 

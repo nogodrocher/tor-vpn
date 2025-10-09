@@ -12,6 +12,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.torproject.vpn.utils.resolveActivityForUri
+import androidx.core.net.toUri
 
 class ContactSupportFragmentModel(application: Application) : AndroidViewModel(application) {
 
@@ -33,10 +34,10 @@ class ContactSupportFragmentModel(application: Application) : AndroidViewModel(a
     private val packageManager = application.packageManager
     val context = application
 
-    var emailIntent = Intent(Intent.ACTION_VIEW, Uri.parse(EMAIL_URI))
-    var telegramIntent = Intent(Intent.ACTION_VIEW, Uri.parse(TELEGRAM_HTTP_URI))
-    var signalIntent = Intent(Intent.ACTION_VIEW, Uri.parse(SIGNAL_HTTP_URI))
-    var whatsappIntent = Intent(Intent.ACTION_VIEW, Uri.parse(WHATSAPP_HTTP_URI))
+    var emailIntent = Intent(Intent.ACTION_VIEW, EMAIL_URI.toUri())
+    var telegramIntent = Intent(Intent.ACTION_VIEW, TELEGRAM_HTTP_URI.toUri())
+    var signalIntent = Intent(Intent.ACTION_VIEW, SIGNAL_HTTP_URI.toUri())
+    var whatsappIntent = Intent(Intent.ACTION_VIEW, WHATSAPP_HTTP_URI.toUri())
 
     fun load() {
         viewModelScope.launch(Dispatchers.Default) {
@@ -56,13 +57,13 @@ class ContactSupportFragmentModel(application: Application) : AndroidViewModel(a
     }
 
     fun setCustomTelegramURLScheme() {
-        telegramIntent = Intent(Intent.ACTION_VIEW, Uri.parse(TELEGRAM_URI))
+        telegramIntent = Intent(Intent.ACTION_VIEW, TELEGRAM_URI.toUri())
     }
     fun setCustomSignalURLScheme() {
-        signalIntent = Intent(Intent.ACTION_VIEW, Uri.parse(SIGNAL_URI))
+        signalIntent = Intent(Intent.ACTION_VIEW, SIGNAL_URI.toUri())
     }
 
     fun setCustomWhatsappURLScheme() {
-        whatsappIntent = Intent(Intent.ACTION_VIEW, Uri.parse(WHATSAPP_URI))
+        whatsappIntent = Intent(Intent.ACTION_VIEW, WHATSAPP_URI.toUri())
     }
 }

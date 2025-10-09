@@ -38,8 +38,8 @@ android {
         release {
             minifyEnabled = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            if('main'.equals(System.getenv('CI_DEFAULT_BRANCH'))) {
-              signingConfig = signingConfigs.release
+            if ('main'.equals(System.getenv('CI_DEFAULT_BRANCH'))) {
+                signingConfig = signingConfigs.release
             }
         }
     }
@@ -63,10 +63,14 @@ android {
         gradleVersion = '9.0'
     }
 
-    tasks.register("prepareKotlinBuildScriptModel"){}
+    tasks.register("prepareKotlinBuildScriptModel") {}
 
     lint {
-       disable 'MissingTranslation'
+        disable.addAll("MissingTranslation", "VectorPath", "UnusedResources", "IconLocation", "ContentDescription", "RtlSymmetry")
+        abortOnError true
+        warningsAsErrors true
+        baseline file('lint-baseline.xml')
+        disable.addAll("AndroidGradlePluginVersion", "DiscouragedApi", "Typos", "ObsoleteSdkInt") // because ci is not respecting baseline for some reason
     }
 
 

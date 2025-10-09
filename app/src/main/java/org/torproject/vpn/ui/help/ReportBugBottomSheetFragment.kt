@@ -9,6 +9,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentReportBugBottomSheetBinding
+import androidx.core.net.toUri
 
 class ReportBugBottomSheetFragment : BottomSheetDialogFragment(R.layout.fragment_report_bug_bottom_sheet), ReportBugClickHandler {
 
@@ -27,7 +28,7 @@ class ReportBugBottomSheetFragment : BottomSheetDialogFragment(R.layout.fragment
 
 
     override fun onTorForumClicked(v: View) {
-        val webpage: Uri = Uri.parse("https://forum.torproject.org")
+        val webpage: Uri = "https://forum.torproject.org".toUri()
         val intent = Intent(Intent.ACTION_VIEW, webpage)
         this.context?.let {
             if (intent.resolveActivity(it.packageManager) != null) {
@@ -37,7 +38,7 @@ class ReportBugBottomSheetFragment : BottomSheetDialogFragment(R.layout.fragment
     }
 
     override fun onGitlabClicked(v: View) {
-        val webpage: Uri = Uri.parse("https://gitlab.torproject.org/tpo/applications/vpn/-/issues")
+        val webpage: Uri = "https://gitlab.torproject.org/tpo/applications/vpn/-/issues".toUri()
         val intent = Intent(Intent.ACTION_VIEW, webpage)
         this.context?.let {
             if (intent.resolveActivity(it.packageManager) != null) {

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="action_configure">Sanidi</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="action_try_again">Jaribu tena</string>
     <string name="app_routing_browsers">Vivinjari</string>
     <string name="action_save">Hifadhi</string>
@@ -99,7 +98,4 @@
     <string name="privacy_policy">Sera ya faragha</string>
     <string name="advanced">Mahiri</string>
     <string name="connect_automatically_description">Unganisha kwenye mtandao wa Tor kiotomatiki unapozinduliwa</string>
-    <string name="stats_up" translatable="false">%1$s</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
 </resources>

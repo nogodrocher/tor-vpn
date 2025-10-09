@@ -4,7 +4,6 @@
     <string name="action_connect">Connecta\'t</string>
     <string name="action_disconnect">Desconnecta\'t</string>
     <string name="action_reconnect">Torna a connectar</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="action_save">Desa</string>
     <string name="app_name">Tor VPN</string>
     <string name="action_try_again">Torna a provar</string>
@@ -161,9 +160,6 @@
     <string name="connect_automatically">Connecta automàticament</string>
     <string name="connect_automatically_description">Connecteu-vos a la xarxa Tor automàticament quan s\'iniciï</string>
     <string name="advanced">Avançat</string>
-    <string name="stats_down" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="stats_up" translatable="false">%1$s</string>
     <string name="add_bridge">Afegeix ponts</string>
     <string name="learn_more">Més informació</string>
 </resources>

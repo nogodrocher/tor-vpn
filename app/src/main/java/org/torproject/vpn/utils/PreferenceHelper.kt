@@ -9,6 +9,7 @@ import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.CELL
 import org.torproject.vpn.ui.approuting.model.AppItemModel
 import org.torproject.vpn.ui.iconsetting.model.LauncherDefault
 import java.lang.reflect.Type
+import androidx.core.content.edit
 
 private const val TOR_VPN_SP: String = "tor-vpn"
 
@@ -47,59 +48,60 @@ class PreferenceHelper(context: Context) {
      * */
     var shouldShowGuide
         get() = sharedPreference.getBoolean(SHOULD_SHOW_GUIDE, true)
-        set(value) = sharedPreference.edit().putBoolean(SHOULD_SHOW_GUIDE, value).apply()
+        set(value) = sharedPreference.edit { putBoolean(SHOULD_SHOW_GUIDE, value) }
 
     var launcherClass: String
         get() = sharedPreference.getString(LAUNCHER_CLASS, LauncherDefault::class.java.name)!!
-        set(value) = sharedPreference.edit().putString(LAUNCHER_CLASS, value).apply()
+        set(value) = sharedPreference.edit { putString(LAUNCHER_CLASS, value) }
 
     var protectAllApps
         get() = sharedPreference.getBoolean(PROTECT_ALL_APPS, true)
-        set(value) = sharedPreference.edit().putBoolean(PROTECT_ALL_APPS, value).apply()
+        set(value) = sharedPreference.edit { putBoolean(PROTECT_ALL_APPS, value) }
+
 
     var protectedApps: MutableSet<String>
         get() = sharedPreference.getStringSet(PROTECTED_APPS, mutableSetOf<String>()).orEmpty().toMutableSet()
         set(value) {
             if (isRunningOnMainThread()) {
-                sharedPreference.edit().putStringSet(PROTECTED_APPS, value).apply()
+                sharedPreference.edit { putStringSet(PROTECTED_APPS, value) }
             } else {
-                sharedPreference.edit().putStringSet(PROTECTED_APPS, value).commit()
+                sharedPreference.edit(commit = true) { putStringSet(PROTECTED_APPS, value) }
             }
         }
 
     // cached apps returns a json as string
     var cachedApps
         get() = sharedPreference.getString(CACHED_APPS, "[]")
-        set(value) = sharedPreference.edit().putString(CACHED_APPS, value).apply()
+        set(value) = sharedPreference.edit { putString(CACHED_APPS, value) }
 
     var startOnBoot
         get() = sharedPreference.getBoolean(START_ON_BOOT, false)
-        set(value) = sharedPreference.edit().putBoolean(START_ON_BOOT, value).apply()
+        set(value) = sharedPreference.edit { putBoolean(START_ON_BOOT, value) }
 
     var useBridge
         get() = sharedPreference.getBoolean(USE_BRIDGE, false)
-        set(value) = sharedPreference.edit().putBoolean(USE_BRIDGE, value).apply()
+        set(value) = sharedPreference.edit { putBoolean(USE_BRIDGE, value) }
 
     var exitNodeCountry
         get() = sharedPreference.getString(EXIT_NODE_COUNTRY, null)
-        set(value) = sharedPreference.edit().putString(EXIT_NODE_COUNTRY, value).apply()
+        set(value) = sharedPreference.edit { putString(EXIT_NODE_COUNTRY, value) }
 
     var automaticExitNodeSelection
         get() = sharedPreference.getBoolean(AUTOMATIC_EXIT_NODE_SELECTION, true)
-        set(value) = sharedPreference.edit().putBoolean(AUTOMATIC_EXIT_NODE_SELECTION, value).apply()
+        set(value) = sharedPreference.edit { putBoolean(AUTOMATIC_EXIT_NODE_SELECTION, value) }
 
     var bridgeType: BridgeType
         get() = BridgeType.valueOf(sharedPreference.getString(BRIDGE_TYPE, BridgeType.None.name)!!)
-        set(bridgeType) = sharedPreference.edit().putString(BRIDGE_TYPE, bridgeType.name).apply()
+        set(bridgeType) = sharedPreference.edit { putString(BRIDGE_TYPE, bridgeType.name) }
 
 
     var bridgeLines
         get() = sharedPreference.getStringSet(BRIDGE_LINES, mutableSetOf<String>()) as Set<String>
-        set(value) = sharedPreference.edit().putStringSet(BRIDGE_LINES, value).apply()
+        set(value) = sharedPreference.edit { putStringSet(BRIDGE_LINES, value) }
 
     var relayCountries
         get() = sharedPreference.getStringSet(EXIT_NODE_COUNTRIES, mutableSetOf<String>()) as Set<String>
-        set(value) = sharedPreference.edit().putStringSet(EXIT_NODE_COUNTRIES, value).apply()
+        set(value) = sharedPreference.edit { putStringSet(EXIT_NODE_COUNTRIES, value) }
 
     fun registerListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
         sharedPreference.registerOnSharedPreferenceChangeListener(listener)
@@ -111,7 +113,7 @@ class PreferenceHelper(context: Context) {
 
     @VisibleForTesting
     fun clear() {
-        sharedPreference.edit().clear().commit()
+        sharedPreference.edit(commit = true) { clear() }
     }
 
 }
