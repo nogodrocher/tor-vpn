@@ -19,22 +19,8 @@ if [ $IS_CONTAINER -eq 0 ]; then
   . ./scripts/reproducible_fetch_deps.sh
 fi
 
-# Get Translations dep
-
-mkdir -p deps
-cd deps
-
-if [ ! -d "translation" ]; then
-  git clone https://gitlab.torproject.org/tpo/translation.git --branch tor-vpn  --single-branch
-fi
-
-cd translation
-git fetch
-git checkout -f $TRANSLATION_HASH
-cd ../..
-
 # Get and build onionmasq
-
+mkdir -p deps
 cd deps
 if [ ! -d "onionmasq" ]; then
   git clone https://gitlab.torproject.org/tpo/core/onionmasq.git
@@ -43,6 +29,11 @@ fi
 cd onionmasq
 git fetch
 git checkout -f $ONIONMASQ_HASH
+
+# To build onionmasq we need to set JAVA_HOME to Java 17.
+# The container and the reproducible_fetch_deps.sh set the exported environment variable ONIONMASQ_JAVA_HOME
+export JAVA_HOME="$ONIONMASQ_JAVA_HOME"
+
 
 # Since we have overridden $CARGO_HOME and $RUSTUP_DIR we need to inject additional remaps for them
 #  Find EPOCH line, add 2, append 'i' while we are at it for sed cus it's easier in the pipeline
@@ -79,6 +70,10 @@ cd ../../
 
 # Build VPN
 
+# To build tor-vpn we need to set JAVA_HOME to Java 21.
+# The container and the reproducible_fetch_deps.sh set the exported environment variable TORVPN_JAVA_HOME
+export JAVA_HOME="$TORVPN_JAVA_HOME"
+
 # temporarily "disable" local.properties so java sdk and api keys are not applied to the build
 if [ -f local.properties ]; then
   mv local.properties local.properties.reproducible.pause
@@ -87,11 +82,6 @@ fi
 # F-Droid contributed second line disable of remote maven repos
 sed -i -e "s/gitlab.torproject.org.*'/maven.google.com'/" build.gradle
 
-python3 scripts/get-l10n.py deps/translation
-
-# Supposed to do to update but not reproducible over time yet
-# So should be done and commited pre each release
-./scripts/fetch_default_bridges.sh
 ./gradlew clean
 
 # ensure we're using the local maven repository to fetch the onionmasq artifacts while compiling tor-vpn

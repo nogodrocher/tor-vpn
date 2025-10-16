@@ -20,6 +20,7 @@ if [ $CURL -eq 1 ]; then
   exit 1
 fi
 
+# temporary workaround to build onionmasq, which is not yet upgraded to Java 21
 if [ ! -d "bin/openlogic-openjdk-17.0.16+8-linux-x64/bin" ]; then
   echo "  Java 17 not found, attempting to download..."
   mkdir -p bin
@@ -31,9 +32,25 @@ if [ ! -d "bin/openlogic-openjdk-17.0.16+8-linux-x64/bin" ]; then
 fi
 
 export PATH="$PWD/bin/openlogic-openjdk-17.0.16+8-linux-x64/bin/":$PATH
-export JAVA_HOME="$PWD/bin/openlogic-openjdk-17.0.16+8-linux-x64"
+export ONIONMASQ_JAVA_HOME="$PWD/bin/openlogic-openjdk-17.0.16+8-linux-x64"
 
-echo "  Java 17 OK!"
+# tor-vpn requires Java 21
+if [ ! -d "bin/openlogic-openjdk-21.0.8+9-linux-x64/bin/" ]; then
+  echo "  Java 21 not found, attempting to download..."
+  mkdir -p bin
+  cd bin
+  curl https://builds.openlogic.com/downloadJDK/openlogic-openjdk/21.0.8+9/openlogic-openjdk-21.0.8+9-linux-x64.tar.gz -o openjdk-21.0.8+9-linux-x64.tar.gz
+  tar -xzf openjdk-21.0.8+9-linux-x64.tar.gz
+  rm openjdk-21.0.8+9-linux-x64.tar.gz
+  cd ..
+fi
+
+export PATH="$PWD/bin/openlogic-openjdk-21.0.8+9-linux-x64/bin/":$PATH
+export TORVPN_JAVA_HOME="$PWD/bin/openlogic-openjdk-21.0.8+9-linux-x64"
+echo "  Java 21 OK!"
+
+# set a default
+export JAVA_HOME="$TORVPN_JAVA_HOME"
 
 
 export RUSTUP_HOME=$PWD/bin/rustup
@@ -77,7 +94,9 @@ if [ ! -d bin/Android/Sdk ]; then
   cd latest/bin
   yes | ./sdkmanager --licenses
   ./sdkmanager --install "platforms;android-34"
+  ./sdkmanager --install "platforms;android-36"
   ./sdkmanager --install "build-tools;34.0.0"
+  ./sdkmanager --install "build-tools;36.0.0"
   popd
 fi
 

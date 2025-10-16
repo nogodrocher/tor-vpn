@@ -1,9 +1,11 @@
 FROM containers.torproject.org/tpo/tpa/base-images/debian:trixie
 
 ENV ANDROID_HOME="${PWD}/android-home" \
-    ANDROID_COMPILE_SDK="35" \
+    ANDROID_COMPILE_SDK="36" \
     ANDROID_BUILD_TOOLS="35.0.0" \
     ANDROID_SDK_TOOLS="13114758" \
+    ONIONMASQ_ANDROID_COMPILE_SDK="34" \
+    ONIONMASQ_ANDROID_BUILD_TOOLS="34.0.0" \
     ANDROID_NDK_VERSION="25.2.9519653" \
     ANDROID_NDK_SHA256="769ee342ea75f80619d985c2da990c48b3d8eaf45f48783a2d48870d04b46108" \
     ANDROID_CLT_SHA256="7ec965280a073311c339e571cd5de778b9975026cfcbe79f2b1cdcb1e15317ee" \
@@ -18,9 +20,19 @@ RUN install -d $ANDROID_HOME && \
     apt-get --quiet install --yes apt-utils wget tar unzip lib32stdc++6 lib32z1 \
     build-essential curl git pkg-config libssl-dev openjdk-21-jdk python3 jq
 
-#Java
+RUN curl https://builds.openlogic.com/downloadJDK/openlogic-openjdk/17.0.16+8/openlogic-openjdk-17.0.16+8-linux-x64.tar.gz -o openjdk-17.0.16+8-linux-x64.tar.gz && \
+    tar -xzf openjdk-17.0.16+8-linux-x64.tar.gz && \
+    rm openjdk-17.0.16+8-linux-x64.tar.gz
+
+# these envionment variables are used in the reproducible build scripts to set the right JAVA_HOME path when building onionmasq and tor-vpn
+ENV TORVPN_JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+ENV ONIONMASQ_JAVA_HOME="/openlogic-openjdk-17.0.16+8-linux-x64"
+
+
+# default Java
 ENV JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
-    PATH="${JAVA_HOME}/bin:${PATH}"
+    PATH="${JAVA_HOME}/bin:${PATH}" \
+    PATH="${ONIONMASQ_JAVA_HOME}}/bin:${PATH}"
 
 # Update new packages
 RUN apt-get update
@@ -68,8 +80,10 @@ ENV PATH=$PATH:${ANDROID_HOME}/cmdline-tools/cmdline-tools/bin/
     # Accepting licences before using sdkmanager
 RUN yes | sdkmanager --licenses \
     && sdkmanager --sdk_root=${ANDROID_HOME} "platforms;android-${ANDROID_COMPILE_SDK}" \
+    && sdkmanager --sdk_root=${ANDROID_HOME} "platforms;android-${ONIONMASQ_ANDROID_COMPILE_SDK}" \
     && sdkmanager --sdk_root=${ANDROID_HOME} "platform-tools" \
-    && sdkmanager --sdk_root=${ANDROID_HOME} "build-tools;${ANDROID_BUILD_TOOLS}"
+    && sdkmanager --sdk_root=${ANDROID_HOME} "build-tools;${ANDROID_BUILD_TOOLS}" \
+    && sdkmanager --sdk_root=${ANDROID_HOME} "build-tools;${ONIONMASQ_ANDROID_BUILD_TOOLS}"
     
 
 
