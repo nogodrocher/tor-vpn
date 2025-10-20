@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.stateIn
 import org.torproject.vpn.R
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
+import org.torproject.vpn.utils.isValidBridgeLine
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
 
@@ -27,7 +28,22 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
         if (bridgeLines.isEmpty()) {
             return@map application.resources.getString(R.string.action_paste_bridges)
         }
-        return@map application.resources.getQuantityString(R.plurals.n_bridges, bridgeLines.size, bridgeLines.size)
+        val validationResults = bridgeLines.mapIndexed { index, line ->
+            index + 1 to line.isValidBridgeLine()
+        }
+
+        val validCount = validationResults.count { it.second }
+        val invalidCount = validationResults.count { !it.second }
+        if (invalidCount > 0) {
+            val firstInvalidIndex = validationResults.first { !it.second }.first
+            return@map application.resources.getQuantityString(
+                R.plurals.n_invalid_bridges,
+                invalidCount,
+                invalidCount,
+                firstInvalidIndex
+            )
+        }
+        return@map application.resources.getQuantityString(R.plurals.n_bridges, validCount, validCount)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
@@ -46,8 +62,13 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
         _bridgeLines.value = list
     }
 
-    fun save() {
+    fun save() : Boolean {
         val bridgeLineSet = _bridgeLines.value?.toSet() ?: emptySet()
+        val bridgeLineValidationResult = bridgeLineSet.map { it.isValidBridgeLine() }
+        if (bridgeLineValidationResult.any{!it}) {
+            // don't save if there are invalid lines
+            return false
+        }
         preferenceHelper.bridgeLines = bridgeLineSet
         if (bridgeLineSet.isEmpty()) {
             preferenceHelper.bridgeType = BridgeType.None
@@ -55,6 +76,7 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
             preferenceHelper.bridgeType = BridgeType.Manual
             updateVPNSettings()
         }
+        return true
     }
 
     private fun updateVPNSettings() {

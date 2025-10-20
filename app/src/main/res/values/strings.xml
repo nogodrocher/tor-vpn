@@ -199,6 +199,10 @@
     <string name="about_support_action">Donate now</string>
     <string name="tor_project">Tor Project</string>
     <string name="no_internet">No internet</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="one">Incorrectly formatted bridge address on line %2$d</item>
+        <item quantity="other">%1$d Incorrectly formatted bridges, first at line %2$d</item>
+    </plurals>
     <plurals name="n_bridges">
         <item quantity="one">%1$s bridge added</item>
         <item quantity="many">%1$s bridges added</item>

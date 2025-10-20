@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
+import androidx.core.content.ContextCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
@@ -19,7 +20,7 @@ import org.torproject.vpn.R
 import org.torproject.vpn.databinding.ChipItemBinding
 import org.torproject.vpn.databinding.FragmentBridgelinesBinding
 import org.torproject.vpn.ui.bridgesettings.model.BridgeLinesFragmentViewModel
-
+import org.torproject.vpn.utils.isValidBridgeLine
 class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPreferenceChangeListener {
 
     companion object {
@@ -46,9 +47,12 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
             when (item.itemId) {
                 R.id.save -> {
                     handleUnsavedBridges()
-                    viewModel.save()
-                    findNavController().popBackStack()
-                    return@setOnMenuItemClickListener true
+                    val savedSuccessfully = viewModel.save()
+                    if (savedSuccessfully) {
+                        findNavController().popBackStack()
+                    }
+                    return@setOnMenuItemClickListener savedSuccessfully
+
                 }
                 else -> return@setOnMenuItemClickListener false
             }
@@ -81,6 +85,11 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
             }
         }
 
+        viewModel.bridgeLines.observe(viewLifecycleOwner) { bridgeLines ->
+            val hasError = bridgeLines.any { !it.isValidBridgeLine() }
+            updateBridgeState(hasError)
+        }
+
         binding.textinputBridges.requestFocus()
         val imm = binding.root.context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         imm.showSoftInput(binding.textinputBridges, 0);
@@ -110,7 +119,7 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
 
     private fun handleBridgeLine(binding: FragmentBridgelinesBinding, value: String) {
         val trimmedLine = value.trim()
-        if (isValidBridgeLine(trimmedLine)) {
+        if (trimmedLine.isNotEmpty()) {
             viewModel.addBridgeLine(trimmedLine)
             addChipView(binding, trimmedLine)
         }
@@ -124,11 +133,8 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
             for (element in bridgeEntries) {
                 handleBridgeLine(binding, element)
             }
+            binding.textinputBridges.text = null
         }
-    }
-    private fun isValidBridgeLine(value: String): Boolean {
-        // TODO: evaluate input
-        return value.isNotBlank()
     }
 
     private fun addChipView(rootBinding: FragmentBridgelinesBinding, value: String) {
@@ -138,13 +144,40 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
             viewModel.removeBridgeLine(chipBinding.chip.text!!.toString())
             rootBinding.chipContainer.removeView(chipBinding.chip)
         }
+        chipBinding.chip.setOnClickListener {
+            handleUnsavedBridges()
+            val newText = chipBinding.chip.text?.toString() ?: ""
+            val textInput = rootBinding.textinputBridges
+            textInput.setText(newText)
+            textInput.text?.let { textInput.setSelection(it.length) }
+            viewModel.removeBridgeLine(newText)
+            rootBinding.chipContainer.removeView(chipBinding.chip)
+            textInput.requestFocus()
+            val imm = rootBinding.root.context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+            imm?.showSoftInput(textInput, 0)
+        }
         context?.let {
             chipBinding.chip.closeIconContentDescription = it.getString(R.string.remove_bridge);
+            if (!value.isValidBridgeLine()){
+                chipBinding.chip.closeIcon = ContextCompat.getDrawable(requireContext(), R.drawable.warning_circle_fill)
+                chipBinding.chip.closeIcon?.setTint(ContextCompat.getColor(requireContext(),R.color.error))
+            }
         }
         rootBinding.chipContainer.addView(chipBinding.chip)
         chipBinding.chip.layoutParams.width = ViewGroup.LayoutParams.MATCH_PARENT
     }
 
+    private fun updateBridgeState(isError: Boolean) {
+        // Disable menu if there are errors
+        binding.toolbar.menu.findItem(R.id.save)?.isEnabled = !isError
+        val containerBackground = if (isError) R.drawable.round_material_edittext_outline_error else R.drawable.round_material_edittext_outline
+        val textColor = if (isError) R.color.error else R.color.primary
+
+        binding.scrollViewContainer.setBackgroundResource(containerBackground)
+        val color = ContextCompat.getColor(requireContext(), textColor)
+        binding.tvBridgeAddress.setTextColor(color)
+        binding.tvHelpline.setTextColor(color)
+    }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
     }

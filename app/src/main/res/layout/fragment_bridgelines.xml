@@ -154,6 +154,7 @@
                 </androidx.core.widget.NestedScrollView>
 
                 <TextView
+                    android:id="@+id/tv_bridge_address"
                     style="@style/small_info_text"
                     android:textColor="@color/primary"
                     android:layout_width="wrap_content"
