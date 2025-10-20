@@ -1,6 +1,15 @@
 CHANGELOG
 =========
 
+1.2.1Beta
+---------
+* upgrade to Java 21, Gradle 9, compileSDK 36
+* updated notification and system bar icon for tor-vpn
+* fix: bandwidth indicators in notifications out of sync
+* fix: bottom system navigation bar styling on older Android versions
+* fix: update of androidx.core:core-ktx, possibly fixing crash while starting the VPN service on newer 
+  Android versions
+
 1.2.0Beta
 ---------
 * support material design lift-on-scroll effect
