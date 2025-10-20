@@ -30,6 +30,10 @@
         <item name="textAppearanceLabelSmall">@style/label_small</item>
         <item name="textAppearanceButton">@style/label_large</item>
 
+        <!-- Ensure Inter is the default font for the whole app -->
+        <item name="fontFamily">@font/inter_variable</item>
+        <item name="android:fontFamily">@font/inter_variable</item>
+
         <!-- Status bar color. -->
         <item name="android:windowLightStatusBar" >false</item>
         <item name="android:statusBarColor">@color/surface</item>
