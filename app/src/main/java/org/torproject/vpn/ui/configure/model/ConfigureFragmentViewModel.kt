@@ -2,7 +2,6 @@ package org.torproject.vpn.ui.configure.model
 
 import android.app.Application
 import android.content.SharedPreferences
-import android.view.View
 import android.widget.CompoundButton
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -73,12 +72,12 @@ class ConfigureFragmentViewModel(application: Application) : AndroidViewModel(ap
             initialValue = VpnStatusObservable.statusLiveData.value
         )
 
-    val exitNodeSelectionVisibility = connectionState.map { state ->
-        return@map if (state == CONNECTED) View.VISIBLE else View.GONE
+    val exitNodeSelectionEnabled = connectionState.map { state ->
+        return@map state == CONNECTED
     }.stateIn(
         viewModelScope,
         SharingStarted.Lazily,
-        View.GONE
+        false
     )
 
     private val allAppsProtected: StateFlow<Boolean> = callbackFlow {

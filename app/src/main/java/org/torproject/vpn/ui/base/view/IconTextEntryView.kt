@@ -60,6 +60,9 @@ class IconTextEntryView : ConstraintLayout {
             ) View.GONE else View.VISIBLE
             binding.smItemSwitch.isChecked =
                 getBoolean(R.styleable.IconTextEntryView_checked, false)
+
+            val enabled = getBoolean(R.styleable.IconTextEntryView_android_enabled, true)
+            binding.iconTextEntryViewContainer.isEnabled = enabled
         }
     }
 
@@ -69,6 +72,12 @@ class IconTextEntryView : ConstraintLayout {
 
     fun setStateFlowForSecondaryText(flow: StateFlow<String>) {
         binding.tvSubtitle.text = flow.value
+    }
+
+
+    override fun setEnabled(enabled: Boolean) {
+        super.setEnabled(enabled)
+        binding.iconTextEntryViewContainer.isEnabled = enabled
     }
 
     var isChecked: Boolean

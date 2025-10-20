@@ -22,6 +22,7 @@
         <attr name="hideDrawable" />
         <attr name="hideSwitch" />
         <attr name="checked" />
+        <attr name="android:enabled"/>
     </declare-styleable>
 
     <declare-styleable name="BridgeRequestEntryView">

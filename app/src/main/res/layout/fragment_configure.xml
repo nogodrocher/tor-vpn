@@ -107,7 +107,7 @@
                     app:secondaryText="@string/exit_location_automatic"
                     app:text="@string/exit_location"
                     android:background="@drawable/bg_config_item_square"
-                    android:visibility="@{viewModel.exitNodeSelectionVisibility}"
+                    android:enabled="@{viewModel.exitNodeSelectionEnabled}"
                     android:onClick="@{handler::onExitLocationClicked}" />
 
                 <androidx.appcompat.widget.AppCompatTextView
