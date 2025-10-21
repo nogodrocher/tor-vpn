@@ -7,7 +7,6 @@ cd $(dirname "$0")
 cd ..
 
 ONIONMASQ_HASH=$(cat scripts/onionmasq.hash)
-TRANSLATION_HASH=$(cat scripts/translations.hash)
 
 IS_CONTAINER=0
 if [ $(pwd) == "/build/vpn" ]; then
