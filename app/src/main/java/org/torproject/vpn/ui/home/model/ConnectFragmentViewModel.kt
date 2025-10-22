@@ -329,9 +329,11 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
                 }
             }
         }
-        preferenceHelper.protectedApps = protectedApps
-        preferenceHelper.cachedApps = Gson().toJson(mutableList)
-        preferenceHelper.protectAllApps = isChecked
+        preferenceHelper.updateAppSettings(
+            protectedApps = protectedApps,
+            cachedApps =  Gson().toJson(mutableList),
+            protectAllApps = isChecked
+        )
     }
 
     private fun loadCachedApps(): List<AppItemModel> {

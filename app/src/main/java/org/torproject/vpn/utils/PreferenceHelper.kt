@@ -54,25 +54,26 @@ class PreferenceHelper(context: Context) {
         get() = sharedPreference.getString(LAUNCHER_CLASS, LauncherDefault::class.java.name)!!
         set(value) = sharedPreference.edit { putString(LAUNCHER_CLASS, value) }
 
-    var protectAllApps
+    fun updateAppSettings(protectAllApps: Boolean, protectedApps: MutableSet<String>, cachedApps: String) {
+        sharedPreference.edit(commit = !isRunningOnMainThread()) {
+            putBoolean(PROTECT_ALL_APPS, protectAllApps)
+            putStringSet(PROTECTED_APPS, protectedApps)
+            putString(CACHED_APPS, cachedApps)
+        }
+    }
+
+    val protectAllApps
         get() = sharedPreference.getBoolean(PROTECT_ALL_APPS, true)
-        set(value) = sharedPreference.edit { putBoolean(PROTECT_ALL_APPS, value) }
 
 
     var protectedApps: MutableSet<String>
         get() = sharedPreference.getStringSet(PROTECTED_APPS, mutableSetOf<String>()).orEmpty().toMutableSet()
-        set(value) {
-            if (isRunningOnMainThread()) {
-                sharedPreference.edit { putStringSet(PROTECTED_APPS, value) }
-            } else {
-                sharedPreference.edit(commit = true) { putStringSet(PROTECTED_APPS, value) }
-            }
-        }
+        // setter used in tests
+        set(value) = sharedPreference.edit(commit = !isRunningOnMainThread()) { putStringSet(PROTECTED_APPS, value) }
 
     // cached apps returns a json as string
-    var cachedApps
+    val cachedApps
         get() = sharedPreference.getString(CACHED_APPS, "[]")
-        set(value) = sharedPreference.edit { putString(CACHED_APPS, value) }
 
     var startOnBoot
         get() = sharedPreference.getBoolean(START_ON_BOOT, false)

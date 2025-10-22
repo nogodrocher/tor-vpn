@@ -100,7 +100,7 @@ class AppManager(private val context: Context) {
 
     @WorkerThread
     @Synchronized
-    fun queryInstalledApps(protectedApps: MutableSet<String>) : List<AppItemModel> {
+    private fun queryInstalledApps(protectedApps: MutableSet<String>) : List<AppItemModel> {
         val installedPackages = getInstalledPackages()
         val installedBrowserPackageNames = getInstalledBrowserPackages()
         val installedBrowsersApps = mutableListOf<AppItemModel>()
@@ -157,9 +157,11 @@ class AppManager(private val context: Context) {
         resultList.add(AppItemModel(SHOW_APPS_VIEW, systemApps.size.toString()))
         resultList.addAll(systemApps.sortedBy { it.text.lowercase() })
 
-        preferenceHelper.protectAllApps = (sortedBrowsers.size + sortedOtherApps.size + systemApps.size) == protectedApps.size
-        preferenceHelper.cachedApps = Gson().toJson(resultList)
-        preferenceHelper.protectedApps = protectedApps
+        preferenceHelper.updateAppSettings(
+            protectAllApps = (sortedBrowsers.size + sortedOtherApps.size + systemApps.size) == protectedApps.size,
+            protectedApps = protectedApps,
+            cachedApps = Gson().toJson(resultList)
+        )
 
         return resultList
     }

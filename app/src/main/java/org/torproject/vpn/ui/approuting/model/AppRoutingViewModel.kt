@@ -31,11 +31,10 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
 
     private val preferenceChangeListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         when (key) {
-             PROTECTED_APPS -> {
-                 reloadApps()
-                 updateVPNSettings()
-             }
-            CACHED_APPS -> loadCachedApps()
+            CACHED_APPS -> {
+                loadCachedApps()
+                updateVPNSettings()
+            }
         }
     }
 
@@ -95,32 +94,25 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
-    private fun reloadApps() {
-        viewModelScope.launch(Dispatchers.IO) {
-            val apps = appManager.queryInstalledApps()
-            withContext(Dispatchers.Main) {
-                appList.postValue(apps)
-            }
-        }
-    }
-
     fun onItemModelChanged(pos: Int, model: AppItemModel) {
         val mutableList = getAppList().toMutableList()
         mutableList[pos] = model.copy()
-        val protectedApps = persistProtectedApp(model)
-        appManager.preferenceHelper.cachedApps = Gson().toJson(mutableList)
-        appManager.preferenceHelper.protectAllApps = mutableList.filter { it.viewType == CELL }.size == protectedApps.size
+        val protectedApps = updateProtectedAppList(model)
+        appManager.preferenceHelper.updateAppSettings(
+            protectedApps = protectedApps,
+            cachedApps = Gson().toJson(mutableList),
+            protectAllApps = mutableList.filter { it.viewType == CELL }.size == protectedApps.size
+        )
         appList.postValue(mutableList)
     }
 
-    private fun persistProtectedApp(model: AppItemModel): MutableSet<String>{
+    private fun updateProtectedAppList(model: AppItemModel): MutableSet<String>{
         val protectedApps = appManager.preferenceHelper.protectedApps
         if (model.isRoutingEnabled == true) {
             model.appId?.let { protectedApps.add(it) }
         } else {
             protectedApps.remove(model.appId)
         }
-        appManager.preferenceHelper.protectedApps = protectedApps
         return protectedApps
     }
 
@@ -135,9 +127,11 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
                 }
             }
         }
-        appManager.preferenceHelper.protectedApps = protectedApps
-        appManager.preferenceHelper.protectAllApps = protectAllApps
-        appManager.preferenceHelper.cachedApps = Gson().toJson(mutableList)
+        appManager.preferenceHelper.updateAppSettings(
+            protectedApps = protectedApps,
+            protectAllApps = protectAllApps,
+            cachedApps = Gson().toJson(mutableList)
+        )
         appList.postValue(mutableList)
     }
 
