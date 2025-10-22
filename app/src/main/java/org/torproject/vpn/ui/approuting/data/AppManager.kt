@@ -232,10 +232,10 @@ class AppManager(private val context: Context) {
     fun loadCachedApps(): List<AppItemModel> {
         val gson = Gson()
         val appItemModelListType: Type = object : TypeToken<ArrayList<AppItemModel?>?>() {}.type
-        gson.fromJson<List<AppItemModel>>(preferenceHelper.cachedApps, appItemModelListType)?.let { list ->
-            return sortCachedApps(list)
+        return gson.fromJson<List<AppItemModel>>(preferenceHelper.cachedApps, appItemModelListType)?.let { list ->
+            sortCachedApps(list)
         } ?: run {
-            return emptyList()
+            emptyList()
         }
     }
 

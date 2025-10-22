@@ -243,7 +243,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
     )
 
     fun connectStateButtonClicked() {
-        when (VpnStatusObservable.statusLiveData.value as ConnectionState) {
+        when (VpnStatusObservable.statusLiveData.value) {
             INIT -> attemptConnect()
             CONNECTING -> attemptCancel()
             CONNECTED -> attemptDisconnect()
@@ -339,10 +339,9 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
     private fun loadCachedApps(): List<AppItemModel> {
         val gson = Gson()
         val appItemModelListType: Type = object : TypeToken<ArrayList<AppItemModel?>?>() {}.type
-        gson.fromJson<List<AppItemModel>>(preferenceHelper.cachedApps, appItemModelListType)?.let { list ->
-            return list
-        } ?: run {
-            return emptyList()
+        return gson.fromJson<List<AppItemModel>>(preferenceHelper.cachedApps, appItemModelListType)
+            ?: run {
+            emptyList()
         }
     }
 
