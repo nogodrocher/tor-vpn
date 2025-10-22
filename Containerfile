@@ -3,12 +3,12 @@ FROM containers.torproject.org/tpo/tpa/base-images/debian:trixie
 ENV ANDROID_HOME="${PWD}/android-home" \
     ANDROID_COMPILE_SDK="36" \
     ANDROID_BUILD_TOOLS="35.0.0" \
-    ANDROID_SDK_TOOLS="13114758" \
+    ANDROID_CLT="13114758" \
+    ANDROID_CLT_SHA256="7ec965280a073311c339e571cd5de778b9975026cfcbe79f2b1cdcb1e15317ee" \
     ONIONMASQ_ANDROID_COMPILE_SDK="34" \
     ONIONMASQ_ANDROID_BUILD_TOOLS="34.0.0" \
     ANDROID_NDK_VERSION="25.2.9519653" \
     ANDROID_NDK_SHA256="769ee342ea75f80619d985c2da990c48b3d8eaf45f48783a2d48870d04b46108" \
-    ANDROID_CLT_SHA256="7ec965280a073311c339e571cd5de778b9975026cfcbe79f2b1cdcb1e15317ee" \
     ANDROID_NDK_RELNAME="r25c" \
     RUST_VERSION="1.87"
 
@@ -64,7 +64,7 @@ ENV ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${ANDROID_NDK_VERSION} \
     PATH=$LLVM_PREBUILD:$PATH
 
 # Get Android sdk
-RUN wget -nv --output-document=$ANDROID_HOME/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_SDK_TOOLS}_latest.zip \
+RUN wget -nv --output-document=$ANDROID_HOME/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_CLT}_latest.zip \
     && cd $ANDROID_HOME \
     && echo "${ANDROID_CLT_SHA256} cmdline-tools.zip" | sha256sum --strict -c - \
     && unzip -qq -d cmdline-tools cmdline-tools.zip \
