@@ -72,6 +72,8 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
             override fun handleOnBackPressed() {
                 if (binding.wvHelp.canGoBack()) {
                     binding.wvHelp.goBack()
+                } else {
+                    findNavController().popBackStack()
                 }
             }
         })
