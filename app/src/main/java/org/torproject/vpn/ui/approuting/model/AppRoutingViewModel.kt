@@ -39,7 +39,7 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
     }
 
 
-    val enableAllBridges = callbackFlow {
+    val protectAllApps = callbackFlow {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
             if (PROTECT_ALL_APPS == changedKey) {
                 trySend(appManager.preferenceHelper.protectAllApps)

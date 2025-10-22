@@ -77,7 +77,7 @@ class AppRoutingFragment : Fragment(R.layout.fragment_app_routing) {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    viewModel.enableAllBridges.collect { enabled ->
+                    viewModel.protectAllApps.collect { enabled ->
                         appListAdapter?.updateProtectAllAppsSwitch(enabled)
                     }
                 }
