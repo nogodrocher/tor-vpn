@@ -61,7 +61,8 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:title="@string/bridge_bot"
-                app:popupTheme="@style/Theme.TorVPN.PopupOverlay" />
+                app:popupTheme="@style/Theme.TorVPN.PopupOverlay"
+                app:navigationContentDescription="@string/accessibility_back_button"/>
         </com.google.android.material.appbar.AppBarLayout>
 
         <com.google.android.material.progressindicator.LinearProgressIndicator

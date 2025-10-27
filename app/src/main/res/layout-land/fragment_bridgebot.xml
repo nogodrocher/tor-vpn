@@ -65,7 +65,8 @@
                 app:title="@string/bridge_bot"
                 app:titleCentered="true"
                 app:titleTextColor="@color/on_surface"
-                app:popupTheme="@style/Theme.TorVPN.PopupOverlay" />
+                app:popupTheme="@style/Theme.TorVPN.PopupOverlay"
+                app:navigationContentDescription="@string/accessibility_back_button"/>
         </com.google.android.material.appbar.AppBarLayout>
 
         <com.google.android.material.progressindicator.LinearProgressIndicator

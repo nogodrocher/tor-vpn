@@ -30,7 +30,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
                 app:title=""
-                app:popupTheme="@style/Theme.TorVPN.PopupOverlay" />
+                app:popupTheme="@style/Theme.TorVPN.PopupOverlay"
+                app:navigationContentDescription="@string/accessibility_back_button"/>
         </com.google.android.material.appbar.AppBarLayout>
         <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="match_parent"

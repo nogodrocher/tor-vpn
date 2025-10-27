@@ -36,7 +36,8 @@
                 android:layout_height="?attr/actionBarSize"
                 app:layout_scrollFlags="noScroll"
                 app:title="@string/apps"
-                app:popupTheme="@style/Theme.TorVPN.PopupOverlay" />
+                app:popupTheme="@style/Theme.TorVPN.PopupOverlay"
+                app:navigationContentDescription="@string/accessibility_back_button"/>
 
         </com.google.android.material.appbar.AppBarLayout>
 

@@ -35,7 +35,8 @@
                 app:layout_collapseMode="pin"
                 app:title="@string/app_icon"
                 android:background="?attr/colorPrimary"
-                app:popupTheme="@style/Theme.TorVPN.PopupOverlay" />
+                app:popupTheme="@style/Theme.TorVPN.PopupOverlay"
+                app:navigationContentDescription="@string/accessibility_back_button"/>
 
         </com.google.android.material.appbar.AppBarLayout>
 
