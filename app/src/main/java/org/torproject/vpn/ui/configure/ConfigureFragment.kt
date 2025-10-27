@@ -14,6 +14,7 @@ import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentConfigureBinding
 import org.torproject.vpn.ui.configure.model.ConfigureFragmentViewModel
 import org.torproject.vpn.utils.navigateSafe
+import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
 class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
     companion object {
@@ -34,6 +35,8 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
         binding.viewModel = configureFragmentViewModel
         binding.handler = this
         binding.lifecycleOwner = viewLifecycleOwner
+
+        syncStatusBarWithCollapsingToolbar(binding.appBar)
 
         binding.quickstart.isChecked = configureFragmentViewModel.startOnBoot.value
         binding.quickstart.setOnCheckedChangeListener(configureFragmentViewModel::onStartOnBootChanged)

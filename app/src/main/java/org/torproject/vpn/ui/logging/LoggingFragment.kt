@@ -19,6 +19,7 @@ import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentLoggingBinding
 import org.torproject.vpn.ui.logging.data.LoggingListAdapter
+import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
 class LoggingFragment : Fragment(R.layout.fragment_logging) {
 
@@ -55,6 +56,7 @@ class LoggingFragment : Fragment(R.layout.fragment_logging) {
         binding.toolbar.setNavigationOnClickListener {
             findNavController().popBackStack()
         }
+        syncStatusBarWithCollapsingToolbar(binding.appBar)
         binding.toolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 R.id.copy -> {

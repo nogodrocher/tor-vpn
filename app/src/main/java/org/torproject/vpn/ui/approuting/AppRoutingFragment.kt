@@ -22,6 +22,7 @@ import org.torproject.vpn.ui.approuting.model.AppRoutingViewModel
 import org.torproject.vpn.ui.base.view.BaseDialogFragment
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
+import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 import org.torproject.vpn.vpn.VpnStatusObservable
 
 class AppRoutingFragment : Fragment(R.layout.fragment_app_routing) {
@@ -63,6 +64,8 @@ class AppRoutingFragment : Fragment(R.layout.fragment_app_routing) {
             )
             return@setOnApplyWindowInsetsListener windowInsets
         }
+
+        syncStatusBarWithCollapsingToolbar(binding.appBar)
 
         viewModel.getObservableProgress().observe(viewLifecycleOwner) { isLoading ->
             binding.progressIndicator.visibility = if (isLoading) VISIBLE else GONE

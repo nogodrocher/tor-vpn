@@ -17,6 +17,7 @@ import org.torproject.vpn.ui.bridgesettings.model.BridgeSettingsFragmentViewMode
 import org.torproject.vpn.ui.home.ConnectFragment.Companion.TRIGGER_ACTION_CONNECT
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
+import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 import org.torproject.vpn.utils.navigateSafe
 
 class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), ClickHandler,
@@ -53,6 +54,8 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
         binding.toolbar.setNavigationOnClickListener {
             findNavController().popBackStack()
         }
+
+        syncStatusBarWithCollapsingToolbar(binding.appBar)
 
         binding.switchUseBridge.setOnCheckedChangeListener { buttonView, isChecked ->
             viewModel.onUseBridgeChanged(buttonView, isChecked)

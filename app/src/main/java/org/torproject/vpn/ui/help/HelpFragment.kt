@@ -1,9 +1,7 @@
 package org.torproject.vpn.ui.help
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -12,6 +10,7 @@ import org.torproject.vpn.MainActivityViewModel
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentHelpBinding
 import org.torproject.vpn.utils.navigateSafe
+import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
 class HelpFragment : Fragment(R.layout.fragment_help), ClickHandler {
 
@@ -46,6 +45,8 @@ class HelpFragment : Fragment(R.layout.fragment_help), ClickHandler {
         }
 
         binding.handler = this
+        syncStatusBarWithCollapsingToolbar(binding.appBar)
+
     }
 
 

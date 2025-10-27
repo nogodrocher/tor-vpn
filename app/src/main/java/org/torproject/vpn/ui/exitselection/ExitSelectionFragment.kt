@@ -19,6 +19,7 @@ import org.torproject.vpn.databinding.FragmentExitSelectionBinding
 import org.torproject.vpn.ui.exitselection.data.ExitNodeAdapter
 import org.torproject.vpn.ui.exitselection.model.ExitSelectionFragmentViewModel
 import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
+import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
 class ExitSelectionFragment : Fragment() {
     companion object {
@@ -59,6 +60,7 @@ class ExitSelectionFragment : Fragment() {
         ContextCompat.getDrawable(binding.root.context, R.drawable.divider)?.let {
             dividerItemDecoration.setDrawable(it)
         }
+        syncStatusBarWithCollapsingToolbar(binding.appBar)
 
         viewModel.automaticExitNodeSelected.observe(viewLifecycleOwner) {
             binding.smProtectAllApps.isChecked = it

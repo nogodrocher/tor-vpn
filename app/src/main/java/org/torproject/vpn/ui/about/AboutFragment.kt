@@ -22,6 +22,7 @@ import org.torproject.vpn.databinding.FragmentAboutBinding
 import org.torproject.vpn.ui.about.model.AboutFragmentViewModel
 import org.torproject.vpn.ui.glide.ApplicationInfoModel
 import androidx.core.net.toUri
+import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
 
 class AboutFragment : Fragment(R.layout.fragment_about),ClickHandler {
@@ -43,6 +44,7 @@ class AboutFragment : Fragment(R.layout.fragment_about),ClickHandler {
         binding.toolbar.setNavigationOnClickListener {
             findNavController().popBackStack()
         }
+        syncStatusBarWithCollapsingToolbar(binding.appBar)
 
         Glide.with(binding.root.context)
             .load(ApplicationInfoModel(viewModel.appId))

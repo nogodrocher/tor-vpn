@@ -15,7 +15,6 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Looper
 import android.util.Log
 import android.view.View
-import android.view.ViewGroup.MarginLayoutParams
 import android.view.animation.AccelerateInterpolator
 import android.widget.TextView
 import androidx.annotation.ColorRes
@@ -27,7 +26,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
+import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.transition.MaterialContainerTransform
+import kotlin.math.abs
 import kotlinx.coroutines.flow.StateFlow
 import org.torproject.onionmasq.BridgeLineParser.getIPtConfigFrom
 import org.torproject.vpn.R
@@ -350,4 +351,11 @@ fun Fragment.applyDefaultContainerSharedElementTransition() {
 
 fun String.isValidBridgeLine(): Boolean {
     return getIPtConfigFrom(this)?.let { true } ?: false
+}
+
+fun Fragment.syncStatusBarWithCollapsingToolbar(appBarLayout: AppBarLayout) {
+    appBarLayout.addOnOffsetChangedListener { layout, verticalOffset ->
+        val window = requireActivity().window
+        window.statusBarColor = appBarLayout.solidColor
+    }
 }

@@ -18,6 +18,7 @@ import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentOfflineHelpBinding
+import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 import java.io.ByteArrayInputStream
 
 
@@ -92,6 +93,7 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
             )
             return@setOnApplyWindowInsetsListener windowInsets
         }
+        syncStatusBarWithCollapsingToolbar(binding.appBar)
     }
 
 
