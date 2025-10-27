@@ -3,7 +3,7 @@
 # https://gitlab.com/fdroid/admin/-/issues/593
 # https://issuetracker.google.com/issues/438515318
 androidGradlePlugin = "8.11.1"
-kotlinGradlePlugin = "2.2.20"
+kotlinGradlePlugin = "2.2.21"
 constraintlayout = "2.2.1"
 androidTest = "1.7.0"
 espressoVersion = "3.7.0"
