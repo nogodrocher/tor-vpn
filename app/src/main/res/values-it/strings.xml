@@ -86,7 +86,6 @@
     <string name="current_bridge">Bridge attuale</string>
     <string name="ask_bridge_bot">Richiesta di bridge</string>
     <string name="bridge_addresses">Indirizzi bridge</string>
-    <string name="bridge_address_description">Incollare gli indirizzi dei bridge che già si conoscono</string>
     <string name="get_new_bridges">Trova altri bridge</string>
     <string name="email_bot_subtitle">Email a %s</string>
     <string name="new_connection">%1$s-&gt;%2$s: NUOVA connessione a %3$s (app %4$d)</string>
@@ -130,7 +129,7 @@
     <string name="new_bridges_result">Ecco i tuoi nuovi bridge:</string>
     <string name="bridge_bot">Bot dei bridge</string>
     <string name="bot_msg_welcome">Benvenuto, stanco viaggiatore</string>
-    <string name="bot_msg_results">Ecco i tuoi bridge:</string>
+    <string name="bot_msg_results">Ecco i tuoi bridge</string>
     <string name="use_bridges">Salva i bridge</string>
     <string name="whatsapp">WhatsApp</string>
     <string name="new_circuits_warnings">Nuovi avvisi sui circuiti</string>
@@ -173,4 +172,8 @@
     <string name="app_name_pingpong">Ping Pong</string>
     <string name="view_support_docs">Visualizza la documentazione di supporto</string>
     <string name="learn_more">Maggiori informazioni</string>
+    <string name="about_support_action">Dona ora</string>
+    <string name="app_name_garden">Giardino</string>
+    <string name="bridge_address_description">Aggiungi uno o più bridge forniti da una persona fidata o un’organizzazione. Oltre ai bridge classici, Tor VPN supporta i seguenti trasporti collegabili:</string>
+    <string name="about_support_title">Creato da una nonprofit</string>
 </resources>

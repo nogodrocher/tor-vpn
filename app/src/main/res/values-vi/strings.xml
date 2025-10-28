@@ -112,7 +112,6 @@
     <string name="refresh_all_circuits">Làm mới lại tất cả các mạch nối circuit chứ?</string>
     <string name="add_new_bridge">Thêm cầu Bridge mới</string>
     <string name="snowflake_description">Định tuyến kết nối của bạn thông qua proxy Snowflake để làm cho nó trông giống như là bạn đang thực hiện một cuộc gọi thoại video</string>
-    <string name="bridge_address_description">Thêm một hoặc nhiều cầu Bridge được cung cấp bởi một tổ chức hoặc cá nhân đáng tin cậy.</string>
     <string name="name_and_icon">Tên và biểu tượng</string>
     <string name="circuit_app_description">Mạch nối circuit cho %1$s</string>
     <string name="bug_gitlab">Trên GitLab</string>
@@ -125,7 +124,7 @@
     <string name="new_circuits_warnings_description">Cảnh báo trước khi tải lại mạch nối circuit.</string>
     <string name="bridge_bot">Bot cung cấp cầu Bridge</string>
     <string name="bot_msg_welcome">Xin chào mừng, nhà lữ hành đầy sương gió</string>
-    <string name="bot_msg_results">Đây là các cầu Bridge của bạn:</string>
+    <string name="bot_msg_results">Đây là các cầu Bridge của bạn</string>
     <string name="label_not_protected">Chẳng có gì được bảo vệ</string>
     <string name="routed_over_country">Đã định tuyến thông qua %1$s</string>
     <string name="label_some_protected">Một số đã được bảo vệ</string>

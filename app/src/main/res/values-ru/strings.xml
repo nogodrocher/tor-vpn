@@ -93,7 +93,7 @@
     <string name="current_bridge">Текущий мост</string>
     <string name="snowflake">Snowflake</string>
     <string name="bridge_addresses">Адреса мостов</string>
-    <string name="bridge_address_description">Вставьте известные вам адреса мостов</string>
+    <string name="bridge_address_description">Добавьте один или больше мостов предоставленные человеком, которму вы доверяете, или организацией. Вдобавок к vanilla мостам, Tor VPN поддерживает следующие виды мостов:</string>
     <string name="action_save">Сохранить</string>
     <string name="snowflake_description">Маскирует ваш трафик под видеозвонок</string>
     <string name="manual_bridge">Ручной выбор</string>

@@ -114,7 +114,6 @@
     <string name="notification_channel_name">Тор VPN обавештења</string>
     <string name="always_on_vpn_description">Отвори Android системска подешавања</string>
     <string name="quickstart_description">Повежи се на Тор мрежу аутоматски када се покрене</string>
-    <string name="bridge_address_description">Унесите адресе мостова које већ знате</string>
     <string name="get_new_bridges_description">Пошто адресе мостова нису јавне, мораћете да затражите једну од Тор пројекта.</string>
     <string name="web_bot_subtitle">Посетите %s</string>
     <string name="new_circuits_warnings_description">Упозори пре поновног учитавања кругова.</string>

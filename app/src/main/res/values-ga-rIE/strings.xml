@@ -62,7 +62,7 @@
     <string name="built_in_bridges">Roghnaigh droichead tógtha</string>
     <string name="snowflake_description">Seol do nasc trí sheachvótálaithe gcáithnínísneachta le go mbeidh cuma air go bhfuil físghlao á chur agat</string>
     <string name="add_new_bridge">Cuir droichid nua leis</string>
-    <string name="bridge_address_description">Greamaigh seoltaí droichid atá ar eolas agat cheana féin</string>
+    <string name="bridge_address_description">Cuir droichead amháin nó níos mó arna sholáthar ag duine nó eagraíocht iontaofa leis. Chomh maith le droichid vanilla, tacaíonn Tor VPN leis na hiompróirí inphlugála seo a leanas:</string>
     <string name="bridge_addresses">Seoltaí droichead</string>
     <string name="action_paste_bridges">Greamaigh do sheoltaí droichead anseo</string>
     <string name="email_providers">Gmail nó Riseup</string>

@@ -89,7 +89,6 @@
     <string name="telegram">Telegram</string>
     <string name="telegram_bot_subtitle">Message %s</string>
     <string name="obfs4_built_in">obfs4 (intégré)</string>
-    <string name="bridge_address_description">Collez les adresses de pont que vous connaissez déjà</string>
     <string name="get_new_bridges">Chercher d’autres ponts</string>
     <string name="email_bot_subtitle">Courriel %s</string>
     <string name="web">Web</string>
@@ -187,4 +186,5 @@
     <string name="learn_more">En apprendre davantage</string>
     <string name="beta_report_bugs">Signales des bogues</string>
     <string name="beta_report_bugs_description">Vous pouvez nous aider en signalant les bogues que vous trouvez à notre équipe de développement.</string>
+    <string name="bridge_address_description">Ajoutez un ou plusieurs ponts fournis par une personne ou une organisation de confiance. En plus des ponts classiques, Tor VPN prend en charge les transports enfichables suivants :</string>
 </resources>

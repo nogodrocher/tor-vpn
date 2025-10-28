@@ -78,7 +78,6 @@
     <string name="snowflake_description">Disfarça seu tráfego como uma chamada de vídeo</string>
     <string name="add_new_bridge">Adicionar novas pontes</string>
     <string name="bridge_address">Insira o endereço da ponte</string>
-    <string name="bridge_address_description">Cole os endereços de ponte que você já conhece</string>
     <string name="bridge_addresses">Endereços de ponte</string>
     <string name="action_paste_bridges">Cole os endereços da sua ponte aqui</string>
     <string name="manual_bridge">Seleção manual</string>
@@ -148,7 +147,7 @@
     <string name="version">Versão</string>
     <string name="about_description_long">Tor VPN é um app VPN experimental feito por %1$s, desenvolvedores do Tor e do Navegador Tor — as ferramentas mais poderosas do mundo para a sua privacidade e liberdade online.</string>
     <string name="tor_project">Projeto Tor</string>
-    <string name="last_updated">Ultima atualização</string>
+    <string name="last_updated">Última atualização</string>
     <string name="no_internet">Sem internet</string>
     <string name="up_content_description">Upload</string>
     <string name="exit_location_safest">Mais seguro ainda</string>
@@ -170,4 +169,22 @@
     <string name="add_bridge">Adicionar pontes</string>
     <string name="copied_clipboard">Copiado para a área de transferência</string>
     <string name="learn_more">Saiba mais</string>
+    <string name="bridge_address_description">Adicione uma ou mais pontes fornecidas por uma pessoa ou organização confiável. Além das pontes padrão, Tor VPN suporta os seguintes transportes conectáveis:</string>
+    <string name="app_name_garden">Jardim</string>
+    <string name="app_name_weather">Tempo</string>
+    <string name="view_support_docs">Veja documentos de apoio</string>
+    <string name="about_support_title">Criado por uma organização sem fins lucrativos</string>
+    <string name="about_support_description">Nós contamos com apoiadores como você para nos ajudar a manter o Tor robusto e seguro para milhões de pessoas em todo o mundo.</string>
+    <string name="beta_intro">Bem-vindo à versão Beta. Antes de começar, há algumas coisas que você deveria saber:</string>
+    <string name="beta_test_thoroughly">Teste minuciosamente</string>
+    <string name="beta_test_description">Esta é uma versão de acesso antecipado destinada a testes e comentários.</string>
+    <string name="beta_risks">Conheça os riscos</string>
+    <string name="beta_risks_description">As versões Beta podem vazar informações e não deveriam ser utilizadas para atividades sensíveis.</string>
+    <string name="how_to_report_bugs">Como reportar erros</string>
+    <string name="start_testing">Começar a testar</string>
+    <string name="beta_report_bugs_description">Você pode ajudar a reportar quaisquer erros que encontrar para os nossos desenvolvedores.</string>
+    <string name="app_name_pingpong">Ping pong</string>
+    <string name="about_support_action">Fazer doação agora</string>
+    <string name="external_link">Link externo</string>
+    <string name="beta_report_bugs">Reportar bugs</string>
 </resources>

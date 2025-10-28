@@ -145,7 +145,6 @@
     <string name="quickstart_description">Ligar à rede Tor automaticamente quando iniciada</string>
     <string name="ask_bridge_bot">Solicitar pontes</string>
     <string name="bot_msg_welcome">Bem-vindo, viajante cansado</string>
-    <string name="bridge_address_description">Colar endereços de ponte que já conhece</string>
     <string name="title_guide">Esta aplicação é altamente\nexperimental</string>
     <string name="new_circuits_warnings">Novos avisos de circuitos</string>
     <string name="the_internet">A Internet</string>
@@ -174,4 +173,18 @@
     <string name="app_name_garden">Jardim</string>
     <string name="app_name_pingpong">Ping pong</string>
     <string name="learn_more">Saiba mais</string>
+    <string name="about_support_action">Doar agora</string>
+    <string name="bridge_address_description">Adicione uma ou mais pontes fornecidas por uma pessoa ou organização confiável. Além das pontes \"vanilla\", Tor VPN suporta os seguintes transportes conetáveis:</string>
+    <string name="about_support_title">Criado por uma organização sem fins lucrativos</string>
+    <string name="about_support_description">Nós contamos com os apoiantes como você para nos ajudar a manter o Tor robusto e seguro para milhões de pessoas em todo o mundo.</string>
+    <string name="beta_intro">Bem-vindo à versão Beta. Antes de começar, há algumas coisas que deveria saber:</string>
+    <string name="beta_test_thoroughly">Teste minuciosamente</string>
+    <string name="beta_test_description">Esta é uma versão de acesso antecipado destinada a testes e \'\'feedback\'\'.</string>
+    <string name="beta_risks">Conheça os riscos</string>
+    <string name="beta_risks_description">As versões Beta podem divulgar informação e não deveriam ser utilizadas para atividades sensíveis.</string>
+    <string name="how_to_report_bugs">Como reportar erros</string>
+    <string name="external_link">Hiperligação externa</string>
+    <string name="start_testing">Começar a testar</string>
+    <string name="beta_report_bugs">Reportar erros</string>
+    <string name="beta_report_bugs_description">Pode ajudar a reportar quaisquer erros que encontrar para os nossos programadores.</string>
 </resources>

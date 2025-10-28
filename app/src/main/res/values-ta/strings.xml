@@ -85,7 +85,6 @@
     <string name="closed_connection">%1$s-&gt;%2$s: மூடிய இணைப்பு</string>
     <string name="reload_all_circuits_description">உங்கள் எல்லா பயன்பாடுகளுக்கும் புதிய சுற்றுகள் நிறுவப்படும். சில பயன்பாடுகள் மற்றும் வலைத்தளங்கள் இதன் விளைவாக உங்களை அடையாளம் காணாமல் போகலாம், மேலும் அவற்றின் சேவைகளில் இருந்து உங்களை உள்நுழையலாம்.</string>
     <string name="reload_app_circuits">இந்த சுற்று புதுப்பிக்கவா?</string>
-    <string name="bridge_address_description">உங்களுக்கு ஏற்கனவே தெரிந்த பாலம் முகவரிகளை ஒட்டவும்</string>
     <string name="action_paste_bridges">உங்கள் பாலம் முகவரிகளை இங்கே ஒட்டவும்</string>
     <string name="manual_bridge">கையேடு தேர்வு</string>
     <string name="whatsapp">வாட்ச்அப்</string>

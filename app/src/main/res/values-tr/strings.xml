@@ -94,7 +94,7 @@
     </plurals>
     <string name="bridge_address">Köprü adresini yazın</string>
     <string name="bridge_addresses">Köprü adresleri</string>
-    <string name="bridge_address_description">Bildiğiniz köprü adreslerini yapıştırın</string>
+    <string name="bridge_address_description">Güvenilir bir kişi veya kuruluş tarafından sağlanan bir veya birden fazla köprü adresi ekleyin. Vanilya köprülerine ek olarak, Tor VPN aşağıdaki takılabilir taşıyıcıları da destekler:</string>
     <string name="snowflake_description">Trafiğinizin görüntülü görüşme gibi görünmesini sağlar</string>
     <string name="built_in_bridges">Köprüleriniz</string>
     <string name="email_providers">Gmail ya da Riseup</string>
@@ -174,7 +174,7 @@
     <string name="view_support_docs">Destek belgelerini görüntüle</string>
     <string name="about_support_title">Kar amacı gütmeyen bir kuruluş tarafından yapılmıştır</string>
     <string name="about_support_description">Tor\'u dünya çapında milyonlarca kullanıcı için kararlı ve güvenli tutmak için sizin gibi destekçilere güveniyoruz.</string>
-    <string name="about_support_action">Şimdi bağış yapın</string>
+    <string name="about_support_action">Şimdi Bağış Yapın</string>
     <string name="beta_intro">Beta sürümüne hoş geldiniz. Başlamadan önce bilmeniz gereken bazı şeyler var:</string>
     <string name="beta_test_thoroughly">Kapsamlı bir şekilde test edin</string>
     <string name="beta_test_description">Bu test ve geri bildirim amaçlı bir erken erişim sürümüdür.</string>

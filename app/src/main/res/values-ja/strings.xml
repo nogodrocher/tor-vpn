@@ -91,7 +91,7 @@
     <string name="current_bridge">現在のブリッジ</string>
     <string name="snowflake">Snowflake</string>
     <string name="bridge_addresses">ブリッジアドレス</string>
-    <string name="bridge_address_description">すでに知っているブリッジアドレスを入力する</string>
+    <string name="bridge_address_description">信頼できる個人または組織が提供するブリッジを追加します。バニラブリッジに加え、Tor VPN は以下の Pluggable Transport をサポートしています:</string>
     <string name="action_save">保存</string>
     <string name="snowflake_description">トラフィックをビデオ通話にカモフラージュします</string>
     <string name="manual_bridge">手動選択</string>

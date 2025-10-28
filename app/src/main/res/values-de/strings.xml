@@ -71,7 +71,7 @@
     <string name="action_open_app">Öffne %1$s</string>
     <string name="closed_connection">%1$s-&gt;%2$s: geschlossene Verbindung</string>
     <string name="obfs4_description">Tarnt deinen Datenverkehr als Zufallsdaten</string>
-    <string name="bridge_address_description">Gib die dir bereits bekannten Brückenadressen ein</string>
+    <string name="bridge_address_description">Füge eine oder mehrere Brücken hinzu, die von einer vertrauenswürdigen Person oder Organisation bereitgestellt werden. Zusätzlich zu den Vanilla-Brücken unterstützt Tor VPN die folgenden austauschbaren Übertragungsarten:</string>
     <string name="get_new_bridges">Weitere Brücken suchen</string>
     <string name="get_new_bridges_description">Da die Brücken-Adressen nicht öffentlich sind, musst du eine vom Tor-Projekt anfordern.</string>
     <string name="email_providers">Gmail oder Riseup</string>

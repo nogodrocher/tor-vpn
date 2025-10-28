@@ -2,10 +2,10 @@
 <resources>
     <string name="tor_logs">Tor-ის აღრიცხვები</string>
     <string name="general">ზოგადი</string>
-    <string name="error_something_went_wrong">რაღაც არასწორია</string>
+    <string name="error_something_went_wrong">რაღაც გაუმართაობაა</string>
     <string name="connection">კავშირი</string>
-    <string name="up">ჩართული</string>
-    <string name="down">დაბლა</string>
+    <string name="up">ატვირთ.</string>
+    <string name="down">ჩამოტვირთ.</string>
     <string name="this_browser">ეს ბრაუზერი</string>
     <string name="guard">მცველი</string>
     <string name="unknown">უცნობი</string>
@@ -22,7 +22,7 @@
     <string name="qs_show_error">შეცდომის ჩვენება</string>
     <string name="action_save">შენახვა</string>
     <string name="help">დახმარება</string>
-    <string name="action_configure">მომართვა</string>
+    <string name="action_configure">გაწყობა</string>
     <string name="action_connect">მიერთება</string>
     <string name="action_cancel">გაუქმება</string>
     <string name="app_routing_browsers">ბრაუზერები</string>
@@ -47,7 +47,7 @@
     <string name="circuits">წრედები</string>
     <string name="manual_bridge">ხელით არჩევა</string>
     <string name="use_a_bridge_info">გადამცემი ხიდებით უსაფრთხოდ შეგიძლიათ დაუკავშირდეთ Tor-ქსელს იქ, სადაც Tor იზღუდება. ადგილსამყოფლის მიხედვით ზოგი ხიდი სხვაზე უკეთ იმუშავებს.</string>
-    <string name="report_bug">შეცდომის პატაკი</string>
+    <string name="report_bug">ხარვეზის მოხსენება</string>
     <string name="exit_location_safest">სრულად დაცული</string>
     <string name="up_content_description">ატვირთვა</string>
     <string name="down_content_description">გადმოწერა</string>
@@ -58,10 +58,10 @@
     <string name="app_icon">აპლიკაციის ხატულა</string>
     <string name="bridge_addresses">ხიდის მისამართები</string>
     <string name="email_providers">Gmail ან Riseup</string>
-    <string name="privacy_policy">კონფიდენციალურობის პოლიტიკა</string>
+    <string name="privacy_policy">პირადულობის დებულება</string>
     <string name="open_source_licenses">ღია კოდის ლიცენზია</string>
     <string name="advanced">დამატებით</string>
-    <string name="tor_logs_description">იხილეთ და ასლით აიღეთ Tor-ჩანაწერები</string>
+    <string name="tor_logs_description">იხილეთ Tor-ჩანაწერები და ასლი აიღეთ</string>
     <string name="guide_bullet_head_1">ხარვეზების მოხსენება</string>
     <string name="add_new_bridge">ახალი ხიდების დამატება</string>
     <string name="snowflake_description">მიმოცვლილ მონაცემებს წარმოაჩენს, თითქოს ვიდეოზარია</string>
@@ -79,7 +79,7 @@
     <string name="label_some_protected">ზოგიერთია დაცული</string>
     <string name="action_protect_this_app">ამ პროგრამის დაცვა</string>
     <string name="apps_description_all_protected">ყველა პროგრამა დაცულია</string>
-    <string name="description_independent_tor_powered_app">ეს პროგრამა იყენებს საკუთარ Tor-კავშირს, დამოუკიდებლად TorVPN-ისა. კავშირის გასამართად სანაცვლოდ იხილეთ %1$s.</string>
+    <string name="description_independent_tor_powered_app">ეს პროგრამა დამოუკიდებლად ამყარებს საკუთარ Tor-კავშირს და არ ესაჭიროება Tor VPN. მისი კავშირების სანახავად და გასამართად გახსენით თავად %1$s.</string>
     <string name="exit_location_description">როცა გამოიყენება Tor, ვებსაიტები და პროგრამები გიხილავენ იმ ქვეყნიდან, რომელშიცაა გამსვლელი წერტილი, Tor-წრედის ბოლო კვანძი.</string>
     <string name="reload_app_circuits">გაახლდეს ეს წრედი?</string>
     <string name="app_routing_show_apps">გამოჩნდეს %1$s პროგრამა</string>
@@ -105,7 +105,7 @@
     <string name="bridge_address">ხიდის მისამართის შეყვანა</string>
     <string name="circuit_app_description">%1$s წრედით</string>
     <string name="app_routing_tor_apps">Tor-ით მოქმედი პროგრამები</string>
-    <string name="bridge_address_description">დაამატეთ თქვენთვის უკვე ნაცნობი ხიდები</string>
+    <string name="bridge_address_description">დაამატეთ ერთი ან რამდენიმე ხიდი სანდო პირისგან ან დაწესებულებისგან. გარდა ამისა, ჩვეულებრივ ხიდებზე Tor VPN მხარს უჭერს მოცემულ მისაერთებელ გადამყვანებს:</string>
     <string name="get_new_bridges">სხვა ხიდების მოძიება</string>
     <string name="app_routing_system_apps">სისტემური პროგრამები</string>
     <string name="action_reload_circuits">წრედების კვლავ ჩატვირთვა</string>
@@ -168,7 +168,7 @@
     <string name="guide_bullet_text_2">ესაა პროგრამის წინასწარი გამოშვება, არ გამოდგება საფრთხილო საქმიანობისთვის.</string>
     <string name="copied_clipboard">ასლი აღებულია</string>
     <string name="add_bridge">ხიდების დამატება</string>
-    <string name="view_support_docs">გაეცანით მხარდაჭერის მასალებს</string>
+    <string name="view_support_docs">მხარდაჭერის მასალების ნახვა</string>
     <string name="app_name_garden">ბაღი</string>
     <string name="app_name_weather">ამინდი</string>
     <string name="app_name_pingpong">პინგ-პონგი</string>

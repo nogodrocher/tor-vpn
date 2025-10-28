@@ -134,7 +134,6 @@
     <string name="snowflake_description">আপনার ট্র্যাফিক ভিডিও কলের মতো ছদ্মবেশ ধারণ করে</string>
     <string name="add_new_bridge">নতুন ব্রিজ যোগ করুন</string>
     <string name="bridge_address">ব্রিজের ঠিকানা লিখুন</string>
-    <string name="bridge_address_description">আপনার চেনা ব্রিজ এর ঠিকানাগুলি পেস্ট করুন</string>
     <string name="action_paste_bridges">আপনার ব্রিজের ঠিকানাগুলি এখানে পেস্ট করুন</string>
     <string name="manual_bridge">ম্যানুয়াল নির্বাচন</string>
     <string name="new_bridges">আমাকে নতুন ব্রিজ দিন</string>

@@ -77,7 +77,6 @@
     <string name="bridge_addresses">Adresa urash</string>
     <string name="error_detail_message">VPN Tor s’u lidh dot me rrjetin Tor.</string>
     <string name="circuit_app_description">Qark për %1$s</string>
-    <string name="bridge_address_description">Shtoni një, ose më tepër ura të dhëna nga një person, ose ent i besueshëm.</string>
     <string name="guide_bullet_text_1">Mos harroni t’u njoftoni zhvilluesve tanë çfarëdo të mete që gjeni.</string>
     <string name="app_routing_tor_apps">Aplikacione të tjera të bazuara në Tor</string>
     <string name="action_save">Ruaje</string>
@@ -126,7 +125,7 @@
     <string name="fetching_bridges">Po sillen urat tuaja të reja…</string>
     <string name="new_bridges_result">Ja urat tuaja të reja:</string>
     <string name="bot_msg_welcome">Mirë se vini, rrugëtar i sfilitur</string>
-    <string name="bot_msg_results">Ja urat tuaja:</string>
+    <string name="bot_msg_results">Ja urat tuaja</string>
     <string name="bridge_bot">Robot Urash</string>
     <string name="contact_support">Lidhuni me asistencën</string>
     <string name="signal">Signal</string>

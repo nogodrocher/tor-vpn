@@ -82,7 +82,7 @@
     <string name="ask_bridge_bot">請求橋接器</string>
     <string name="bridge_addresses">橋接點位址</string>
     <string name="circuit_app_description">%1$s 的線路</string>
-    <string name="bridge_address_description">貼上您已知的橋接器位址</string>
+    <string name="bridge_address_description">新增一或多個由可信任人士或組熾織提供的橋接器位址。此外對於 vanilla 橋接器，Tor VPN 還支援以下的可插拔傳輸：</string>
     <string name="get_new_bridges">尋找更多橋接器</string>
     <string name="email_bot_subtitle">電子郵件 %s</string>
     <string name="new_connection">%1$s-&gt;%2$s：與 %3$s 的新連接（應用程式 %4$d）</string>

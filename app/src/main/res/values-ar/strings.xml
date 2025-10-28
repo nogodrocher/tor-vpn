@@ -131,7 +131,7 @@
         <item quantity="other">أُضيف %1$s جسرٍ</item>
     </plurals>
     <string name="launcher_hint">اختر أيقونة واسما ليتم عرضهما على شاشتك الرئيسة ودرج التطبيقات والإشعارات.</string>
-    <string name="bridge_address_description">الصق عناوين الجسور التي تعرفها بالفعل</string>
+    <string name="bridge_address_description">أضف جسرًا واحدًا أو أكثر مقدمًا من شخص أو منظمة موثوقة. بالإضافة إلى الجسور العادية، يدعم Tor VPN النواقل القابلة للوصل التالية:</string>
     <string name="about_description_long">لقد طوَّر %1$s تور VPN، الذي هو تطبيق تجريبي للشبكة الافتراضية الخاصة، الذين هم نفس مطوري تور و متصفح تور— أقوى الأدوات في العالم للخصوصية والحرية على الانترنت.</string>
     <string name="bug_tor_forum">على منتدى تور</string>
     <string name="new_bridges">أعطني جسورا جديدة</string>

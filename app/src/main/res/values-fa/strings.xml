@@ -104,7 +104,6 @@
     <string name="qs_error">خطای اتصال</string>
     <string name="qs_show_error">نمایش خطا</string>
     <string name="get_new_bridges_description">از آنجایی که نشانی پل‌ها عمومی نیستند، نیاز خواهید داشت تا یکی را از پروژهٔ Tor درخواست کنید.</string>
-    <string name="bridge_address_description">نشانی پل‌هایی که از قبل می‌شناسید را جای‌گذاری کنید</string>
     <string name="exit_location_description">هنگام استفاده از Tor، وب‌سایت‌ها و برنامه‌ها تصور می‌کنند که از همان کشوری متصل شده‌اید که رلهٔ خروج شما در آن است؛ یعنی آخرین هاپ در هر یک از مدارهای Tor شما.</string>
     <string name="description_independent_tor_powered_app">این برنامه از اتصال Tor خودش، مستقل از Tor VPN، استفاده می‌کند. به‌جای آن اتصالش را در ‎%1$s مشاهده و پیکربندی کنید.</string>
     <string name="failed_connection">%1$s-&gt;%2$s: اتصال به %3$s: ‏%4$s ناموفق بود (برنامهٔ %5$d)</string>

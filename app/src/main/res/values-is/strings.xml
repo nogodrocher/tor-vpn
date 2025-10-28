@@ -92,7 +92,6 @@
     <string name="current_bridge">Núverandi brú</string>
     <string name="snowflake">Snowflake</string>
     <string name="bridge_addresses">Vistföng brúa</string>
-    <string name="bridge_address_description">Límdu inn vistföng brúa sem þú þekkir nú þegar</string>
     <string name="action_save">Vista</string>
     <string name="snowflake_description">Lætur tenginguna þína líta út eins og þú sért í myndsímtali</string>
     <string name="manual_bridge">Handvirkt val</string>
@@ -170,4 +169,21 @@
     <string name="add_bridge">Bæta við brúm</string>
     <string name="about_support_action">Styrkja núna</string>
     <string name="learn_more">Fræðast frekar</string>
+    <string name="app_name_garden">Garden</string>
+    <string name="app_name_weather">Veður</string>
+    <string name="app_name_pingpong">Ping Pong</string>
+    <string name="view_support_docs">Skoða aðstoðarefni</string>
+    <string name="about_support_title">Gert af samtökum án hagnaðarmarkmiða</string>
+    <string name="about_support_description">Við reiðum okkur á stuðningsfólk eins og þig til að halda Tor sterku og öruggu fyrir milljónir manns um víða veröld.</string>
+    <string name="beta_intro">Velkomin í beta-prófunarútgáfuna. Áður en þú byrjar, þá eru nokkur atriði sem þú ættir að vita:</string>
+    <string name="beta_test_thoroughly">Prófaðu vandlega</string>
+    <string name="beta_test_description">Þetta er snemmbúin útgáfa sem ætluð er til prófana og álitsgjafar.</string>
+    <string name="beta_risks">Þekktu áhætturnar</string>
+    <string name="beta_risks_description">Beta-prófunarútgáfur gætu alltaf lekið upplýsingum og ætti alls ekki að nota við viðkvæmar aðgerðir.</string>
+    <string name="how_to_report_bugs">Hvernig ætti að tilkynna galla</string>
+    <string name="start_testing">Byrjaðu prófanir</string>
+    <string name="beta_report_bugs_description">Þú getur hjálpað til með því að tilkynna allar villur sem þú finnur til forritaranna.</string>
+    <string name="bridge_address_description">Bættu við einni eða fleiri brúm frá treystum aðilum. Til viðbótar við venjulegar brýr, þá styður Tor VPN eftirfarandi tengileiðir (pluggable transports):</string>
+    <string name="external_link">Ytri tengill</string>
+    <string name="beta_report_bugs">Tilkynna villur</string>
 </resources>

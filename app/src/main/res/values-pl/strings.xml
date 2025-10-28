@@ -93,7 +93,7 @@
     <string name="current_bridge">Obecny mostek</string>
     <string name="snowflake">Snowflake</string>
     <string name="bridge_addresses">Adresy mostków</string>
-    <string name="bridge_address_description">Wklej adresy mostków, które już znasz</string>
+    <string name="bridge_address_description">Dodaj jeden lub więcej mostków dostarczonych przez zaufaną osobę lub organizację. Oprócz mostków waniliowych, Tor VPN obsługuje następujące transporty wtykowe:</string>
     <string name="action_save">Zapisz</string>
     <string name="snowflake_description">Maskuje ruch jako połączenie wideo</string>
     <string name="manual_bridge">Wybór ręczny</string>

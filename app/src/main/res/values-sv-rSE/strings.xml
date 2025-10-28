@@ -149,7 +149,6 @@
     <string name="remove_bridge">Ta bort broadress</string>
     <string name="help_description_wip">Tor VPN är ett pågående arbete, och vissa funktioner kanske inte fungerar som förväntat.</string>
     <string name="use_bridges">Spara broar</string>
-    <string name="bridge_address_description">Klistra in broadresser du redan känner till</string>
     <string name="get_new_bridges">Hitta fler broar</string>
     <string name="email_bot_subtitle">E-post %s</string>
     <string name="bot_msg_welcome">Välkommen, trötta resenär</string>
@@ -157,7 +156,7 @@
     <string name="new_circuits_warnings">Nya kretsvarningar</string>
     <string name="new_circuits_warnings_description">Varna innan du laddar om kretsar.</string>
     <string name="bridge_bot">Brobot</string>
-    <string name="bot_msg_results">Här är dina broar:</string>
+    <string name="bot_msg_results">Här är dina broar</string>
     <string name="bootstrap_at">Bootstrap på: %1$s</string>
     <string name="web_bot_subtitle">Besök %s</string>
     <string name="built_in_bridges">Dina broar</string>

@@ -90,7 +90,7 @@
     <string name="current_bridge">Puente actual</string>
     <string name="snowflake">Snowflake</string>
     <string name="bridge_addresses">Direcciones de puente</string>
-    <string name="bridge_address_description">Copia direcciones de puentes que ya conozcas</string>
+    <string name="bridge_address_description">Añade uno o más puentes de una fuente confiable. Además de los puentes comunes, Tor VPN también funciona con los siguientes transportes conectables:</string>
     <string name="action_save">Guardar</string>
     <string name="snowflake_description">Hace que tu tráfico parezca una video llamada</string>
     <string name="manual_bridge">Selección manual</string>
@@ -172,7 +172,7 @@
     <string name="the_internet">La red interna</string>
     <string name="about_support_title">Realizado por una organización sin ánimo de lucro</string>
     <string name="about_support_description">Dependemos de colaboradores como tú para ayudarnos a mantener Tor fuerte y seguro para millones de personas en todo el mundo.</string>
-    <string name="about_support_action">Donar ahora</string>
+    <string name="about_support_action">Dona ahora</string>
     <string name="beta_intro">Bienvenido a la Beta. Antes de empezar, hay algunas cosas que debes saber:</string>
     <string name="beta_test_thoroughly">Realiza pruebas exhaustivas</string>
     <string name="beta_test_description">Esta es una versión temprana para pruebas y comentarios.</string>
@@ -185,4 +185,6 @@
     <string name="beta_report_bugs">Informar de problemas</string>
     <string name="beta_report_bugs_description">Puedes ayudar informando a nuestros desarrolladores de cualquier error que encuentres.</string>
     <string name="app_name_garden">Jardín</string>
+    <string name="app_name_weather">Meteorología</string>
+    <string name="app_name_pingpong">Ping Pong</string>
 </resources>

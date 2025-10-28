@@ -91,7 +91,7 @@
     <string name="ask_bridge_bot">请求网桥</string>
     <string name="bridge_addresses">网桥地址</string>
     <string name="circuit_app_description">%1$s 的线路</string>
-    <string name="bridge_address_description">粘贴已知的网桥地址</string>
+    <string name="bridge_address_description">添加由可信人员或组织提供的一个或多个网桥。除了普通网桥，Tor VPN 还支持以下可插拔传输：</string>
     <string name="get_new_bridges">获取更多网桥</string>
     <string name="email_bot_subtitle">发送邮件至 %s</string>
     <string name="action_save">保存</string>

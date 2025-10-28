@@ -92,7 +92,6 @@
     <string name="current_bridge">Τρέχουσα γέφυρα</string>
     <string name="snowflake">Snowflake</string>
     <string name="bridge_addresses">Διευθύνσεις γέφυρας</string>
-    <string name="bridge_address_description">Επικόλληση διευθύνσεων γέφυρας που γνωρίζετε ήδη</string>
     <string name="action_save">Αποθήκευση</string>
     <string name="snowflake_description">Μεταμφιέζει την κίνησή σας ως βιντεοκλήση</string>
     <string name="manual_bridge">Χειροκίνητη επιλογή</string>
@@ -171,4 +170,18 @@
     <string name="view_support_docs">Προβολή τεκμηρίωσης υποστήριξης</string>
     <string name="about_support_action">Δώρισε τώρα</string>
     <string name="learn_more">Μάθετε περισσότερα</string>
+    <string name="app_name_weather">Καιρός</string>
+    <string name="app_name_pingpong">Πινγκ Πονγκ</string>
+    <string name="about_support_title">Δημιουργήθηκε από μία Μη Κερδοσκοπική Οργάνωση</string>
+    <string name="about_support_description">Βασιζόμαστε σε υποστηρικτές σαν εσένα για να κρατήσουμε το Tor ανθεκτικό και ασφαλές για εκατομμύρια ανθρώπους παγκοσμίως.</string>
+    <string name="beta_intro">Καλωσήρθες στην έκδοση beta. Πριν αρχίσεις να την χρησιμοποιείς, υπάρχουν κάποια πράγματα που θα έπρεπε να ξέρεις:</string>
+    <string name="beta_test_thoroughly">Δοκίμασέ το όλο</string>
+    <string name="beta_test_description">Αυτή είναι μία έκδοση πρώιμης πρόσβασης που προορίζεται για δοκιμές και ανατροφοδότηση.</string>
+    <string name="beta_risks">Γνώριζε τους κινδύνους</string>
+    <string name="beta_risks_description">Με τις εκδόσεις beta υπάρχει πιθανότητα να διαρρεύσουν πληροφορίες και δεν θα πρέπει να χρησιμοποιούνται για ευαίσθητες δραστηριότητες.</string>
+    <string name="how_to_report_bugs">Πώς να αναφέρετε σφάλματα</string>
+    <string name="start_testing">Άρχισε την δοκιμή</string>
+    <string name="beta_report_bugs">Αναφορά σφαλμάτων</string>
+    <string name="beta_report_bugs_description">Μπορείς να βοηθήσεις αναφέροντας όποια bugs βρεις στους προγραμματιστές μας.</string>
+    <string name="external_link">Εξωτερικός σύνδεσμος</string>
 </resources>

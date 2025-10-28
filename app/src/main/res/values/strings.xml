@@ -59,16 +59,10 @@
     <string name="connect_automatically_description">Connect to the Tor network automatically when launched</string>
 
     <string name="title_guide">This app is highly\nexperimental</string>
-    <string name="guide_version_number" translatable="false">%1$s</string>
     <string name="guide_bullet_head_1">Report Bugs</string>
     <string name="guide_bullet_head_2">But don\'t do anything risky</string>
     <string name="guide_bullet_text_1">Don\'t forget to report any bugs you find back to our developers.</string>
     <string name="guide_bullet_text_2">This is a pre-release version of the app, and is not safe to use for sensitive activities.</string>
-
-    <!-- Download statistics, e.g 1.23 MB -->
-    <string name="stats_down" translatable="false">%1$s</string>
-    <!-- Upload statistics, e.g 1.23 MB -->
-    <string name="stats_up" translatable="false">%1$s</string>
     <!-- Download or upload per second, e.g. 0.54 KB/s -->
     <string name="stats_delta">%1$s/s</string>
 
@@ -124,7 +118,6 @@
     <string name="bridge_settings">Bridge settings</string>
     <string name="bridges">Bridges</string>
     <string name="built_in_bridges">Your bridges</string>
-    <string name="obfs4" translatable="false">obfs4</string>
     <string name="snowflake">Snowflake</string>
     <string name="obfs4_built_in">obfs4 (built-in)</string>
     <string name="snowflake_built_in">Snowflake (built-in)</string>
@@ -163,7 +156,6 @@
     <string name="launcher_hint">Choose an icon and name to be displayed on your home screen, app drawer and notifications.</string>
 
 
-    <!-- alternative app namesare not translated until we know which app names we actually want -->
     <string name="app_name_garden">Garden</string>
     <string name="app_name_weather">Weather</string>
     <string name="app_name_pingpong">Ping Pong</string>

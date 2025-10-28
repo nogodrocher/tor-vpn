@@ -101,7 +101,6 @@
     <string name="bridge_address">Introduïu l\'adreça del pont</string>
     <string name="ask_bridge_bot">Demaneu al bot de ponts</string>
     <string name="bridge_addresses">Adreces de pont</string>
-    <string name="bridge_address_description">Introduïu adreces pont que ja coneixeu</string>
     <string name="get_new_bridges">Obtenir nous ponts</string>
     <string name="email_bot_subtitle">Correu electrònic %s</string>
     <string name="snowflake_description">Encamina la vostra connexió a través dels servidors intermediaris de Snowflake perquè sembli que esteu fent una videotrucada</string>
