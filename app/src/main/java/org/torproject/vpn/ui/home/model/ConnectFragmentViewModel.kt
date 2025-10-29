@@ -50,6 +50,7 @@ import org.torproject.vpn.vpn.DataUsage
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
 import java.lang.reflect.Type
+import java.util.Locale
 
 /**
  * ViewModel for slider fragment, mostly place holder at this point
@@ -228,6 +229,17 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
         viewModelScope,
         SharingStarted.Lazily,
         View.GONE
+    )
+    val exitNodeSelectionContentDescription = selectedCountry.asFlow().map { countryCode ->
+        if (countryCode.isEmpty()) {
+            application.getString(R.string.exit_location) + ", " + application.getString(R.string.exit_location_automatic)
+        } else {
+            application.getString(R.string.exit_location) + ", " + Locale.Builder().setRegion(countryCode).build().displayCountry
+        }
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.Lazily,
+        application.getString(R.string.exit_location)
     )
 
     fun connectStateButtonClicked() {

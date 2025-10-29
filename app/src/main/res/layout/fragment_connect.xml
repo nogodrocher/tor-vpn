@@ -146,7 +146,7 @@
                 android:background="@drawable/round_exit_bg_interactive"
                 android:onClick="@{() -> viewModel.exitNodeSelectionButtonClicked()}"
                 android:padding="29dp"
-                android:contentDescription="@string/exit_location"
+                android:contentDescription="@{viewModel.exitNodeSelectionContentDescription}"
                 android:clickable="true"
                 android:focusable="true"
                 app:layout_constraintBottom_toBottomOf="parent"
