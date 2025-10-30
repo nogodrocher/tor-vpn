@@ -1,50 +1,133 @@
 # Changelog
 
+---
+
+<!-- Key: New; Fixed; Improved; Deprecated; Removed; Security; Other -->
+
 ## Beta 3 (1.3.0Beta)
-* show error hints for invalid bridge lines
-* add transition animations
-* improve monochrome launcher icon
-* improve back navigation in help fragments
-* fix font (Roboto)
-* add accessibility label for back navigation buttons
+
+![A screenshot of VPN Beta 3](img/vpn-beta-3.png){width=50%}
+
+Beta 3 (1.3.0Beta) adds basic error validation for user-added bridge lines to Tor VPN. This release also features an update to onionmasq, fixes several bugs and crashes, and includes other minor improvements.
+
+### New
+* Tor VPN now highlights invalid bridge lines with an error message, rather than silently accepting them.
+
+### Fixed
+* Text now renders in Inter (as intended) rather than Roboto (by default).
+* The background of the system status bar now matches the top app bar on older versions of Android.
+* Tapping on the circuit icon in Configure > Apps now opens the App view, instead of doing nothing.
+
+### Improved
+* Implemented additional animations between views to provide smoother transitions between screens.
+* Adjusted the size and positioning of the monochrome launcher icon to match the full-color version.
+* Added support for the swipe gesture to navigate backwards in Tor VPN's support docs.
+* Back buttons in top app bars now include accessible labels.
+
+### Other
+* Updated Tor VPN to the most recent version of onionmasq.
+
+---
 
 ## Beta 2.1 (1.2.1Beta)
-* upgrade to Java 21, Gradle 9, compileSDK 36
-* updated notification and system bar icon for tor-vpn
-* fix: bandwidth indicators in notifications out of sync
-* fix: bottom system navigation bar styling on older Android versions
-* fix: update of androidx.core:core-ktx, possibly fixing crash while starting the VPN service on newer Android versions
+
+Beta 2.1 is a limited release to test a potential fix for a crash occurring on certain devices (primarily Android 14/SDK 34+).
+
+### Fixed
+* Traffic up/down displayed on the persistent notification now matches the data card in the app itself.
+* The system navigation bar now matches the background on older versions of Android.
+
+### Improved
+* Tor VPN now makes clear what [pluggable transports](https://support.torproject.org/glossary/#pluggable-transports) (PTs) are currently supported when adding bridges.
+* Updated the icon that appears in notifications and the system status bar to match the launcher icon.
+
+### Other
+* Updated `androidx.core:core-ktx` to address a crash that could occur while starting the VPN service on newer versions of Android.
+* Upgraded Tor VPN to Java 21, Gradle 9 and compileSDK 36.
+
+---
 
 ## Beta 2 (1.2.0Beta)
-* support material design lift-on-scroll effect
-* improve edge-to-edge design by handling cut-out areas
-* new offline help
-* updated translations
-* reproducible builds from a within a container
-* fix: always bind VPNService before starting it as foreground service in order to avoid security exceptions
-* fix: keep apps protected after they got updated
-* fix: crash due to PackageManager$NameNotFoundException in AppManager.queryInstalledApps
-* fix: two buttons to "Refresh all circuits" in Apps view
+
+![A screenshot of VPN Beta 2](img/vpn-beta-2.png){width=50%}
+
+Beta 2 (1.2.0Beta) includes a small number of fixes for crashes, minor bugs and other improvements.
+
+### New
+* Support docs can now be accessed offline without needing to load an external web page.
+
+### Fixed
+* Tor VPN no longer stops protecting an app after the app has been updated.
+* The icon-button to refresh circuits now appears once, instead of twice, on larger screen sizes.
+* Fixed several instances of broken layouts on older Android devices and landscape screen orientations.
+* Fixed a crash that could occur when connecting the VPN.
+* Fixed a crash that could occur when Tor VPN is retrieving the list of installed applications.
+
+### Improved
+* Top app bars now follow Google's [Material Design 3 guidelines](https://m3.material.io) more accurately, using a solid background and shrinking down to a smaller size when scrolling.
+* Replaced the ripple overlay with a pill transition effect on the app navigation bar that aligns with M3's design guidelines.
+* Improved display compatibility for phones with notches and curved screens.
+* Improved build reproducibility using containerization.
+
+### Other
+* Updated Tor VPN's translations.
+
+---
 
 ## Beta 1 (1.0.0Beta)
-* new onboarding screen
-* first iteration on reproducible builds support
-* implement card interaction states
-* improve defaults for bridge settings
-* track app installations and removals to keep secure defaults for app routing via tor
-* add licenses screen
-* add privacy policy screen
-* remove setting to disable refresh circuit dialog
-* improve accessibility
-* updated translations
-* fix: app crash in logging screen
-* fix: ANR when stopping / restarting the VPN
-* fix: foreground exception raised while sending a stop command to the TorVpnService
-* fix: flickering notifications
+
+![A screenshot of VPN Beta 1](img/vpn-beta-1.png){width=50%}
+
+Welcome to the closed beta for Tor VPN.
+
+This is an early access release intended for testing and feedback. If you encounter a bug, please report it back to the team by opening a new issue in the [VPN project on GitLab](https://gitlab.torproject.org/tpo/applications/vpn/-/issues).
+
+Changes since pre-alpha 0.9.0 include:
+
+### New
+
+* Replaced the onboarding dialog with a new version designed for beta testers.
+* Updated the launcher icon with Tor VPN's new application icon.
+* Starting with Beta 1, Tor VPN now supports [reproducible builds](https://reproducible-builds.org).
+* Added licensing information and our privacy policy to the About view, both of which can be accessed offline.
+* Added an option to donate to the Tor Project from the About view.
+* Tor VPN now links directly to our support docs from within the Help view.
+* Newly installed apps are now protected by default when "Protect all apps" is enabled, and uninstalled apps are removed from the VPN automatically.
+
+### Fixed
+
+* Fixed an issue whereby “Use bridges” could be switched on without a bridge having been configured by defaulting to built-in obfs4.
+* The persistent notification no longer flickers or becomes unresponsive when Tor VPN is connected.
+* Multiple potential crashes that were reported in prior pre-alpha releases.
+* Tor VPN no longer becomes unresponsive when stopping or restarting the VPN.
+* Fixed a crash that could occur when viewing Tor logs.
+* Fixed another crash that could occur when stopping the VPN in certain situations.
+
+### Improved
+
+* Tor VPN’s list of built-in obfs4 bridges is now synced with Tor Browser's with each release.
+* Implemented interaction states for various components that align with Google's [Material Design 3 guidelines](https://m3.material.io).
+* Implemented additional animations between views to provide smoother transitions between screens.
+* Implemented various accessibility improvements.
+
+### Removed
+
+* Removed the setting to disable confirmation when requesting a new circuit.
+
+### Other
+
+* Updated Tor VPN's translations.
+
+---
+
+## Pre-alpha releases
+
+<details>
+<summary>Show pre-alpha release notes</summary>
 
 ## Pre-alpha 0.9.0
 * update color scheme
-* fix: show show connection stats in tablet landscape layout
+* fix: show connection stats in tablet landscape layout
 * fix: App crash when configuring apps
 * update bridge bot UX to latest figma designs
 * update manual bridge selection UI to latest figma designs
@@ -80,7 +163,7 @@
 * updated color scheme
 * fix refresh circuits dialog UI
 
-## Pre-alpha 0.6.2 
+## Pre-alpha 0.6.2
 * fix various strings used in the application (connections, units used for KB/MB/GB, etc.)
 * center exit node selection title
 * correctly display downstream data usage display
@@ -130,6 +213,7 @@
 * fix missing UI state for the case only some apps were selected for onion routing
 * fix app crash
 
+
 ## Pre-alpha 0.3.0
 * Add PT (obfs4)
 * Update UI
@@ -146,3 +230,5 @@
 * Global exit node selection
 * trigger new identities (circuits) per app or globally
 * minimum SDK increased to Android 7
+
+</details>
