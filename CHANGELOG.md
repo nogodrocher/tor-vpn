@@ -1,8 +1,6 @@
-CHANGELOG
-=========
+# Changelog
 
-1.3.0Beta
----------
+## Beta 3 (1.3.0Beta)
 * show error hints for invalid bridge lines
 * add transition animations
 * improve monochrome launcher icon
@@ -10,19 +8,14 @@ CHANGELOG
 * fix font (Roboto)
 * add accessibility label for back navigation buttons
 
-
-1.2.1Beta
----------
+## Beta 2.1 (1.2.1Beta)
 * upgrade to Java 21, Gradle 9, compileSDK 36
 * updated notification and system bar icon for tor-vpn
 * fix: bandwidth indicators in notifications out of sync
 * fix: bottom system navigation bar styling on older Android versions
-* fix: update of androidx.core:core-ktx, possibly fixing crash while starting the VPN service on newer
-  Android versions
+* fix: update of androidx.core:core-ktx, possibly fixing crash while starting the VPN service on newer Android versions
 
-
-1.2.0Beta
----------
+## Beta 2 (1.2.0Beta)
 * support material design lift-on-scroll effect
 * improve edge-to-edge design by handling cut-out areas
 * new offline help
@@ -33,9 +26,7 @@ CHANGELOG
 * fix: crash due to PackageManager$NameNotFoundException in AppManager.queryInstalledApps
 * fix: two buttons to "Refresh all circuits" in Apps view
 
-
-1.0.0Beta
----------
+## Beta 1 (1.0.0Beta)
 * new onboarding screen
 * first iteration on reproducible builds support
 * implement card interaction states
@@ -51,9 +42,7 @@ CHANGELOG
 * fix: foreground exception raised while sending a stop command to the TorVpnService
 * fix: flickering notifications
 
-
-0.9.0 Pre-Alpha
-----------------
+## Pre-alpha 0.9.0
 * update color scheme
 * fix: show show connection stats in tablet landscape layout
 * fix: App crash when configuring apps
@@ -69,8 +58,7 @@ CHANGELOG
 * fix disconnecting VPN in system settings, auto-reconnect from Tor VPN
 * accessibility improvements
 
-0.8.0 Pre-Alpha
-----------------
+## Pre-alpha 0.8.0
 * improved accessibility in various screens
 * improve location selection UX
 * fix network traffic leak on VPN permission revocation
@@ -86,15 +74,13 @@ CHANGELOG
 * onionmasq: fixed IPv6 packet handling
 * onionmasq: fixed memory leaks
 
-0.7.0 git tag version
-----------------------------
+## Pre-alpha 0.7.0
 * phosphor icon set
 * switch to material3 design
 * updated color scheme
 * fix refresh circuits dialog UI
 
-0.6.2 Pre-Alpha
----------------
+## Pre-alpha 0.6.2 
 * fix various strings used in the application (connections, units used for KB/MB/GB, etc.)
 * center exit node selection title
 * correctly display downstream data usage display
@@ -107,8 +93,7 @@ CHANGELOG
 * various layout fixes
 * bump onionmasq to 0.6.2
 
-0.6.1 Pre-Alpha
----------------
+## Pre-alpha 0.6.1
 * transform manual bridge entry dialog to a full-scale fragment
 * changed app routing selection UI behavior
 * added About Screen
@@ -118,8 +103,7 @@ CHANGELOG
 * fixed progress animation
 * fix possible app crash related to animation handling
 
-0.6.0 Pre-Alpha
----------------
+## Pre-alpha 0.6.0
 * General settings screen, including launcher icon and name selection
 * Bridge Bot UI
 * new Help menu
@@ -131,8 +115,7 @@ CHANGELOG
 * fix on-off-button state transition
 * fix crash that occurs if the user removes the VPN permissions while the VPN is still running
 
-0.5.0 Pre-Alpha
----------------
+## Pre-alpha 0.5.0
 * Quick Settings Tile to start/stop the VPN
 * Help Pages support (hidden in this version)
 * improved tor exit country selection
@@ -140,17 +123,14 @@ CHANGELOG
 * fix refreshing tor circuits on configuration changes
 * fix crashes related to tapping different buttons at the same time
 
-0.4.0 Pre-Alpha
-----------------
+## Pre-alpha 0.4.0
 * support for Android API 34
 * Request bridges in app
 * request bridges from alternative locations
 * fix missing UI state for the case only some apps were selected for onion routing
 * fix app crash
 
-
-0.3.0 Pre-Alpha
-----------------
+## Pre-alpha 0.3.0
 * Add PT (obfs4)
 * Update UI
 * Adding several tests
@@ -160,8 +140,7 @@ CHANGELOG
 * String changes
 * And more
 
-0.2.0 Pre-Alpha
-----------------
+## Pre-alpha 0.2.0
 * Updated UI
 * App detail screen including throughput and circuit information
 * Global exit node selection
