@@ -18,6 +18,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
@@ -38,11 +39,15 @@ import org.torproject.vpn.R
 import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
+import org.torproject.vpn.utils.Priority
+import org.torproject.vpn.utils.TaskDebouncer
 import org.torproject.vpn.utils.VpnNotificationManager
 import org.torproject.vpn.utils.readAsset
 import java.lang.ref.WeakReference
 import java.util.Timer
 import java.util.TimerTask
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 
 class TorVpnService : VpnService() {
@@ -68,6 +73,8 @@ class TorVpnService : VpnService() {
     private val job = SupervisorJob()
     private var collectionJob: Job? = null
     private val coroutineScope = CoroutineScope(Dispatchers.IO + job)
+    private var startCoroutineScope =  CoroutineScope(Dispatchers.IO.limitedParallelism(1) + job)
+    private var actionDebouncer = TaskDebouncer()
     private var observer: Observer<OnionmasqEvent>? = null
     private var vpnStateFlow = combine(VpnStatusObservable.statusLiveData, VpnStatusObservable.dataUsage, VpnStatusObservable.hasInternetConnectivity) {
             connectionState, dataUsage, hasInternetConnectivity ->
@@ -126,20 +133,27 @@ class TorVpnService : VpnService() {
         handler?.send(message)
 
         val action = if (intent != null) intent.action else ""
-        coroutineScope.launch {
-            val isAlwaysOn =  (intent == null || intent.component == null || intent.component!!.packageName != packageName)
-            if (isAlwaysOn) {
+        Log.v(TAG, "service ($taskID): enqueue task")
+        val isAlwaysOn =  (intent == null || intent.component == null || intent.component!!.packageName != packageName)
+        if (isAlwaysOn) {
+            actionDebouncer.enqueueTask(taskID, ACTION_START_VPN) {
+                Log.v(TAG, "service ($taskID): enqueued task launched ACTION_START_VPN")
                 VpnStatusObservable.isAlwaysOnBooting.set(true)
-                establishVpn()
-            } else if (action == ACTION_START_VPN) {
-                VpnStatusObservable.isAlwaysOnBooting.set(false)
-                establishVpn()
-            } else if (action == ACTION_STOP_VPN) {
-                Log.d(TAG, "service: stopping vpn...")
-                stop(false)
-            } else {
-                Log.d(TAG, "service unknown action: $action" );
+                establishVpn(taskID)
             }
+        } else if (action == ACTION_START_VPN) {
+            actionDebouncer.enqueueTask(taskID, ACTION_START_VPN, Priority.LOW) {
+                Log.v(TAG, "service ($taskID): enqueued task launched ACTION_START_VPN")
+                VpnStatusObservable.isAlwaysOnBooting.set(false)
+                establishVpn(taskID)
+            }
+        } else if (action == ACTION_STOP_VPN) {
+            actionDebouncer.enqueueTask(taskID, ACTION_STOP_VPN, Priority.HIGH) {
+                Log.v(TAG, "service ($taskID): enqueued task launched ACTION_STOP_VPN")
+                stop(false, taskID)
+            }
+        } else {
+            Log.v(TAG, "service ($taskID): unknown action: $action" );
         }
         return START_STICKY
     }
@@ -148,7 +162,9 @@ class TorVpnService : VpnService() {
         // do not call super here, stop(onError: Boolean) calls stopSelf() which is the default
         // implementation of super.onRevoke
         Log.d(TAG, "service: onRevoke")
-        stop(false)
+        actionDebouncer.enqueueTask(-1, ACTION_STOP_VPN, Priority.HIGH) {
+            stop(false, -1)
+        }
     }
 
     override fun onDestroy() {
@@ -163,13 +179,15 @@ class TorVpnService : VpnService() {
         logObservable = null
     }
 
-    private fun stop(onError: Boolean) {
-        Log.d(TAG, "service: stopping")
+    private fun stop(onError: Boolean, taskID: Int) {
+        Log.v(TAG, "service ($taskID): stopping")
         if (onError) {
             VpnStatusObservable.update(ConnectionState.CONNECTION_ERROR)
         } else {
             VpnStatusObservable.update(ConnectionState.DISCONNECTING)
         }
+        actionDebouncer.stop()
+        startCoroutineScope.cancel()
         OnionMasq.stop()
         removeObservers()
         logHelper.stopLog()
@@ -309,13 +327,15 @@ class TorVpnService : VpnService() {
         return builder
     }
 
-    private fun establishVpn() {
+    private fun establishVpn(taskID: Int) {
         try {
-            Log.d(TAG, "service: starting vpn...")
+            Log.v(TAG, "service ($taskID): starting vpn... ")
             if (OnionMasq.isRunning()) {
-                Log.d(TAG, "service: stopping previous Tor session...")
+                Log.v(TAG, "service ($taskID): stopping previous Tor session... ")
                 OnionMasq.stop()
+                Log.v(TAG, "service ($taskID): previous Tor session hopefully stopped...")
             } else {
+                Log.v(TAG, "service ($taskID): Tor session not yet running... starting")
                 logHelper.readLog()
                 createObservers()
                 startListeningObservers()
@@ -328,26 +348,38 @@ class TorVpnService : VpnService() {
                     }
                 }, 1000, 1000)
             }
+            Log.v(TAG, "service ($taskID): prepare startCoroutineScope")
+
             val builder = prepareVpnProfile()
             val fd = builder.establish();
-            coroutineScope.launch {
+            val waitCoroutineStarted = CountDownLatch(1)
+            startCoroutineScope.launch {
+                waitCoroutineStarted.countDown()
+                Log.v(TAG, "service ($taskID): startCoroutineScope - start Onionmasq")
                 try {
                     OnionMasq.start(fd!!.detachFd(), getBridgeLines())
                 } catch (npe: NullPointerException) {
-                    handleException(npe, "Could not create tun interface fd.")
+                    handleException(npe, "Could not create tun interface fd.", taskID)
                 } catch (e: Exception) {
-                   handleException(e, "Onionmasq error: ${e.message}")
+                    handleException(e, "Onionmasq error: ${e.message}", taskID)
                 }
             }
+            Log.v(TAG, "service ($taskID): await startCoroutineScope")
+            val success = waitCoroutineStarted.await(15, TimeUnit.SECONDS)
+            Log.v(TAG, "service ($taskID): ${if (success) "coroutine started in time" else "timeout reached"}")
+            if (!success) {
+                // throw an error and stop the VPN
+                throw IllegalStateException("startCoroutine exceeded timeout to launch")
+            }
         } catch (e: Exception) {
-           handleException(e, "Failed to establish VPN.");
+            handleException(e, "Failed to establish VPN.", taskID);
         }
     }
 
-    private fun handleException(e: Exception, msg: String) {
-        Log.w(TAG, msg)
+    private fun handleException(e: Exception, msg: String, taskID: Int) {
+        Log.w(TAG, "($taskID): $msg")
         e.printStackTrace()
-        stop(true)
+        stop(true, taskID)
     }
 
     private fun getBridgeLines(): String? {
