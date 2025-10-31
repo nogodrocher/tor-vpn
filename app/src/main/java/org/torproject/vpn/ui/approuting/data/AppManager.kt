@@ -26,6 +26,7 @@ import org.torproject.vpn.ui.approuting.model.AppItemModel
 import org.torproject.vpn.utils.PreferenceHelper
 import java.lang.Exception
 import java.lang.reflect.Type
+import kotlin.collections.sortedBy
 
 
 class AppManager(private val context: Context) {
@@ -143,18 +144,18 @@ class AppManager(private val context: Context) {
         val resultList = mutableListOf<AppItemModel>()
         if (sortedTorApps.isNotEmpty()) {
             resultList.add(AppItemModel(SECTION_HEADER_VIEW, context.getString(R.string.app_routing_tor_apps)))
-            resultList.add(AppItemModel(HORIZONTAL_RECYCLER_VIEW, appList = sortedTorApps))
+            resultList.add(AppItemModel(HORIZONTAL_RECYCLER_VIEW, appList = sortedTorApps.sortedBy { it.text.lowercase() }))
         }
         if (sortedBrowsers.isNotEmpty()) {
             resultList.add(AppItemModel(SECTION_HEADER_VIEW, context.getString(R.string.app_routing_browsers)))
-            resultList.addAll(sortedBrowsers)
+            resultList.addAll(sortedBrowsers.sortedBy { it.text.lowercase() })
             resultList.add(AppItemModel(SECTION_HEADER_VIEW, context.getString(R.string.app_routing_other_apps)))
         }
         resultList.addAll(sortedOtherApps)
 
         resultList.add(AppItemModel(SECTION_HEADER_VIEW, context.getString(R.string.app_routing_system_apps)))
         resultList.add(AppItemModel(SHOW_APPS_VIEW, systemApps.size.toString()))
-        resultList.addAll(systemApps.sorted())
+        resultList.addAll(systemApps.sortedBy { it.text.lowercase() })
 
         preferenceHelper.protectAllApps = (sortedBrowsers.size + sortedOtherApps.size + systemApps.size) == protectedApps.size
         preferenceHelper.cachedApps = Gson().toJson(resultList)
@@ -264,9 +265,9 @@ class AppManager(private val context: Context) {
             }
         }
 
-        val sortedBrowsers = installedBrowsersApps.sorted()
-        val sortedOtherApps = installedOtherApps.sorted()
-        val sortedSystemApps = systemApps.sorted()
+        val sortedBrowsers = installedBrowsersApps.sortedBy { it.text.lowercase() }
+        val sortedOtherApps = installedOtherApps.sortedBy { it.text.lowercase() }
+        val sortedSystemApps = systemApps.sortedBy { it.text.lowercase() }
         val resultList = mutableListOf<AppItemModel>()
 
         if (installedTorApps != null) {
