@@ -10,7 +10,6 @@ import android.os.Handler
 import android.os.IBinder
 import android.system.OsConstants
 import android.util.Log
-import androidx.core.app.ServiceCompat
 import androidx.lifecycle.Observer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -113,7 +112,7 @@ class TorVpnService : VpnService() {
 
         val notification: Notification = notificationManager.buildForegroundServiceNotification()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            ServiceCompat.startForeground(this, VpnNotificationManager.NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED)
+            startForeground(VpnNotificationManager.NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED)
         } else {
             startForeground(VpnNotificationManager.NOTIFICATION_ID, notification)
         }
