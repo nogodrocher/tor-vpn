@@ -12,7 +12,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.torproject.vpn.utils.TaskDebouncer.Companion.TAG
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.PriorityBlockingQueue
 import java.util.concurrent.TimeUnit
@@ -51,16 +50,11 @@ data class QueuedTask(
     override fun compareTo(other: QueuedTask): Int {
         val p = other.priority.ordinal.compareTo(this.priority.ordinal)
         return if (p != 0) {
-            Log.d(TAG, "return $p different prios - this ${this.seq}-${this.priority} other ${other.seq}-${other.priority}")
             p
         } else if (this.type == other.type) {
-            val result = other.seq.compareTo(this.seq)
-            Log.d(TAG, "return $result - same prio (${this.priority}) and type (${this.type}) - compare sequence number this: ${this.seq} other ${other.seq} - return $result")
-            result
+            other.seq.compareTo(this.seq)
         } else {
-            val result = this.seq.compareTo(other.seq)
-            Log.d(TAG, "return $result same prio, different type - this: ${this.type}-${this.seq}-${this.priority} - other: ${other.type}-${other.seq}-${other.priority}")
-            result
+            this.seq.compareTo(other.seq)
         }
     }
 }
@@ -68,7 +62,7 @@ data class QueuedTask(
 
 /**
  * TaskDebouncer is a single-consumer debouncer that:
- *  - keeps only the newest item per logical type (newest-per-type dedupe),
+ *  - keeps only the newest item per logical type (newest-per-type deduplication),
  *  - orders items by [Priority] (HIGH first) and then by newest (highest) sequence,
  *  - allows only one running task at a time,
  *  - uses a cancellable coroutine consumer that hibernates when idle to save resources.
@@ -77,8 +71,6 @@ data class QueuedTask(
  *  - Call [enqueueTask] to submit work; the consumer will be started automatically.
  *  - Call [stop] to cancel the consumer and clear queued state.
  *
- * @param dispatcher CoroutineDispatcher used for the consumer scope. Defaults to Dispatchers.IO.limitedParallelism(1)
- *                   to serialize consumer execution on a single logical thread.
  * @param pollTimeoutMs poll timeout in milliseconds for the underlying blocking queue; determines how long the
  *                      consumer waits for items before attempting to hibernate.
  */
@@ -92,10 +84,10 @@ open class TaskDebouncer(
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1)
 
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
-    // Single-slot claim for currently running task type (null when no task is running)
+    // Reference of currently running task type (null when no task is running)
     private val runningType = AtomicReference<String?>(null)
 
-    // Map of the latest item per type (newest wins)
+    // Map of the newest enqueued items per type
     private val latestByType = ConcurrentHashMap<String, QueuedTask>()
 
     // thread safe priority queue holding tasks to be processed
@@ -153,7 +145,7 @@ open class TaskDebouncer(
                             latestByType[polled.type] = polled
                             queue.offer(polled)
                             // short suspend to yield to current runner and avoid immediate retry
-                            // delay(50)
+                            delay(50)
                             continue
                         }
 
@@ -190,7 +182,6 @@ open class TaskDebouncer(
     }
 
     open fun process(item: QueuedTask) {
-        Log.d(TAG, "TaskDebouncer - Processing type ${item.type} with id ${item.id} on ${Thread.currentThread().name} - queue: $queue")
         item.block()
     }
     // Enqueue newest-per-type (always keep newest).
