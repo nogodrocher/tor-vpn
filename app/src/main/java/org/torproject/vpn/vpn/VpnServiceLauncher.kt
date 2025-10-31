@@ -5,7 +5,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.os.Build
+import android.os.Handler
+import android.os.Handler.Callback
 import android.os.IBinder
+import android.os.Looper
+import android.os.Messenger
 import android.util.Log
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
@@ -13,7 +17,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.torproject.vpn.vpn.TorVpnService.Companion.ACTION_START_VPN
 import org.torproject.vpn.vpn.TorVpnService.Companion.ACTION_STOP_VPN
-import org.torproject.vpn.vpn.TorVpnService.ForegroundServiceCallback
 import java.io.Closeable
 import java.lang.ref.WeakReference
 import java.util.concurrent.BlockingQueue
@@ -21,6 +24,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.Volatile
+import kotlin.random.Random
 
 /**
  * VpnServiceLauncher is a Worker that reduces the risks of running into ForegroundService related exceptions
@@ -56,13 +60,19 @@ class VpnServiceLauncher(val context: Context, params: WorkerParameters): Corout
             // start service as foreground service
             Log.d(TAG, "start vpn service as foreground service...")
             val intent = Intent(appContext, TorVpnService::class.java)
+            val callback = Callback { msg ->
+                if (msg.what == TorVpnService.FOREGROUND_SERVICE_SET) {
+                    waitForForegroundSet.countDown()
+                    return@Callback true
+                }
+                return@Callback false
+            }
+            val handler = Handler(Looper.myLooper() ?: Looper.getMainLooper(), callback)
+            intent.putExtra("handler", Messenger(handler))
+            intent.putExtra("taskID", Random(System.currentTimeMillis()).nextInt())
             intent.action = command
             startServiceIntent(appContext, intent)
 
-            // set callback that informs when ServiceCompat.startForeground in TorVpnService was called
-            vpnServiceConnection.setForegroundServiceCallback {
-                waitForForegroundSet.countDown()
-            }
         } catch (e: InterruptedException) {
             e.printStackTrace()
         } catch (e: IllegalStateException) {
@@ -152,10 +162,6 @@ class VpnServiceLauncher(val context: Context, params: WorkerParameters): Corout
                 context.bindService(intent, it, Context.BIND_AUTO_CREATE)
                 service = WeakReference(blockingQueue.take())
             }
-        }
-
-        fun setForegroundServiceCallback(callback: ForegroundServiceCallback) {
-            service.get()?.foregroundServiceCallback = callback
         }
     }
 }

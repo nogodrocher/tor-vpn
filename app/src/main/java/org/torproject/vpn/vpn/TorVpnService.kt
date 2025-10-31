@@ -8,8 +8,11 @@ import android.net.VpnService
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
+import android.os.Message
+import android.os.Messenger
 import android.system.OsConstants
 import android.util.Log
+import androidx.core.content.IntentCompat
 import androidx.lifecycle.Observer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -49,12 +52,8 @@ class TorVpnService : VpnService() {
         private const val ALWAYS_ON_MIN_API_LEVEL = Build.VERSION_CODES.N
         val ACTION_START_VPN = "$TAG.start"
         val ACTION_STOP_VPN = "$TAG.stop"
+        const val FOREGROUND_SERVICE_SET = 1
     }
-
-    fun interface ForegroundServiceCallback {
-        fun onServiceForegroundCalled()
-    }
-    var foregroundServiceCallback: ForegroundServiceCallback? = null
 
     private lateinit var notificationManager: VpnNotificationManager
     private lateinit var logHelper: LogHelper
@@ -116,8 +115,15 @@ class TorVpnService : VpnService() {
         } else {
             startForeground(VpnNotificationManager.NOTIFICATION_ID, notification)
         }
-        foregroundServiceCallback?.onServiceForegroundCalled()
-        foregroundServiceCallback = null
+        val handler = intent?.let {
+            IntentCompat.getParcelableExtra(it, "handler", Messenger::class.java)
+        }
+        val taskID = intent?.let {
+            intent.getIntExtra("taskID", 0)
+        } ?: 0
+        val message = Message()
+        message.what = FOREGROUND_SERVICE_SET
+        handler?.send(message)
 
         val action = if (intent != null) intent.action else ""
         coroutineScope.launch {
