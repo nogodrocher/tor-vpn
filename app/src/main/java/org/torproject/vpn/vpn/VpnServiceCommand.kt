@@ -3,7 +3,6 @@ package org.torproject.vpn.vpn
 import android.content.Context
 import android.content.Intent
 import android.net.VpnService
-import android.os.Build
 import androidx.work.Data
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
@@ -45,6 +44,6 @@ object VpnServiceCommand {
             .setInputData(data)
             .build()
 
-        WorkManager.getInstance(context).enqueue(work)
+        WorkManager.getInstance(context.applicationContext).enqueue(work)
     }
 }
