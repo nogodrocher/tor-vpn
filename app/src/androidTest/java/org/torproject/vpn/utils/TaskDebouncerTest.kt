@@ -51,7 +51,7 @@ class TaskDebouncerTest {
 
     @After
     fun tearDown() {
-        debouncer.stop()
+        debouncer.cancel()
         debouncer = TestTaskDebouncer()
     }
 
@@ -152,7 +152,7 @@ class TaskDebouncerTest {
 
 
     @Test
-    fun stop_cancels_quickly_during_long_processing() = runTest(testDispatcher) {
+    fun cancel_cancels_quickly_during_long_processing() = runTest(testDispatcher) {
         val started = CountDownLatch(1)
         val cdl = CountDownLatch(1)
 
@@ -169,7 +169,7 @@ class TaskDebouncerTest {
 
         advanceUntilIdle()
         assertTrue("expecting task A to be started", started.await(5, TimeUnit.SECONDS))
-        debouncer.stop()
+        debouncer.cancel()
 
         scope.launch {
             cdl.await(5, TimeUnit.SECONDS)

@@ -186,7 +186,7 @@ class TorVpnService : VpnService() {
         } else {
             VpnStatusObservable.update(ConnectionState.DISCONNECTING)
         }
-        actionDebouncer.stop()
+        actionDebouncer.cancel()
         startCoroutineScope.cancel()
         OnionMasq.stop()
         removeObservers()

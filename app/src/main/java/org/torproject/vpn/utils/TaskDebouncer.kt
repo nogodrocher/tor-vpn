@@ -69,7 +69,7 @@ data class QueuedTask(
  *
  * Usage:
  *  - Call [enqueueTask] to submit work; the consumer will be started automatically.
- *  - Call [stop] to cancel the consumer and clear queued state.
+ *  - Call [cancel] to cancel the consumer and clear queued state.
  *
  * @param pollTimeoutMs poll timeout in milliseconds for the underlying blocking queue; determines how long the
  *                      consumer waits for items before attempting to hibernate.
@@ -96,7 +96,7 @@ open class TaskDebouncer(
 
     // Signal that a producer has enqueued work; used to avoid lost-wakeup on consumer hibernate/exit
     private val hasTask = AtomicBoolean(false)
-
+    private val isCancelled = AtomicBoolean(false)
 
     // Start consumer job.
     private fun start() {
@@ -172,8 +172,11 @@ open class TaskDebouncer(
         }
     }
 
-    // Stop consumer.
-    fun stop() {
+    // Cancel TaskDebouncer. Once cancelled, all newly enqueued tasks are ignored and not yet started
+    // tasks are dropped.
+    fun cancel() {
+        Log.d(TAG, "stopping TaskDebouncer")
+        isCancelled.set(true)
         consumerJob?.cancel()
         consumerJob = null
         queue.clear()
@@ -182,10 +185,18 @@ open class TaskDebouncer(
     }
 
     open fun process(item: QueuedTask) {
+        if (isCancelled.get()) {
+            Log.d(TAG, "dropping enqueued task ${item.id}")
+            return
+        }
         item.block()
     }
     // Enqueue newest-per-type (always keep newest).
     open fun enqueueTask(taskId: Int, type: String, priority: Priority = Priority.MEDIUM, block: () -> Unit) {
+        if (isCancelled.get()) {
+            Log.d(TAG, "immediately dropping enqueued task $taskId")
+            return
+        }
         val seq = counter.incrementAndGet()
         val item = QueuedTask(taskId, type, seq, priority, block)
         latestByType[type] = item
