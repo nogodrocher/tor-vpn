@@ -94,5 +94,5 @@ fi
 # restore build.gradle after sed disabled remote repos
 git checkout build.gradle
 
-cp app/build/outputs/apk/release/app-release-unsigned.apk build
+cp app/build/outputs/apk/release/app-*-release-unsigned.apk build
 cp app/build/outputs/bundle/release/app-release.aab build
