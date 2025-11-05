@@ -69,7 +69,6 @@ fi
 
 . "$CARGO_HOME/env"
 
-
 RUST_VER=$(rustup default  | cut -b 1-4)
 if [ "$RUST_VER" != '1.87' ] ; then
   echo "  Rust 1.87: not found. Installing..."
@@ -79,8 +78,6 @@ if [ "$RUST_VER" != '1.87' ] ; then
 fi
 
 echo "  Rust 1.87 OK!"
-
-
 
 if [ ! -d bin/Android/Sdk ]; then
   echo "  Android SDK not found. Installing..."
@@ -116,9 +113,7 @@ export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/25.2.9519653
 
 echo "  Android NDK 25.2.9519653 OK!"
 
-echo "  Installing rust tools: bindgen-cli, cargo-ndk..."
-cargo install bindgen-cli@0.71.1 --locked
-cargo install cargo-ndk@3.5.4 --locked
+./scripts/reproducible_fetch_rust_deps.sh
 
 echo "Env OK for reproducible build!"
 echo ""
