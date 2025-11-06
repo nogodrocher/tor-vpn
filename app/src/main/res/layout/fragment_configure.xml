@@ -87,7 +87,9 @@
                     app:secondaryText="@string/connect_automatically_description"
                     app:checked="@{viewModel.startOnBoot}"
                     android:background="@drawable/bg_config_item_square"
-                    app:text="@string/connect_automatically" />
+                    app:text="@string/connect_automatically"
+                    app:singleLineTile="false"
+                    app:subTitleMaxLines="4"/>
 
                 <org.torproject.vpn.ui.base.view.IconTextEntryView
                     android:id="@+id/bridges"
@@ -141,6 +143,7 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:hideDrawable="true"
                         app:secondaryText="@string/kill_switch_description"
+                        app:subTitleMaxLines="4"
                         app:text="@string/kill_switch"
                         android:background="@drawable/bg_config_item_square"
                         android:onClick="@{handler::onAlwaysOnClicked}" />

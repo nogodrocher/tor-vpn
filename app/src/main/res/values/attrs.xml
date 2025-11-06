@@ -9,6 +9,8 @@
     <attr name="title" format="string" />
     <attr name="subtitle" format="string" />
     <attr name="showEditIcon" format="boolean" />
+    <attr name="singleLineTile" format="boolean" />
+    <attr name="subTitleMaxLines" format="integer" />
 
     <declare-styleable name="AppItemView">
         <attr name="text"/>
@@ -22,6 +24,8 @@
         <attr name="hideDrawable" />
         <attr name="hideSwitch" />
         <attr name="checked" />
+        <attr name="singleLineTile" />
+        <attr name="subTitleMaxLines" />
         <attr name="android:enabled"/>
     </declare-styleable>
 

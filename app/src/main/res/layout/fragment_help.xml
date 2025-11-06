@@ -63,7 +63,8 @@
                     <androidx.appcompat.widget.LinearLayoutCompat
                         android:id="@+id/ll_faq_container"
                         android:layout_width="match_parent"
-                        android:layout_height="64dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="64dp"
                         android:orientation="horizontal"
                         android:background="@drawable/bg_config_item_top_curve"
                         android:weightSum="1"
@@ -96,7 +97,8 @@
                     <androidx.appcompat.widget.LinearLayoutCompat
                         android:id="@+id/ll_reort_bugs_container"
                         android:layout_width="match_parent"
-                        android:layout_height="64dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="64dp"
                         android:orientation="horizontal"
                         android:background="@drawable/bg_config_item_square"
                         android:weightSum="1"
@@ -130,7 +132,8 @@
                     <androidx.appcompat.widget.LinearLayoutCompat
                         android:id="@+id/ll_contact_support_container"
                         android:layout_width="match_parent"
-                        android:layout_height="64dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="64dp"
                         android:orientation="horizontal"
                         android:background="@drawable/bg_config_item_bottom_curve"
                         android:weightSum="1"

@@ -63,6 +63,12 @@ class IconTextEntryView : ConstraintLayout {
 
             val enabled = getBoolean(R.styleable.IconTextEntryView_android_enabled, true)
             binding.iconTextEntryViewContainer.isEnabled = enabled
+
+            val singleLine = getBoolean(R.styleable.IconTextEntryView_singleLineTile, true)
+            binding.tvTitle.setSingleLine(singleLine)
+
+            val maxLines = getInt(R.styleable.IconTextEntryView_subTitleMaxLines, 2)
+            binding.tvSubtitle.maxLines = maxLines
         }
     }
 
