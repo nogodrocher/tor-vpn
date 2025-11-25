@@ -93,6 +93,14 @@
                     app:chipStrokeColor="@color/outline_variant"
                     android:text="@string/obfs4" />
 
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_webtunnel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/on_surface_variant"
+                    app:chipStrokeColor="@color/outline_variant"
+                    android:text="@string/webtunnel" />
+
             </com.google.android.material.chip.ChipGroup>
 
             <androidx.constraintlayout.widget.ConstraintLayout
