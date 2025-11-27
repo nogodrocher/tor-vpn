@@ -48,6 +48,9 @@ import java.io.*
 import java.util.*
 import org.hamcrest.CoreMatchers.`is` as Is
 
+// FIXME: This test class needs some attention, the initial onboarding screen changed and broke the tests within this class.
+// See https://gitlab.torproject.org/tpo/applications/vpn/-/issues/423
+
 @RunWith(AndroidJUnit4::class)
 @LargeTest
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
