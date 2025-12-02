@@ -17,8 +17,8 @@ android {
         minSdk = 24
         targetSdk = 35
         // base version code, must keep incrementing
-        // but lower after the `split` statement we multuply by 10 and add abi specific offsets
-        // to generate a set of unique versioncodes for all our single abi builds
+        // in productFlavors we multuply by 10 and add abi specific offsets
+        // to generate a set of unique versioncodes for our universal and single abi builds
         versionCode = 17
         versionName = "1.3.1Beta"
 
@@ -47,6 +47,40 @@ android {
             }
         }
     }
+
+    flavorDimensions "arch"
+    productFlavors {
+        universal{
+            dimension = "arch"
+            versionNameSuffix = "-universal"
+            versionCode = (android.defaultConfig.versionCode * 10)
+        }
+        armeabiv7a {
+            dimension = "arch"
+            versionNameSuffix = "-armeabi-v7a"
+            ndk.abiFilters 'armeabi-v7a'
+            versionCode = (android.defaultConfig.versionCode * 10) + 1
+        }
+        arm64v8a {
+            dimension = "arch"
+            versionNameSuffix = "-arm64-v8a"
+            ndk.abiFilters 'arm64-v8a'
+            versionCode = (android.defaultConfig.versionCode * 10) + 2
+        }
+        x86 {
+            dimension = "arch"
+            versionNameSuffix = "-x86"
+            ndk.abiFilters 'x86'
+            versionCode = (android.defaultConfig.versionCode * 10) + 3
+        }
+        x86_64 {
+            dimension = "arch"
+            versionNameSuffix = "-x86_64"
+            ndk.abiFilters 'x86_64'
+            versionCode = (android.defaultConfig.versionCode * 10) + 4
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
@@ -75,43 +109,6 @@ android {
         warningsAsErrors true
         baseline file('lint-baseline.xml')
         disable.addAll("AndroidGradlePluginVersion", "DiscouragedApi", "Typos", "ObsoleteSdkInt") // because ci is not respecting baseline for some reason
-    }
-
-    splits {
-        abi {
-            enable true
-            reset()
-            include 'x86', 'x86_64', 'armeabi-v7a', 'arm64-v8a'
-            universalApk true
-        }
-    }
-
-}
-
-// universal is 0
-ext.abiCodes = ['armeabi-v7a': 1, 'arm64-v8a': 2, 'x86': 3, 'x86_64': 4]
-import com.android.build.OutputFile
-
-project.logger.info('ext.abiCodes: ' + ext.abiCodes)
-
-android.applicationVariants.all { variant ->
-    project.logger.info("android.applicationVariants.all: " + variant)
-    variant.outputs.each { output ->
-        project.logger.info("variant.outputs.each: " + output)
-        def baseAbiVersionCode = project.ext.abiCodes.get(output.getFilter(OutputFile.ABI))
-        project.logger.info("baseAbiVersionCode: " + baseAbiVersionCode)
-
-        // universal will have a null here
-        // override versionCode just in the output for each variant
-        if (baseAbiVersionCode != null) {
-            output.versionCodeOverride = (variant.versionCode * 10) + baseAbiVersionCode
-            project.logger.info("setting output.versionCodeOverride: " + output.versionCodeOverride)
-        } else {
-            output.versionCodeOverride = variant.versionCode * 10
-            project.logger.info("setting output.versionCodeOverride: " + output.versionCodeOverride)
-        }
-        //BuildConfig.VERSION_CODE = output.versionCodeOverride
-        buildConfigField("int", "VERSION_CODE", output.versionCodeOverride.toString())
     }
 }
 
