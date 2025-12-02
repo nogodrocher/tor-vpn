@@ -84,8 +84,12 @@ sed -i -e "s/gitlab.torproject.org.*'/maven.google.com'/" build.gradle
 ./gradlew clean
 
 # ensure we're using the local maven repository to fetch the onionmasq artifacts while compiling tor-vpn
-ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleRelease
-ENFORCE_LOCAL_MAVEN=1 ./gradlew bundleRelease
+ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleArmeabiv7aRelease
+ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleArm64v8aRelease
+ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleX86Release
+ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleX86_64Release
+ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleUniversalRelease
+ENFORCE_LOCAL_MAVEN=1 ./gradlew bundleUniversalRelease
 
 # restore local.properties if moved
 if [ -f local.properties.reproducible.pause ]; then
@@ -94,5 +98,10 @@ fi
 # restore build.gradle after sed disabled remote repos
 git checkout build.gradle
 
-cp app/build/outputs/apk/release/app-*-release-unsigned.apk build
-cp app/build/outputs/bundle/release/app-release.aab build
+cp app/build/outputs/apk/*/release/app-*-release-unsigned.apk build
+cp app/build/outputs/bundle/universalRelease/app-universal-release.aab build
+
+for apk in build/*.apk; do
+    mv $apk $apk.unaligned
+   ./bin/reproducible-apk-tools/zipalign.py --page-size 16 --pad-like-apksigner --replace $apk.unaligned $apk
+ done
