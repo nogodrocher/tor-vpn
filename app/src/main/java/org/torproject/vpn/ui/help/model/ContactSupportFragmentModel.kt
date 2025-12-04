@@ -21,7 +21,7 @@ class ContactSupportFragmentModel(application: Application) : AndroidViewModel(a
         const val SIGNAL_URI = "sgnl://signal.me/#p/+17787431312"
         const val WHATSAPP_URI = "whatsapp://send?phone=+447421000612"
         const val EMAIL_URI = "mailto:frontdesk@torproject.org"
-        const val TELEGRAM_HTTP_URI = "https://tg.me/TorSupportBot"
+        const val TELEGRAM_HTTP_URI = "https://t.me/TorProjectSupportBot"
         const val SIGNAL_HTTP_URI = "https://signal.me/#p/+17787431312"
         const val WHATSAPP_HTTP_URI = "https://wa.me/447421000612"
     }
