@@ -96,7 +96,7 @@ lintDebug:
   interruptible: true
   stage: test
   script:
-    - ./gradlew -Pci --console=plain :app:lintDebug -PbuildDir=lint
+    - ./gradlew -Pci --console=plain :app:lintUniversalDebug -PbuildDir=lint
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
@@ -109,7 +109,7 @@ assembleDebug:
   stage: build
   script:
     - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | bash
-    - ./gradlew clean assembleDebug --stacktrace
+    - ./gradlew clean assembleUniversalDebug --stacktrace
   artifacts:
     paths:
       - app/build/outputs/

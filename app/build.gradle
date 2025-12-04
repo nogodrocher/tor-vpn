@@ -48,6 +48,15 @@ android {
         }
     }
 
+    // Gradle builds do one build. Splits create multiple outputs from that. BuildConfig is only generated
+    // once per gradle build command, which means the VersionConfig in it is set only once and then output
+    // into the 4 split outputs
+    // We need 4 apks with unique version codes. One way to do this was to use sed to change the splits'
+    // abiFilter and do 4 builds, each with a single patch arch.
+    // productFactors allow us to define 4 build targets, each locked to one abi, all in gradle
+    // We still have to run 4 builds, but at least we aren't using external tools to live patch build.gradle
+    // There does not seem to be a way to get a splits build that ALSO uses BuildConfig to have the
+    // correct versionCode in each separate splits' build BuildConfig, the do not appear to play nice together.
     flavorDimensions "arch"
     productFlavors {
         universal{

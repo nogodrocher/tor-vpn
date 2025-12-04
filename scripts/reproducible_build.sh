@@ -84,11 +84,11 @@ sed -i -e "s/gitlab.torproject.org.*'/maven.google.com'/" build.gradle
 ./gradlew clean
 
 # ensure we're using the local maven repository to fetch the onionmasq artifacts while compiling tor-vpn
-ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleArmeabiv7aRelease
-ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleArm64v8aRelease
-ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleX86Release
-ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleX86_64Release
-ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleUniversalRelease
+ENFORCE_LOCAL_MAVEN=1 ./gradlew clean assembleArmeabiv7aRelease
+ENFORCE_LOCAL_MAVEN=1 ./gradlew clean assembleArm64v8aRelease
+ENFORCE_LOCAL_MAVEN=1 ./gradlew clean assembleX86Release
+ENFORCE_LOCAL_MAVEN=1 ./gradlew clean assembleX86_64Release
+ENFORCE_LOCAL_MAVEN=1 ./gradlew clean assembleUniversalRelease
 ENFORCE_LOCAL_MAVEN=1 ./gradlew bundleUniversalRelease
 
 # restore local.properties if moved
