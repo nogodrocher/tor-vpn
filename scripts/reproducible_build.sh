@@ -84,12 +84,19 @@ sed -i -e "s/gitlab.torproject.org.*'/maven.google.com'/" build.gradle
 ./gradlew clean
 
 # ensure we're using the local maven repository to fetch the onionmasq artifacts while compiling tor-vpn
-ENFORCE_LOCAL_MAVEN=1 ./gradlew clean assembleArmeabiv7aRelease
-ENFORCE_LOCAL_MAVEN=1 ./gradlew clean assembleArm64v8aRelease
-ENFORCE_LOCAL_MAVEN=1 ./gradlew clean assembleX86Release
-ENFORCE_LOCAL_MAVEN=1 ./gradlew clean assembleX86_64Release
-ENFORCE_LOCAL_MAVEN=1 ./gradlew clean assembleUniversalRelease
+# clean deletes build dir so we don't issue it between steps
+ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleArmeabiv7aRelease
+cp app/build/outputs/apk/armeabiv7a/release/app-armeabiv7a-release-unsigned.apk build
+ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleArm64v8aRelease
+cp app/build/outputs/apk/arm64v8a/release/app-arm64v8a-release-unsigned.apk build
+ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleX86Release
+cp app/build/outputs/apk/x86/release/app-x86-release-unsigned.apk build
+ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleX86_64Release
+cp app/build/outputs/apk/x86_64/release/app-x86_64-release-unsigned.apk build
+ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleUniversalRelease
+cp app/build/outputs/apk/universal/release/app-universal-release-unsigned.apk build
 ENFORCE_LOCAL_MAVEN=1 ./gradlew bundleUniversalRelease
+cp app/build/outputs/bundle/universalRelease/app-universal-release.aab build
 
 # restore local.properties if moved
 if [ -f local.properties.reproducible.pause ]; then
@@ -98,10 +105,10 @@ fi
 # restore build.gradle after sed disabled remote repos
 git checkout build.gradle
 
-cp app/build/outputs/apk/*/release/app-*-release-unsigned.apk build
-cp app/build/outputs/bundle/universalRelease/app-universal-release.aab build
+
 
 for apk in build/*.apk; do
     mv $apk $apk.unaligned
    ./bin/reproducible-apk-tools/zipalign.py --page-size 16 --pad-like-apksigner --replace $apk.unaligned $apk
+   rm $apk.unaligned
  done

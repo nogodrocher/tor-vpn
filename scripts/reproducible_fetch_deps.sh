@@ -20,20 +20,6 @@ if [ $CURL -eq 1 ]; then
   exit 1
 fi
 
-# temporary workaround to build onionmasq, which is not yet upgraded to Java 21
-if [ ! -d "bin/openlogic-openjdk-17.0.16+8-linux-x64/bin" ]; then
-  echo "  Java 17 not found, attempting to download..."
-  mkdir -p bin
-  cd bin
-  curl https://builds.openlogic.com/downloadJDK/openlogic-openjdk/17.0.16+8/openlogic-openjdk-17.0.16+8-linux-x64.tar.gz -o openjdk-17.0.16+8-linux-x64.tar.gz
-  tar -xzf openjdk-17.0.16+8-linux-x64.tar.gz
-  rm openjdk-17.0.16+8-linux-x64.tar.gz
-  cd ..
-fi
-
-export PATH="$PWD/bin/openlogic-openjdk-17.0.16+8-linux-x64/bin/":$PATH
-export ONIONMASQ_JAVA_HOME="$PWD/bin/openlogic-openjdk-17.0.16+8-linux-x64"
-
 # tor-vpn requires Java 21
 if [ ! -d "bin/openlogic-openjdk-21.0.8+9-linux-x64/bin/" ]; then
   echo "  Java 21 not found, attempting to download..."
@@ -46,6 +32,8 @@ if [ ! -d "bin/openlogic-openjdk-21.0.8+9-linux-x64/bin/" ]; then
 fi
 
 export PATH="$PWD/bin/openlogic-openjdk-21.0.8+9-linux-x64/bin/":$PATH
+# keeping seperate java homes in case in the future they upgrade out of sync, then we already have the wiring to support
+export ONIONMASQ_JAVA_HOME="$PWD/bin/openlogic-openjdk-21.0.8+9-linux-x64"
 export TORVPN_JAVA_HOME="$PWD/bin/openlogic-openjdk-21.0.8+9-linux-x64"
 echo "  Java 21 OK!"
 
@@ -99,19 +87,19 @@ fi
 
 export ANDROID_HOME=$PWD/bin/Android/Sdk
 
-if [ ! -d $ANDROID_HOME/ndk/25.2.9519653 ]; then
+if [ ! -d $ANDROID_HOME/ndk/27.3.13750724 ]; then
   echo "  Android NDK not found. Installing..."
   echo ""
   pushd $ANDROID_HOME/cmdline-tools/latest/bin
-  ./sdkmanager --install "ndk;25.2.9519653"
+  ./sdkmanager --install "ndk;27.3.13750724"
   popd
 fi
-export ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/25.2.9519653
-export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/25.2.9519653
+export ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/27.3.13750724
+export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.3.13750724
 
 
 
-echo "  Android NDK 25.2.9519653 OK!"
+echo "  Android NDK 27.3.13750724 OK!"
 
 # zipalign.py recommended by f-droid and incorporated there in https://github.com/f-droid/fdroiddata/blob/master/srclibs/reproducible-apk-tools.yml
 # so we'll use here. It's been archived (and not mainteined) since 2025.05.12, so we'll always get the right / latest version
