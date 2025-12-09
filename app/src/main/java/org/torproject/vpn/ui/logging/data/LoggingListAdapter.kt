@@ -27,10 +27,13 @@ class LoggingListAdapter: RecyclerView.Adapter<RecyclerView.ViewHolder>() {
         return LogListItemViewHolder(binding)
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     fun setInsets(cutoutInsets: androidx.core.graphics.Insets, systemBarInsets: androidx.core.graphics.Insets) {
         bottomInset = systemBarInsets.bottom
-        leftInset = cutoutInsets.left
-        rightInset = cutoutInsets.right
+        leftInset = cutoutInsets.left + systemBarInsets.left
+        rightInset = cutoutInsets.right + systemBarInsets.right
+        // we call notifyDataSetChanged to force a re-layout after insets (which affect cell paddings) have been changed
+        notifyDataSetChanged()
     }
 
     override fun getItemCount(): Int {

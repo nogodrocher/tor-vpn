@@ -6,10 +6,13 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.marginBottom
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.snackbar.Snackbar
+import org.torproject.vpn.MainActivityViewModel
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentBridgesettingsBinding
 import org.torproject.vpn.ui.bridgebot.BridgeBotFragment
@@ -17,6 +20,7 @@ import org.torproject.vpn.ui.bridgesettings.model.BridgeSettingsFragmentViewMode
 import org.torproject.vpn.ui.home.ConnectFragment.Companion.TRIGGER_ACTION_CONNECT
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
+import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 import org.torproject.vpn.utils.navigateSafe
 
@@ -76,14 +80,18 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
 
         ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
             val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
+            val systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
             binding.llContentContainer.setPadding(
                 cutoutInsets.left,
                 0,
                 cutoutInsets.right,
-                0
+                systemBars.bottom
             )
             return@setOnApplyWindowInsetsListener windowInsets
         }
+
+        applyInsetsToViewPadding(binding.appBar, left = true, top = true, right = true, bottom = false)
+        applyInsetsToViewPadding(binding.nsContent, left = true, top = false, right = true, bottom = false)
     }
 
     override fun onResume() {
@@ -176,4 +184,3 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
     }
 
 }
-

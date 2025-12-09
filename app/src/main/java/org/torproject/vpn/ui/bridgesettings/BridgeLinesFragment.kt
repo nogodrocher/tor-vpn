@@ -8,6 +8,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
@@ -20,7 +23,9 @@ import org.torproject.vpn.R
 import org.torproject.vpn.databinding.ChipItemBinding
 import org.torproject.vpn.databinding.FragmentBridgelinesBinding
 import org.torproject.vpn.ui.bridgesettings.model.BridgeLinesFragmentViewModel
+import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.isValidBridgeLine
+
 class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPreferenceChangeListener {
 
     companion object {
@@ -92,7 +97,7 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
 
         binding.textinputBridges.requestFocus()
         val imm = binding.root.context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.showSoftInput(binding.textinputBridges, 0);
+        imm.showSoftInput(binding.textinputBridges, 0)
 
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -101,9 +106,20 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
                 }
             }
         }
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.rootScrollviewContainer) { view, windowInsets ->
+            val systemBarInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
+            view.updatePadding(
+                left = systemBarInsets.left + cutoutInsets.left,
+                top = view.paddingTop,
+                right = systemBarInsets.right + cutoutInsets.right,
+                bottom = systemBarInsets.bottom + cutoutInsets.bottom
+            )
+            windowInsets
+        }
+        applyInsetsToViewPadding(binding.appBar, left = true, top = true, right = true, bottom = false)
     }
-
-
 
 
     override fun onDestroyView() {
@@ -157,7 +173,7 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
             imm?.showSoftInput(textInput, 0)
         }
         context?.let {
-            chipBinding.chip.closeIconContentDescription = it.getString(R.string.remove_bridge);
+            chipBinding.chip.closeIconContentDescription = it.getString(R.string.remove_bridge)
             if (!value.isValidBridgeLine()){
                 chipBinding.chip.closeIcon = ContextCompat.getDrawable(requireContext(), R.drawable.warning_circle_fill)
                 chipBinding.chip.closeIcon?.setTint(ContextCompat.getColor(requireContext(),R.color.error))

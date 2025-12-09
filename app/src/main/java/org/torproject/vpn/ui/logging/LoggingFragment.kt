@@ -9,16 +9,17 @@ import android.view.View
 import android.widget.Toast
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
 import com.google.android.material.snackbar.Snackbar
-import org.torproject.onionmasq.logging.LogItem
 import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentLoggingBinding
 import org.torproject.vpn.ui.logging.data.LoggingListAdapter
+import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
 class LoggingFragment : Fragment(R.layout.fragment_logging) {
@@ -73,5 +74,8 @@ class LoggingFragment : Fragment(R.layout.fragment_logging) {
                 else -> return@setOnMenuItemClickListener false
             }
         }
+        applyInsetsToViewPadding(view = binding.appBar,
+            left = true, top = true, right = true, bottom = false)
+
     }
 }

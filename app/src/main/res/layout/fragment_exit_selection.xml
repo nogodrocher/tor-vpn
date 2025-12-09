@@ -37,6 +37,7 @@
             app:navigationContentDescription="@string/accessibility_back_button" />
         </com.google.android.material.appbar.AppBarLayout>
         <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/ll_content"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"

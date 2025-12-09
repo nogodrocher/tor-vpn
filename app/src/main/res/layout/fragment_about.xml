@@ -40,14 +40,17 @@
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/ll_content"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
             tools:background="@color/surface">
 
             <androidx.core.widget.NestedScrollView
+                android:id="@+id/ns_content"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:clipToPadding="false"
                 android:scrollbars="none">
 
                 <androidx.appcompat.widget.LinearLayoutCompat

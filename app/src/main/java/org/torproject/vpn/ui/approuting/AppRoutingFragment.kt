@@ -22,6 +22,7 @@ import org.torproject.vpn.ui.approuting.model.AppRoutingViewModel
 import org.torproject.vpn.ui.base.view.BaseDialogFragment
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
+import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 import org.torproject.vpn.vpn.VpnStatusObservable
 
@@ -53,18 +54,18 @@ class AppRoutingFragment : Fragment(R.layout.fragment_app_routing) {
         appListAdapter?.onProtectAllAppsChanged = viewModel::onProtectAllAppsPrefsChanged
         binding.rvAppList.adapter = appListAdapter
 
-        ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.rvAppList) { view, windowInsets ->
             val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
             val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
-            binding.rvAppList.setPadding(
-                cutoutInsets.left,
+            view.setPadding(
+                insets.left + cutoutInsets.left,
                 0,
-                cutoutInsets.right,
+                insets.right + cutoutInsets.right,
                 insets.bottom
             )
             return@setOnApplyWindowInsetsListener windowInsets
         }
-
+        applyInsetsToViewPadding(binding.appBar, left = true, top = true, right = true, bottom = false)
         syncStatusBarWithCollapsingToolbar(binding.appBar)
 
         viewModel.getObservableProgress().observe(viewLifecycleOwner) { isLoading ->

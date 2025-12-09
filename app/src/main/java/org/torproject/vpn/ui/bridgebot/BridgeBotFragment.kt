@@ -18,8 +18,8 @@ import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentBridgebotBinding
 import org.torproject.vpn.ui.bridgebot.model.BridgeBotFragmentViewModel
 import org.torproject.vpn.utils.getDpInPx
-import org.torproject.vpn.utils.getVerticalBiasChangeAnimator
 import org.torproject.vpn.utils.getVisibilityAnimator
+import org.torproject.vpn.utils.setupFragmentContainerInsets
 import androidx.core.view.isVisible
 
 class BridgeBotFragment: Fragment(R.layout.fragment_bridgebot), ClickHandler, OnSharedPreferenceChangeListener {
@@ -73,6 +73,7 @@ class BridgeBotFragment: Fragment(R.layout.fragment_bridgebot), ClickHandler, On
                 else -> {}
             }
         }
+        setupFragmentContainerInsets(binding.llBridgeLineContainer, binding.appBar)
     }
 
     private fun showBotResults(){

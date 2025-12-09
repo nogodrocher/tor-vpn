@@ -2,6 +2,9 @@ package org.torproject.vpn.ui.help
 
 import android.os.Bundle
 import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -36,20 +39,39 @@ class HelpFragment : Fragment(R.layout.fragment_help), ClickHandler {
         // set bottom padding for scroll container in landscape mode
         binding.landscapeHelpScrollContainer?.let { container ->
             val activityViewModel = ViewModelProvider(requireActivity())[MainActivityViewModel::class.java]
-            container.setPadding(
-                container.paddingStart,
-                container.paddingTop,
-                container.paddingEnd,
-                container.paddingBottom + (activityViewModel.bottomNavBarHeight.value ?: 0)
-            )
+            activityViewModel.bottomNavBarHeight.observe(viewLifecycleOwner) { height ->
+                container.updatePadding(
+                    left = container.paddingLeft,
+                    top = container.paddingTop,
+                    right = container.paddingRight,
+                    bottom = height
+                )
+            }
         }
+
 
         binding.handler = this
         syncStatusBarWithCollapsingToolbar(binding.appBar)
 
+        ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
+            val systemBarInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
+            binding.appBar.setPadding(
+                systemBarInsets.left,
+                v.paddingTop,
+                systemBarInsets.right,
+                v.paddingBottom
+            )
+
+            binding.landscapeHelpScrollContainer?.setPadding(
+                systemBarInsets.left + cutoutInsets.left,
+                binding.landscapeHelpScrollContainer.paddingTop,
+                systemBarInsets.right + cutoutInsets.right,
+                binding.landscapeHelpScrollContainer.paddingBottom
+            )
+            windowInsets
+        }
     }
-
-
 
     override fun onOfflineHelpClicked(v: View) {
         findNavController().navigateSafe(R.id.action_helpFragment_to_offlineHelpFragment)

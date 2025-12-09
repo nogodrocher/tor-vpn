@@ -1,7 +1,5 @@
 package org.torproject.vpn.ui.about
 
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.TextPaint
@@ -12,6 +10,9 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.core.text.HtmlCompat
 import androidx.core.text.toSpannable
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -21,7 +22,7 @@ import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentAboutBinding
 import org.torproject.vpn.ui.about.model.AboutFragmentViewModel
 import org.torproject.vpn.ui.glide.ApplicationInfoModel
-import androidx.core.net.toUri
+import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
 
@@ -53,8 +54,11 @@ class AboutFragment : Fragment(R.layout.fragment_about),ClickHandler {
 
         binding.tvAboutDescription.text = getSpannableTextDescription()
 
-        binding.tvAboutDescription.movementMethod = LinkMovementMethod.getInstance();
-        binding.tvAboutDescription.setLinkTextColor(ContextCompat.getColor(binding.root.context, R.color.tertiary));
+        binding.tvAboutDescription.movementMethod = LinkMovementMethod.getInstance()
+        binding.tvAboutDescription.setLinkTextColor(ContextCompat.getColor(binding.root.context, R.color.tertiary))
+        applyInsetsToViewPadding(view = binding.appBar, left = true, top = true, right = true, bottom = false)
+        applyInsetsToViewPadding(binding.llContent, left = true, top = false, right = true, bottom = false)
+        applyInsetsToViewPadding(binding.nsContent, left = false, top = false, right = false, bottom = true)
     }
 
     private fun getSpannableTextDescription(): SpannableString {
@@ -62,7 +66,6 @@ class AboutFragment : Fragment(R.layout.fragment_about),ClickHandler {
         val description =
             getString(R.string.about_description_long, getString(R.string.tor_project))
 
-        val startIndex = description.indexOf(torProjectString, 0, false)
         val html = "<a href=\"https://www.torproject.org/\">$torProjectString</a>"
         val hrefTorString = description.replace(torProjectString, html)
 

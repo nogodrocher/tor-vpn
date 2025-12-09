@@ -24,11 +24,11 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.transition.MaterialContainerTransform
-import kotlin.math.abs
 import kotlinx.coroutines.flow.StateFlow
 import org.torproject.onionmasq.BridgeLineParser.getIPtConfigFrom
 import org.torproject.vpn.R
@@ -47,7 +47,8 @@ fun getTextColorAnimation(
     val startColor = ContextCompat.getColor(textView.context, startColorRes)
     val endColor = ContextCompat.getColor(textView.context, endColorRes)
     // Log.d("ANIMATE", "setUI animate colors ${String.format("#%08X", 0xFFFFFFFF and startColor.toLong())} -> ${String.format("#%08X", 0xFFFFFFFF and endColor.toLong())}")
-    val animator: ObjectAnimator = ObjectAnimator.ofArgb(textView, "textColor", startColor, endColor)
+    val animator: ObjectAnimator =
+        ObjectAnimator.ofArgb(textView, "textColor", startColor, endColor)
     animator.duration = (duration.toLong() - 50).coerceAtLeast(50)
     return animator
 }
@@ -64,7 +65,9 @@ fun getVerticalBiasChangeAnimator(
     animator.duration = animationDuration
 
     animator.addUpdateListener { valueAnimator ->
-        view.updateLayoutParams<ConstraintLayout.LayoutParams> { verticalBias = (valueAnimator.animatedValue as Float) }
+        view.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            verticalBias = (valueAnimator.animatedValue as Float)
+        }
     }
     return animator
 }
@@ -198,11 +201,11 @@ fun updateDataUsage(dataUsage: StateFlow<DataUsage>, downstream: Long, upstream:
 
 fun formatBits(bits: Long): String {
     return if (bits < 1000000) {
-        "%.2f Kbit".format( bits / 1000.0)
+        "%.2f Kbit".format(bits / 1000.0)
     } else if (bits < 1000000000) {
-        "%.2f Mbit".format( bits / 1000000.0)
+        "%.2f Mbit".format(bits / 1000000.0)
     } else {
-        "%.2f Gbit".format( bits / 1000000000.0)
+        "%.2f Gbit".format(bits / 1000000000.0)
     }
 }
 
@@ -246,6 +249,7 @@ fun getFlagByCountryCode(context: Context, countryCode: String?): Drawable? {
     }
 
     val drawableName = "flag_${firstLetter.toString(16)}_${secondLetter.toString(16)}"
+
     @SuppressLint("DiscouragedApi") // TODO: "Maintain pair of available flags and country codes in a file to avoid this"
     val resID: Int = context.resources.getIdentifier(drawableName, "drawable", context.packageName)
     return try {
@@ -334,7 +338,7 @@ fun applyInsetsToViewPadding(
 
 fun Fragment.applyDefaultContainerSharedElementTransition() {
     val duration = resources.getInteger(R.integer.default_transition_anim_duration).toLong()
-    val containerColor = ContextCompat.getColor(requireContext(),R.color.surface)
+    val containerColor = ContextCompat.getColor(requireContext(), R.color.surface)
     sharedElementEnterTransition = MaterialContainerTransform().apply {
         this.duration = duration
         scrimColor = Color.TRANSPARENT
@@ -358,4 +362,48 @@ fun Fragment.syncStatusBarWithCollapsingToolbar(appBarLayout: AppBarLayout) {
         val window = requireActivity().window
         window.statusBarColor = appBarLayout.solidColor
     }
+}
+
+/**
+ * Apply system window insets to the fragment container and the AppBarLayout.
+ *
+ * - Pads `contentView` using system bar insets and adds `activityPaddingBottom` to the bottom.
+ * - Pads `appBarLayout` using top and horizontal system bar insets.
+ */
+fun setupFragmentContainerInsets(
+    contentView: View? = null,
+    appBarLayout: AppBarLayout? = null,
+    activityPaddingBottom: Int = 0
+) {
+    contentView?.let { view ->
+        ViewCompat.setOnApplyWindowInsetsListener(view) { view, windowInsets ->
+            val systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+
+            val bottomPadding = activityPaddingBottom.takeIf { it != 0 } ?: systemBars.bottom
+
+            view.updatePadding(
+                left = systemBars.left,
+                top = view.paddingTop,
+                right = systemBars.right,
+                bottom = bottomPadding
+            )
+
+            windowInsets
+        }
+    }
+
+    appBarLayout?.let {
+        ViewCompat.setOnApplyWindowInsetsListener(it) { view, windowInsets ->
+            val systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+
+            view.updatePadding(
+                left = systemBars.left,
+                top = systemBars.top,
+                right = systemBars.right
+            )
+
+            windowInsets
+        }
+    }
+
 }

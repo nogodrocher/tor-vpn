@@ -12,12 +12,14 @@ import androidx.activity.OnBackPressedCallback
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentOfflineHelpBinding
+import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 import java.io.ByteArrayInputStream
 
@@ -94,6 +96,8 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
             return@setOnApplyWindowInsetsListener windowInsets
         }
         syncStatusBarWithCollapsingToolbar(binding.appBar)
+        applyInsetsToViewPadding(binding.appBar, left = true, top = true, right = true, bottom = false)
+        applyInsetsToViewPadding(binding.nsContent, left = true, top = false, right = true, bottom = false)
     }
 
 

@@ -1,6 +1,5 @@
 package org.torproject.vpn.ui.iconsetting
 
-import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
@@ -10,6 +9,7 @@ import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentIconsettingBinding
 import org.torproject.vpn.ui.iconsetting.data.LauncherAdapter
 import org.torproject.vpn.ui.iconsetting.model.IconSettingFragmentViewModel
+import org.torproject.vpn.utils.setupFragmentContainerInsets
 
 class IconSettingFragment: Fragment(R.layout.fragment_iconsetting) {
     private lateinit var viewModel: IconSettingFragmentViewModel
@@ -36,6 +36,7 @@ class IconSettingFragment: Fragment(R.layout.fragment_iconsetting) {
         viewModel.launcherList.observe(viewLifecycleOwner) {
             adapter.update(it)
         }
+        setupFragmentContainerInsets(binding.nsContent, binding.appBar)
 
     }
 

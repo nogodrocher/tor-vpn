@@ -41,6 +41,7 @@
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.core.widget.NestedScrollView
+            android:id="@+id/ns_content"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -58,12 +59,10 @@
                     android:paddingVertical="@dimen/compact_padding"
                     android:paddingHorizontal="@dimen/default_padding"
                     style="@style/text_body_small"
-                    android:text="@string/launcher_hint"
-                    />
+                    android:text="@string/launcher_hint" />
 
                 <include android:id="@+id/layout_app_icons"
-                    layout="@layout/horizontal_recycler_view_item"
-                    />
+                    layout="@layout/horizontal_recycler_view_item" />
 
             </androidx.appcompat.widget.LinearLayoutCompat>
         </androidx.core.widget.NestedScrollView>

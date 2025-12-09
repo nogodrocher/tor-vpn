@@ -18,7 +18,7 @@
             android:id="@+id/app_bar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:liftOnScroll="false"
+            app:liftOnScroll="true"
             app:elevation="0dp"
             android:theme="@style/Theme.TorVPN.AppBarOverlay">
 

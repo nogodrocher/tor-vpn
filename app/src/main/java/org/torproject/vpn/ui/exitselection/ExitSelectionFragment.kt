@@ -1,5 +1,6 @@
 package org.torproject.vpn.ui.exitselection
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -19,6 +20,7 @@ import org.torproject.vpn.databinding.FragmentExitSelectionBinding
 import org.torproject.vpn.ui.exitselection.data.ExitNodeAdapter
 import org.torproject.vpn.ui.exitselection.model.ExitSelectionFragmentViewModel
 import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
+import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
 class ExitSelectionFragment : Fragment() {
@@ -62,6 +64,15 @@ class ExitSelectionFragment : Fragment() {
         }
         syncStatusBarWithCollapsingToolbar(binding.appBar)
 
+        val c: Context = binding.root.context
+        applyInsetsToViewPadding(view = binding.appBar,
+            left = true, top = true, right = true, bottom = false)
+        applyInsetsToViewPadding(view = binding.llContent,
+            left = true, top = false, right = true, bottom = false,
+            defaultLeft = c.resources.getDimension(R.dimen.default_padding),
+            defaultRight = c.resources.getDimension(R.dimen.default_padding),
+            )
+
         viewModel.automaticExitNodeSelected.observe(viewLifecycleOwner) {
             binding.smProtectAllApps.isChecked = it
         }
@@ -80,6 +91,13 @@ class ExitSelectionFragment : Fragment() {
                 0,
                 cutoutInsets.right,
                 insets.bottom
+            )
+
+            binding.automaticContainer.setPadding(
+                cutoutInsets.left,
+                binding.automaticContainer.paddingTop,
+                cutoutInsets.right,
+                binding.automaticContainer.paddingBottom
             )
             return@setOnApplyWindowInsetsListener windowInsets
         }

@@ -54,10 +54,20 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
 
         ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
             val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
+            val systemBarInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+
+            // we cannot use applyInsetsToViewPadding() for this appBar, which collapses
+            binding.appBar.setPadding(
+                systemBarInsets.left,
+                v.paddingTop,
+                systemBarInsets.right,
+                v.paddingBottom
+            )
+
             binding.llContentContainer.setPadding(
-                cutoutInsets.left,
+                cutoutInsets.left + systemBarInsets.left,
                 0,
-                cutoutInsets.right,
+                cutoutInsets.right + systemBarInsets.right,
                 0
             )
             return@setOnApplyWindowInsetsListener windowInsets
