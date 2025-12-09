@@ -5,9 +5,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.torproject.onionmasq.OnionMasq
-import org.torproject.vpn.ui.approuting.data.AppManager
-import android.util.Log
+import org.torproject.onionmasq.utils.Utils
 import org.torproject.vpn.ui.approuting.AppQueryReceiver
+import org.torproject.vpn.ui.approuting.data.AppManager
 
 class TorApplication: Application() {
     override fun onCreate() {
@@ -17,6 +17,7 @@ class TorApplication: Application() {
         val appManager = AppManager(this)
         CoroutineScope(Dispatchers.IO).launch {
             appManager.checkNewInstalledApps()
+            OnionMasq.setExcludedUids(appManager.getTorPoweredApps(this@TorApplication));
         }
     }
 }

@@ -16,6 +16,7 @@ import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.torproject.onionmasq.OnionMasq
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.CELL
@@ -24,9 +25,7 @@ import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.SECTION_HE
 import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.SHOW_APPS_VIEW
 import org.torproject.vpn.ui.approuting.model.AppItemModel
 import org.torproject.vpn.utils.PreferenceHelper
-import java.lang.Exception
 import java.lang.reflect.Type
-import kotlin.collections.sortedBy
 
 
 class AppManager(private val context: Context) {
@@ -59,6 +58,24 @@ class AppManager(private val context: Context) {
         )
     }
 
+
+    /**
+     * Get application uids of tor-powered apps installed on the device.
+     */
+    fun getTorPoweredApps(context: Context): LongArray {
+        val packageManager = context.packageManager
+        val uids = listOf<Long>().toMutableList()
+        for (appPackage in TOR_POWERED_APP_PACKAGE_NAMES) {
+            try {
+                val uid = packageManager.getPackageUid(appPackage, 0)
+                uids.add(uid.toLong())
+            } catch (_: PackageManager.NameNotFoundException) {
+                // package not found, ignore
+            }
+        }
+        return uids.toLongArray()
+    }
+
     /**
      * Checks if the app is system app or not.
      */
@@ -85,7 +102,6 @@ class AppManager(private val context: Context) {
         val newRemovedPackageNames = cachedPackageNames.minus(installedPackageNames)
         val newInstalledPackageNames = installedPackageNames
             .minus(cachedPackageNames)
-            .minus(TOR_POWERED_APP_PACKAGE_NAMES.toSet())
         val protectedApps = preferenceHelper.protectedApps
 
         if (newInstalledPackageNames.isNotEmpty()) {
@@ -292,8 +308,11 @@ class AppManager(private val context: Context) {
     fun onAppIdChanged(added: Boolean, packageName: String?) {
         CoroutineScope(Dispatchers.IO).launch {
             packageName?.let { appId ->
+                if (TOR_POWERED_APP_PACKAGE_NAMES.contains(appId)) {
+                    OnionMasq.setExcludedUids(getTorPoweredApps(context))
+                }
                 val protectedAppsList = preferenceHelper.protectedApps
-                if (added && !protectedAppsList.contains(appId) && !TOR_POWERED_APP_PACKAGE_NAMES.contains(appId)) {
+                if (added && !protectedAppsList.contains(appId)) {
                     protectedAppsList.add(appId)
                 } else if (!added) {
                     protectedAppsList.remove(appId)

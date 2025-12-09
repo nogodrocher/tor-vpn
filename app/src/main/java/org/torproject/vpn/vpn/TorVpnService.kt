@@ -417,18 +417,6 @@ class TorVpnService : VpnService() {
         val packageManager = packageManager
         // all apps that don't include a tor-client themselves will be routed over the VPN
         if (preferenceHelper.protectAllApps) {
-
-            // exclude tor-powered apps
-            for (appPackage in AppManager.TOR_POWERED_APP_PACKAGE_NAMES) {
-                try {
-                    packageManager.getPackageInfo(appPackage, 0)
-                    builder.addDisallowedApplication(appPackage)
-                } catch (e: PackageManager.NameNotFoundException) {
-                    // The tor-powered app is not installed
-                    Log.d(TAG, "Tor-powered app $appPackage is not installed.")
-                }
-            }
-
             // exclude tor-vpn in case  we use bridges
             if (preferenceHelper.useBridge) {
                 builder.addDisallowedApplication(BuildConfig.APPLICATION_ID)
