@@ -4,6 +4,33 @@
 
 <!-- Key: New; Fixed; Improved; Deprecated; Removed; Security; Other -->
 
+## Beta 4 (1.4.0Beta)
+
+![A screenshot of VPN Beta 4](img/vpn-beta-4.png){width=50%}
+
+Beta 4 (1.4.0Beta) adds support for WebTunnel bridges to Tor VPN. This release also features an update to onionmasq, fixes several bugs and crashes, and includes other minor improvements.
+
+### New
+* WebTunnel bridges are now supported by Tor VPN and can be added in the Bridges view. To get WebTunnel bridges, message [@GetBridgesBot](https://t.me/GetBridgesBot) on Telegram or visit [bridges.torproject.org](https://bridges.torproject.org/).
+
+### Fixed
+* The Telegram link on the Contact support sheet now points to the correct handle: [@TorProjectSupportBot ](https://t.me/TorProjectSupportBot).
+* Text no longer gets clipped on the Configure view after increading the system font or display size in Settings.
+* Rapidly toggling switches in the Apps view or restarting the app no longer causes Tor VPN to become unresponsive.
+* The height of the Bridge addresses text box in the Add bridges view is now correct on older versions of Android.
+* Top app bars now use the correct color scheme for Tor VPN when your device's theme is set to dark.
+
+### Improved
+* The list of apps in the Apps view is now case insensitive. This means apps beginning with a lowercase "e" now appear alongside apps that begin with an uppercase "E", for example.
+* Screen readers now announce your exit location (if a single exit location has been configured) when reading the exit location button.
+* More cutout areas (e.g. for cameras) are now handled correctly without compromising Tor VPN's edge-to-edge design.
+
+### Other
+* Updated onionmasq's build environment to Debian Trixie, Gradle 9.1 and Java 21.
+* Updated Tor VPN to the most recent version of onionmasq.
+
+---
+
 ## Beta 3 (1.3.0Beta)
 
 ![A screenshot of VPN Beta 3](img/vpn-beta-3.png){width=50%}
