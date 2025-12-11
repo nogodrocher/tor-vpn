@@ -20,8 +20,8 @@
     <string name="action_protect_all_apps">Proteger todas las aplicaciones</string>
     <string name="action_protect_this_app">Proteger esta aplicación</string>
     <string name="action_start">Iniciar VPN</string>
-    <string name="action_stop">Parar VPN</string>
-    <string name="action_refresh_circuits">Renovar circuitos</string>
+    <string name="action_stop">Detener VPN</string>
+    <string name="action_refresh_circuits">Recargar circuitos</string>
     <string name="action_copy_logs">Copiar registros</string>
     <string name="state_connected">Conectado</string>
     <string name="state_disconnecting">Desconectando</string>
@@ -187,4 +187,10 @@
     <string name="app_name_garden">Jardín</string>
     <string name="app_name_weather">Meteorología</string>
     <string name="app_name_pingpong">Ping Pong</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="one">Dirección de puente con formato incorrecto en la línea %2$d</item>
+        <item quantity="many">%1$d dirección de puente con formato incorrecto en la línea %2$d</item>
+        <item quantity="other"></item>
+    </plurals>
+    <string name="accessibility_back_button">Volver</string>
 </resources>

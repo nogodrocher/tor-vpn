@@ -190,4 +190,13 @@
     <string name="learn_more">تعرف على المزيد</string>
     <string name="beta_report_bugs">أبلِغ عن العلل</string>
     <string name="beta_report_bugs_description">يمكنك المساعدة عن طريق إبلاغ مطورينا بأي علل تجدها.</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="zero">عنوان الجسر غير صحيح التنسيق في السطر %2$d</item>
+        <item quantity="one">عنوان الجسر غير صحيح التنسيق في السطر %2$d</item>
+        <item quantity="two">عنوان الجسر غير صحيح التنسيق في السطر %2$d</item>
+        <item quantity="few">%1$d جسر بتنسيق غير صحيح، الأول في السطر %2$d</item>
+        <item quantity="many">%1$d جسر بتنسيق غير صحيح، الأول في السطر %2$d</item>
+        <item quantity="other">%1$d جسر بتنسيق غير صحيح، الأول في السطر %2$d</item>
+    </plurals>
+    <string name="accessibility_back_button">السابق</string>
 </resources>

@@ -186,4 +186,9 @@
     <string name="learn_more">ვრცლად</string>
     <string name="beta_report_bugs">ხარვეზების მოხსენება</string>
     <string name="beta_report_bugs_description">შეგიძლიათ დაგვეხმაროთ ნებისმიერი ხარვეზის მოხსენებით, რომელსაც წააწყდებით.</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="one">არასწორად დაფორმატებული ხიდის მისამართი ხაზზე %2$d</item>
+        <item quantity="other">%1$d არასწორად დაფორმატებული ხიდი. პირველია ხაზზე %2$d</item>
+    </plurals>
+    <string name="accessibility_back_button">უკან</string>
 </resources>

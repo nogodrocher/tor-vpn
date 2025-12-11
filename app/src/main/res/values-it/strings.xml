@@ -80,7 +80,7 @@
         <item quantity="many">%1$s bridge aggiunti</item>
         <item quantity="other">%1$s bridge aggiunti</item>
     </plurals>
-    <string name="connect_direct_to_tor">Connesso direttamente a Tor</string>
+    <string name="connect_direct_to_tor">Connetti direttamente a Tor</string>
     <string name="remove_bridge">Rimuovi indirizzo bridge</string>
     <string name="bridge_address">Inserisci l\'indirizzo del bridge</string>
     <string name="current_bridge">Bridge attuale</string>
@@ -94,7 +94,7 @@
     <string name="action_reload_circuits">Ricarica circuiti</string>
     <string name="web_bot_subtitle">Visita %s</string>
     <string name="action_open_app">Apri %1$s</string>
-    <string name="built_in_bridges">I vostri bridges</string>
+    <string name="built_in_bridges">I tuoi bridge</string>
     <string name="use_a_bridge_info">I bridge ti aiutano ad accedere in modo sicuro alla rete Tor nei luoghi in cui Tor è bloccato. A seconda del luogo in cui ti trovi, un bridge può funzionare meglio di un altro.</string>
     <string name="circuits">Circuiti</string>
     <string name="web">Web</string>
@@ -118,12 +118,12 @@
     <string name="report_bug">Segnala un errore</string>
     <string name="contact_support">Contatta l\'\'assistenza</string>
     <string name="email">E-mail</string>
-    <string name="signal">Segnale</string>
+    <string name="signal">Signal</string>
     <string name="apps_description">Scegli le app da instradare via Tor</string>
     <string name="general_description">Configura le impostazioni generali</string>
     <string name="name_and_icon">Nome e icona</string>
     <string name="new_circuits_warnings_description">Avvisa prima di ricaricare circuiti.</string>
-    <string name="launcher_hint">Scegli un\'icona e un nome per la tua schermata principale e il selettore di app. L\'icona e nome predefiniti di Tor VPN verranno usati nelle notifiche.</string>
+    <string name="launcher_hint">Scegli un\'icona e un nome per la tua schermata principale, per il selettore di app e per le notifiche.</string>
     <string name="new_bridges">Dammi nuovi bridge</string>
     <string name="fetching_bridges">Recupero dei nuovi bridge…</string>
     <string name="new_bridges_result">Ecco i tuoi nuovi bridge:</string>
@@ -163,7 +163,7 @@
     <string name="connect_automatically">Connetti automaticamente</string>
     <string name="connect_automatically_description">Connetti alla rete Tor automaticamente all\'apertura</string>
     <string name="default_icon_and_name">Nome e icona predefiniti</string>
-    <string name="the_internet">L\'Internet</string>
+    <string name="the_internet">Internet</string>
     <string name="no_bridge">Non utilizzando ponti</string>
     <string name="about_tor_vpn">Informazioni su Tor VPN</string>
     <string name="copied_clipboard">Copiato negli appunti</string>
@@ -176,4 +176,21 @@
     <string name="app_name_garden">Giardino</string>
     <string name="bridge_address_description">Aggiungi uno o più bridge forniti da una persona fidata o un’organizzazione. Oltre ai bridge classici, Tor VPN supporta i seguenti trasporti collegabili:</string>
     <string name="about_support_title">Creato da una nonprofit</string>
+    <string name="about_support_description">Contiamo su sostenitori come te per aiutarci a mantenere Tor robusto e sicuro per milioni di persone in tutto il mondo.</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="one">Indirizzo bridge formattato in modo errato sulla linea %2$d</item>
+        <item quantity="many">%1$d Ponti formattati in modo errato, il primo alla riga %2$d</item>
+        <item quantity="other"></item>
+    </plurals>
+    <string name="beta_intro">Benvenuto nella versione beta. Prima di iniziare, ci sono alcune cose che dovresti sapere:</string>
+    <string name="beta_test_thoroughly">Testare accuratamente</string>
+    <string name="beta_test_description">Si tratta di una versione in accesso anticipato destinata alla fase di test e feedback.</string>
+    <string name="beta_risks">Conoscere i rischi</string>
+    <string name="beta_risks_description">Le versioni beta potrebbero divulgare informazioni riservate e non dovrebbero essere utilizzate per attività sensibili.</string>
+    <string name="how_to_report_bugs">Come segnalare i bug</string>
+    <string name="external_link">Link esterno</string>
+    <string name="start_testing">Inizia il test</string>
+    <string name="beta_report_bugs">Segnala bug</string>
+    <string name="beta_report_bugs_description">Puoi aiutarci segnalando eventuali bug riscontrati ai nostri sviluppatori.</string>
+    <string name="accessibility_back_button">Indietro</string>
 </resources>

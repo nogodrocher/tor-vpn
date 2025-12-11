@@ -185,4 +185,8 @@
     <string name="learn_more">詳細情報</string>
     <string name="beta_report_bugs">バグを報告する</string>
     <string name="beta_report_bugs_description">バグを発見した場合は、開発者まで報告してください。</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="other">%1$d 個のブリッジアドレスの書式が正しくありません (%2$d 行目)</item>
+    </plurals>
+    <string name="accessibility_back_button">戻る</string>
 </resources>

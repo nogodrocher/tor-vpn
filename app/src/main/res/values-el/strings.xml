@@ -184,4 +184,5 @@
     <string name="beta_report_bugs">Αναφορά σφαλμάτων</string>
     <string name="beta_report_bugs_description">Μπορείς να βοηθήσεις αναφέροντας όποια bugs βρεις στους προγραμματιστές μας.</string>
     <string name="external_link">Εξωτερικός σύνδεσμος</string>
+    <string name="accessibility_back_button">Πίσω</string>
 </resources>

@@ -188,4 +188,11 @@
     <string name="learn_more">Dowiedz się więcej</string>
     <string name="beta_report_bugs">Zgłoś błędy</string>
     <string name="beta_report_bugs_description">Możesz pomóc, zgłaszając wszelkie znalezione błędy naszym programistom.</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="one">Nieprawidłowo sformatowany adres mostka w wierszu %2$d</item>
+        <item quantity="few">%1$d nieprawidłowo sformatowane mostki, pierwszy w wierszu %2$d</item>
+        <item quantity="many">%1$d nieprawidłowo sformatowanych mostków, pierwszy w wierszu %2$d</item>
+        <item quantity="other">%1$d nieprawidłowo sformatowanych mostków, pierwszy w wierszu %2$d</item>
+    </plurals>
+    <string name="accessibility_back_button">Wstecz</string>
 </resources>

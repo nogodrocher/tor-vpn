@@ -182,4 +182,5 @@
     <string name="start_testing">Börja testa</string>
     <string name="beta_report_bugs">Rapportera fel</string>
     <string name="beta_report_bugs_description">Du kan hjälpa till genom att rapportera eventuella fel du hittar till våra utvecklare.</string>
+    <string name="accessibility_back_button">Tillbaka</string>
 </resources>

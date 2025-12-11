@@ -188,4 +188,11 @@
     <string name="start_testing">Начать тестирование</string>
     <string name="beta_report_bugs">Сообщать об ошибках</string>
     <string name="beta_report_bugs_description">Вы можете помочь, сообщив о любых обнаруженных ошибках нашим разработчикам.</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="one">Неверно составленный адрес моста на строке %2$d</item>
+        <item quantity="few">%1$d Несколько неверно составленных мостов, сначала на строке %2$d</item>
+        <item quantity="many">%1$d Неверно составленные мосты, сначала на строке %2$d</item>
+        <item quantity="other">%1$d Неверно составленные мосты, сначала на строке %2$d</item>
+    </plurals>
+    <string name="accessibility_back_button">Назад</string>
 </resources>

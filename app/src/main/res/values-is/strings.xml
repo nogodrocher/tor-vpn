@@ -186,4 +186,5 @@
     <string name="bridge_address_description">Bættu við einni eða fleiri brúm frá treystum aðilum. Til viðbótar við venjulegar brýr, þá styður Tor VPN eftirfarandi tengileiðir (pluggable transports):</string>
     <string name="external_link">Ytri tengill</string>
     <string name="beta_report_bugs">Tilkynna villur</string>
+    <string name="accessibility_back_button">Til baka</string>
 </resources>

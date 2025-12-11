@@ -185,4 +185,5 @@
     <string name="learn_more">了解更多</string>
     <string name="beta_report_bugs">報告錯誤</string>
     <string name="beta_report_bugs_description">您可以協助向開發者報告您發現的任何錯誤。</string>
+    <string name="accessibility_back_button">返回</string>
 </resources>

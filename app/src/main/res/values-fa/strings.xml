@@ -172,4 +172,5 @@
     <string name="app_name_weather">هواشناسی</string>
     <string name="about_support_action">هم‌اکنون حمایت کنید</string>
     <string name="learn_more">بیشتر بیاموزید</string>
+    <string name="accessibility_back_button">بازگشت</string>
 </resources>

@@ -187,4 +187,5 @@
     <string name="beta_report_bugs">Signales des bogues</string>
     <string name="beta_report_bugs_description">Vous pouvez nous aider en signalant les bogues que vous trouvez à notre équipe de développement.</string>
     <string name="bridge_address_description">Ajoutez un ou plusieurs ponts fournis par une personne ou une organisation de confiance. En plus des ponts classiques, Tor VPN prend en charge les transports enfichables suivants :</string>
+    <string name="accessibility_back_button">Retour</string>
 </resources>

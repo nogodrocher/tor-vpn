@@ -159,4 +159,5 @@
     <string name="add_bridge">Thêm cầu Bridge</string>
     <string name="about_support_action">Quyên góp ngay</string>
     <string name="learn_more">Tìm hiểu thêm</string>
+    <string name="accessibility_back_button">Quay lại</string>
 </resources>

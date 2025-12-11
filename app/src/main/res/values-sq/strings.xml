@@ -89,7 +89,7 @@
     <string name="manual_bridge">Përzgjedhje dorazi</string>
     <string name="guide_bullet_head_1">Njoftoni të Meta</string>
     <string name="action_reload_circuits">Ringarko qarqet</string>
-    <string name="title_guide">Ky aplikacion është \ntejet eksperimental</string>
+    <string name="title_guide">Ky aplikacion është\ntejet eksperimental</string>
     <string name="notification_channel_description">Shfaq përditësime rreth Tor VPN-së.</string>
     <string name="always_on_vpn">VPN “Përherë në punë”</string>
     <string name="app_name">VPN Tor-i</string>
@@ -169,4 +169,26 @@
     <string name="copied_clipboard">U kopjua në të papastër</string>
     <string name="about_support_action">Dhuroni që tani</string>
     <string name="learn_more">Mësoni më tepër</string>
+    <string name="accessibility_back_button">Mbrapsht</string>
+    <string name="external_link">Lidhje e jashtme</string>
+    <string name="beta_report_bugs">Njoftoni të meta</string>
+    <string name="bridge_address_description">Shtoni një ose më tepër ura të dhëna nga një person apo ent i besuar. Veç urave të zakonshme, Tor VPN mbulon transportet vijues të shtueshëm:</string>
+    <string name="app_name_garden">Kopsht</string>
+    <string name="app_name_weather">Moti</string>
+    <string name="app_name_pingpong">Pingpong</string>
+    <string name="view_support_docs">Shihni dokumentime asistence</string>
+    <string name="about_support_title">Krijuar nga një ent jofitimprurës</string>
+    <string name="about_support_description">Bazohemi në përkrahës si ju për të na ndihmuar ta mbajmë Tor-in të fuqishëm dhe të siguruar për miliona vetë anembanë botës.</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="one">Adresë ure formatuar jo saktë te rreshti %2$d</item>
+        <item quantity="other">%1$d adresa ure formatuar jo saktë te rreshti %2$d</item>
+    </plurals>
+    <string name="beta_intro">Mirë se vini në variantin beta. Para se t’ia filloni, ka disa gjëra që duhet t’i dini:</string>
+    <string name="beta_test_thoroughly">Testojeni mbarë e prapë</string>
+    <string name="beta_test_description">Kjo është një hedhje në qarkullim përdorimi të hershëm, e menduar për testime dhe dhënie mendimesh.</string>
+    <string name="beta_risks">Njihni rreziqet</string>
+    <string name="beta_risks_description">Hedhjet beta në qarkullim mund të lënë të rrjedhë informacion dhe s’duhen përdorur për veprimtari me spec.</string>
+    <string name="how_to_report_bugs">Si të njoftoni të meta</string>
+    <string name="start_testing">Filloni testimin</string>
+    <string name="beta_report_bugs_description">Mund të ndihmoni duke u njoftuar zhvilluesve tanë çfarëdo të mete që gjeni.</string>
 </resources>

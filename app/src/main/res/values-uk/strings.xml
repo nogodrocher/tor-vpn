@@ -188,4 +188,11 @@
     <string name="learn_more">Дізнатися більше</string>
     <string name="beta_report_bugs">Повідомити про помилки</string>
     <string name="beta_report_bugs_description">Ви можете допомогти, повідомляючи про будь-які знайдені помилки нашим розробникам.</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="one">Неправильно відформатована адреса мосту в рядку %2$d</item>
+        <item quantity="few">%1$d Неправильно відформатовані мости, перший рядок %2$d</item>
+        <item quantity="many">%1$d Неправильно відформатовані мостів, перший рядок %2$d</item>
+        <item quantity="other">%1$d Неправильно відформатовані мостів, перший рядок %2$d</item>
+    </plurals>
+    <string name="accessibility_back_button">Назад</string>
 </resources>

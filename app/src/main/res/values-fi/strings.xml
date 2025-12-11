@@ -104,7 +104,7 @@
     <string name="guide_bullet_text_2">Tämä on sovelluksen ennakkoversio, eikä sitä ole turvallista käyttää arkaluontoisiin tehtäviin.</string>
     <string name="error_detail_message">TorVPN ei voinut muodostaa yhteyttä Tor-verkkoon.</string>
     <string name="this_app">Tämä sovellus</string>
-    <string name="tor_powered_app">Toria käyttävä sovellus</string>
+    <string name="tor_powered_app">Sovellus, jonka voimanlähde on Tor</string>
     <string name="description_independent_tor_powered_app">Tämä sovellus käyttää omaa, TorVPN:stä riippumatonta Tor-yhteyttään. Näytä ja aseta yhteys TorVPN:n sijaan täällä: %1$s.</string>
     <string name="new_connection">%1$s-&gt;%2$s: UUSI yhteys kohteeseen %3$s (sovellus %4$d)</string>
     <string name="failed_connection_closed">%1$s-&gt;%2$s: EPÄONNISTUI: %3$s</string>
@@ -115,7 +115,7 @@
     <string name="kill_switch_description">Estä sovelluksia muodostamasta internetyhteyttä, jos Tor-verkkoon ei saada yhteyttä</string>
     <string name="quickstart_description">Muodosta yhteys Tor-verkkoon automaattisesti käynnistettäessä</string>
     <string name="notification_channel_description">Näyttää Tor VPN:n päivitykset.</string>
-    <string name="app_routing_tor_apps">Toria käyttävät sovellukset</string>
+    <string name="app_routing_tor_apps">Sovellukset, joiden voimanlähde on Tor</string>
     <string name="exit_location_safest">Turvallisin</string>
     <string name="up_content_description">Lähetä palvelimelle</string>
     <string name="down_content_description">Lataa</string>
@@ -184,4 +184,11 @@
     <string name="start_testing">Aloita testaus</string>
     <string name="beta_report_bugs">Ilmoita vioista</string>
     <string name="beta_report_bugs_description">Voit auttaa ilmoittamalla kaikista löytämistäsi vioista kehittäjillemme.</string>
+    <string name="stats_delta">%1$s/s</string>
+    <string name="accessibility_back_button">Takaisin</string>
+    <string name="app_name_pingpong">Pingis</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="one">Väärin muotoiltu sillan osoite rivillä %2$d</item>
+        <item quantity="other">%1$d Väärin muotoiltuja siltoje osoitteita, ensimmäinen rivillä %2$d</item>
+    </plurals>
 </resources>

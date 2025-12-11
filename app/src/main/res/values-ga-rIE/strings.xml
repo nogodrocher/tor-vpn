@@ -189,4 +189,12 @@
     <string name="start_testing">Tosaigh ag tástáil</string>
     <string name="beta_report_bugs">Tuairiscigh fabhtanna</string>
     <string name="beta_report_bugs_description">Is féidir leat cabhrú trí aon fhabhtanna a aimsíonn tú a thuairisciú ar ais dár bhforbróirí.</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="one">Seoladh droichid formáidithe go mícheart ar líne %2$d</item>
+        <item quantity="two">Droichid %1$d formáidithe go mícheart, ar dtús ag líne %2$d</item>
+        <item quantity="few">Droichid %1$d formáidithe go mícheart, ar dtús ag líne %2$d</item>
+        <item quantity="many">Droichid %1$d formáidithe go mícheart, ar dtús ag líne %2$d</item>
+        <item quantity="other">Droichid %1$d formáidithe go mícheart, ar dtús ag líne %2$d</item>
+    </plurals>
+    <string name="accessibility_back_button">Ar ais</string>
 </resources>
