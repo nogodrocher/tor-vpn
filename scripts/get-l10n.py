@@ -4,6 +4,7 @@ import sys
 from urllib.request import urlopen, urlretrieve
 import json
 from pathlib import Path
+import argparse
 
 def count_lines(filename):
   """Counts the number of lines in translation."""
@@ -20,11 +21,7 @@ def copy_directory(src, dst, line_threshold):
     copytree(src, dst, dirs_exist_ok=True)
     print(f"Copied directory {src} to {dst} (lines: {line_count})")
 
-# Get source by an argument
-if len(sys.argv) < 2:
-  print("Usage: python get-l10n.py <source_directory>")
-  sys.exit(1)
-source_dir = sys.argv[1]
+translations_url = f"https://hosted.weblate.org/api/components/tor/tor-vpn/translations/"
 
 line_threshold = 150  # Change this to your desired minimum
 
@@ -33,22 +30,58 @@ os.chdir(os.path.dirname(sys.argv[0]))
 if (os.path.basename(os.getcwd()) == "scripts"):
   os.chdir("..")
 
-component = "tor-vpn"
-translations_url = f"https://hosted.weblate.org/api/components/tor/{component}/translations/"
-print("Downloading translation report...")
+parser = argparse.ArgumentParser(
+  prog="get-l10n",
+)
+parser.add_argument("-f", nargs=1, help="filename base to read instead of calling weblate, eg: debs\\weblate will start with debs\\weblate.1.json")
+parser.add_argument("sourceDir", help="base directory that https://gitlab.torproject.org/tpo/translation.git is checkout out to")
+args = parser.parse_args()
+
+source_dir = args.sourceDir
 
 results = {}
 
-while translations_url != None:
-  print("  downloading {}...".format(translations_url))
-  with urlopen(translations_url) as response:
-    translations = json.load(response)
+if args.f:
+  fileformat = "{}.{}.json".format(args.f[0], "{}")
+  fileNum = 1
+  filename = fileformat.format(fileNum)
+  print("Reading translation report...")
+  if not Path(filename).exists():
+    print("Error: {} does not exist".format(filename))
+    exit(-1)
+
+  while Path(filename).exists():
+    print("  reading {}...".format(filename))
+    file = open(filename)
+    translations = json.load(file)
+    file.close()
+
     for t in translations["results"]:
       results[t['language_code']] = t
-    translations_url = translations['next']
 
-for t in translations["results"]:
-  results[t['language_code']] = t
+    fileNum += 1
+    filename = fileformat.format(fileNum)
+else:
+  print("Downloading translation report...")
+
+  while translations_url != None:
+    print("  downloading {}...".format(translations_url))
+    with urlopen(translations_url) as response:
+      try:
+        body = response.read()
+        #translations = json.load(response)
+        translations = json.loads(body)
+
+        for t in translations["results"]:
+          results[t['language_code']] = t
+        translations_url = translations['next']
+      except ValueError as e:
+        print("EXCEPTION: encountered processing JSON from {}:".format(translations_url))
+        print("  {}".format(e))
+        print("  json received status: '{}'".format(response.status))
+        print("  json received reason: '{}'".format(response.reason))
+        print("  json received body: {}".format(body))
+        exit(-1)
 
 # Loop through subdirectories
 for root, _, files in os.walk(source_dir):

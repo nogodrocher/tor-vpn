@@ -19,8 +19,8 @@ android {
         // base version code, must keep incrementing
         // in productFlavors we multuply by 10 and add abi specific offsets
         // to generate a set of unique versioncodes for our universal and single abi builds
-        versionCode = 17
-        versionName = "1.3.1Beta"
+        versionCode = 18
+        versionName = "1.4.0Beta"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
