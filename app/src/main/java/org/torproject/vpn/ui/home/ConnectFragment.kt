@@ -376,6 +376,10 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                     _binding?.tvConnectActionBtn?.setBackgroundResource(R.drawable.bg_btn_connect_interactive)
                 }
             )
+        } else {
+            binding.clSelectionExitInner.translationX = connectingStateFabSpacing
+            binding.tvConnectActionBtn.setBackgroundResource(R.drawable.bg_btn_connect_interactive)
+            binding.tvConnectActionBtn.setTextColor(ContextCompat.getColor(requireContext(), R.color.inverse_on_surface))
         }
     }
 
