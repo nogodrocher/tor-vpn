@@ -54,10 +54,6 @@ export RUSTFLAGS=\"\$RUSTFLAGS --remap-path-prefix $CARGO_HOME=/cargo/ --remap-p
 fi
 
 cargo clean
-# https://gitlab.torproject.org/tpo/core/arti/-/issues/1993
-# Arti #1993: reproducible builds are not
-# currently open but the current guidance is still downgrade to this version of openssl
-cargo update openssl-src --precise 300.2.3+3.2.1
 ./build-ndk.sh
 cd android/OnionmasqAndroid
 ./gradlew clean
