@@ -133,7 +133,7 @@
                             android:layout_height="wrap_content"
                             android:contentDescription="@{viewModel.manualAccessibilityDescription}"
                             android:visibility="@{viewModel.manualSelectionVisibility}"
-                            app:title="@string/manual_bridge"
+                            app:title="@string/added_by_you"
                             app:subtitle="@{viewModel.manualAccessibilityDescription}"
                             app:showEditIcon="true" />
 

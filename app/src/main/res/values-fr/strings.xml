@@ -77,7 +77,6 @@
     <string name="add_new_bridge">Ajouter de nouveaux ponts</string>
     <string name="description_independent_tor_powered_app">Cette appli utilise sa propre connexion à Tor, indépendante du RPV Tor VPN. Affichez et configurez plutôt sa connexion dans %1$s .</string>
     <string name="debugging">Débogage</string>
-    <string name="use_a_bridge">Utiliser un pont</string>
     <string name="label_some_protected">Certaines sont protégées</string>
     <string name="current_bridge">Pont actuel</string>
     <string name="snowflake">Snowflake</string>
@@ -92,7 +91,6 @@
     <string name="get_new_bridges">Chercher d’autres ponts</string>
     <string name="email_bot_subtitle">Courriel %s</string>
     <string name="web">Web</string>
-    <string name="manual_bridge">Choix manuel</string>
     <string name="web_bot_subtitle">Visiter %s</string>
     <string name="bridge_option_obfs4_built">obfs4 (intégré)</string>
     <string name="action_paste_bridges">Collez ici les adresses de vos ponts</string>

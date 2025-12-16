@@ -41,7 +41,6 @@
     <string name="connection">Anslutning</string>
     <string name="guard">Vakt</string>
     <string name="debugging">Felsökning</string>
-    <string name="use_a_bridge">Använd en bro</string>
     <string name="current_bridge">Nuvarande bro</string>
     <string name="bridges">Broar</string>
     <string name="app_routing_browsers">Webbläsare</string>
@@ -74,7 +73,6 @@
     <string name="whatsapp">WhatsApp</string>
     <string name="view_faq">Visa våra vanliga frågor</string>
     <string name="bug_gitlab">På GitLab</string>
-    <string name="manual_bridge">Manuellt val</string>
     <string name="tor_logs_description">Visa och kopiera dina Tor-loggar</string>
     <string name="up_content_description">Uppladdning</string>
     <string name="down_content_description">Ladda ned</string>

@@ -9,7 +9,6 @@
     <string name="debugging">Hibakeresés</string>
     <string name="bridges">Hidak</string>
     <string name="snowflake">Snowflake</string>
-    <string name="manual_bridge">Kézi kiválasztás</string>
     <string name="telegram">Telegram</string>
     <string name="web">Web</string>
     <string name="appearance">Megjelenés</string>
@@ -45,7 +44,6 @@
     <string name="state_disconnected">Szétkapcsolódva</string>
     <string name="email">E-mail</string>
     <string name="action_refresh">Frissítés</string>
-    <string name="use_a_bridge">Használj egy hidat</string>
     <string name="current_bridge">Aktuális híd</string>
     <string name="change">Változtatás</string>
     <string name="email_providers">Gmail vagy Riseup</string>

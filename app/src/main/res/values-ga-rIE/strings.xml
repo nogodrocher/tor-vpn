@@ -56,7 +56,6 @@
     <string name="connect_direct_to_tor">Ceangail go díreach le Tor</string>
     <string name="idle_toolbar_title">Tor VPN</string>
     <string name="debugging">Dífhabhtaithe</string>
-    <string name="use_a_bridge">Bain úsáid as droichead</string>
     <string name="current_bridge">Droichead reatha</string>
     <string name="bridge_option_obfs4_built">obfs4 (tógtha isteach)</string>
     <string name="built_in_bridges">Roghnaigh droichead tógtha</string>
@@ -93,7 +92,6 @@
     <string name="obfs4_built_in">obfs4 (tógtha isteach)</string>
     <string name="snowflake_built_in">gcáithnínísneachta (tógtha i)</string>
     <string name="bridge_address">Cuir isteach seoladh an droichid</string>
-    <string name="manual_bridge">Roghnú láimhe</string>
     <string name="routed_over_country">Ródaithe thar %1$s</string>
     <string name="obfs4_description">A chuireann cuma ar do thrácht sonraí randamacha</string>
     <string name="guide_bullet_text_1">Ná déan dearmad aon fhabht a fhaigheann tú a thuairisciú ar ais chuig ár bhforbróirí.</string>

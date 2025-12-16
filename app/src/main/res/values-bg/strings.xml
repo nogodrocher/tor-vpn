@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="qs_error">Грешка при свързване</string>
-    <string name="manual_bridge">Ръчен избор</string>
     <string name="help">Помощ</string>
     <string name="qs_show_error">Показване на грешка</string>
     <plurals name="n_bridges">
@@ -22,7 +21,6 @@
     <string name="unknown">Неизвестно</string>
     <string name="guide_got_it">Добре</string>
     <string name="debugging">Отстраняване на дефекти</string>
-    <string name="use_a_bridge">Използване на мост</string>
     <string name="bridges">Мостове</string>
     <string name="snowflake">Snowflake</string>
     <string name="none">Няма</string>

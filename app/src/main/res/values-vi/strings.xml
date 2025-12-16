@@ -66,7 +66,6 @@
     <string name="guide_got_it">Đã hiểu</string>
     <string name="idle_toolbar_title">Tor VPN</string>
     <string name="debugging">Gỡ lỗi</string>
-    <string name="use_a_bridge">Sử dụng cầu Bridge</string>
     <string name="snowflake">Cầu Bridge Snowflake</string>
     <string name="none">Không có</string>
     <string name="telegram">Telegram</string>
@@ -93,7 +92,6 @@
     <string name="bridge_address">Nhập địa chỉ cầu Bridge</string>
     <string name="remove_bridge">Gỡ bỏ địa chỉ cầu Bridge</string>
     <string name="obfs4_description">Làm cho lưu lượng truy cập của bạn trông giống như dữ liệu ngẫu nhiên</string>
-    <string name="manual_bridge">Lựa chọn thủ công</string>
     <string name="web_bot_subtitle">Ghé thăm %s</string>
     <string name="telegram_bot_subtitle">Nhắn tin %s</string>
     <string name="email_bot_subtitle">E-Mail %s</string>

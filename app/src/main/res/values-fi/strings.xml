@@ -35,7 +35,6 @@
     <string name="none">Ei mitään</string>
     <string name="telegram">Telegram</string>
     <string name="bridges">Sillat</string>
-    <string name="use_a_bridge">Käytä siltaa</string>
     <string name="current_bridge">Nykyinen silta</string>
     <string name="snowflake">Snowflake</string>
     <string name="web">Verkko</string>
@@ -127,7 +126,6 @@
     <string name="web_bot_subtitle">Vieraile %s</string>
     <string name="app_routing_show_apps">Näytä %1$s sovellusta</string>
     <string name="about_description">Lisätietoja Tor VPN:stä</string>
-    <string name="manual_bridge">Manuaalinen valinta</string>
     <string name="app_routing_hide_apps">Piilota %1$s sovellusta</string>
     <string name="app_routing_system_apps">Järjestelmäsovellukset</string>
     <string name="open_source_licenses">Avoimen lähdekoodin lisenssit</string>

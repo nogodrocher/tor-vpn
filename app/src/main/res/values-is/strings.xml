@@ -83,7 +83,6 @@
     <string name="bridge_settings">Stillingar brúar</string>
     <string name="obfs4_built_in">obfs4 (innbyggt)</string>
     <string name="debugging">Villuleit</string>
-    <string name="use_a_bridge">Nota brú</string>
     <plurals name="n_bridges">
         <item quantity="one">%1$s brú bætt við</item>
         <item quantity="other">%1$s brúm bætt við</item>
@@ -94,7 +93,6 @@
     <string name="bridge_addresses">Vistföng brúa</string>
     <string name="action_save">Vista</string>
     <string name="snowflake_description">Lætur tenginguna þína líta út eins og þú sért í myndsímtali</string>
-    <string name="manual_bridge">Handvirkt val</string>
     <string name="built_in_bridges">Brýrnar þínar</string>
     <string name="general">Almennt</string>
     <string name="web">Vefur</string>

@@ -82,7 +82,6 @@
     <string name="bridge_settings">Ustawienia mostków</string>
     <string name="obfs4_built_in">obfs4 (wbudowany)</string>
     <string name="debugging">Debugowanie</string>
-    <string name="use_a_bridge">Użyj mostka</string>
     <plurals name="n_bridges">
         <item quantity="one">%1$s mostek dodany</item>
         <item quantity="few">%1$s mostki dodane</item>
@@ -96,7 +95,6 @@
     <string name="bridge_address_description">Dodaj jeden lub więcej mostków dostarczonych przez zaufaną osobę lub organizację. Oprócz mostków waniliowych, Tor VPN obsługuje następujące transporty wtykowe:</string>
     <string name="action_save">Zapisz</string>
     <string name="snowflake_description">Maskuje ruch jako połączenie wideo</string>
-    <string name="manual_bridge">Wybór ręczny</string>
     <string name="built_in_bridges">Twoje mostki</string>
     <string name="description_independent_tor_powered_app">Ta aplikacja korzysta z własnego połączenia Tor, niezależnego od Tor VPN. Zamiast tego wyświetl i skonfiguruj połączenie w %1$s.</string>
     <string name="email_providers">Gmail lub Riseup</string>

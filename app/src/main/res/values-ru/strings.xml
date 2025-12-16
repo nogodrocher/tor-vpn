@@ -82,7 +82,6 @@
     <string name="bridge_settings">Настройки моста</string>
     <string name="obfs4_built_in">obfs4 (встроенный)</string>
     <string name="debugging">Отладка</string>
-    <string name="use_a_bridge">Использовать мост</string>
     <plurals name="n_bridges">
         <item quantity="one">%1$s мост добавлен</item>
         <item quantity="few">%1$s моста добавлено</item>
@@ -96,7 +95,6 @@
     <string name="bridge_address_description">Добавьте один или больше мостов предоставленные человеком, которму вы доверяете, или организацией. Вдобавок к vanilla мостам, Tor VPN поддерживает следующие виды мостов:</string>
     <string name="action_save">Сохранить</string>
     <string name="snowflake_description">Маскирует ваш трафик под видеозвонок</string>
-    <string name="manual_bridge">Ручной выбор</string>
     <string name="built_in_bridges">Ваши мосты</string>
     <string name="description_independent_tor_powered_app">Это приложение использует собственное подключение к Tor, независимое от Tor VPN. Вместо этого просмотрите и настройте его соединение в %1$s.</string>
     <string name="telegram">Telegram</string>

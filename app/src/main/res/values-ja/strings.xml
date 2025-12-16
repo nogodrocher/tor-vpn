@@ -83,7 +83,6 @@
     <string name="bridge_settings">ブリッジの設定</string>
     <string name="obfs4_built_in">obfs4 (内蔵)</string>
     <string name="debugging">デバッグ</string>
-    <string name="use_a_bridge">ブリッジを使う</string>
     <plurals name="n_bridges">
         <item quantity="other">%1$s 個のブリッジが追加されました</item>
     </plurals>
@@ -94,7 +93,6 @@
     <string name="bridge_address_description">信頼できる個人または組織が提供するブリッジを追加します。バニラブリッジに加え、Tor VPN は以下の Pluggable Transport をサポートしています:</string>
     <string name="action_save">保存</string>
     <string name="snowflake_description">トラフィックをビデオ通話にカモフラージュします</string>
-    <string name="manual_bridge">手動選択</string>
     <string name="built_in_bridges">あなたのブリッジ</string>
     <string name="email_providers">Gmail または Riseup</string>
     <string name="get_new_bridges_description">多くのブリッジアドレスは公開されていないため、Tor Project にリクエストする必要があります。</string>

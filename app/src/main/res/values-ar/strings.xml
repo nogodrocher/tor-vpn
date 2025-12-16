@@ -8,7 +8,6 @@
     <string name="action_refresh_circuits">أنعش المسارات</string>
     <string name="quickstart">الاتصال التلقائي</string>
     <string name="telegram">تيلغرام</string>
-    <string name="manual_bridge">اختيار يدوي</string>
     <string name="email_bot_subtitle">البريد الإلكتروني %s</string>
     <string name="web_bot_subtitle">زر %s</string>
     <string name="error_something_went_wrong">لقد حدث خطأ ما</string>
@@ -52,7 +51,6 @@
     <string name="bridge_settings">إعدادات الجسر</string>
     <string name="obfs4_built_in">جسر obfs4 (مُدمَج)</string>
     <string name="bridge_addresses">عناوين الجسور</string>
-    <string name="use_a_bridge">استخدم جسرا</string>
     <string name="bridge_address">أدخِل عنوان الجسر</string>
     <string name="connect_direct_to_tor">اتصل مباشرة بتور</string>
     <string name="general">عام</string>

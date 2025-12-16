@@ -3,6 +3,7 @@ package org.torproject.vpn.ui.home.model
 import android.Manifest
 import android.app.Application
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
@@ -27,6 +28,7 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.toSet
 import kotlinx.coroutines.launch
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
@@ -36,6 +38,7 @@ import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.PreferenceHelper.Companion.PROTECTED_APPS
 import org.torproject.vpn.utils.PreferenceHelper.Companion.PROTECT_ALL_APPS
 import org.torproject.vpn.utils.PreferenceHelper.Companion.SHOULD_SHOW_GUIDE
+import org.torproject.vpn.utils.bridgeType
 import org.torproject.vpn.utils.formatByteRateToBitRate
 import org.torproject.vpn.utils.formatBytes
 import org.torproject.vpn.utils.getFlagByCountryCode
@@ -407,7 +410,14 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
             BridgeType.None -> application.getString(R.string.connect_direct_to_tor)
             BridgeType.Snowflake -> application.getString(R.string.snowflake_built_in)
             BridgeType.Obfs4 -> application.getString(R.string.obfs4_built_in)
-            BridgeType.Manual -> application.getString(R.string.manual_bridge)
+            BridgeType.Manual -> preferenceHelper.bridgeLines.toList().let { bridgeLines->
+                val uniqueTypes = bridgeLines.mapNotNull { it.bridgeType() }.toSet()
+
+                if (uniqueTypes.size > 1) {
+                    application.getString(R.string.multiple_added_by_you)
+                }
+                application.getString(R.string.bridge_type_added_by_you,uniqueTypes.first())
+            }
         }
     }
 

@@ -79,7 +79,6 @@
     <string name="bridge_settings">Налаштування мосту</string>
     <string name="obfs4_built_in">obfs4 (вбудований)</string>
     <string name="debugging">Налагодження</string>
-    <string name="use_a_bridge">Використовувати міст</string>
     <string name="current_bridge">Поточний міст</string>
     <string name="snowflake">Snowflake</string>
     <string name="action_save">Зберегти</string>
@@ -97,7 +96,6 @@
     <string name="bridge_addresses">Адреси мостів</string>
     <string name="bridge_address_description">Додайте один або декілька мостів, наданих довіреною особою чи організацією. Окрім звичайних мостів, Tor VPN підтримує такі підключаємі транспортні засоби:</string>
     <string name="snowflake_description">Маскує ваш трафік під відеодзвінок</string>
-    <string name="manual_bridge">Вибір вручну</string>
     <string name="description_independent_tor_powered_app">Цей застосунок використовує власне Tor-з\'єднання, незалежне від Tor VPN. Натомість переглядайте та налаштуйте його з\'єднання в %1$s.</string>
     <string name="email_providers">Gmail або Riseup</string>
     <string name="telegram_bot_subtitle">Повідомлення %s</string>

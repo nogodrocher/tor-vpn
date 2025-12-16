@@ -30,6 +30,7 @@ import org.torproject.vpn.utils.resolveActivityForUri
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
 import androidx.core.net.toUri
+import org.torproject.vpn.utils.bridgeType
 
 class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -133,7 +134,13 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
         if (bridgeLines.isEmpty()) {
             return@map application.resources.getString(R.string.action_paste_bridges)
         }
-        return@map application.resources.getQuantityString(R.plurals.n_bridges, bridgeLines.size, bridgeLines.size)
+        // create a set of bridgeTypes
+        val uniqueTypes = bridgeLines.mapNotNull { it.bridgeType() }.toSet()
+
+        if (uniqueTypes.size > 1) {
+            return@map application.resources.getQuantityString(R.plurals.n_bridges, bridgeLines.size, bridgeLines.size)
+        }
+        return@map application.resources.getQuantityString(R.plurals.n_bridges, bridgeLines.size, "${bridgeLines.size} ${uniqueTypes.first()}")
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,

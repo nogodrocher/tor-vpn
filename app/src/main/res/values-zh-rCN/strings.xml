@@ -80,7 +80,6 @@
     <string name="bridge_settings">网桥设置</string>
     <string name="obfs4_built_in">obfs4（内置）</string>
     <string name="debugging">正在调试</string>
-    <string name="use_a_bridge">使用网桥</string>
     <plurals name="n_bridges">
         <item quantity="other">已添加 %1$s 个网桥</item>
     </plurals>
@@ -99,7 +98,6 @@
     <string name="bootstrap_at">启动进度：%1$s</string>
     <string name="web">Web</string>
     <string name="snowflake_description">将您的流量伪装为视频通话</string>
-    <string name="manual_bridge">手动选择</string>
     <string name="title_guide">此应用尚处于 \n高度实验阶段</string>
     <string name="web_bot_subtitle">访问 %s</string>
     <string name="built_in_bridges">您的网桥</string>

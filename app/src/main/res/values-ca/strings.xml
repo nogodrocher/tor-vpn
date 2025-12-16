@@ -82,7 +82,6 @@
     <string name="connection">Connexió</string>
     <string name="down">Avall</string>
     <string name="debugging">Depuració</string>
-    <string name="use_a_bridge">Utilitza un pont</string>
     <string name="current_bridge">Pont actual</string>
     <string name="snowflake">Snowflake</string>
     <string name="use_a_bridge_info">Els ponts us ajuden a accedir a la xarxa Tor en llocs on Tor està bloquejat. Depenent d\'on sigueu, un pont pot funcionar millor que un altre.</string>
@@ -104,7 +103,6 @@
     <string name="get_new_bridges">Obtenir nous ponts</string>
     <string name="email_bot_subtitle">Correu electrònic %s</string>
     <string name="snowflake_description">Encamina la vostra connexió a través dels servidors intermediaris de Snowflake perquè sembli que esteu fent una videotrucada</string>
-    <string name="manual_bridge">Selecció manual</string>
     <string name="web_bot_subtitle">Visita %s</string>
     <string name="telegram">Telegram</string>
     <string name="web">Web</string>

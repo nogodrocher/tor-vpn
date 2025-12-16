@@ -34,7 +34,6 @@
     <string name="current_bridge">Huidige brug</string>
     <string name="bridges">Bruggen</string>
     <string name="snowflake">Snowflake</string>
-    <string name="manual_bridge">Manuele selectie</string>
     <string name="web">Web</string>
     <string name="warnings">Waarschuwingen</string>
     <string name="qs_show_error">Toon Fout</string>
@@ -62,7 +61,6 @@
     <string name="tor_project">Tor-project</string>
     <string name="about">Over</string>
     <string name="version">Versie</string>
-    <string name="use_a_bridge">Een brug gebruiken</string>
     <string name="bridge_option_obfs4_built">obfs4 (Ingebouwd)</string>
     <string name="obfs4_built_in">obfs4 (Ingebouwd)</string>
     <string name="use_a_bridge_info">Bruggen helpen je om veilig toegang te krijgen tot het Tor-Netwerk op plaatsen waar Tor is geblokkeerd. Afhankelijk van waar je bent kan de ene bridge beter werken dan een andere.</string>

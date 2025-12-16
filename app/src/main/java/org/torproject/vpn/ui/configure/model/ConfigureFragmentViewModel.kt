@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.SharedPreferences
 import android.widget.CompoundButton
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.application
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.SharingStarted
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.stateIn
 import org.torproject.vpn.R
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
+import org.torproject.vpn.utils.bridgeType
 import org.torproject.vpn.vpn.ConnectionState.CONNECTED
 import org.torproject.vpn.vpn.VpnStatusObservable
 import java.util.Locale
@@ -55,14 +57,20 @@ class ConfigureFragmentViewModel(application: Application) : AndroidViewModel(ap
 
     val selectedBridgeType: String
         get() {
-            return getApplication<Application>().getString(
-                when(preferenceHelper.bridgeType) {
-                    BridgeType.None -> R.string.no_bridge
-                    BridgeType.Snowflake -> R.string.snowflake_built_in
-                    BridgeType.Obfs4 -> R.string.obfs4_built_in
-                    BridgeType.Manual -> R.string.manual_bridge
+            return when(preferenceHelper.bridgeType) {
+                    BridgeType.None -> application.getString(R.string.no_bridge)
+                    BridgeType.Snowflake -> application.getString(R.string.snowflake_built_in)
+                    BridgeType.Obfs4 -> application.getString(R.string.obfs4_built_in)
+                    BridgeType.Manual -> preferenceHelper.bridgeLines.toList().let { bridgeLines->
+                        val uniqueTypes = bridgeLines.mapNotNull { it.bridgeType() }.toSet()
+
+                        if (uniqueTypes.size > 1) {
+                            application.getString(R.string.multiple_added_by_you)
+                        }
+                        application.getString(R.string.bridge_type_added_by_you,uniqueTypes.first())
+                    }
                 }
-            )
+
         }
 
     val connectionState = VpnStatusObservable.statusLiveData

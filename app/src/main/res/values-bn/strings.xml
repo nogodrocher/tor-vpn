@@ -8,7 +8,6 @@
     <string name="this_browser">এই ব্রাউজার</string>
     <string name="guard">গার্ড</string>
     <string name="guide_got_it">বুঝেছি</string>
-    <string name="use_a_bridge">ব্রিজ ব্যবহার করুন</string>
     <string name="none">কোনটিই নয়</string>
     <string name="appearance">প্রদর্শন বিন্যাস</string>
     <string name="telegram">টেলিগ্রাম</string>
@@ -135,7 +134,6 @@
     <string name="add_new_bridge">নতুন ব্রিজ যোগ করুন</string>
     <string name="bridge_address">ব্রিজের ঠিকানা লিখুন</string>
     <string name="action_paste_bridges">আপনার ব্রিজের ঠিকানাগুলি এখানে পেস্ট করুন</string>
-    <string name="manual_bridge">ম্যানুয়াল নির্বাচন</string>
     <string name="new_bridges">আমাকে নতুন ব্রিজ দিন</string>
     <string name="fetching_bridges">আপনার নতুন ব্রিজগুলি আনা হচ্ছে…</string>
     <string name="new_bridges_result">আপনার নতুন ব্রিজ গুলি এখানে:</string>

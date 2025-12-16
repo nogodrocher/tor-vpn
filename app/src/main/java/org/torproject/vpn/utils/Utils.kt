@@ -30,6 +30,7 @@ import androidx.lifecycle.Lifecycle
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.transition.MaterialContainerTransform
 import kotlinx.coroutines.flow.StateFlow
+import org.torproject.onionmasq.BridgeLineParser
 import org.torproject.onionmasq.BridgeLineParser.getIPtConfigFrom
 import org.torproject.vpn.R
 import org.torproject.vpn.vpn.DataUsage
@@ -357,6 +358,9 @@ fun String.isValidBridgeLine(): Boolean {
     return getIPtConfigFrom(this)?.let { true } ?: false
 }
 
+fun String.bridgeType(): String? {
+    return getIPtConfigFrom(this)?.bridgeType
+}
 fun Fragment.syncStatusBarWithCollapsingToolbar(appBarLayout: AppBarLayout) {
     appBarLayout.addOnOffsetChangedListener { layout, verticalOffset ->
         val window = requireActivity().window

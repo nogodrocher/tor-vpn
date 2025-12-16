@@ -29,7 +29,6 @@
     <string name="qs_show_error">Mostrar erro</string>
     <string name="remove_bridge">Remover endereço da ponte</string>
     <string name="debugging">Depuração</string>
-    <string name="use_a_bridge">Use uma ponte</string>
     <string name="current_bridge">Ponte atual</string>
     <string name="use_a_bridge_info">As pontes ajudam você a acessar com segurança a rede Tor em locais onde o Tor está bloqueado. Dependendo de onde você estiver, uma ponte pode funcionar melhor que outra.</string>
     <string name="bridge_option_obfs4_built">obfs4 (integrado)</string>
@@ -80,7 +79,6 @@
     <string name="bridge_address">Insira o endereço da ponte</string>
     <string name="bridge_addresses">Endereços de ponte</string>
     <string name="action_paste_bridges">Cole os endereços da sua ponte aqui</string>
-    <string name="manual_bridge">Seleção manual</string>
     <string name="email_bot_subtitle">Email %s</string>
     <string name="web_bot_subtitle">Acesse %s</string>
     <plurals name="n_bridges">

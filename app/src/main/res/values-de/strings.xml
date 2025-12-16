@@ -55,13 +55,11 @@
     <string name="connection">Verbindung</string>
     <string name="kill_switch">Aus-Schalter</string>
     <string name="telegram">Telegram</string>
-    <string name="manual_bridge">Manuelle Auswahl</string>
     <string name="guard">Wächter</string>
     <string name="unknown">Unbekannt</string>
     <string name="guide_got_it">Verstanden</string>
     <string name="idle_toolbar_title">Tor-VPN</string>
     <string name="debugging">Debuggen</string>
-    <string name="use_a_bridge">Benutze eine Brücke</string>
     <string name="current_bridge">Aktuelle Brücke</string>
     <string name="bridges">Brücken</string>
     <string name="snowflake">Snowflake</string>

@@ -83,7 +83,6 @@
     <string name="bridge_settings">Ρυθμίσεις γέφυρας</string>
     <string name="obfs4_built_in">obfs4 (ενσωματωμένο)</string>
     <string name="debugging">Αποσφαλμάτωση</string>
-    <string name="use_a_bridge">Χρησιμοποιείστε μια γέφυρα</string>
     <plurals name="n_bridges">
         <item quantity="one">Προστέθηκε %1$s γέφυρα</item>
         <item quantity="other">Προστέθηκαν %1$s γέφυρες</item>
@@ -94,7 +93,6 @@
     <string name="bridge_addresses">Διευθύνσεις γέφυρας</string>
     <string name="action_save">Αποθήκευση</string>
     <string name="snowflake_description">Μεταμφιέζει την κίνησή σας ως βιντεοκλήση</string>
-    <string name="manual_bridge">Χειροκίνητη επιλογή</string>
     <string name="built_in_bridges">Οι γέφυρες σας</string>
     <string name="email_providers">Gmail ή Riseup</string>
     <string name="get_new_bridges_description">Εφόσον οι διευθύνσεις των γεφυρών δεν είναι δημόσιες, θα πρέπει να ζητήσετε μία από το Tor Project.</string>

@@ -49,7 +49,6 @@
     <string name="obfs4_built_in">obfs4 (Уграђен)</string>
     <string name="use_a_bridge_info">Мостови помажу да безбедно приступиш Тор Мрежи у местима где је Тор блокиран. Зависно од тога где си, један мост можда ради боље од другог.</string>
     <string name="bridge_option_obfs4_built">obfs4 (Уграђен)</string>
-    <string name="manual_bridge">Ручни одабир</string>
     <string name="action_start">Покрени VPN</string>
     <string name="tor_logs">Тор логови</string>
     <string name="whatsapp">Ватсап</string>
@@ -63,7 +62,6 @@
     <string name="refresh_all_circuits">Освежити све кругове?</string>
     <string name="reload_app_circuits">Освежи овај круг?</string>
     <string name="action_reload_circuits">Поново учитај кругове</string>
-    <string name="use_a_bridge">Користите мост</string>
     <string name="bridge_settings">Подешавања моста</string>
     <string name="add_new_bridge">Додајте нове мостове</string>
     <string name="bot_msg_results">Овде су ваши мостови</string>

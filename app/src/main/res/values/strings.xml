@@ -110,7 +110,7 @@
     <string name="idle_toolbar_title">Tor VPN</string>
     <string name="circuits">Circuits</string>
     <string name="debugging">Debugging</string>
-    <string name="use_a_bridge">Use a bridge</string>
+    <string name="use_a_bridge">Use bridges</string>
     <string name="use_a_bridge_info">Bridges help you securely access the Tor network in places where Tor is blocked. Depending on where you are, one bridge may work better than another.</string>
     <string name="current_bridge">Current bridge</string>
     <string name="bridge_option_obfs4_built">obfs4 (built-in)</string>
@@ -118,10 +118,12 @@
     <string name="bridge_settings">Bridge settings</string>
     <string name="bridges">Bridges</string>
     <string name="built_in_bridges">Your bridges</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (built-in)</string>
     <string name="obfs4_built_in">obfs4 (built-in)</string>
     <string name="snowflake_built_in">Snowflake (built-in)</string>
     <string name="none">None</string>
+    <string name="bridge_type_added_by_you">%1$s (added by you)</string>
+    <string name="multiple_added_by_you">Multiple bridges (added by you)</string>
     <string name="obfs4_description">Disguises your traffic as random data</string>
     <string name="snowflake_description">Disguises your traffic as a video call</string>
     <string name="add_new_bridge">Add new bridges</string>
@@ -130,7 +132,7 @@
     <string name="bridge_address_description">Paste bridge addresses you already know</string>
     <string name="bridge_addresses">Bridge addresses</string>
     <string name="action_paste_bridges">Paste your bridge addresses here</string>
-    <string name="manual_bridge">Manual selection</string>
+    <string name="added_by_you">Added by you</string>
     <string name="get_new_bridges">Find more bridges</string>
     <string name="new_bridges">Give me new bridges</string>
     <string name="fetching_bridges">Fetching your new bridges…</string>
@@ -196,9 +198,9 @@
         <item quantity="other">%1$d Incorrectly formatted bridges, first at line %2$d</item>
     </plurals>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s bridge added</item>
-        <item quantity="many">%1$s bridges added</item>
-        <item quantity="other">%1$s bridges added</item>
+        <item quantity="one">%1$s bridge</item>
+        <item quantity="many">%1$s bridges</item>
+        <item quantity="other">%1$s bridges</item>
     </plurals>
 
     <!-- Content Description -->

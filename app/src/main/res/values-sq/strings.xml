@@ -61,7 +61,6 @@
     <string name="stats_delta">%1$s/s</string>
     <string name="obfs4_built_in">obfs4 (e brendshme)</string>
     <string name="debugging">Diagnostikim</string>
-    <string name="use_a_bridge">Përdorni një urë</string>
     <string name="exit_location">Vendndodhje daljeje</string>
     <plurals name="n_bridges">
         <item quantity="one">U shtua %1$s urë</item>
@@ -86,7 +85,6 @@
     <string name="snowflake_description">E kalon lidhjen tuaj përmes ndërmjetësish Snowflake, për ta bërë të duket sikur po bëni një thirrje me video</string>
     <string name="action_protect_this_app">Mbroje këtë aplikacion</string>
     <string name="kill_switch_description">Bllokoju aplikacioneve lidhjen në internet, nëse s’kapet dot rrjeti Tor</string>
-    <string name="manual_bridge">Përzgjedhje dorazi</string>
     <string name="guide_bullet_head_1">Njoftoni të Meta</string>
     <string name="action_reload_circuits">Ringarko qarqet</string>
     <string name="title_guide">Ky aplikacion është\ntejet eksperimental</string>

@@ -34,7 +34,6 @@
     <string name="action_connect">Поврзи се</string>
     <string name="error_something_went_wrong">Настана грешка</string>
     <string name="error_view_logs">Види логови</string>
-    <string name="use_a_bridge">Користи мост</string>
     <string name="use_a_bridge_info">Мостовите ви помагаат да пристапите на Tor мрежата на места каде Tor е блокиран. Зависно од тоа каде сте, еден мост може да работи подобро од друг.</string>
     <string name="action_refresh">Osvezi</string>
     <string name="change">Промени</string>

@@ -43,9 +43,7 @@
     <string name="last_updated">უკანასკნელი განახლება</string>
     <string name="tor_project">Tor-პროექტი</string>
     <string name="telegram">Telegram</string>
-    <string name="use_a_bridge">ხიდის გამოყენება</string>
     <string name="circuits">წრედები</string>
-    <string name="manual_bridge">ხელით არჩევა</string>
     <string name="use_a_bridge_info">გადამცემი ხიდებით უსაფრთხოდ შეგიძლიათ დაუკავშირდეთ Tor-ქსელს იქ, სადაც Tor იზღუდება. ადგილსამყოფლის მიხედვით ზოგი ხიდი სხვაზე უკეთ იმუშავებს.</string>
     <string name="report_bug">ხარვეზის მოხსენება</string>
     <string name="exit_location_safest">სრულად დაცული</string>

@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.stateIn
 import org.torproject.vpn.R
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
+import org.torproject.vpn.utils.bridgeType
 import org.torproject.vpn.utils.isValidBridgeLine
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
@@ -29,7 +30,7 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
             return@map application.resources.getString(R.string.action_paste_bridges)
         }
         val validationResults = bridgeLines.mapIndexed { index, line ->
-            index + 1 to line.isValidBridgeLine()
+            Triple(index + 1, line.isValidBridgeLine(),line.bridgeType())
         }
 
         val validCount = validationResults.count { it.second }
@@ -43,7 +44,12 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
                 firstInvalidIndex
             )
         }
-        return@map application.resources.getQuantityString(R.plurals.n_bridges, validCount, validCount)
+        // count unique types
+        val uniqueTypes = validationResults.map { it.third }.toSet()
+        if (uniqueTypes.size > 1) {
+            return@map application.resources.getQuantityString(R.plurals.n_bridges, validCount, validCount)
+        }
+        return@map application.resources.getQuantityString(R.plurals.n_bridges, validCount, "$validCount ${uniqueTypes.first()}")
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,

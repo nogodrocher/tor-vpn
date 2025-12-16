@@ -26,7 +26,6 @@
     <string name="bridges">บริดจ์</string>
     <string name="snowflake">เกล็ดหิมะ</string>
     <string name="none">ไม่มี</string>
-    <string name="manual_bridge">เลือกด้วยตนเอง</string>
     <string name="web">เว็บ</string>
     <string name="help">ช่วยเหลือ</string>
     <string name="qs_error">การเชื่อมต่อผิดพลาด</string>
@@ -50,7 +49,6 @@
     <string name="last_updated">ปรับปรุงแก้ไขครั้งล่าสุด</string>
     <string name="tor_project">โครงการ Tor</string>
     <string name="always_on_vpn">VPN ที่เปิดตลอดเวลา</string>
-    <string name="use_a_bridge">การใช้บริดจ์</string>
     <string name="add_new_bridge">เพิ่มบริดจ์ใหม่</string>
     <string name="use_a_bridge_info">บริดจ์ช่วยให้คุณเข้าถึงเน็ตเวิร์คของ Tor อย่างปลอดภัยในที่ที่ Tor ถูกบล็อค ขึ้นอยู่กับว่าคุณอยู่ที่ไหน บริดจ์บางแบบอาจทำงานได้ดีกว่าอีกแบบ</string>
     <string name="up_content_description">อัพโหลด</string>

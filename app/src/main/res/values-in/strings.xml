@@ -32,7 +32,6 @@
     <string name="start_again">Mulai lagi</string>
     <string name="error_something_went_wrong">Ada yang tidak beres</string>
     <string name="connection">Koneksi</string>
-    <string name="manual_bridge">Pemilihan manual</string>
     <string name="action_disconnect">Putuskan</string>
     <string name="action_reconnect">Hubungkan kembali</string>
     <string name="action_try_again">Coba lagi</string>
