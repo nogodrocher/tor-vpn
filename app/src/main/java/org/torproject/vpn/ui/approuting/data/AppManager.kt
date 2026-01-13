@@ -111,6 +111,8 @@ class AppManager(private val context: Context) {
             protectedApps.removeAll(newRemovedPackageNames.toSet())
         }
 
+        // ensure that Tor powered apps are never part of protectedApps, since they are handled separately
+        protectedApps.removeAll(TOR_POWERED_APP_PACKAGE_NAMES.toSet())
         queryInstalledApps(protectedApps)
     }
 
@@ -308,15 +310,16 @@ class AppManager(private val context: Context) {
     fun onAppIdChanged(added: Boolean, packageName: String?) {
         CoroutineScope(Dispatchers.IO).launch {
             packageName?.let { appId ->
+                val protectedAppsList = preferenceHelper.protectedApps
+
                 if (TOR_POWERED_APP_PACKAGE_NAMES.contains(appId)) {
                     OnionMasq.setExcludedUids(getTorPoweredApps(context))
-                }
-                val protectedAppsList = preferenceHelper.protectedApps
-                if (added && !protectedAppsList.contains(appId)) {
+                } else if (added && !protectedAppsList.contains(appId)) {
                     protectedAppsList.add(appId)
                 } else if (!added) {
                     protectedAppsList.remove(appId)
                 }
+
                 queryInstalledApps(protectedAppsList)
             }
         }

@@ -36,7 +36,6 @@ import org.torproject.onionmasq.logging.LogHelper
 import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
-import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.Priority
@@ -415,7 +414,8 @@ class TorVpnService : VpnService() {
      */
     private fun applyAppFilter(builder: Builder) {
         val packageManager = packageManager
-        // all apps that don't include a tor-client themselves will be routed over the VPN
+        // all apps will be routed over the VPN's tun interface, tor-powered apps will be routed outside of
+        // the tor-circuits though
         if (preferenceHelper.protectAllApps) {
             // exclude tor-vpn in case  we use bridges
             if (preferenceHelper.useBridge) {
@@ -424,10 +424,12 @@ class TorVpnService : VpnService() {
             return
         }
 
-        val selectedApps: Set<String> = preferenceHelper.protectedApps
+        // included apps are apps that have not been manually disabled as well as all tor-powered apps
+        // the latter are additionally set to be routed outside of the tor-circuits
+        val includedApps: Set<String> = preferenceHelper.protectedApps.plus(preferenceHelper.cachedTorApps)
         // filtering, allow a subset of installed apps
-        if (selectedApps.isNotEmpty()) {
-            for (appPackage in selectedApps) {
+        if (includedApps.isNotEmpty()) {
+            for (appPackage in includedApps) {
                 try {
                     packageManager.getPackageInfo(appPackage, 0)
                     if (BuildConfig.APPLICATION_ID == appPackage && preferenceHelper.useBridge) {
@@ -441,6 +443,7 @@ class TorVpnService : VpnService() {
             }
         } else {
             // no app selected and protect all apps disabled: disallow all installed apps
+            // in combination with Androids lockdown mode this blocks all apps internet connectivity
             val installedPackages = packageManager.getInstalledApplications(PackageManager.GET_META_DATA)
             for (appPackage in installedPackages) {
                 try {

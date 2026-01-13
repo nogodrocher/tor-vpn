@@ -75,6 +75,19 @@ class PreferenceHelper(context: Context) {
     val cachedApps
         get() = sharedPreference.getString(CACHED_APPS, "[]")
 
+    // cachedTorApps returns a list of appIds of tor-powered apps installed on the device
+    val cachedTorApps: List<String>
+        get() {
+            val gson = Gson()
+            val appItemModelListType: Type = object : TypeToken<ArrayList<AppItemModel?>?>() {}.type
+            return gson.fromJson<List<AppItemModel>>(cachedApps, appItemModelListType)?.
+            filter { it.hasTorSupport ?: false }?.
+            mapNotNull { it.appId  } ?: run {
+                return@run emptyList()
+            }
+        }
+
+
     var startOnBoot
         get() = sharedPreference.getBoolean(START_ON_BOOT, false)
         set(value) = sharedPreference.edit { putBoolean(START_ON_BOOT, value) }
