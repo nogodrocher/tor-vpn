@@ -1,18 +1,17 @@
 package org.torproject.vpn.ui.bridgesettings
 
+import android.content.ActivityNotFoundException
 import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.marginBottom
-import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.snackbar.Snackbar
-import org.torproject.vpn.MainActivityViewModel
+import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentBridgesettingsBinding
 import org.torproject.vpn.ui.bridgebot.BridgeBotFragment
@@ -21,8 +20,8 @@ import org.torproject.vpn.ui.home.ConnectFragment.Companion.TRIGGER_ACTION_CONNE
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
 import org.torproject.vpn.utils.applyInsetsToViewPadding
-import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 import org.torproject.vpn.utils.navigateSafe
+import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
 class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), ClickHandler,
     OnSharedPreferenceChangeListener {
@@ -127,7 +126,11 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
 
     override fun onEmailBridgeBotClicked(v: View) {
         val intent = viewModel.getEmailBotIntent()
-        startActivity(intent)
+        try {
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+            LogObservable.getInstance().addLog("No email client found: ${e.message}")
+        }
     }
 
     override fun onWebBridgeBotClicked(v: View) {

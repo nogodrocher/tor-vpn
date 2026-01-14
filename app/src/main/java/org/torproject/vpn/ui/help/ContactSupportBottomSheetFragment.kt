@@ -1,12 +1,14 @@
 package org.torproject.vpn.ui.help
 
 import android.app.Dialog
+import android.content.ActivityNotFoundException
 import android.os.Bundle
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentContactSupportBottomSheetBinding
 import org.torproject.vpn.ui.help.model.ContactSupportFragmentModel
@@ -108,7 +110,11 @@ class ContactSupportBottomSheetFragment : BottomSheetDialogFragment(R.layout.fra
 
     override fun onEmailClicked(v: View) {
         viewModel?.emailIntent?.let { intent ->
-            startActivity(intent)
+            try {
+                startActivity(intent)
+            } catch (e: ActivityNotFoundException) {
+                LogObservable.getInstance().addLog("No email client found: ${e.message}")
+            }
         }
     }
 
