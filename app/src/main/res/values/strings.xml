@@ -221,4 +221,5 @@
     <string name="beta_report_bugs_description">You can help by reporting any bugs you find back to our developers.</string>
 
     <string name="accessibility_back_button">Back</string>
+    <string name="error_no_email_client">No email client found.</string>
 </resources>

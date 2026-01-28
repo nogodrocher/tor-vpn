@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
@@ -130,6 +131,7 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
             startActivity(intent)
         } catch (e: ActivityNotFoundException) {
             LogObservable.getInstance().addLog("No email client found: ${e.message}")
+            Toast.makeText(v.context, R.string.error_no_email_client, Toast.LENGTH_LONG).show()
         }
     }
 

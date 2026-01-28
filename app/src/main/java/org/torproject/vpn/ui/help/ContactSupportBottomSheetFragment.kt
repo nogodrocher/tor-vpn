@@ -4,6 +4,7 @@ import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -114,6 +115,7 @@ class ContactSupportBottomSheetFragment : BottomSheetDialogFragment(R.layout.fra
                 startActivity(intent)
             } catch (e: ActivityNotFoundException) {
                 LogObservable.getInstance().addLog("No email client found: ${e.message}")
+                Toast.makeText(v.context, R.string.error_no_email_client, Toast.LENGTH_LONG).show()
             }
         }
     }
