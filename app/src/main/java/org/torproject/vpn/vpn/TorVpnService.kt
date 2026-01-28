@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
 import android.net.VpnService
 import android.os.Build
+import android.os.DeadObjectException
 import android.os.Handler
 import android.os.IBinder
 import android.os.Message
@@ -129,7 +130,11 @@ class TorVpnService : VpnService() {
         } ?: 0
         val message = Message()
         message.what = FOREGROUND_SERVICE_SET
-        handler?.send(message)
+        try {
+            handler?.send(message)
+        } catch (e: DeadObjectException) {
+            Log.e(TAG, "service ($taskID): launcher handler doesn't exist anymore. Timeout reached?\n${e.printStackTrace()}")
+        }
 
         val action = if (intent != null) intent.action else ""
         Log.v(TAG, "service ($taskID): enqueue task")

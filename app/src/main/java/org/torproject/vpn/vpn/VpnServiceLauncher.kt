@@ -51,6 +51,7 @@ class VpnServiceLauncher(val context: Context, params: WorkerParameters): Corout
         Log.d(TAG, "VpnLauncher called with action $command")
         var vpnServiceConnection: TorVpnServiceConnection? = null
         val waitForForegroundSet = CountDownLatch(1)
+        val taskID = Random(System.currentTimeMillis()).nextInt()
         try {
             val appContext = context.applicationContext
 
@@ -69,7 +70,7 @@ class VpnServiceLauncher(val context: Context, params: WorkerParameters): Corout
             }
             val handler = Handler(Looper.myLooper() ?: Looper.getMainLooper(), callback)
             intent.putExtra("handler", Messenger(handler))
-            intent.putExtra("taskID", Random(System.currentTimeMillis()).nextInt())
+            intent.putExtra("taskID", taskID)
             intent.action = command
             startServiceIntent(appContext, intent)
 
@@ -81,9 +82,9 @@ class VpnServiceLauncher(val context: Context, params: WorkerParameters): Corout
             // wait with closing of bound service until ServiceCompat.startForeground was called in TorVpnService
             try {
                 if (waitForForegroundSet.await(3, TimeUnit.SECONDS)) {
-                    Log.d(TAG, "foreground service was set in TorVpnService")
+                    Log.d(TAG, "$taskID: foreground service was set in TorVpnService")
                 } else {
-                    Log.w(TAG, "Timeout for ForegroundService call reached.")
+                    Log.w(TAG, "$taskID: Timeout for ForegroundService call reached.")
                 }
             } catch (e: InterruptedException) {
                 e.printStackTrace()
