@@ -15,6 +15,7 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.vpn.TorVpnService.Companion.ACTION_START_VPN
 import org.torproject.vpn.vpn.TorVpnService.Companion.ACTION_STOP_VPN
 import java.io.Closeable
@@ -72,40 +73,28 @@ class VpnServiceLauncher(val context: Context, params: WorkerParameters): Corout
             intent.putExtra("handler", Messenger(handler))
             intent.putExtra("taskID", taskID)
             intent.action = command
-            startServiceIntent(appContext, intent)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                appContext.startForegroundService(intent)
+            } else {
+                appContext.startService(intent)
+            }
 
-        } catch (e: InterruptedException) {
-            e.printStackTrace()
-        } catch (e: IllegalStateException) {
+            // wait with closing of bound service until ServiceCompat.startForeground was called in TorVpnService
+            if (waitForForegroundSet.await(3, TimeUnit.SECONDS)) {
+                Log.d(TAG, "$taskID: foreground service was set in TorVpnService")
+            } else {
+                Log.w(TAG, "$taskID: Timeout for ForegroundService call reached.")
+            }
+
+        } catch (e: Exception) {
+            LogObservable.getInstance().addLog("Failed to start VPN service: ${e.message}")
             e.printStackTrace()
         } finally {
-            // wait with closing of bound service until ServiceCompat.startForeground was called in TorVpnService
-            try {
-                if (waitForForegroundSet.await(3, TimeUnit.SECONDS)) {
-                    Log.d(TAG, "$taskID: foreground service was set in TorVpnService")
-                } else {
-                    Log.w(TAG, "$taskID: Timeout for ForegroundService call reached.")
-                }
-            } catch (e: InterruptedException) {
-                e.printStackTrace()
-            }
             // always try to unbind service
             vpnServiceConnection?.close()
         }
 
         Result.success()
-    }
-
-    private fun startServiceIntent(context: Context, intent: Intent) {
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                context.startForegroundService(intent)
-            } else {
-                context.startService(intent)
-            }
-        } catch (e: IllegalStateException) {
-            e.printStackTrace()
-        }
     }
 
 
