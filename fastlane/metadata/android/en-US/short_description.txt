@@ -1,1 +1,1 @@
-Tor VPN Beta is a work in progress.
+Tor-powered with per-app routing, access unblocking & network-level privacy.
