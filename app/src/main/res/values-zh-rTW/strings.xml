@@ -103,6 +103,7 @@
     <string name="bridges">橋接器</string>
     <string name="down">向下</string>
     <string name="debugging">除錯</string>
+    <string name="use_a_bridge">使用橋接</string>
     <string name="current_bridge">目前使用的橋接器</string>
     <string name="snowflake">Snowflake</string>
     <string name="general">一般</string>
@@ -168,7 +169,7 @@
     <string name="view_support_docs">查看支援文檔</string>
     <string name="app_name_garden">Garden</string>
     <string name="app_name_weather">Weather</string>
-    <string name="app_name_pingpong">Ping Pong</string>
+    <string name="app_name_pingpong">Ping Pong(桌球)</string>
     <string name="about_support_title">由非營利組織開發</string>
     <string name="about_support_description">我們依靠像您這樣的支持者來幫助我們保持 Tor 的穩健和安全，以服務全球數百萬使用者。</string>
     <string name="about_support_action">立即捐款</string>
@@ -184,4 +185,5 @@
     <string name="beta_report_bugs">報告錯誤</string>
     <string name="beta_report_bugs_description">您可以協助向開發者報告您發現的任何錯誤。</string>
     <string name="accessibility_back_button">返回</string>
+    <string name="added_by_you">由您新增</string>
 </resources>

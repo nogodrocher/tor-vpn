@@ -9,6 +9,7 @@
     <string name="down">Para baixo</string>
     <string name="this_browser">Este navegador</string>
     <string name="circuits">Circuitos</string>
+    <string name="use_a_bridge">Utilizar uma ponte</string>
     <string name="current_bridge">Ponte atual</string>
     <string name="bridges">Pontes</string>
     <string name="snowflake">Snowflake</string>
@@ -185,4 +186,5 @@
     <string name="start_testing">Começar a testar</string>
     <string name="beta_report_bugs">Reportar erros</string>
     <string name="beta_report_bugs_description">Pode ajudar a reportar quaisquer erros que encontrar para os nossos programadores.</string>
+    <string name="added_by_you">Adicionada por si</string>
 </resources>

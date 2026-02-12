@@ -80,17 +80,18 @@
     <string name="bridge_settings">网桥设置</string>
     <string name="obfs4_built_in">obfs4（内置）</string>
     <string name="debugging">正在调试</string>
+    <string name="use_a_bridge">使用网桥</string>
     <plurals name="n_bridges">
-        <item quantity="other">已添加 %1$s 个网桥</item>
+        <item quantity="other">%1$s 个网桥</item>
     </plurals>
     <string name="connect_direct_to_tor">直接连接 Tor</string>
     <string name="bridge_address">输入网桥地址</string>
     <string name="current_bridge">当前网桥</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake（内置）</string>
     <string name="ask_bridge_bot">请求网桥</string>
     <string name="bridge_addresses">网桥地址</string>
     <string name="circuit_app_description">%1$s 的线路</string>
-    <string name="bridge_address_description">添加由可信人员或组织提供的一个或多个网桥。除了普通网桥，Tor VPN 还支持以下可插拔传输：</string>
+    <string name="bridge_address_description">粘贴已知的网桥地址</string>
     <string name="get_new_bridges">获取更多网桥</string>
     <string name="email_bot_subtitle">发送邮件至 %s</string>
     <string name="action_save">保存</string>
@@ -183,5 +184,9 @@
     <string name="learn_more">了解更多</string>
     <string name="beta_report_bugs">报告错误</string>
     <string name="beta_report_bugs_description">请向开发团队提交你发现的任何错误，以此提供帮助。</string>
-    <string name="accessibility_back_button">后退</string>
+    <string name="accessibility_back_button">返回</string>
+    <string name="added_by_you">由您添加</string>
+    <string name="bridge_type_added_by_you">%1$s（由您添加）</string>
+    <string name="multiple_added_by_you">多个网桥（由您添加）</string>
+    <string name="error_no_email_client">未找到电子邮件客户端。</string>
 </resources>

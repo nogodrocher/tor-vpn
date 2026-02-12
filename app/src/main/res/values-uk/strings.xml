@@ -79,22 +79,23 @@
     <string name="bridge_settings">Налаштування мосту</string>
     <string name="obfs4_built_in">obfs4 (вбудований)</string>
     <string name="debugging">Налагодження</string>
+    <string name="use_a_bridge">Використовуйте мости</string>
     <string name="current_bridge">Поточний міст</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (вбудований)</string>
     <string name="action_save">Зберегти</string>
     <string name="built_in_bridges">Ваші мости</string>
     <string name="action_paste_bridges">Вставте свої адреси мостів сюди</string>
     <string name="add_new_bridge">Додати нові мости</string>
     <string name="obfs4_description">Маскує ваш трафік під випадкові дані</string>
     <plurals name="n_bridges">
-        <item quantity="one">Додано %1$s міст</item>
-        <item quantity="few">Додано %1$s мости</item>
-        <item quantity="many">Додано %1$s мостів</item>
-        <item quantity="other">Додано %1$s мостів</item>
+        <item quantity="one">%1$s міст</item>
+        <item quantity="few">%1$s мости</item>
+        <item quantity="many">%1$s мостів</item>
+        <item quantity="other">%1$s мостів</item>
     </plurals>
     <string name="bridge_address">Введіть адресу мосту</string>
     <string name="bridge_addresses">Адреси мостів</string>
-    <string name="bridge_address_description">Додайте один або декілька мостів, наданих довіреною особою чи організацією. Окрім звичайних мостів, Tor VPN підтримує такі підключаємі транспортні засоби:</string>
+    <string name="bridge_address_description">Вставте адреси мостів, які ви вже знаєте</string>
     <string name="snowflake_description">Маскує ваш трафік під відеодзвінок</string>
     <string name="description_independent_tor_powered_app">Цей застосунок використовує власне Tor-з\'єднання, незалежне від Tor VPN. Натомість переглядайте та налаштуйте його з\'єднання в %1$s.</string>
     <string name="email_providers">Gmail або Riseup</string>
@@ -193,4 +194,8 @@
         <item quantity="other">%1$d Неправильно відформатовані мостів, перший рядок %2$d</item>
     </plurals>
     <string name="accessibility_back_button">Назад</string>
+    <string name="bridge_type_added_by_you">%1$s (додано вами)</string>
+    <string name="multiple_added_by_you">Кілька мостів (додано вами)</string>
+    <string name="added_by_you">Додано вами</string>
+    <string name="error_no_email_client">Поштовий клієнт не знайдено.</string>
 </resources>

@@ -105,6 +105,7 @@
     <string name="telegram">Telegram</string>
     <string name="bridges">Bridge</string>
     <string name="debugging">Debug</string>
+    <string name="use_a_bridge">Usa un bridge</string>
     <string name="snowflake">Snowflake</string>
     <string name="help">Aiuto</string>
     <string name="qs_show_error">Mostra errore</string>
@@ -191,4 +192,5 @@
     <string name="beta_report_bugs">Segnala bug</string>
     <string name="beta_report_bugs_description">Puoi aiutarci segnalando eventuali bug riscontrati ai nostri sviluppatori.</string>
     <string name="accessibility_back_button">Indietro</string>
+    <string name="added_by_you">Aggiunto da te</string>
 </resources>

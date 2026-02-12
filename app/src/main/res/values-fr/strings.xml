@@ -77,6 +77,7 @@
     <string name="add_new_bridge">Ajouter de nouveaux ponts</string>
     <string name="description_independent_tor_powered_app">Cette appli utilise sa propre connexion à Tor, indépendante du RPV Tor VPN. Affichez et configurez plutôt sa connexion dans %1$s .</string>
     <string name="debugging">Débogage</string>
+    <string name="use_a_bridge">Utiliser un pont</string>
     <string name="label_some_protected">Certaines sont protégées</string>
     <string name="current_bridge">Pont actuel</string>
     <string name="snowflake">Snowflake</string>
@@ -186,4 +187,5 @@
     <string name="beta_report_bugs_description">Vous pouvez nous aider en signalant les bogues que vous trouvez à notre équipe de développement.</string>
     <string name="bridge_address_description">Ajoutez un ou plusieurs ponts fournis par une personne ou une organisation de confiance. En plus des ponts classiques, Tor VPN prend en charge les transports enfichables suivants :</string>
     <string name="accessibility_back_button">Retour</string>
+    <string name="added_by_you">Ajouté par vous</string>
 </resources>

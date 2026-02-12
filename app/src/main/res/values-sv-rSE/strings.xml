@@ -41,6 +41,7 @@
     <string name="connection">Anslutning</string>
     <string name="guard">Vakt</string>
     <string name="debugging">Felsökning</string>
+    <string name="use_a_bridge">Använd en bro</string>
     <string name="current_bridge">Nuvarande bro</string>
     <string name="bridges">Broar</string>
     <string name="app_routing_browsers">Webbläsare</string>
@@ -181,4 +182,5 @@
     <string name="beta_report_bugs">Rapportera fel</string>
     <string name="beta_report_bugs_description">Du kan hjälpa till genom att rapportera eventuella fel du hittar till våra utvecklare.</string>
     <string name="accessibility_back_button">Tillbaka</string>
+    <string name="added_by_you">Tillagt av dig</string>
 </resources>

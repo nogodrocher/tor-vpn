@@ -21,6 +21,7 @@
     <string name="unknown">Неизвестно</string>
     <string name="guide_got_it">Добре</string>
     <string name="debugging">Отстраняване на дефекти</string>
+    <string name="use_a_bridge">Използване на мост</string>
     <string name="bridges">Мостове</string>
     <string name="snowflake">Snowflake</string>
     <string name="none">Няма</string>
@@ -173,4 +174,6 @@
     <string name="learn_more">Научете повече</string>
     <string name="about_support_title">Създадено от организация с нестопанска цел</string>
     <string name="accessibility_back_button">Назад</string>
+    <string name="added_by_you">Добавени от вас</string>
+    <string name="about_support_description">Разчитаме на поддръжници като вас, за да ни помогнат да поддържаме Tor стабилен и сигурен за милиони хора по света.</string>
 </resources>

@@ -8,7 +8,7 @@
     <string name="guide_got_it">Értettem</string>
     <string name="debugging">Hibakeresés</string>
     <string name="bridges">Hidak</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (beépített)</string>
     <string name="telegram">Telegram</string>
     <string name="web">Web</string>
     <string name="appearance">Megjelenés</string>
@@ -44,6 +44,7 @@
     <string name="state_disconnected">Szétkapcsolódva</string>
     <string name="email">E-mail</string>
     <string name="action_refresh">Frissítés</string>
+    <string name="use_a_bridge">Használj egy hidat</string>
     <string name="current_bridge">Aktuális híd</string>
     <string name="change">Változtatás</string>
     <string name="email_providers">Gmail vagy Riseup</string>
@@ -163,8 +164,8 @@
         <item quantity="other">%1$d rosszul formázott híd cím, az első a(z) %2$d. sorban</item>
     </plurals>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s híd hozzáadva</item>
-        <item quantity="other">%1$s híd hozzáadva</item>
+        <item quantity="one">%1$s híd</item>
+        <item quantity="other">%1$s híd</item>
     </plurals>
     <string name="how_to_report_bugs">Hogyan jelentsen be hibát</string>
     <string name="start_testing">Tesztelés indítása</string>
@@ -173,7 +174,7 @@
     <string name="guide_bullet_head_2">De ne csináljon semmi rizikósat</string>
     <string name="guide_bullet_text_1">Ne felejtse el bejelenteni a fejlesztőinknek a hibákat amiket talált.</string>
     <string name="guide_bullet_text_2">Ez egy pre-release verziója az appnak, és nem biztonságos az érzékeny tevékenységekhez.</string>
-    <string name="bridge_address_description">Adjon meg egy vagy több híd címet, amit megbízható személytől vagy szervezettől kapott. A hagyományos hidak mellett a Tor VPN támogatja a következő cserélhető átviteleket:</string>
+    <string name="bridge_address_description">Illesszen be híd címeket, amit már ismer</string>
     <string name="telegram_bot_subtitle">Üzenet %s</string>
     <string name="email_bot_subtitle">Email %s</string>
     <string name="web_bot_subtitle">Látogatás %s</string>
@@ -189,4 +190,7 @@
     <string name="beta_risks">Legyen tudatában a kockázatoknak</string>
     <string name="beta_risks_description">A béta verziók elképzelhető, hogy információt szivárogtatnak, és nem javasolt használatuk érzékeny tevékenységhez.</string>
     <string name="beta_report_bugs_description">Segítget a talált hibák bejelentésével a fejlesztők felé.</string>
+    <string name="added_by_you">Ön által hozzáadva</string>
+    <string name="bridge_type_added_by_you">%1$s (Ön által hozzáadva)</string>
+    <string name="multiple_added_by_you">Több híd (Ön által hozzáadva)</string>
 </resources>

@@ -62,6 +62,7 @@
     <string name="refresh_all_circuits">Освежити све кругове?</string>
     <string name="reload_app_circuits">Освежи овај круг?</string>
     <string name="action_reload_circuits">Поново учитај кругове</string>
+    <string name="use_a_bridge">Користите мост</string>
     <string name="bridge_settings">Подешавања моста</string>
     <string name="add_new_bridge">Додајте нове мостове</string>
     <string name="bot_msg_results">Овде су ваши мостови</string>
@@ -184,4 +185,5 @@
     <string name="start_testing">Почни тестирање</string>
     <string name="beta_report_bugs">Пријавите грешке</string>
     <string name="beta_report_bugs_description">Можете помоћи тако што ћете пријавити све грешке које пронађете нашим програмерима.</string>
+    <string name="added_by_you">Додато од вас</string>
 </resources>

@@ -80,16 +80,17 @@
     <string name="obfs4_description">Hace que tu tráfico parezca datos aleatorios</string>
     <string name="bridge_settings">Ajustes de puente</string>
     <string name="debugging">Depuración</string>
+    <string name="use_a_bridge">Usar puentes</string>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s puente añadido</item>
-        <item quantity="many">%1$s puentes añadidos</item>
-        <item quantity="other">%1$s puentes añadidos</item>
+        <item quantity="one">%1$s puente</item>
+        <item quantity="many">%1$s puentes</item>
+        <item quantity="other">%1$s puentes</item>
     </plurals>
     <string name="bridge_address">Introducir una dirección de puente</string>
     <string name="current_bridge">Puente actual</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (integrado)</string>
     <string name="bridge_addresses">Direcciones de puente</string>
-    <string name="bridge_address_description">Añade uno o más puentes de una fuente confiable. Además de los puentes comunes, Tor VPN también funciona con los siguientes transportes conectables:</string>
+    <string name="bridge_address_description">Introduce direcciones de puentes que ya conozcas</string>
     <string name="action_save">Guardar</string>
     <string name="snowflake_description">Hace que tu tráfico parezca una video llamada</string>
     <string name="built_in_bridges">Tus puentes</string>
@@ -191,4 +192,7 @@
         <item quantity="other"></item>
     </plurals>
     <string name="accessibility_back_button">Volver</string>
+    <string name="added_by_you">Añadido por ti</string>
+    <string name="bridge_type_added_by_you">%1$s (agregado por usted)</string>
+    <string name="multiple_added_by_you">Puentes múltiples (añadidos por ti)</string>
 </resources>

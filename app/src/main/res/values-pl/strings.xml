@@ -71,7 +71,7 @@
     <string name="connect_direct_to_tor">Połącz się bezpośrednio z siecią Tor</string>
     <string name="circuit_app_description">Obwód dla %1$s</string>
     <string name="title_guide">Ta aplikacja jest bardzo \neksperymentalna</string>
-    <string name="use_a_bridge_info">Mostki pomagają w bezpiecznym dostępie do sieci Tor w miejscach, w których ją zablokowano. W zależności od tego, gdzie jesteś, jeden mostek może działać lepiej niż inny.</string>
+    <string name="use_a_bridge_info">Mostki pomagają w bezpiecznym dostępie do sieci Tor w miejscach, w których ją zablokowano. W zależności od tego, gdzie jesteś, jeden mostek może działać lepiej niż inny.</string>
     <string name="bridge_option_obfs4_built">obfs4 (wbudowany)</string>
     <string name="snowflake_built_in">Snowflake (wbudowany)</string>
     <string name="action_paste_bridges">Wklej tutaj adresy swoich mostków</string>
@@ -82,17 +82,18 @@
     <string name="bridge_settings">Ustawienia mostków</string>
     <string name="obfs4_built_in">obfs4 (wbudowany)</string>
     <string name="debugging">Debugowanie</string>
+    <string name="use_a_bridge">Użyj mostków</string>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s mostek dodany</item>
-        <item quantity="few">%1$s mostki dodane</item>
-        <item quantity="many">%1$s mostków dodanych</item>
-        <item quantity="other">%1$s mostków dodanych</item>
+        <item quantity="one">%1$s mostek</item>
+        <item quantity="few">%1$s mostki</item>
+        <item quantity="many">%1$s mostków</item>
+        <item quantity="other">%1$s mostków</item>
     </plurals>
     <string name="bridge_address">Wpisz adres mostka</string>
     <string name="current_bridge">Obecny mostek</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (wbudowany)</string>
     <string name="bridge_addresses">Adresy mostków</string>
-    <string name="bridge_address_description">Dodaj jeden lub więcej mostków dostarczonych przez zaufaną osobę lub organizację. Oprócz mostków waniliowych, Tor VPN obsługuje następujące transporty wtykowe:</string>
+    <string name="bridge_address_description">Wklej adresy mostków, które już znasz</string>
     <string name="action_save">Zapisz</string>
     <string name="snowflake_description">Maskuje ruch jako połączenie wideo</string>
     <string name="built_in_bridges">Twoje mostki</string>
@@ -193,4 +194,8 @@
         <item quantity="other">%1$d nieprawidłowo sformatowanych mostków, pierwszy w wierszu %2$d</item>
     </plurals>
     <string name="accessibility_back_button">Wstecz</string>
+    <string name="added_by_you">Dodane przez Ciebie</string>
+    <string name="bridge_type_added_by_you">%1$s (dodany przez Ciebie)</string>
+    <string name="multiple_added_by_you">Wiele mostków (dodanych przez Ciebie)</string>
+    <string name="error_no_email_client">Nie znaleziono klienta poczty e-mail.</string>
 </resources>

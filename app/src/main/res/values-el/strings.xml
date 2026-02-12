@@ -83,6 +83,7 @@
     <string name="bridge_settings">Ρυθμίσεις γέφυρας</string>
     <string name="obfs4_built_in">obfs4 (ενσωματωμένο)</string>
     <string name="debugging">Αποσφαλμάτωση</string>
+    <string name="use_a_bridge">Χρησιμοποιείστε μια γέφυρα</string>
     <plurals name="n_bridges">
         <item quantity="one">Προστέθηκε %1$s γέφυρα</item>
         <item quantity="other">Προστέθηκαν %1$s γέφυρες</item>
@@ -183,4 +184,5 @@
     <string name="beta_report_bugs_description">Μπορείς να βοηθήσεις αναφέροντας όποια bugs βρεις στους προγραμματιστές μας.</string>
     <string name="external_link">Εξωτερικός σύνδεσμος</string>
     <string name="accessibility_back_button">Πίσω</string>
+    <string name="added_by_you">Προστεθειμένες απο εσάς</string>
 </resources>

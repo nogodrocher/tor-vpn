@@ -83,14 +83,15 @@
     <string name="bridge_settings">ブリッジの設定</string>
     <string name="obfs4_built_in">obfs4 (内蔵)</string>
     <string name="debugging">デバッグ</string>
+    <string name="use_a_bridge">ブリッジを使う</string>
     <plurals name="n_bridges">
-        <item quantity="other">%1$s 個のブリッジが追加されました</item>
+        <item quantity="other">%1$s 個のブリッジ</item>
     </plurals>
     <string name="bridge_address">ブリッジアドレスを入力する</string>
     <string name="current_bridge">現在のブリッジ</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (内蔵)</string>
     <string name="bridge_addresses">ブリッジアドレス</string>
-    <string name="bridge_address_description">信頼できる個人または組織が提供するブリッジを追加します。バニラブリッジに加え、Tor VPN は以下の Pluggable Transport をサポートしています:</string>
+    <string name="bridge_address_description">すでに知っているブリッジアドレスを貼り付けます</string>
     <string name="action_save">保存</string>
     <string name="snowflake_description">トラフィックをビデオ通話にカモフラージュします</string>
     <string name="built_in_bridges">あなたのブリッジ</string>
@@ -187,4 +188,8 @@
         <item quantity="other">%1$d 個のブリッジアドレスの書式が正しくありません (%2$d 行目)</item>
     </plurals>
     <string name="accessibility_back_button">戻る</string>
+    <string name="added_by_you">あなたによって追加されました</string>
+    <string name="bridge_type_added_by_you">%1$s (あなたによって追加されました)</string>
+    <string name="multiple_added_by_you">複数のブリッジ (あなたによって追加されました)</string>
+    <string name="error_no_email_client">メールクライアントが見つかりませんでした。</string>
 </resources>

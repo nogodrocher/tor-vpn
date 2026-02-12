@@ -10,9 +10,9 @@
     <string name="unknown">Ukjent</string>
     <string name="guide_got_it">Skjønner</string>
     <string name="debugging">Avlusing</string>
-    <string name="use_a_bridge">Bruk en bro</string>
+    <string name="use_a_bridge">Bruk broer</string>
     <string name="bridges">Broer</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (innebygd)</string>
     <string name="none">Ingen</string>
     <string name="telegram">Telegram</string>
     <string name="web">Vev</string>
@@ -147,7 +147,7 @@
     <string name="about_description">Finn ut mer om Tor VPN</string>
     <string name="no_internet">Ikke noe internett</string>
     <string name="bridge_settings">Bro-innstillinger</string>
-    <string name="bridge_address_description">Legg til en eller flere broer fra en person eller organisasjon du stoler på. I tillegg til vanlige broer, støtter Tor VPN følgende pluggbare transporter:</string>
+    <string name="bridge_address_description">Lim inn broadresser du allerede kjenner til</string>
     <string name="get_new_bridges_description">Siden broadressene ikke er offentlige, må du be om en fra Tor-prosjektet.</string>
     <string name="ask_bridge_bot">Be om broer</string>
     <string name="whatsapp">WhatsApp</string>
@@ -166,8 +166,8 @@
     <string name="help_description_bug_report">Hvis du opplever et problem som ikke er besvart i OSS-en vår, åpne en feilrapport eller ta kontakt med support.</string>
     <string name="bot_msg_welcome">Velkommen, trøtte reiser</string>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s bro lagt til</item>
-        <item quantity="other">%1$s broer lagt til</item>
+        <item quantity="one">%1$s bro</item>
+        <item quantity="other">%1$s broer</item>
     </plurals>
     <string name="current_state">Gjeldende tilstand:</string>
     <string name="beta_intro">Velkommen til betaen. Før du starter, er det noen ting du burde vite:</string>
@@ -190,4 +190,8 @@
     <string name="email_bot_subtitle">E-post %s</string>
     <string name="about_description_long">Tor VPN er en eksperimentell VPN-app laget av %1$s, utviklerne av Tor og Tor Browser, verdens sterkeste verktøy for personvern og frihet på nettet.</string>
     <string name="accessibility_back_button">Tilbake</string>
+    <string name="bridge_type_added_by_you">%1$s (lagt til av deg)</string>
+    <string name="multiple_added_by_you">Flere broer (lagt til av deg)</string>
+    <string name="added_by_you">Lagt til av deg</string>
+    <string name="error_no_email_client">Ingen e-post-klient ble funnet.</string>
 </resources>

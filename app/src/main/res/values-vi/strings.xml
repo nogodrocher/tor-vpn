@@ -66,6 +66,7 @@
     <string name="guide_got_it">Đã hiểu</string>
     <string name="idle_toolbar_title">Tor VPN</string>
     <string name="debugging">Gỡ lỗi</string>
+    <string name="use_a_bridge">Sử dụng cầu Bridge</string>
     <string name="snowflake">Cầu Bridge Snowflake</string>
     <string name="none">Không có</string>
     <string name="telegram">Telegram</string>
@@ -143,7 +144,7 @@
     <string name="version">Phiên bản</string>
     <string name="last_updated">Cập nhật gần đây nhất</string>
     <string name="about_description_long">Tor VPN là một ứng dụng VPN đang trong quá trình thử nghiệm, được thực hiện bởi %1$s, các lập trình viên của Tor và trình duyệt Tor—những công cụ mạnh mẽ nhất trên thế giới cho bảo mật và tự do trực tuyến.</string>
-    <string name="tor_project">Dự án Tor Project</string>
+    <string name="tor_project">Tor Project</string>
     <string name="app_routing_system_apps">Ứng dụng hệ thống</string>
     <string name="exit_location_safest">An toàn nhất</string>
     <string name="up_content_description">Tải lên</string>
@@ -158,4 +159,6 @@
     <string name="about_support_action">Quyên góp ngay</string>
     <string name="learn_more">Tìm hiểu thêm</string>
     <string name="accessibility_back_button">Quay lại</string>
+    <string name="added_by_you">Đã được thêm bởi bạn</string>
+    <string name="no_internet">Không có internet</string>
 </resources>

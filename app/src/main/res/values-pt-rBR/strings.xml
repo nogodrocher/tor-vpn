@@ -29,6 +29,7 @@
     <string name="qs_show_error">Mostrar erro</string>
     <string name="remove_bridge">Remover endereço da ponte</string>
     <string name="debugging">Depuração</string>
+    <string name="use_a_bridge">Use uma ponte</string>
     <string name="current_bridge">Ponte atual</string>
     <string name="use_a_bridge_info">As pontes ajudam você a acessar com segurança a rede Tor em locais onde o Tor está bloqueado. Dependendo de onde você estiver, uma ponte pode funcionar melhor que outra.</string>
     <string name="bridge_option_obfs4_built">obfs4 (integrado)</string>
@@ -185,4 +186,11 @@
     <string name="about_support_action">Fazer doação agora</string>
     <string name="external_link">Link externo</string>
     <string name="beta_report_bugs">Reportar bugs</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="one">Endereço de ponte formatado incorretamente na linha %2$d</item>
+        <item quantity="many">%1$d endereços de ponte formatados incorretamente, o primeiro na linha %2$d</item>
+        <item quantity="other">%1$d endereços de ponte formatados incorretamente, o primeiro na linha %2$d</item>
+    </plurals>
+    <string name="accessibility_back_button">Voltar</string>
+    <string name="added_by_you">Adicionado por você</string>
 </resources>

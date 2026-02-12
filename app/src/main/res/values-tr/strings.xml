@@ -74,11 +74,12 @@
     <string name="description_independent_tor_powered_app">Bu uygulama, Tor VPN hizmetinden bağımsız olarak kendi Tor bağlantısını kullanıyor. Bağlantısını %1$s içinden görüntüleyip yapılandırabilirsiniz.</string>
     <string name="action_save">Kaydet</string>
     <string name="use_a_bridge_info">Köprüler, Tor ağına erişimin engellendiği yerlerde güvenli bir şekilde bağlanmanıza yardımcı olur. Nerede bulunduğunuza bağlı olarak, bir köprü diğerinden daha iyi çalışabilir.</string>
+    <string name="use_a_bridge">Köprü kullanılsın</string>
     <string name="debugging">Hata ayıklama</string>
     <string name="none">Hiçbiri</string>
     <string name="bridges">Köprüler</string>
     <string name="current_bridge">Geçerli köprü</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (hazır)</string>
     <string name="bridge_option_obfs4_built">obfs4 (hazır)</string>
     <string name="snowflake_built_in">Snowflake (hazır)</string>
     <string name="action_paste_bridges">Köprü adreslerinizi buraya yapıştırın</string>
@@ -92,7 +93,7 @@
     </plurals>
     <string name="bridge_address">Köprü adresini yazın</string>
     <string name="bridge_addresses">Köprü adresleri</string>
-    <string name="bridge_address_description">Güvenilir bir kişi veya kuruluş tarafından sağlanan bir veya birden fazla köprü adresi ekleyin. Vanilya köprülerine ek olarak, Tor VPN şu değiştirilebilir taşıyıcıları da destekler:</string>
+    <string name="bridge_address_description">Bildiğiniz köprü adreslerini yapıştırın</string>
     <string name="snowflake_description">Trafiğinizin görüntülü görüşme gibi görünmesini sağlar</string>
     <string name="built_in_bridges">Köprüleriniz</string>
     <string name="email_providers">Gmail ya da Riseup</string>
@@ -189,4 +190,5 @@
         <item quantity="other">%2$d. satırda biçimi hatalı %1$d köprü adresi var</item>
     </plurals>
     <string name="accessibility_back_button">Geri</string>
+    <string name="added_by_you">Sizin ekledikleriniz</string>
 </resources>

@@ -83,6 +83,7 @@
     <string name="bridge_settings">Stillingar brúar</string>
     <string name="obfs4_built_in">obfs4 (innbyggt)</string>
     <string name="debugging">Villuleit</string>
+    <string name="use_a_bridge">Nota brú</string>
     <plurals name="n_bridges">
         <item quantity="one">%1$s brú bætt við</item>
         <item quantity="other">%1$s brúm bætt við</item>
@@ -185,4 +186,5 @@
     <string name="external_link">Ytri tengill</string>
     <string name="beta_report_bugs">Tilkynna villur</string>
     <string name="accessibility_back_button">Til baka</string>
+    <string name="added_by_you">Bætt við af þér</string>
 </resources>

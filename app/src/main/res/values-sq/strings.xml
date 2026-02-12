@@ -61,17 +61,18 @@
     <string name="stats_delta">%1$s/s</string>
     <string name="obfs4_built_in">obfs4 (e brendshme)</string>
     <string name="debugging">Diagnostikim</string>
+    <string name="use_a_bridge">Përdorni ura</string>
     <string name="exit_location">Vendndodhje daljeje</string>
     <plurals name="n_bridges">
-        <item quantity="one">U shtua %1$s urë</item>
-        <item quantity="other">U shtuan %1$s ura</item>
+        <item quantity="one">%1$s urë</item>
+        <item quantity="other">%1$s ura</item>
     </plurals>
     <string name="connect_direct_to_tor">Lidhu drejt e me Tor-in</string>
     <string name="notification_channel_name">Njoftime Tor VPN</string>
     <string name="action_reconnect">Rilidhu</string>
     <string name="bridge_address">Jepni adresë ure</string>
     <string name="current_bridge">Urë e tanishme</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (e brendshme)</string>
     <string name="quickstart_description">Lidhu vetvetiu me Rrjetin Tor, kur bëhet nisja</string>
     <string name="bridge_addresses">Adresa urash</string>
     <string name="error_detail_message">VPN Tor s’u lidh dot me rrjetin Tor.</string>
@@ -170,7 +171,7 @@
     <string name="accessibility_back_button">Mbrapsht</string>
     <string name="external_link">Lidhje e jashtme</string>
     <string name="beta_report_bugs">Njoftoni të meta</string>
-    <string name="bridge_address_description">Shtoni një ose më tepër ura të dhëna nga një person apo ent i besuar. Veç urave të zakonshme, Tor VPN mbulon transportet vijues të shtueshëm:</string>
+    <string name="bridge_address_description">Ngjitni adresa urash që njihni tashmë</string>
     <string name="app_name_garden">Kopsht</string>
     <string name="app_name_weather">Moti</string>
     <string name="app_name_pingpong">Pingpong</string>
@@ -189,4 +190,8 @@
     <string name="how_to_report_bugs">Si të njoftoni të meta</string>
     <string name="start_testing">Filloni testimin</string>
     <string name="beta_report_bugs_description">Mund të ndihmoni duke u njoftuar zhvilluesve tanë çfarëdo të mete që gjeni.</string>
+    <string name="added_by_you">Shtuar nga ju</string>
+    <string name="bridge_type_added_by_you">%1$s (shtuar nga ju)</string>
+    <string name="multiple_added_by_you">Ura të shumta (shtuar nga ju)</string>
+    <string name="error_no_email_client">S’u gjet klient email.</string>
 </resources>

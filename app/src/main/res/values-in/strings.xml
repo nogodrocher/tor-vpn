@@ -13,7 +13,7 @@
     <string name="guide_got_it">Mengerti</string>
     <string name="debugging">Debug</string>
     <string name="bridges">Jembatan-jembatan</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (bawaan)</string>
     <string name="none">Tidak ada</string>
     <string name="appearance">Penampilan</string>
     <string name="warnings">Peringatan</string>
@@ -135,7 +135,7 @@
     <string name="obfs4_description">Menyembunyikan lalu lintas Anda sebagai data acak</string>
     <string name="snowflake_description">Menyembunyikan lalu lintas Anda sebagai panggilan video</string>
     <string name="bridge_address">Masukkan alamat jembatan</string>
-    <string name="bridge_address_description">Tambahkan satu atau lebih jembatan yang disediakan oleh orang atau organisasi tepercaya. Selain jembatan standar, Tor VPN mendukung transportasi yang dapat dipasang berikut ini:</string>
+    <string name="bridge_address_description">Tempel alamat jembatan yang sudah Anda ketahui</string>
     <string name="action_paste_bridges">Tempelkan alamat jembatan Anda di sini</string>
     <string name="new_bridges">Berikan aku jembatan-jembatan baru</string>
     <string name="fetching_bridges">Mendapatkan jembatan baru Anda…</string>
@@ -174,7 +174,7 @@
         <item quantity="other">%1$d Alamat jembatan yang tidak diformat dengan benar pada baris %2$d</item>
     </plurals>
     <plurals name="n_bridges">
-        <item quantity="other">Jembatan %1$s telah ditambahkan</item>
+        <item quantity="other">%1$s jembatan</item>
     </plurals>
     <string name="current_state">Keadaan saat ini:</string>
     <string name="beta_intro">Selamat datang di versi beta. Sebelum Anda mulai, ada beberapa hal yang perlu Anda ketahui:</string>
@@ -188,4 +188,7 @@
     <string name="beta_report_bugs">Laporkan bug</string>
     <string name="beta_report_bugs_description">Anda dapat membantu dengan melaporkan semua bug yang Anda temukan kepada tim pengembang kami.</string>
     <string name="accessibility_back_button">Kembali</string>
+    <string name="added_by_you">Ditambahkan oleh Anda</string>
+    <string name="bridge_type_added_by_you">%1$s (ditambahkan oleh Anda)</string>
+    <string name="multiple_added_by_you">Beberapa jembatan (ditambahkan oleh Anda)</string>
 </resources>

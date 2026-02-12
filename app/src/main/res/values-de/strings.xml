@@ -60,16 +60,17 @@
     <string name="guide_got_it">Verstanden</string>
     <string name="idle_toolbar_title">Tor-VPN</string>
     <string name="debugging">Debuggen</string>
+    <string name="use_a_bridge">Benutze Brücken</string>
     <string name="current_bridge">Aktuelle Brücke</string>
     <string name="bridges">Brücken</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (eingebaut)</string>
     <string name="none">Keine</string>
     <string name="web">Web</string>
     <string name="use_a_bridge_info">Brücken helfen dir beim Zugriff auf das Tor-Netzwerk an Orten, an denen Tor blockiert ist. Je nachdem, wo du dich befindest, kann eine Brücke besser funktionieren als eine andere.</string>
     <string name="action_open_app">Öffne %1$s</string>
     <string name="closed_connection">%1$s-&gt;%2$s: geschlossene Verbindung</string>
     <string name="obfs4_description">Tarnt deinen Datenverkehr als Zufallsdaten</string>
-    <string name="bridge_address_description">Füge eine oder mehrere Brücken hinzu, die von einer vertrauenswürdigen Person oder Organisation bereitgestellt werden. Zusätzlich zu den Vanilla-Brücken unterstützt Tor VPN die folgenden austauschbaren Übertragungsarten:</string>
+    <string name="bridge_address_description">Gib die dir bereits bekannten Brückenadressen ein</string>
     <string name="get_new_bridges">Weitere Brücken suchen</string>
     <string name="get_new_bridges_description">Da die Brücken-Adressen nicht öffentlich sind, musst du eine vom Tor-Projekt anfordern.</string>
     <string name="email_providers">Gmail oder Riseup</string>
@@ -77,8 +78,8 @@
     <string name="email_bot_subtitle">E-Mail %s</string>
     <string name="web_bot_subtitle">Besuche %s</string>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s Brücke hinzugefügt</item>
-        <item quantity="other">%1$s Brücken hinzugefügt</item>
+        <item quantity="one">%1$s Brücke</item>
+        <item quantity="other">%1$s Brücken</item>
     </plurals>
     <string name="remove_bridge">Entferne Brücken-Adresse</string>
     <string name="action_paste_bridges">Füge deine Brücken-Adressen hier ein</string>
@@ -189,4 +190,8 @@
         <item quantity="other">%1$d Falsch formatierte Brücken, zuerst in Zeile %2$d</item>
     </plurals>
     <string name="accessibility_back_button">Zurück</string>
+    <string name="added_by_you">Von dir hinzugefügt</string>
+    <string name="bridge_type_added_by_you">%1$s (von dir hinzugefügt)</string>
+    <string name="multiple_added_by_you">Mehrere Brücken (von dir hinzugefügt)</string>
+    <string name="error_no_email_client">Kein E-Mail-Client gefunden.</string>
 </resources>

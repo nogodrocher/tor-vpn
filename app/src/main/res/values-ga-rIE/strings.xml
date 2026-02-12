@@ -4,7 +4,7 @@
     <string name="this_browser">An brabhsálaí seo</string>
     <string name="unknown">Anaithnid</string>
     <string name="bridges">Droichid</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (tógtha isteach)</string>
     <string name="none">Ceann ar bith</string>
     <string name="help">Cabhair</string>
     <string name="appearance">Dealramh</string>
@@ -56,12 +56,13 @@
     <string name="connect_direct_to_tor">Ceangail go díreach le Tor</string>
     <string name="idle_toolbar_title">Tor VPN</string>
     <string name="debugging">Dífhabhtaithe</string>
+    <string name="use_a_bridge">Úsáid droichid</string>
     <string name="current_bridge">Droichead reatha</string>
     <string name="bridge_option_obfs4_built">obfs4 (tógtha isteach)</string>
     <string name="built_in_bridges">Roghnaigh droichead tógtha</string>
     <string name="snowflake_description">Seol do nasc trí sheachvótálaithe gcáithnínísneachta le go mbeidh cuma air go bhfuil físghlao á chur agat</string>
     <string name="add_new_bridge">Cuir droichid nua leis</string>
-    <string name="bridge_address_description">Cuir droichead amháin nó níos mó arna sholáthar ag duine nó eagraíocht iontaofa leis. Chomh maith le droichid vanilla, tacaíonn Tor VPN leis na hiompróirí inphlugála seo a leanas:</string>
+    <string name="bridge_address_description">Greamaigh seoltaí droichid atá ar eolas agat cheana féin</string>
     <string name="bridge_addresses">Seoltaí droichead</string>
     <string name="action_paste_bridges">Greamaigh do sheoltaí droichead anseo</string>
     <string name="email_providers">Gmail nó Riseup</string>
@@ -115,11 +116,11 @@
     <string name="about_description_long">Is feidhmchlár turgnamhach VPN é Tor VPN a rinne na %1$s, forbróirí Tor agus Brabhsálaí Tor - na huirlisí is láidre ar domhan maidir le príobháideacht agus saoirse ar líne.</string>
     <string name="qs_error">Earráid ceangail</string>
     <plurals name="n_bridges">
-        <item quantity="one">Cuireadh droichead %1$s leis</item>
-        <item quantity="two">%1$s droicheaid curtha leis</item>
-        <item quantity="few">%1$s droicheaid curtha leis</item>
-        <item quantity="many">%1$s droicheaid curtha leis</item>
-        <item quantity="other">%1$s droicheaid curtha leis</item>
+        <item quantity="one">%1$s droichead</item>
+        <item quantity="two">%1$s droichid</item>
+        <item quantity="few">%1$s droichid</item>
+        <item quantity="many">%1$s droichid</item>
+        <item quantity="other">%1$s droichid</item>
     </plurals>
     <string name="remove_bridge">Bain seoladh an droichid</string>
     <string name="new_bridges_result">Seo do dhroichid nua:</string>
@@ -195,4 +196,8 @@
         <item quantity="other">Droichid %1$d formáidithe go mícheart, ar dtús ag líne %2$d</item>
     </plurals>
     <string name="accessibility_back_button">Ar ais</string>
+    <string name="added_by_you">Arna chur leis ag tú</string>
+    <string name="bridge_type_added_by_you">%1$s (curtha leis agatsa)</string>
+    <string name="multiple_added_by_you">Droichid iolracha (curtha leis agatsa)</string>
+    <string name="error_no_email_client">Níor aimsíodh aon chliant ríomhphoist.</string>
 </resources>

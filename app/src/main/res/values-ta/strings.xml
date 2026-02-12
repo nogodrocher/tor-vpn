@@ -62,6 +62,7 @@
     <string name="connect_direct_to_tor">நேரடியாக TOR உடன் இணைக்கவும்</string>
     <string name="idle_toolbar_title">டோர் வி.பி.என்</string>
     <string name="circuits">சுற்றுகள்</string>
+    <string name="use_a_bridge">ஒரு பாலத்தைப் பயன்படுத்தவும்</string>
     <string name="current_bridge">தற்போதைய பாலம்</string>
     <string name="bridge_option_obfs4_built">OBFS4 (உள்ளமைக்கப்பட்ட)</string>
     <string name="use_a_bridge_info">டோர் தடுக்கப்பட்ட இடங்களில் டோர் நெட்வொர்க்கை பாதுகாப்பாக அணுக பாலங்கள் உங்களுக்கு உதவுகின்றன. நீங்கள் இருக்கும் இடத்தைப் பொறுத்து, ஒரு பாலம் மற்றொன்றை விட சிறப்பாக செயல்படக்கூடும்.</string>
@@ -168,4 +169,5 @@
     <string name="about_support_action">இப்போது நன்கொடை</string>
     <string name="learn_more">மேலும் அறிய</string>
     <string name="accessibility_back_button">மீண்டும்</string>
+    <string name="added_by_you">நீங்கள் சேர்க்கலாம்</string>
 </resources>

@@ -82,6 +82,7 @@
     <string name="bridge_settings">Налады моста</string>
     <string name="obfs4_built_in">obfs4 (убудаваны)</string>
     <string name="debugging">Адладка</string>
+    <string name="use_a_bridge">Выкарыстоўвайце мост</string>
     <plurals name="n_bridges">
         <item quantity="one">Дададзены %1$s мост</item>
         <item quantity="few">Дададзена %1$s масты</item>
@@ -186,4 +187,5 @@
     <string name="the_internet">Інтэрнэт</string>
     <string name="obfs4_bridge">Мост obfs4</string>
     <string name="about_description">Даведацца больш пра Tor VPN</string>
+    <string name="added_by_you">Дададзена вамі</string>
 </resources>

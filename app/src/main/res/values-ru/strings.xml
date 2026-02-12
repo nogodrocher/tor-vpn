@@ -82,17 +82,18 @@
     <string name="bridge_settings">Настройки моста</string>
     <string name="obfs4_built_in">obfs4 (встроенный)</string>
     <string name="debugging">Отладка</string>
+    <string name="use_a_bridge">Использовать мосты</string>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s мост добавлен</item>
-        <item quantity="few">%1$s моста добавлено</item>
-        <item quantity="many">%1$s мостов добавлено</item>
-        <item quantity="other">%1$s мостов добавлено</item>
+        <item quantity="one">%1$s мост</item>
+        <item quantity="few">%1$s моста</item>
+        <item quantity="many">%1$s мостов</item>
+        <item quantity="other">%1$s мостов</item>
     </plurals>
     <string name="bridge_address">Введите адрес моста</string>
     <string name="current_bridge">Текущий мост</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (встроенный)</string>
     <string name="bridge_addresses">Адреса мостов</string>
-    <string name="bridge_address_description">Добавьте один или больше мостов предоставленные человеком, которму вы доверяете, или организацией. Вдобавок к vanilla мостам, Tor VPN поддерживает следующие виды мостов:</string>
+    <string name="bridge_address_description">Вставьте адреса мостов, которые вы уже знаете</string>
     <string name="action_save">Сохранить</string>
     <string name="snowflake_description">Маскирует ваш трафик под видеозвонок</string>
     <string name="built_in_bridges">Ваши мосты</string>
@@ -171,7 +172,7 @@
     <string name="view_support_docs">Просмотр документов поддержки</string>
     <string name="app_name_garden">Сад</string>
     <string name="app_name_weather">Погода</string>
-    <string name="app_name_pingpong">Пинг Понг</string>
+    <string name="app_name_pingpong">Пинг-понг</string>
     <string name="learn_more">Узнать больше</string>
     <string name="about_support_title">Сделано некоммерческой организацией</string>
     <string name="about_support_description">Мы полагаемся на таких сторонников, как вы, которые помогают нам поддерживать надежность и безопасность Tor для миллионов людей по всему миру.</string>
@@ -184,13 +185,17 @@
     <string name="how_to_report_bugs">Как сообщать об ошибках</string>
     <string name="external_link">Внешняя ссылка</string>
     <string name="start_testing">Начать тестирование</string>
-    <string name="beta_report_bugs">Сообщать об ошибках</string>
+    <string name="beta_report_bugs">Сообщить об ошибках</string>
     <string name="beta_report_bugs_description">Вы можете помочь, сообщив о любых обнаруженных ошибках нашим разработчикам.</string>
     <plurals name="n_invalid_bridges">
-        <item quantity="one">Неверно составленный адрес моста на строке %2$d</item>
-        <item quantity="few">%1$d Несколько неверно составленных мостов, сначала на строке %2$d</item>
-        <item quantity="many">%1$d Неверно составленные мосты, сначала на строке %2$d</item>
-        <item quantity="other">%1$d Неверно составленные мосты, сначала на строке %2$d</item>
+        <item quantity="one">Мост в некорректном формате на строке %2$d</item>
+        <item quantity="few">%1$d Несколько мостов в некорректном формате, сначала на строке %2$d</item>
+        <item quantity="many">%1$d Мосты в некорректном формате, сначала на строке %2$d</item>
+        <item quantity="other">%1$d Мосты в некорректном формате, сначала на строке %2$d</item>
     </plurals>
     <string name="accessibility_back_button">Назад</string>
+    <string name="added_by_you">Добавлено вами</string>
+    <string name="bridge_type_added_by_you">%1$s (добавлено вами)</string>
+    <string name="multiple_added_by_you">Несколько мостов (добавленных вами)</string>
+    <string name="error_no_email_client">Клиент электронной почты не найден.</string>
 </resources>

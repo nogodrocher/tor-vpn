@@ -51,13 +51,14 @@
     <string name="bridge_settings">إعدادات الجسر</string>
     <string name="obfs4_built_in">جسر obfs4 (مُدمَج)</string>
     <string name="bridge_addresses">عناوين الجسور</string>
+    <string name="use_a_bridge">استخدم جسور</string>
     <string name="bridge_address">أدخِل عنوان الجسر</string>
     <string name="connect_direct_to_tor">اتصل مباشرة بتور</string>
     <string name="general">عام</string>
     <string name="down">الاستقبال</string>
     <string name="idle_toolbar_title">تور VPN</string>
     <string name="debugging">التنقيح</string>
-    <string name="snowflake">ندفة الثلج (Snowflake)</string>
+    <string name="snowflake">ندفة الثلج (مدمج)</string>
     <string name="appearance">المظهر</string>
     <string name="warnings">التحذيرات</string>
     <string name="web">الوِبْ</string>
@@ -121,15 +122,15 @@
     <string name="bug_gitlab">على GitLab</string>
     <string name="reload_all_circuits_description">سيتم إنشاء مسارات جديدة لجميع تطبيقاتك. قد لا تتعرف بعض التطبيقات والمواقع على هويتك نتيجة لذلك، وقد تُسجِّل خروجك من خدماتها.</string>
     <plurals name="n_bridges">
-        <item quantity="zero">لم تتم إضافة أي جسر (%1$s)</item>
-        <item quantity="one">أُضيف جسر واحد (%1$s)</item>
-        <item quantity="two">أُضيف جسران (%1$s)</item>
-        <item quantity="few">أُضيفت %1$s جسور</item>
-        <item quantity="many">أُضيف %1$s جسرا</item>
-        <item quantity="other">أُضيف %1$s جسرٍ</item>
+        <item quantity="zero">لا جسور</item>
+        <item quantity="one">جسر واحد</item>
+        <item quantity="two">جسران (%1$s)</item>
+        <item quantity="few">%1$s جسور</item>
+        <item quantity="many">%1$s جسرا</item>
+        <item quantity="other">%1$s جسرٍ</item>
     </plurals>
     <string name="launcher_hint">اختر أيقونة واسما ليتم عرضهما على شاشتك الرئيسة ودرج التطبيقات والإشعارات.</string>
-    <string name="bridge_address_description">أضف جسرًا واحدًا أو أكثر مقدمًا من شخص أو منظمة موثوقة. بالإضافة إلى الجسور العادية، يدعم Tor VPN النواقل القابلة للوصل التالية:</string>
+    <string name="bridge_address_description">الصق عناوين الجسور التي تعرفها بالفعل</string>
     <string name="about_description_long">لقد طوَّر %1$s تور VPN، الذي هو تطبيق تجريبي للشبكة الافتراضية الخاصة، الذين هم نفس مطوري تور و متصفح تور— أقوى الأدوات في العالم للخصوصية والحرية على الانترنت.</string>
     <string name="bug_tor_forum">على منتدى تور</string>
     <string name="new_bridges">أعطني جسورا جديدة</string>
@@ -197,4 +198,8 @@
         <item quantity="other">%1$d جسر بتنسيق غير صحيح، الأول في السطر %2$d</item>
     </plurals>
     <string name="accessibility_back_button">السابق</string>
+    <string name="added_by_you">أُضيفت بواسطتك</string>
+    <string name="bridge_type_added_by_you">%1$s (أُضيف بواسطتك)</string>
+    <string name="multiple_added_by_you">جسور متعددة (أُضيفت بواسطتك)</string>
+    <string name="error_no_email_client">لم يُعثر على أي عميل للبريد الإلكتروني.</string>
 </resources>

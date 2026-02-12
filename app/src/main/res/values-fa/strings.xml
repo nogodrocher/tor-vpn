@@ -47,6 +47,7 @@
     <string name="guide_bullet_text_1">فراموش نکنید تا اشکالاتی که پیدا می‌کنید را به توسعه‌دهندگان ما را گزارش کنید.</string>
     <string name="action_save">ذخیره</string>
     <string name="use_a_bridge_info">پل‌ها به شما کمک می‌کنند تا در مکان‌هایی که Tor مسدود است به اتصالی امن در شبکهٔ Tor دسترسی داشته باشید. بسته به این که کجایید، ممکن است پلی بهتر از پل دیگر کار کند.</string>
+    <string name="use_a_bridge">استفاده از یک پل</string>
     <string name="current_bridge">پل کنونی</string>
     <string name="email_providers">Gmail یا Riseup</string>
     <string name="bridge_option_obfs4_built">obfs4 (توکار)</string>
@@ -171,4 +172,5 @@
     <string name="about_support_action">هم‌اکنون حمایت کنید</string>
     <string name="learn_more">بیشتر بیاموزید</string>
     <string name="accessibility_back_button">بازگشت</string>
+    <string name="added_by_you">افزوده‌شده به‌دستان شما</string>
 </resources>
