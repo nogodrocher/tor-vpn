@@ -6,7 +6,7 @@
     <!-- Upload statistics, e.g 1.23 MB -->
     <string name="stats_up" translatable="false">%1$s</string>
     <string name="obfs4" translatable="false">obfs4</string>
-    <string name="webtunnel" translatable="false">Webtunnel</string>
+    <string name="webtunnel" translatable="false">WebTunnel</string>
 
 
 </resources>
