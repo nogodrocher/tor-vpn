@@ -4,9 +4,38 @@
 
 <!-- Key: New; Fixed; Improved; Deprecated; Removed; Security; Other -->
 
+## Beta 5 (1.5.0Beta)
+
+![An illustration of pixelated bugs](img/vpn-beta-5.png){width=512px}
+
+Beta 5 (1.5.0Beta) improves Tor VPN's stability by fixing several troublesome crashes and bugs. This release also features an update to onionmasq and other minor improvements.
+
+### New
+* Tor VPN is now available for download on [F-Droid](https://f-droid.org/en/packages/).
+
+### Fixed
+* Fixed a crash that could occur on Android 10 and 11 when checking network connection ownership.
+* Fixed a crash that could occur when launching or resuming the app on Android 7, 14, 15, and 16.
+* Fixed a crash that could occur when starting the VPN service on Android 14, 15, and 16.
+* Protected apps in the Apps view no longer appear to be deselected when Tor VPN is force stopped.
+* Tor VPN no longer crashes when attempting to request bridges by email if no email client is installed.
+* The buttons to connect and disconnect the VPN now appear as expected on Android 7.
+* The system navigation bar is now styled correctly on older versions of Android.
+
+### Improved
+* Several small strings of text have been revised to improve how bridges are labeled and described throughout the app.
+* Tor-powered apps (like Tor Browser) on your device are now exempt when "Block connections without VPN" is enabled for Tor VPN.
+
+### Other
+* To support the F-Droid release and reduce APK sizes, Tor VPN now builds separate `.apk` files for each architecture.
+* Onionmasq's minimum supported Rust version (MSRV) is now 1.87.
+* Updated Tor VPN to the most recent version of onionmasq.
+
+---
+
 ## Beta 4 (1.4.0Beta)
 
-![A screenshot of VPN Beta 4](img/vpn-beta-4.png){width=50%}
+![A screenshot of VPN Beta 4](img/vpn-beta-4.png){width=512px}
 
 Beta 4 (1.4.0Beta) adds support for WebTunnel bridges to Tor VPN. This release also features an update to onionmasq, fixes several bugs and crashes, and includes other minor improvements.
 
@@ -33,7 +62,7 @@ Beta 4 (1.4.0Beta) adds support for WebTunnel bridges to Tor VPN. This release a
 
 ## Beta 3 (1.3.0Beta)
 
-![A screenshot of VPN Beta 3](img/vpn-beta-3.png){width=50%}
+![A screenshot of VPN Beta 3](img/vpn-beta-3.png){width=512px}
 
 Beta 3 (1.3.0Beta) adds basic error validation for user-added bridge lines to Tor VPN. This release also features an update to onionmasq, fixes several bugs and crashes, and includes other minor improvements.
 
@@ -76,7 +105,7 @@ Beta 2.1 is a limited release to test a potential fix for a crash occurring on c
 
 ## Beta 2 (1.2.0Beta)
 
-![A screenshot of VPN Beta 2](img/vpn-beta-2.png){width=50%}
+![A screenshot of VPN Beta 2](img/vpn-beta-2.png){width=512px}
 
 Beta 2 (1.2.0Beta) includes a small number of fixes for crashes, minor bugs and other improvements.
 
@@ -103,7 +132,7 @@ Beta 2 (1.2.0Beta) includes a small number of fixes for crashes, minor bugs and 
 
 ## Beta 1 (1.0.0Beta)
 
-![A screenshot of VPN Beta 1](img/vpn-beta-1.png){width=50%}
+![A screenshot of VPN Beta 1](img/vpn-beta-1.png){width=512px}
 
 Welcome to the closed beta for Tor VPN.
 
