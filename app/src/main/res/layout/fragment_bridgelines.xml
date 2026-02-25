@@ -82,7 +82,7 @@
                         android:id="@+id/chip_snowflake"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/snowflake"
+                        android:text="@string/snowflake_label"
                         android:textColor="@color/on_surface_variant"
                         app:chipStrokeColor="@color/outline_variant" />
 
@@ -90,7 +90,7 @@
                         android:id="@+id/chip_obfs4"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/obfs4"
+                        android:text="@string/obfs4_label"
                         android:textColor="@color/on_surface_variant"
                         app:chipStrokeColor="@color/outline_variant" />
 
@@ -100,7 +100,7 @@
                         android:layout_height="wrap_content"
                         android:textColor="@color/on_surface_variant"
                         app:chipStrokeColor="@color/outline_variant"
-                        android:text="@string/webtunnel" />
+                        android:text="@string/webtunnel_label" />
 
                 </com.google.android.material.chip.ChipGroup>
 

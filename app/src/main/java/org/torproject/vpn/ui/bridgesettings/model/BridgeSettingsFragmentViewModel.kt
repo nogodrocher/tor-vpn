@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.ActivityInfo
-import android.net.Uri
 import android.text.SpannableString
 import android.view.View
 import android.widget.CompoundButton
@@ -30,7 +29,9 @@ import org.torproject.vpn.utils.resolveActivityForUri
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
 import androidx.core.net.toUri
+import androidx.lifecycle.application
 import org.torproject.vpn.utils.bridgeType
+import org.torproject.vpn.utils.getBridgeTypeLabel
 
 class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -111,10 +112,10 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
         get() = getFormattedWebBotSubtitle(getApplication())
 
     val snowflakeAccessibilityDescription: String
-        get() = "${getApplication<TorApplication>().getString(R.string.snowflake)}; ${getApplication<TorApplication>().getString(R.string.snowflake_description)}"
+        get() = "${application.getString(R.string.snowflake)}; ${application.getString(R.string.snowflake_description)}"
 
     val obfs4AccessibilityDescription: String
-        get() = "${getApplication<TorApplication>().getString(R.string.obfs4)}; ${getApplication<TorApplication>().getString(R.string.obfs4_description)}"
+        get() = "${application.getString(R.string.obfs4_label)}; ${application.getString(R.string.obfs4_description)}"
 
     private val bridgeLines = callbackFlow {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
@@ -140,7 +141,7 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
         if (uniqueTypes.size > 1) {
             return@map application.resources.getQuantityString(R.plurals.n_bridges, bridgeLines.size, bridgeLines.size)
         }
-        return@map application.resources.getQuantityString(R.plurals.n_bridges, bridgeLines.size, "${bridgeLines.size} ${uniqueTypes.first()}")
+        return@map application.resources.getQuantityString(R.plurals.n_bridges, bridgeLines.size, "${bridgeLines.size} ${getBridgeTypeLabel(application, uniqueTypes.first())}")
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,

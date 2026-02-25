@@ -361,6 +361,22 @@ fun String.isValidBridgeLine(): Boolean {
 fun String.bridgeType(): String? {
     return getIPtConfigFrom(this)?.bridgeType
 }
+
+fun getBridgeTypeLabel(c: Context, type: String?): String {
+    type?.let { t ->
+        return when (t) {
+            BridgeLineParser.VANILLA -> c.getString(R.string.vanilla_label)
+            BridgeLineParser.WEBTUNNEL -> c.getString(R.string.webtunnel_label)
+            BridgeLineParser.OBFS4 -> c.getString(R.string.obfs4_label)
+            BridgeLineParser.SNOWFLAKE -> c.getString(R.string.snowflake_label)
+            else -> {
+                ""
+            }
+        }
+    }
+    return ""
+}
+
 fun Fragment.syncStatusBarWithCollapsingToolbar(appBarLayout: AppBarLayout) {
     appBarLayout.addOnOffsetChangedListener { layout, verticalOffset ->
         val window = requireActivity().window

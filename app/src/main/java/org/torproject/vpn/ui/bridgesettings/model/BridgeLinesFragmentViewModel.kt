@@ -14,6 +14,7 @@ import org.torproject.vpn.R
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.bridgeType
+import org.torproject.vpn.utils.getBridgeTypeLabel
 import org.torproject.vpn.utils.isValidBridgeLine
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
@@ -49,7 +50,7 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
         if (uniqueTypes.size > 1) {
             return@map application.resources.getQuantityString(R.plurals.n_bridges, validCount, validCount)
         }
-        return@map application.resources.getQuantityString(R.plurals.n_bridges, validCount, "$validCount ${uniqueTypes.first()}")
+        return@map application.resources.getQuantityString(R.plurals.n_bridges, validCount, "$validCount ${getBridgeTypeLabel(application, uniqueTypes.first())}")
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,

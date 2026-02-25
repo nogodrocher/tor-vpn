@@ -5,8 +5,10 @@
     <string name="stats_down" translatable="false">%1$s</string>
     <!-- Upload statistics, e.g 1.23 MB -->
     <string name="stats_up" translatable="false">%1$s</string>
-    <string name="obfs4" translatable="false">obfs4</string>
-    <string name="webtunnel" translatable="false">WebTunnel</string>
+    <string name="obfs4_label" translatable="false">obfs4</string>
+    <string name="webtunnel_label" translatable="false">WebTunnel</string>
+    <string name="snowflake_label" translatable="false">Snowflake</string>
+    <string name="vanilla_label" translatable="false">Vanilla</string>
 
 
 </resources>

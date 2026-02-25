@@ -17,6 +17,7 @@ import org.torproject.vpn.R
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.bridgeType
+import org.torproject.vpn.utils.getBridgeTypeLabel
 import org.torproject.vpn.vpn.ConnectionState.CONNECTED
 import org.torproject.vpn.vpn.VpnStatusObservable
 import java.util.Locale
@@ -67,7 +68,8 @@ class ConfigureFragmentViewModel(application: Application) : AndroidViewModel(ap
                         if (uniqueTypes.size > 1) {
                             application.getString(R.string.multiple_added_by_you)
                         }
-                        application.getString(R.string.bridge_type_added_by_you,uniqueTypes.first())
+                        application.getString(R.string.bridge_type_added_by_you,
+                            getBridgeTypeLabel(application, uniqueTypes.first()))
                     }
                 }
 
