@@ -1,5 +1,6 @@
 package org.torproject.vpn.circumvention
 
+import okhttp3.CertificatePinner
 import okhttp3.OkHttpClient
 import retrofit2.Call
 import retrofit2.Callback
@@ -30,7 +31,11 @@ interface CircumventionEndpoints {
 }
 
 object ServiceBuilder {
-    private val client = OkHttpClient.Builder().build()
+    private val client = OkHttpClient.Builder()
+        .certificatePinner(CertificatePinner.Builder()
+            .add("bridges.torproject.org", "sha256/6cWKjcQb/AUlNln7IHy7ZGGQCRl4cI9gq6FH1o9rhw4=")
+            .build())
+        .build()
 
     private val retrofit = Retrofit.Builder()
         .baseUrl("https://bridges.torproject.org/moat/circumvention/")
