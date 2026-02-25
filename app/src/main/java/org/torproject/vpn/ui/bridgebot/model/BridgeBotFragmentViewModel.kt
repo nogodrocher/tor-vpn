@@ -1,20 +1,20 @@
 package org.torproject.vpn.ui.bridgebot.model
 
 import android.app.Application
-import android.graphics.Color
-import android.graphics.drawable.Drawable
 import android.util.Log
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.application
 import androidx.lifecycle.asFlow
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.R
 import org.torproject.vpn.circumvention.CircumventionApiManager
 import org.torproject.vpn.circumvention.SettingsRequest
@@ -129,6 +129,11 @@ class BridgeBotFragmentViewModel(application: Application) : AndroidViewModel(ap
             } ?: run {
                 _botState.postValue(BotState.INIT)
             }
+        }, { error ->
+            Toast.makeText(application, "${error.message}", Toast.LENGTH_LONG).show()
+            Log.e(TAG, "Error fetching bridges: ${error.message}")
+            LogObservable.getInstance().addLog("Error fetching bridges: ${error.message}")
+            _botState.postValue(BotState.INIT)
         })
     }
 
