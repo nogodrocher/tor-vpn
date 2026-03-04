@@ -362,10 +362,14 @@ fun String.bridgeType(): String? {
     return getIPtConfigFrom(this)?.bridgeType
 }
 
+fun String.capitalizeFirstChar(): String {
+    return this.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
+}
+
 fun getBridgeTypeLabel(c: Context, type: String?): String {
     type?.let { t ->
         return when (t) {
-            BridgeLineParser.VANILLA -> c.getString(R.string.vanilla_label)
+            BridgeLineParser.VANILLA -> ""
             BridgeLineParser.WEBTUNNEL -> c.getString(R.string.webtunnel_label)
             BridgeLineParser.OBFS4 -> c.getString(R.string.obfs4_label)
             BridgeLineParser.SNOWFLAKE -> c.getString(R.string.snowflake_label)

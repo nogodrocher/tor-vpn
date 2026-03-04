@@ -8,7 +8,5 @@
     <string name="obfs4_label" translatable="false">obfs4</string>
     <string name="webtunnel_label" translatable="false">WebTunnel</string>
     <string name="snowflake_label" translatable="false">Snowflake</string>
-    <string name="vanilla_label" translatable="false">Vanilla</string>
-
 
 </resources>

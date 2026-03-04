@@ -50,7 +50,7 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
         if (uniqueTypes.size > 1) {
             return@map application.resources.getQuantityString(R.plurals.n_bridges, validCount, validCount)
         }
-        return@map application.resources.getQuantityString(R.plurals.n_bridges, validCount, "$validCount ${getBridgeTypeLabel(application, uniqueTypes.first())}")
+        return@map application.resources.getQuantityString(R.plurals.n_bridges, validCount, "$validCount ${getBridgeTypeLabel(application, uniqueTypes.first())}".trim())
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,

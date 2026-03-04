@@ -141,7 +141,7 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
         if (uniqueTypes.size > 1) {
             return@map application.resources.getQuantityString(R.plurals.n_bridges, bridgeLines.size, bridgeLines.size)
         }
-        return@map application.resources.getQuantityString(R.plurals.n_bridges, bridgeLines.size, "${bridgeLines.size} ${getBridgeTypeLabel(application, uniqueTypes.first())}")
+        return@map application.resources.getQuantityString(R.plurals.n_bridges, bridgeLines.size, "${bridgeLines.size} ${getBridgeTypeLabel(application, uniqueTypes.first())}".trim())
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,

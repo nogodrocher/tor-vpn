@@ -27,6 +27,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import org.torproject.onionmasq.BridgeLineParser
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.approuting.model.AppItemModel
@@ -411,9 +412,14 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
                 if (uniqueTypes.size > 1) {
                     application.getString(R.string.multiple_added_by_you)
                 }
-                application.getString(R.string.bridge_type_added_by_you,
+                val arg = if (uniqueTypes.first() == BridgeLineParser.VANILLA) {
+                    application.getString(R.string.bridges)
+                } else {
                     getBridgeTypeLabel(application, uniqueTypes.first())
-                )
+                }
+                application.getString(R.string.bridge_type_added_by_you,
+                    arg
+                ).trim()
             }
         }
     }
