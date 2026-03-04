@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResult
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.DividerItemDecoration
@@ -51,7 +52,6 @@ class ExitSelectionFragment : Fragment() {
         adapter.onExitNodeSelected = viewModel::onExitNodeSelected
 
         binding.toolbar.setNavigationOnClickListener {
-            setFragmentResult(REQUEST_KEY, bundleOf(REQUEST_KEY to viewModel.preferenceChanged.value))
             findNavController().popBackStack()
         }
 
@@ -101,6 +101,13 @@ class ExitSelectionFragment : Fragment() {
             )
             return@setOnApplyWindowInsetsListener windowInsets
         }
+
+       viewModel.preferenceChanged.observe(
+           viewLifecycleOwner,
+           Observer<Boolean> { changed ->
+               setFragmentResult(REQUEST_KEY, bundleOf(REQUEST_KEY to changed))
+           }
+       )
 
         viewModel.requestExitNodes()
         return binding.root
