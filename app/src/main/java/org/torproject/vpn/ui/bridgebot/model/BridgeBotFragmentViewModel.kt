@@ -99,9 +99,7 @@ class BridgeBotFragmentViewModel(application: Application) : AndroidViewModel(ap
 
     /*
         This functionality is still very alpha. We don't use any
-        circumvention strategy for the API communication itself. The returned bridge lines cannot be
-        used in reality to start tor, since PT support is not yet available. Only bridges without obfuscation
-        are currently supported.
+        circumvention strategy for the API communication itself.
      */
     fun fetchBridges() {
         if (botState.value == BotState.FETCHING) {
