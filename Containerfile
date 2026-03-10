@@ -20,15 +20,10 @@ RUN install -d $ANDROID_HOME && \
     build-essential curl git pkg-config libssl-dev openjdk-21-jdk python3 jq \
     rustup
 
-RUN curl https://builds.openlogic.com/downloadJDK/openlogic-openjdk/17.0.16+8/openlogic-openjdk-17.0.16+8-linux-x64.tar.gz -o openjdk-17.0.16+8-linux-x64.tar.gz && \
-    tar -xzf openjdk-17.0.16+8-linux-x64.tar.gz && \
-    rm openjdk-17.0.16+8-linux-x64.tar.gz
-
 # these envionment variables are used in the reproducible build scripts to set the right JAVA_HOME path when building onionmasq and tor-vpn
 ENV TORVPN_JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
-    ONIONMASQ_JAVA_HOME="/openlogic-openjdk-17.0.16+8-linux-x64" \
+    ONIONMASQ_JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
     JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
-ENV PATH="${JAVA_HOME}/bin:${ONIONMASQ_JAVA_HOME}/bin:${PATH}"
 
 COPY scripts/msrv.txt /tmp/msrv.txt
 

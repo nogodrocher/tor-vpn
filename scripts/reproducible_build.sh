@@ -29,7 +29,6 @@ cd onionmasq
 git fetch
 git checkout -f $ONIONMASQ_HASH
 
-# To build onionmasq we need to set JAVA_HOME to Java 17.
 # The container and the reproducible_fetch_deps.sh set the exported environment variable ONIONMASQ_JAVA_HOME
 export JAVA_HOME="$ONIONMASQ_JAVA_HOME"
 
