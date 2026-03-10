@@ -30,6 +30,7 @@ class PreferenceHelper(context: Context) {
         const val BRIDGE_LINES = "bridge_lines"
         const val LAUNCHER_CLASS = "launcher_class"
         const val EXIT_NODE_COUNTRIES = "exit_node_countries"
+        const val VERBOSE_LOGGING = "verbose_logging"
 
         enum class BridgeType {
             Obfs4,
@@ -108,7 +109,6 @@ class PreferenceHelper(context: Context) {
         get() = BridgeType.valueOf(sharedPreference.getString(BRIDGE_TYPE, BridgeType.None.name)!!)
         set(bridgeType) = sharedPreference.edit { putString(BRIDGE_TYPE, bridgeType.name) }
 
-
     var bridgeLines
         get() = sharedPreference.getStringSet(BRIDGE_LINES, mutableSetOf<String>()) as Set<String>
         set(value) = sharedPreference.edit { putStringSet(BRIDGE_LINES, value) }
@@ -116,6 +116,10 @@ class PreferenceHelper(context: Context) {
     var relayCountries
         get() = sharedPreference.getStringSet(EXIT_NODE_COUNTRIES, mutableSetOf<String>()) as Set<String>
         set(value) = sharedPreference.edit { putStringSet(EXIT_NODE_COUNTRIES, value) }
+
+    var verboseLogging
+        get() = sharedPreference.getBoolean(VERBOSE_LOGGING, false)
+        set(value) = sharedPreference.edit { putBoolean(VERBOSE_LOGGING, value) }
 
     fun registerListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
         sharedPreference.registerOnSharedPreferenceChangeListener(listener)
