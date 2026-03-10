@@ -44,5 +44,15 @@
   - [ ] results published in https://dist.torproject.org/torvpn/
 
 #### Publishing
-- [ ] Publish to play store
+- [ ] Publish to Play Store
+  - Create new release
+  - Upload .aab
+  - Add copy from UX team provided in issue
+  - dial up Open Testing to 100% 
 - [ ] Update F-Droid
+  - clone https://gitlab.com/fdroid/fdroiddata/
+  - [ ] edit metadata/org.torproject.vpn.yml
+    - Update `versionName` and `versionCode` lines x4 (*note: the versionCode is unique per arch, `versionCode * 10 + archOffset`*)
+    - Update `commit` to the current releases's commit x4
+    - Update `CurrentVersion` and `CurrentVersionCode` at the bottom of the file
+  - [ ] Create an MR
