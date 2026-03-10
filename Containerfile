@@ -9,8 +9,7 @@ ENV ANDROID_HOME="${PWD}/android-home" \
     ONIONMASQ_ANDROID_BUILD_TOOLS="34.0.0" \
     ANDROID_NDK_VERSION="25.2.9519653" \
     ANDROID_NDK_SHA256="769ee342ea75f80619d985c2da990c48b3d8eaf45f48783a2d48870d04b46108" \
-    ANDROID_NDK_RELNAME="r25c" \
-    RUST_VERSION="1.87"
+    ANDROID_NDK_RELNAME="r25c"
 
 RUN install -d $ANDROID_HOME && \
     mkdir -p /usr/share/man/man1 \
@@ -18,7 +17,8 @@ RUN install -d $ANDROID_HOME && \
     apt-get --quiet update --yes && \
     DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get -y install tzdata && \
     apt-get --quiet install --yes apt-utils wget tar unzip lib32stdc++6 lib32z1 \
-    build-essential curl git pkg-config libssl-dev openjdk-21-jdk python3 jq
+    build-essential curl git pkg-config libssl-dev openjdk-21-jdk python3 jq \
+    rustup
 
 RUN curl https://builds.openlogic.com/downloadJDK/openlogic-openjdk/17.0.16+8/openlogic-openjdk-17.0.16+8-linux-x64.tar.gz -o openjdk-17.0.16+8-linux-x64.tar.gz && \
     tar -xzf openjdk-17.0.16+8-linux-x64.tar.gz && \
@@ -30,18 +30,14 @@ ENV TORVPN_JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
     JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
 ENV PATH="${JAVA_HOME}/bin:${ONIONMASQ_JAVA_HOME}/bin:${PATH}"
 
-# Update new packages
-RUN apt-get update
+COPY scripts/msrv.txt /tmp/msrv.txt
 
-# Get Rust
-RUN curl https://sh.rustup.rs -sSf | bash -s -- -y
-
-ENV PATH="/root/.cargo/bin:${PATH}"
-
-RUN rustup install $RUST_VERSION \
+RUN export RUST_VERSION=$(cat /tmp/msrv.txt) \
+    && rustup install $RUST_VERSION \
     && rustup default $RUST_VERSION \
     && rustup target add armv7-linux-androideabi aarch64-linux-android i686-linux-android x86_64-linux-android \
-    && rustup show
+    && rustup show \
+    && rm /tmp/msrv.txt
 
 RUN cargo install bindgen-cli@0.71.1 --locked \
     && cargo install cargo-ndk@3.5.4 --locked

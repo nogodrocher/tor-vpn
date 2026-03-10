@@ -57,15 +57,16 @@ fi
 
 . "$CARGO_HOME/env"
 
-RUST_VER=$(rustup default  | cut -b 1-4)
-if [ "$RUST_VER" != '1.87' ] ; then
-  echo "  Rust 1.87: not found. Installing..."
+MSRV=$(cat scripts/msrv.txt)
+RUST_VER=$(rustup default  | cut -b 1-6)
+if [ "$RUST_VER" != $MSRV ] ; then
+  echo "  Rust $MSRV: not found. Installing..."
   echo ""
-  rustup default  1.87.0
+  rustup default  $MSRV
   rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
 fi
 
-echo "  Rust 1.87 OK!"
+echo "  Rust $MSRV OK!"
 
 if [ ! -d bin/Android/Sdk ]; then
   echo "  Android SDK not found. Installing..."
