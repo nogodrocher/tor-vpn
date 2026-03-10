@@ -21,20 +21,29 @@ if [ $CURL -eq 1 ]; then
 fi
 
 # tor-vpn requires Java 21
-if [ ! -d "bin/openlogic-openjdk-21.0.8+9-linux-x64/bin/" ]; then
-  echo "  Java 21 not found, attempting to download..."
-  mkdir -p bin
-  cd bin
-  curl https://builds.openlogic.com/downloadJDK/openlogic-openjdk/21.0.8+9/openlogic-openjdk-21.0.8+9-linux-x64.tar.gz -o openjdk-21.0.8+9-linux-x64.tar.gz
-  tar -xzf openjdk-21.0.8+9-linux-x64.tar.gz
-  rm openjdk-21.0.8+9-linux-x64.tar.gz
-  cd ..
+if [ -d /usr/lib/jvm/java-21-openjdk-amd64 ]; then
+  echo "  System Java 21 found, using!"
+  export PATH="/usr/lib/jvm/java-21-openjdk-amd64/bin/":$PATH
+
+  export ONIONMASQ_JAVA_HOME="/usr/lib/jvm/java-21-openjdk-amd64/"
+  export TORVPN_JAVA_HOME="/usr/lib/jvm/java-21-openjdk-amd64/"
+else
+  if [ ! -d "bin/openlogic-openjdk-21.0.8+9-linux-x64/bin/" ]; then
+    echo "  System Java 21 not found, stop script and `apt install` if you'd prefer to use now, else will download 3rd party JDK..."
+    sleep 3
+    echo "  Java 21 not found, attempting to download..."
+    mkdir -p bin
+    cd bin
+    curl https://builds.openlogic.com/downloadJDK/openlogic-openjdk/21.0.8+9/openlogic-openjdk-21.0.8+9-linux-x64.tar.gz -o openjdk-21.0.8+9-linux-x64.tar.gz
+    tar -xzf openjdk-21.0.8+9-linux-x64.tar.gz
+    rm openjdk-21.0.8+9-linux-x64.tar.gz
+    cd ..
+  fi
+  export PATH="$PWD/bin/openlogic-openjdk-21.0.8+9-linux-x64/bin/":$PATH
+  export ONIONMASQ_JAVA_HOME="$PWD/bin/openlogic-openjdk-21.0.8+9-linux-x64"
+  export TORVPN_JAVA_HOME="$PWD/bin/openlogic-openjdk-21.0.8+9-linux-x64"
 fi
 
-export PATH="$PWD/bin/openlogic-openjdk-21.0.8+9-linux-x64/bin/":$PATH
-# keeping seperate java homes in case in the future they upgrade out of sync, then we already have the wiring to support
-export ONIONMASQ_JAVA_HOME="$PWD/bin/openlogic-openjdk-21.0.8+9-linux-x64"
-export TORVPN_JAVA_HOME="$PWD/bin/openlogic-openjdk-21.0.8+9-linux-x64"
 echo "  Java 21 OK!"
 
 # set a default
