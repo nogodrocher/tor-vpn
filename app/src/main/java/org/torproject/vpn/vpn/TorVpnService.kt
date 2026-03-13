@@ -208,7 +208,6 @@ class TorVpnService : VpnService() {
     }
 
     private fun createObservers() {
-        val verbose = preferenceHelper.verboseLogging
         observer = Observer<OnionmasqEvent> { event: OnionmasqEvent ->
             when (event) {
                 is BootstrapEvent -> {
@@ -219,30 +218,33 @@ class TorVpnService : VpnService() {
                         .addLog(getString(R.string.bootstrap_at, event.bootstrapStatus))
                 }
                 is NewConnectionEvent -> {
-                    var logContent = getString(
-                        R.string.new_connection,
-                        event.proxySrc,
-                        event.proxyDst,
-                        event.torDst,
-                        event.appId
+                    LogObservable.getInstance().addLog(
+                        getString(
+                            R.string.new_connection,
+                            event.proxySrc,
+                            event.proxyDst,
+                            event.torDst,
+                            event.appId
+                        )
                     )
-                    if (verbose) {
-                        for ((i, relay) in event.circuit.withIndex()) {
-                            val identity = relay.ed_identity ?: relay.rsa_identity ?: "unknown"
-                            val address =
-                                if (relay.addresses.size > 0) relay.addresses[0] else "unknown"
 
-                            logContent = "$logContent\n${getString(
-                                R.string.new_connection_hop,
-                                event.proxySrc,
-                                event.proxyDst,
-                                i,
-                                address,
-                                identity
-                            )}"
-                        }
+                    var verboseLogContent = ""
+                    for ((i, relay) in event.circuit.withIndex()) {
+                        val identity = relay.ed_identity ?: relay.rsa_identity ?: "unknown"
+                        val address =
+                            if (relay.addresses.size > 0) relay.addresses[0] else "unknown"
+
+                        verboseLogContent = "$verboseLogContent\n${getString(
+                            R.string.new_connection_hop,
+                            event.proxySrc,
+                            event.proxyDst,
+                            i,
+                            address,
+                            identity
+                        )}"
                     }
-                    LogObservable.getInstance().addLog(logContent)
+                    LogObservable.getInstance().addLog(verboseLogContent, true)
+
                 }
                 is FailedConnectionEvent -> {
                     LogObservable.getInstance().addLog(
@@ -264,18 +266,18 @@ class TorVpnService : VpnService() {
                                 event.proxySrc,
                                 event.proxyDst,
                                 event.error
-                            )
+                            ),
+                            true
                         )
                     } ?: run {
-                        if (verbose) {
-                            LogObservable.getInstance().addLog(
-                                getString(
+                        LogObservable.getInstance().addLog(
+                            getString(
                                     R.string.closed_connection,
                                     event.proxySrc,
                                     event.proxyDst
-                                )
-                            )
-                        }
+                                ),
+                            true
+                        )
                     }
                 }
                 is NewDirectoryEvent -> {

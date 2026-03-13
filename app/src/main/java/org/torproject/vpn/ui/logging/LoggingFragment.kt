@@ -9,7 +9,6 @@ import android.view.View
 import android.widget.Toast
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -19,6 +18,7 @@ import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentLoggingBinding
 import org.torproject.vpn.ui.logging.data.LoggingListAdapter
+import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
@@ -41,13 +41,16 @@ class LoggingFragment : Fragment(R.layout.fragment_logging) {
             )
         }
 
+        val preferenceHelper = PreferenceHelper(view.context)
+        logObservable.setVerboseLogs(preferenceHelper.verboseLogging)
+
         loggingListAdapter.registerAdapterDataObserver(object : AdapterDataObserver() {
             override fun onChanged() {
                 binding.rvLogList.scrollToPosition(loggingListAdapter.itemCount.minus(1))
             }
         })
 
-        ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
+        ViewCompat.setOnApplyWindowInsetsListener(view) { _, windowInsets ->
             val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
             val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
             loggingListAdapter.setInsets(cutoutInsets, insets)
