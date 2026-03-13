@@ -77,15 +77,15 @@ For now the build and installation steps are as easy as:
 ```
 2. create a [personal access token](https://docs.gitlab.com/ee/security/token_overview.html#personal-access-tokens) with the permission `read_api`
 3. configure access to AndroidOnionmasq with one of:
-   a. use gitlab ci prebuilt: add the line `gitLabPrivateToken=<YOUR_PRIVATE_ACCESS_TOKEN>` to your `local.properties` file in your projects root directory. (Replace <YOUR_PRIVATE_ACCESS_TOKEN> ;))
-   b. use local build: run `onionmasq:publishLibraryDebugPublicationToMavenLocal` in your local copy of onionmasq/android/OnionmasqAndroid to publish to your local maven repo, default `~/.m2/repository`
+   * a. use gitlab ci prebuilt: add the line `gitLabPrivateToken=<YOUR_PRIVATE_ACCESS_TOKEN>` to your `local.properties` file in your projects root directory. (Replace <YOUR_PRIVATE_ACCESS_TOKEN> ;))
+   * b. use local build: run `./gradlew :onionmasq:publishLibraryDebugPublicationToMavenLocal` in your local copy of onionmasq/android/OnionmasqAndroid to publish to your local maven repo, default `~/.m2/repository`
 4. Build the app: `./gradlew assembleUniversalDebug`
 5. Install it on your phone: `adb -d install -t app/build/outputs/apk/debug/app-universal-debug.apk`
 
 Have fun!
 
-# Update onionmasq during development
-If you need to fetch the latest onionmasq library during the development, you have to clear your gradle cache before you invoke a new build. Gradle will automatically 
+## Update gitlab maven onionmasq artifacts during development
+If you need to fetch the latest onionmasq library from gitlabs maven repo during the development, you have to clear your gradle cache before you invoke a new build. Gradle will automatically
 fetch the latest version from https://gitlab.torproject.org/tpo/core/onionmasq/-/packages (`main-branch-debug` version, if you're building a debug apk).
 You can have a look at `./scripts/clear_onionmasq_gradle_cache.sh` to get an idea how to remove onionmasq from the gradle cache.
 
