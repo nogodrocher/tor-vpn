@@ -1,0 +1,64 @@
+#!/bin/bash
+set -euo pipefail
+
+ZIP_FILE="${1:?Usage: $0 <path-to-artifacts.zip>}"
+OFFLINE_DIR="app/src/main/assets/help/offline"
+TMPDIR_EXTRACT="$(mktemp -d)"
+
+trap 'rm -rf "$TMPDIR_EXTRACT"' EXIT
+
+# Find all */tor-vpn/ paths in the zip (includes root and locale subdirs)
+TORVPN_PATTERNS=$(unzip -l "$ZIP_FILE" | grep '/tor-vpn/' | sed 's/.* public/public/' | sed 's|/tor-vpn/.*|/tor-vpn/*|' | sort -u)
+
+echo "Extracting $ZIP_FILE..."
+EXTRACT_ARGS=()
+while IFS= read -r pattern; do
+    EXTRACT_ARGS+=("$pattern")
+done <<< "$TORVPN_PATTERNS"
+unzip -q "$ZIP_FILE" "${EXTRACT_ARGS[@]}" 'public/css/*' 'public/fonts/*' 'public/images/*' 'public/static/*' -d "$TMPDIR_EXTRACT"
+
+# Replace root tor-vpn
+echo "Replacing tor-vpn..."
+rm -rf "$OFFLINE_DIR/tor-vpn"
+cp -R "$TMPDIR_EXTRACT/public/tor-vpn" "$OFFLINE_DIR/tor-vpn"
+
+# Replace locale tor-vpn dirs
+for locale_dir in "$TMPDIR_EXTRACT"/public/*/tor-vpn; do
+    [ -d "$locale_dir" ] || continue
+    locale=$(basename "$(dirname "$locale_dir")")
+    # Skip non-locale dirs (css, fonts, static, tor-vpn itself)
+    case "$locale" in css|fonts|images|static) continue ;; esac
+    echo "Replacing $locale/tor-vpn..."
+    mkdir -p "$OFFLINE_DIR/$locale"
+    rm -rf "$OFFLINE_DIR/$locale/tor-vpn"
+    cp -R "$locale_dir" "$OFFLINE_DIR/$locale/tor-vpn"
+done
+
+# Replace shared assets
+for dir in css fonts images static; do
+    if [ -d "$TMPDIR_EXTRACT/public/$dir" ]; then
+        echo "Replacing $dir..."
+        rm -rf "$OFFLINE_DIR/$dir"
+        cp -R "$TMPDIR_EXTRACT/public/$dir" "$OFFLINE_DIR/$dir"
+    fi
+done
+
+ASSET_BASE="file:///android_asset/help/offline"
+
+# Rewrite relative paths in HTML files to absolute WebView paths
+echo "Rewriting asset paths for Android WebView..."
+find "$OFFLINE_DIR" -name '*.html' -exec sed -i '' \
+    -e "s|\.\./\(\.\./\)*css/|${ASSET_BASE}/css/|g" \
+    -e "s|\.\./\(\.\./\)*fonts/|${ASSET_BASE}/fonts/|g" \
+    -e "s|\.\./\(\.\./\)*images/|${ASSET_BASE}/images/|g" \
+    -e "s|\.\./\(\.\./\)*static/|${ASSET_BASE}/static/|g" \
+    -e '/<link[^>]*rel="preload"[^>]*as="font"[^>]*>/d' \
+    -e 's|?h=[0-9a-f]*"|"|g' \
+    {} +
+
+# Rewrite font paths in CSS files
+find "$OFFLINE_DIR/css" -name '*.css' -exec sed -i '' \
+    -e "s|url(\.\./\(\.\./\)*fonts/|url(${ASSET_BASE}/fonts/|g" \
+    {} +
+
+echo "Done. Updated offline help files in $OFFLINE_DIR"

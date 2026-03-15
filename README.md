@@ -110,6 +110,16 @@ into your console.
 
 Check this out on how to contribute: https://gitlab.torproject.org/tpo/community/l10n/-/wikis/home 
 
+# Update offline help
+
+To update the bundled offline help pages, download the `artifacts.zip` from the [support portal CI](https://gitlab.torproject.org/tpo/web/support/) and run:
+
+```
+./scripts/update-offline-help.sh path/to/artifacts.zip
+```
+
+The script extracts the help content, copies it to `app/src/main/assets/help/offline/`, and rewrites asset paths for Android WebView compatibility.
+
 # Before releasing
 
 For devs: before publishing a new version, run `./scripts/pre_release.sh` to update the translations and the default bridges which tor-vpn pre-ships.
