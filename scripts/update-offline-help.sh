@@ -61,10 +61,12 @@ find "$OFFLINE_DIR" -name '*.html' -exec sed -i '' \
     -e 's|?h=[0-9a-f]*"|"|g' \
     {} +
 
-# Rewrite parent directory links for WebView compatibility
-#find "$OFFLINE_DIR" -name '*.html' -exec sed -i '' \
-#    -e 's|href="\.\./"| |g' \
-#    {} +
+
+# Replace first breadcrumb link href with "." (points outside offline content) in some cases
+echo "Replace support link to point to current dir"
+find "$OFFLINE_DIR" -name '*.html' -exec sed -i '' \
+    '/<ol class="breadcrumb">/{N;N;s|href="[^"]*"|href="."|;}' \
+    {} +
 
 # Rewrite font paths in CSS files
 find "$OFFLINE_DIR/css" -name '*.css' -exec sed -i '' \
