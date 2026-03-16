@@ -159,9 +159,9 @@ class BridgeBotFragmentViewModel(application: Application) : AndroidViewModel(ap
     }
 
     fun useBridges() {
-        val bridgeLineSet = bridgeResult.value?.toSet() ?: emptySet()
-        preferenceHelper.bridgeLines = bridgeLineSet
-        if (bridgeLineSet.isEmpty()) {
+        val bridgeLineList = bridgeResult.value ?: emptyList()
+        preferenceHelper.bridgeLines = bridgeLineList
+        if (bridgeLineList.isEmpty()) {
             preferenceHelper.bridgeType = PreferenceHelper.Companion.BridgeType.None
         } else {
             preferenceHelper.useBridge = true

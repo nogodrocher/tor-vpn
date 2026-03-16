@@ -405,12 +405,12 @@ class TorVpnService : VpnService() {
     }
 
     private fun getManualBridgeLines(): String? {
-        val bridgeSet = preferenceHelper.bridgeLines
-        if (bridgeSet.isEmpty()) {
+        val bridgeList = preferenceHelper.bridgeLines
+        if (bridgeList.isEmpty()) {
             return null
         }
         var bridgeLines = "";
-        for (line in bridgeSet) {
+        for (line in bridgeList) {
             bridgeLines += "$line\n"
         }
 

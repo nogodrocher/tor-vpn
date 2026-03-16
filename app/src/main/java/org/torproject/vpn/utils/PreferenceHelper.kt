@@ -109,9 +109,22 @@ class PreferenceHelper(context: Context) {
         get() = BridgeType.valueOf(sharedPreference.getString(BRIDGE_TYPE, BridgeType.None.name)!!)
         set(bridgeType) = sharedPreference.edit { putString(BRIDGE_TYPE, bridgeType.name) }
 
-    var bridgeLines
-        get() = sharedPreference.getStringSet(BRIDGE_LINES, mutableSetOf<String>()) as Set<String>
-        set(value) = sharedPreference.edit { putStringSet(BRIDGE_LINES, value) }
+    var bridgeLines: List<String>
+        get() {
+            try {
+                val json = sharedPreference.getString(BRIDGE_LINES, null) ?: return emptyList()
+                val type: Type = object : TypeToken<List<String>>() {}.type
+                return Gson().fromJson(json, type) ?: emptyList()
+            } catch (_: ClassCastException) {
+                // Legacy StringSet stored under this key — migrate to JSON list
+                val legacySet = sharedPreference.getStringSet(BRIDGE_LINES, null) ?: return emptyList()
+                val list = legacySet.toList()
+                sharedPreference.edit { remove(BRIDGE_LINES) }
+                sharedPreference.edit { putString(BRIDGE_LINES, Gson().toJson(list)) }
+                return list
+            }
+        }
+        set(value) = sharedPreference.edit { putString(BRIDGE_LINES, Gson().toJson(value)) }
 
     var relayCountries
         get() = sharedPreference.getStringSet(EXIT_NODE_COUNTRIES, mutableSetOf<String>()) as Set<String>

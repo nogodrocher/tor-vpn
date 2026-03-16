@@ -70,14 +70,14 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
     }
 
     fun save() : Boolean {
-        val bridgeLineSet = _bridgeLines.value?.toSet() ?: emptySet()
-        val bridgeLineValidationResult = bridgeLineSet.map { it.isValidBridgeLine() }
+        val bridgeLineList = _bridgeLines.value ?: emptyList()
+        val bridgeLineValidationResult = bridgeLineList.map { it.isValidBridgeLine() }
         if (bridgeLineValidationResult.any{!it}) {
             // don't save if there are invalid lines
             return false
         }
-        preferenceHelper.bridgeLines = bridgeLineSet
-        if (bridgeLineSet.isEmpty()) {
+        preferenceHelper.bridgeLines = bridgeLineList
+        if (bridgeLineList.isEmpty()) {
             preferenceHelper.bridgeType = BridgeType.None
         } else {
             preferenceHelper.bridgeType = BridgeType.Manual
