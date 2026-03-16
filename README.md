@@ -112,7 +112,7 @@ Check this out on how to contribute: https://gitlab.torproject.org/tpo/community
 
 # Update offline help
 
-To update the bundled offline help pages, download the `artifacts.zip` from the [support portal CI](https://gitlab.torproject.org/tpo/web/support/) and run:
+To update the bundled offline help pages, download the `artifacts.zip` from the [support portal CI](https://gitlab.torproject.org/tpo/web/marble/support/) and run:
 
 ```
 ./scripts/update-offline-help.sh path/to/artifacts.zip

@@ -13,7 +13,7 @@ TMPDIR_EXTRACT="$(mktemp -d)"
 trap 'rm -rf "$TMPDIR_EXTRACT"' EXIT
 
 # Find all */tor-vpn/ paths in the zip (includes root and locale subdirs)
-TORVPN_PATTERNS=$(unzip -l "$ZIP_FILE" | grep '/tor-vpn/' | sed 's/.* public/public/' | sed 's|/tor-vpn/.*|/tor-vpn/*|' | sort -u)
+TORVPN_PATTERNS=$(unzip -l "$ZIP_FILE" | grep '/tor-vpn/' | sed 's/.* public/public/' | sed 's|/tor-vpn/.*|/tor-vpn/*|' | grep -v "Archive: " | sort -u)
 
 echo "Extracting $ZIP_FILE..."
 EXTRACT_ARGS=()
@@ -66,6 +66,12 @@ find "$OFFLINE_DIR" -name '*.html' -exec sed -i '' \
 echo "Replace support link to point to current dir"
 find "$OFFLINE_DIR" -name '*.html' -exec sed -i '' \
     '/<ol class="breadcrumb">/{N;N;s|href="[^"]*"|href="."|;}' \
+    {} +
+
+# Replace href="../." with href="." (navigation links pointing outside offline content)
+echo "Fixing parent-dir navigation links..."
+find "$OFFLINE_DIR" -name '*.html' -exec sed -i '' \
+    's|href="\.\./\."|href="."|g' \
     {} +
 
 # Rewrite font paths in CSS files
