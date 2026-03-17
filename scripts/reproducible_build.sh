@@ -2,11 +2,16 @@
 
 set -e
 
+if [ "$(uname -s)" != "Linux" ]; then
+  echo "Error: this script is designed to run on Linux only."
+  exit 1
+fi
+
 # Ensure executing in ...../vpn/
 cd $(dirname "$0")
 cd ..
 
-ONIONMASQ_HASH=$(cat scripts/onionmasq.hash)
+ONIONMASQ_HASH=${ONIONMASQ_HASH:-$(cat scripts/onionmasq.hash)}
 
 IS_CONTAINER=0
 if [ $(pwd) == "/build/vpn" ]; then
