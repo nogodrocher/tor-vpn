@@ -84,6 +84,20 @@ For now the build and installation steps are as easy as:
 
 Have fun!
 
+## Reproducible builds
+
+To create a reproducible build (Linux only), run:
+
+```
+./scripts/reproducible_build.sh
+```
+
+By default, the script checks out the onionmasq commit specified in `scripts/onionmasq.hash`. To override it, set the `ONIONMASQ_HASH` environment variable:
+
+```
+ONIONMASQ_HASH=<commit-or-tag> ./scripts/reproducible_build.sh
+```
+
 ## Update gitlab maven onionmasq artifacts during development
 If you need to fetch the latest onionmasq library from gitlabs maven repo during the development, you have to clear your gradle cache before you invoke a new build. Gradle will automatically
 fetch the latest version from https://gitlab.torproject.org/tpo/core/onionmasq/-/packages (`main-branch-debug` version, if you're building a debug apk).
