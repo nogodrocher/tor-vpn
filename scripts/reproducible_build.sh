@@ -2,11 +2,6 @@
 
 set -e
 
-if [ "$(uname -s)" != "Linux" ]; then
-  echo "Error: this script is designed to run on Linux only."
-  exit 1
-fi
-
 # Ensure executing in ...../vpn/
 cd $(dirname "$0")
 cd ..
