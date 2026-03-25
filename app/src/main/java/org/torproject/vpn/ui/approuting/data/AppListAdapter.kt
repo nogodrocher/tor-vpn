@@ -54,7 +54,7 @@ class AppListAdapter(
             }
             TABLE_HEADER_VIEW -> TableHeaderViewHolder(AppRoutingTableHeaderBinding.inflate(LayoutInflater.from(parent.context), parent, false))
             SHOW_APPS_VIEW -> ShowAppsViewHolder(AppShowAppsViewBinding.inflate(LayoutInflater.from(parent.context), parent, false))
-           else -> AppListTitleViewHolder(AppTitleViewBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+            else -> AppListTitleViewHolder(AppTitleViewBinding.inflate(LayoutInflater.from(parent.context), parent, false))
         }
         return viewHolder
     }
@@ -77,7 +77,10 @@ class AppListAdapter(
     }
 
     override fun getItemCount(): Int {
-        return if (isExpanded) items.size else items.indexOfFirst { it.viewType == SHOW_APPS_VIEW } + 1
+        if (isExpanded) return items.size
+        val showAppsIndex = items.indexOfFirst { it.viewType == SHOW_APPS_VIEW }
+        if (showAppsIndex == -1) return items.size
+        return showAppsIndex + 1
     }
 
     override fun getItemViewType(position: Int): Int {
@@ -85,7 +88,7 @@ class AppListAdapter(
     }
 
     fun updateProtectAllAppsSwitch(protected: Boolean) {
-        if (items.size == 0) {
+        if (items.isEmpty()) {
             return
         }
         val tableViewHeaderIndex = items.indexOfFirst { model -> model.viewType == TABLE_HEADER_VIEW }

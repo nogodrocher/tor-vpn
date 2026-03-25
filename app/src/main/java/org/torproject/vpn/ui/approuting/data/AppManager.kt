@@ -106,7 +106,12 @@ class AppManager(private val context: Context) {
 
     @WorkerThread
     fun checkNewInstalledApps() {
-        val installedPackages = getInstalledPackages()
+        val installedPackages = try {
+            getInstalledPackages()
+        } catch (e: PackageQueryException) {
+            Log.e(TAG, "Failed to check new installed apps", e)
+            return
+        }
         val cachedPackageNames = loadCachedApps()
             .filter { appItemModel -> appItemModel.viewType == CELL }
             .mapNotNull { appItemModel -> appItemModel.appId }
@@ -136,8 +141,14 @@ class AppManager(private val context: Context) {
 
     @WorkerThread
     @Synchronized
-    private fun queryInstalledApps(protectedApps: MutableSet<String>) : List<AppItemModel> {
-        val installedPackages = getInstalledPackages()
+    private fun queryInstalledApps(protectedApps: MutableSet<String>) : AppListResult {
+        val installedPackages = try {
+            getInstalledPackages()
+        } catch (e: PackageQueryException) {
+            Log.e(TAG, "Failed to query installed apps", e)
+            val cachedApps = loadCachedApps()
+            return AppListResult.Error(cachedApps, context.getString(R.string.error_loading_apps))
+        }
         val installedBrowserPackageNames = getInstalledBrowserPackages()
         val installedBrowsersApps = mutableListOf<AppItemModel>()
         val installedTorApps = mutableListOf<AppItemModel>()
@@ -200,20 +211,53 @@ class AppManager(private val context: Context) {
             cachedApps = Gson().toJson(resultList)
         )
 
-        return resultList
+        return AppListResult.Success(resultList)
     }
 
     @WorkerThread
-    fun queryInstalledApps() : List<AppItemModel> {
+    fun queryInstalledApps() : AppListResult {
         val protectedApps = preferenceHelper.protectedApps
         return queryInstalledApps(protectedApps)
     }
 
-    private fun getInstalledPackages(): List<ApplicationInfo?> =
-        // only add apps which are allowed to use internet
-        pm.getInstalledPackages(PackageManager.GET_PERMISSIONS).filter {
-            it.requestedPermissions?.contains(INTERNET) == true
-        }.map { it.applicationInfo }
+    private fun getInstalledPackages(): List<ApplicationInfo?> {
+        return try {
+            // only add apps which are allowed to use internet
+            pm.getInstalledPackages(PackageManager.GET_PERMISSIONS).filter {
+                it.requestedPermissions?.contains(INTERNET) == true
+            }.map { it.applicationInfo }
+        } catch (e: Exception) {
+            return try {
+                pm.getInstalledApplications(PackageManager.GET_META_DATA)
+                    .mapNotNull { app ->
+                        try {
+                            // Use flags correctly based on API version
+                            val pkgInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                pm.getPackageInfo(app.packageName, PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong()))
+                            } else {
+                                pm.getPackageInfo(app.packageName, PackageManager.GET_PERMISSIONS)
+                            }
+
+                            // Filter for apps with INTERNET permission
+                            if (pkgInfo.requestedPermissions?.contains(INTERNET) == true) {
+                                app
+                            } else {
+                                null
+                            }
+                        } catch (e: PackageManager.NameNotFoundException) {
+                            Log.w(TAG, "Package disappeared during iteration: ${app.packageName}")
+                            null
+                        } catch (e: Exception) {
+                            Log.w(TAG, "Failed to query package: ${app.packageName}", e)
+                            null
+                        }
+                    }
+            } catch (e: Exception) {
+                Log.e(TAG, "Fallback getInstalledApplications() failed", e)
+                throw PackageQueryException("Failed to query installed packages", e)
+            }
+        }
+    }
 
     private fun createAppItemModel(
         applicationInfo: ApplicationInfo,

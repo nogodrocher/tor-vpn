@@ -15,7 +15,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.CELL
+import org.torproject.vpn.ui.approuting.data.AppListResult
 import org.torproject.vpn.ui.approuting.data.AppManager
+import org.torproject.vpn.utils.Event
 import org.torproject.vpn.utils.PreferenceHelper.Companion.CACHED_APPS
 import org.torproject.vpn.utils.PreferenceHelper.Companion.PROTECT_ALL_APPS
 import org.torproject.vpn.vpn.VpnServiceCommand
@@ -24,6 +26,7 @@ import org.torproject.vpn.vpn.VpnStatusObservable
 class AppRoutingViewModel(application: Application) : AndroidViewModel(application) {
     private val appList: MutableLiveData<List<AppItemModel>> = MutableLiveData<List<AppItemModel>>()
     private val isLoadingAppList = MutableLiveData<Boolean>()
+    private val _errorEvent = MutableLiveData<Event<String>>()
 
 
     private val appManager: AppManager = AppManager(application)
@@ -77,18 +80,22 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
         }
 
         viewModelScope.launch(Dispatchers.IO) {
-            val apps = appManager.queryInstalledApps()
+            val result = appManager.queryInstalledApps()
+            val apps = when (result) {
+                is AppListResult.Success -> result.apps
+                is AppListResult.Error -> result.apps
+            }
             val appIds = apps.toList().mapNotNull { it.appId }
             val appListIds = appList.value.orEmpty().toList().map { it.appId }
-            if (appIds.minus(appListIds).isNotEmpty()) {
-                withContext(Dispatchers.Main) {
+            val hasChanges = appIds.minus(appListIds).isNotEmpty() || result is AppListResult.Error
+            withContext(Dispatchers.Main) {
+                if (hasChanges) {
                     appList.postValue(apps)
-                    isLoadingAppList.postValue(false)
                 }
-            } else {
-                withContext(Dispatchers.Main) {
-                    isLoadingAppList.postValue(false)
+                if (result is AppListResult.Error) {
+                    _errorEvent.postValue(Event(result.message))
                 }
+                isLoadingAppList.postValue(false)
             }
         }
     }
@@ -141,12 +148,20 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
+    fun retryLoadApps() {
+        loadApps()
+    }
+
     fun getObservableAppList(): LiveData<List<AppItemModel>> {
         return appList
     }
 
     fun getObservableProgress(): LiveData<Boolean> {
         return isLoadingAppList
+    }
+
+    fun getObservableErrorEvent(): LiveData<Event<String>> {
+        return _errorEvent
     }
 
     private fun getAppList(): List<AppItemModel> {

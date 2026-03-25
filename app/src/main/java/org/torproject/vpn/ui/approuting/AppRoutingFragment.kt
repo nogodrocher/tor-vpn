@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentAppRoutingBinding
@@ -73,6 +74,15 @@ class AppRoutingFragment : Fragment(R.layout.fragment_app_routing) {
         }
         viewModel.getObservableAppList().observe(viewLifecycleOwner) {
             appListAdapter?.update(it)
+        }
+        viewModel.getObservableErrorEvent().observe(viewLifecycleOwner) { event ->
+            event.getContentIfNotHandled()?.let { message ->
+                Snackbar.make(binding.appRoutingContainer, message, Snackbar.LENGTH_INDEFINITE)
+                    .setAction(R.string.retry) {
+                        viewModel.retryLoadApps()
+                    }
+                    .show()
+            }
         }
 
         lifecycleScope.launch {
