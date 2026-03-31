@@ -54,7 +54,6 @@ class TorVpnService : VpnService() {
 
     companion object {
         private val TAG: String = TorVpnService::class.java.getSimpleName()
-        private const val ALWAYS_ON_MIN_API_LEVEL = Build.VERSION_CODES.N
         val ACTION_START_VPN = "$TAG.start"
         val ACTION_STOP_VPN = "$TAG.stop"
         const val FOREGROUND_SERVICE_SET = 1
@@ -165,7 +164,7 @@ class TorVpnService : VpnService() {
                 stop(false, taskID)
             }
         } else {
-            Log.v(TAG, "service ($taskID): unknown action: $action" );
+            Log.v(TAG, "service ($taskID): unknown action: $action" )
         }
         return START_STICKY
     }
@@ -368,7 +367,7 @@ class TorVpnService : VpnService() {
             Log.v(TAG, "service ($taskID): prepare startCoroutineScope")
 
             val builder = prepareVpnProfile()
-            val fd = builder.establish();
+            val fd = builder.establish()
             val waitCoroutineStarted = CountDownLatch(1)
             startCoroutineScope.launch {
                 waitCoroutineStarted.countDown()
@@ -389,7 +388,7 @@ class TorVpnService : VpnService() {
                 throw IllegalStateException("startCoroutine exceeded timeout to launch")
             }
         } catch (e: Exception) {
-            handleException(e, "Failed to establish VPN.", taskID);
+            handleException(e, "Failed to establish VPN.", taskID)
         }
     }
 
@@ -417,12 +416,12 @@ class TorVpnService : VpnService() {
         if (bridgeList.isEmpty()) {
             return null
         }
-        var bridgeLines = "";
+        var bridgeLines = ""
         for (line in bridgeList) {
             bridgeLines += "$line\n"
         }
 
-        return bridgeLines;
+        return bridgeLines
     }
 
 
@@ -432,7 +431,7 @@ class TorVpnService : VpnService() {
      */
     private fun applyAppFilter(builder: Builder) {
         val packageManager = packageManager
-        // all apps will be routed over the VPN's tun interface, tor-powered apps will be routed outside of
+        // all apps will be routed over the VPN's tun interface, tor-powered apps will be routed outside
         // the tor-circuits though
         if (preferenceHelper.protectAllApps) {
             // exclude tor-vpn in case  we use bridges
@@ -443,7 +442,7 @@ class TorVpnService : VpnService() {
         }
 
         // included apps are apps that have not been manually disabled as well as all tor-powered apps
-        // the latter are additionally set to be routed outside of the tor-circuits
+        // the latter are additionally set to be routed outside the tor-circuits
         val includedApps: Set<String> = preferenceHelper.protectedApps.plus(preferenceHelper.cachedTorApps)
         // filtering, allow a subset of installed apps
         if (includedApps.isNotEmpty()) {
@@ -452,7 +451,7 @@ class TorVpnService : VpnService() {
                     packageManager.getPackageInfo(appPackage, 0)
                     if (BuildConfig.APPLICATION_ID == appPackage && preferenceHelper.useBridge) {
                         // always exclude TorVPN in case we use bridges
-                        continue;
+                        continue
                     }
                     builder.addAllowedApplication(appPackage)
                 } catch (e: PackageManager.NameNotFoundException) {
