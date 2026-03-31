@@ -2,8 +2,6 @@ package org.torproject.vpn.ui.home.model
 
 import android.Manifest
 import android.app.Application
-import android.app.AlarmManager
-import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.content.pm.PackageManager
@@ -58,7 +56,6 @@ import java.util.Locale
  */
 const val ACTION_LOGS = 110
 const val ACTION_REQUEST_NOTIFICATION_PERMISSION = 111
-const val ACTION_REQUEST_SCHEDULE_EXACT_ALARM = 112
 const val ACTION_EXIT_NODE_SELECTION = 113
 const val ACTION_APPS = 114
 const val ACTION_CONNECTION = 115
@@ -354,31 +351,19 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
 
     private fun attemptConnect() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            requestScheduleExactAlarmOrConnect()
+            VpnStatusObservable.update(CONNECTING)
+            prepareToStartVPN()
             return
         }
 
         if (ContextCompat.checkSelfPermission(getApplication(), Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
-            requestScheduleExactAlarmOrConnect()
+            VpnStatusObservable.update(CONNECTING)
+            prepareToStartVPN()
         } else {
             viewModelScope.launch {
                 _action.emit(ACTION_REQUEST_NOTIFICATION_PERMISSION)
             }
         }
-    }
-
-    private fun requestScheduleExactAlarmOrConnect() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val alarmManager = application.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            if (!alarmManager.canScheduleExactAlarms()) {
-                viewModelScope.launch {
-                    _action.emit(ACTION_REQUEST_SCHEDULE_EXACT_ALARM)
-                }
-                return
-            }
-        }
-        VpnStatusObservable.update(CONNECTING)
-        prepareToStartVPN()
     }
 
     private fun attemptDisconnect() {
@@ -444,10 +429,6 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
     }
 
     fun onNotificationPermissionResult() {
-        requestScheduleExactAlarmOrConnect()
-    }
-
-    fun onScheduleExactAlarmResult() {
         VpnStatusObservable.update(CONNECTING)
         prepareToStartVPN()
     }

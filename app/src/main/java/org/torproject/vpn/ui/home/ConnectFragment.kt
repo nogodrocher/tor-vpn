@@ -37,7 +37,6 @@ import org.torproject.vpn.ui.home.model.ACTION_CONNECTION
 import org.torproject.vpn.ui.home.model.ACTION_EXIT_NODE_SELECTION
 import org.torproject.vpn.ui.home.model.ACTION_LOGS
 import org.torproject.vpn.ui.home.model.ACTION_REQUEST_NOTIFICATION_PERMISSION
-import org.torproject.vpn.ui.home.model.ACTION_REQUEST_SCHEDULE_EXACT_ALARM
 import org.torproject.vpn.ui.home.model.ConnectFragmentViewModel
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyInsetsToGuideLineBottom
@@ -173,13 +172,6 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                                     startNotificationRequestForResult.launch(Manifest.permission.POST_NOTIFICATIONS)
                                 }
-                            }
-                            ACTION_REQUEST_SCHEDULE_EXACT_ALARM -> {
-                                val dialog = RequestScheduleExactAlarmDialogFragment()
-                                dialog.onDismissed = {
-                                    connectFragmentViewModel.onScheduleExactAlarmResult()
-                                }
-                                dialog.show(childFragmentManager, "RequestScheduleExactAlarmDialog")
                             }
                             ACTION_EXIT_NODE_SELECTION -> {
                                 val shared = FragmentNavigatorExtras(
