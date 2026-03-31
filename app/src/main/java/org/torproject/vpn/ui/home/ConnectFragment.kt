@@ -31,7 +31,6 @@ import org.torproject.vpn.MainActivity
 import org.torproject.vpn.MainActivity.Companion.KEY_ACTION
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentConnectBinding
-import org.torproject.vpn.ui.base.view.BaseDialogFragment
 import org.torproject.vpn.ui.exitselection.ExitSelectionFragment
 import org.torproject.vpn.ui.home.model.ACTION_APPS
 import org.torproject.vpn.ui.home.model.ACTION_CONNECTION
@@ -176,7 +175,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                                 }
                             }
                             ACTION_REQUEST_SCHEDULE_EXACT_ALARM -> {
-                                val dialog = BaseDialogFragment.createRequestScheduleExactAlarmDialog()
+                                val dialog = RequestScheduleExactAlarmDialogFragment()
                                 dialog.onDismissed = {
                                     connectFragmentViewModel.onScheduleExactAlarmResult()
                                 }
