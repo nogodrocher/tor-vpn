@@ -117,11 +117,19 @@ class TorVpnService : VpnService() {
         Log.d(TAG, "service: onStartCommand")
 
         val notification: Notification = notificationManager.buildForegroundServiceNotification()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            startForeground(VpnNotificationManager.NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED)
-        } else {
-            startForeground(VpnNotificationManager.NOTIFICATION_ID, notification)
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                startForeground(VpnNotificationManager.NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED)
+            } else {
+                startForeground(VpnNotificationManager.NOTIFICATION_ID, notification)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "failed to start foregroundservice: ${e.message}")
+            VpnStatusObservable.update(ConnectionState.CONNECTION_ERROR)
+            stopSelf()
+            return START_NOT_STICKY
         }
+
         val handler = intent?.let {
             IntentCompat.getParcelableExtra(it, "handler", Messenger::class.java)
         }
