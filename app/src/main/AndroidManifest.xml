@@ -40,7 +40,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.TorVPN"
+        android:enableOnBackInvokedCallback="false"
         tools:targetApi="33">
+        <!-- android:enableOnBackInvokedCallback="false" is a temporary predictive back opt-out for Android 16
+             https://developer.android.com/about/versions/16/behavior-changes-16#predictive-back -->
 
         <!-- ................ LAUNCHERS ..................... -->
         <activity

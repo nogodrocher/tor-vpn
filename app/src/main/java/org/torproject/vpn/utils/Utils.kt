@@ -9,6 +9,7 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Resources
+import android.os.Build
 import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
@@ -381,7 +382,11 @@ fun getBridgeTypeLabel(c: Context, type: String?): String {
     return ""
 }
 
+@Suppress("DEPRECATION")
 fun Fragment.syncStatusBarWithCollapsingToolbar(appBarLayout: AppBarLayout) {
+    // statusBarColor is deprecated and a no-op on API 35+ with edge-to-edge
+    // https://developer.android.com/about/versions/16/behavior-changes-16#edge-to-edge
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) return
     appBarLayout.addOnOffsetChangedListener { layout, verticalOffset ->
         val window = requireActivity().window
         window.statusBarColor = appBarLayout.solidColor

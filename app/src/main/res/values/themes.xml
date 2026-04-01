@@ -34,9 +34,9 @@
         <item name="fontFamily">@font/inter_variable</item>
         <item name="android:fontFamily">@font/inter_variable</item>
 
-        <!-- Status bar color. -->
+        <!-- android:statusBarColor removed — deprecated and no-op with edge-to-edge on API 35+
+             https://developer.android.com/about/versions/16/behavior-changes-16#edge-to-edge -->
         <item name="android:windowLightStatusBar" >false</item>
-        <item name="android:statusBarColor">@color/surface</item>
 
         <item name="actionMenuTextColor">@color/menu_item_color</item>
         <item name="android:actionMenuTextColor">@color/primary</item>

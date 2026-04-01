@@ -95,7 +95,9 @@ class MainActivity : AppCompatActivity() {
         view.clearAnimation()
         val duration = if (animate) 300L else 0L
         view.animate().translationY(view.height.toFloat()).duration = duration
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        // https://developer.android.com/about/versions/16/behavior-changes-16#edge-to-edge
+        @Suppress("DEPRECATION")
+        if (Build.VERSION.SDK_INT in Build.VERSION_CODES.Q..Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             window.isNavigationBarContrastEnforced = true
         }
     }
@@ -104,7 +106,9 @@ class MainActivity : AppCompatActivity() {
         view.clearAnimation()
         val duration = if (animate) 300L else 0L
         view.animate().translationY(0f).duration = duration
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        // https://developer.android.com/about/versions/16/behavior-changes-16#edge-to-edge
+        @Suppress("DEPRECATION")
+        if (Build.VERSION.SDK_INT in Build.VERSION_CODES.Q..Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             window.isNavigationBarContrastEnforced = false
         }
     }
