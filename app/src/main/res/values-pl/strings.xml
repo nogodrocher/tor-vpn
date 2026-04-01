@@ -71,7 +71,7 @@
     <string name="connect_direct_to_tor">Połącz się bezpośrednio z siecią Tor</string>
     <string name="circuit_app_description">Obwód dla %1$s</string>
     <string name="title_guide">Ta aplikacja jest bardzo \neksperymentalna</string>
-    <string name="use_a_bridge_info">Mostki pomagają w bezpiecznym dostępie do sieci Tor w miejscach, w których ją zablokowano. W zależności od tego, gdzie jesteś, jeden mostek może działać lepiej niż inny.</string>
+    <string name="use_a_bridge_info">Mostki pomagają w bezpiecznym dostępie do sieci Tor w miejscach, w których ją zablokowano. W zależności od tego, gdzie jesteś, jeden mostek może działać lepiej niż inny.</string>
     <string name="bridge_option_obfs4_built">obfs4 (wbudowany)</string>
     <string name="snowflake_built_in">Snowflake (wbudowany)</string>
     <string name="action_paste_bridges">Wklej tutaj adresy swoich mostków</string>
@@ -175,12 +175,12 @@
     <string name="app_name_pingpong">Ping-pong</string>
     <string name="beta_risks">Poznaj ryzyko</string>
     <string name="about_support_title">Stworzona przez organizację non-profit</string>
-    <string name="about_support_description">Polegamy na wsparciu takich osób jak Ty, które nam pomagają dbać o to, aby sieć Tor pozostała niezawodna i bezpieczna dla milionów ludzi na całym świecie.</string>
+    <string name="about_support_description">Polegamy na wsparciu takich osób jak Ty, które nam pomagają dbać o to, aby sieć Tor pozostała niezawodna i bezpieczna dla milionów ludzi na całym świecie.</string>
     <string name="about_support_action">Wpłać teraz</string>
-    <string name="beta_intro">Witamy w wersji beta. Zanim zaczniesz, jest kilka rzeczy, o których należy wiedzieć:</string>
+    <string name="beta_intro">Witamy w wersji beta. Zanim zaczniesz, jest kilka rzeczy, o których należy wiedzieć:</string>
     <string name="beta_test_thoroughly">Dokładnie przetestuj</string>
-    <string name="beta_test_description">Jest to wydanie wersji wczesnej, przeznaczone do testowania i przesyłania opinii.</string>
-    <string name="beta_risks_description">Wersje beta mogą powodować wycieki informacji, dlatego nie należy ich używać do działań o charakterze poufnym.</string>
+    <string name="beta_test_description">Jest to wydanie wersji wczesnej, przeznaczone do testowania i przesyłania opinii.</string>
+    <string name="beta_risks_description">Wersje beta mogą powodować wycieki informacji, dlatego nie należy ich używać do działań o charakterze poufnym.</string>
     <string name="how_to_report_bugs">Jak zgłaszać błędy</string>
     <string name="external_link">Link zewnętrzny</string>
     <string name="start_testing">Rozpocznij testowanie</string>
@@ -188,10 +188,10 @@
     <string name="beta_report_bugs">Zgłoś błędy</string>
     <string name="beta_report_bugs_description">Możesz pomóc, zgłaszając wszelkie znalezione błędy naszym programistom.</string>
     <plurals name="n_invalid_bridges">
-        <item quantity="one">Nieprawidłowo sformatowany adres mostka w wierszu %2$d</item>
-        <item quantity="few">%1$d nieprawidłowo sformatowane mostki, pierwszy w wierszu %2$d</item>
-        <item quantity="many">%1$d nieprawidłowo sformatowanych mostków, pierwszy w wierszu %2$d</item>
-        <item quantity="other">%1$d nieprawidłowo sformatowanych mostków, pierwszy w wierszu %2$d</item>
+        <item quantity="one">Nieprawidłowo sformatowany adres mostka w wierszu %2$d</item>
+        <item quantity="few">%1$d nieprawidłowo sformatowane mostki, pierwszy w wierszu %2$d</item>
+        <item quantity="many">%1$d nieprawidłowo sformatowanych mostków, pierwszy w wierszu %2$d</item>
+        <item quantity="other">%1$d nieprawidłowo sformatowanych mostków, pierwszy w wierszu %2$d</item>
     </plurals>
     <string name="accessibility_back_button">Wstecz</string>
     <string name="added_by_you">Dodane przez Ciebie</string>

@@ -143,7 +143,7 @@
     <string name="about">概要</string>
     <string name="about_description">Tor VPN の詳細はこちら</string>
     <string name="version">バージョン</string>
-    <string name="last_updated">最終更新日時</string>
+    <string name="last_updated">最終更新日</string>
     <string name="tor_project">Tor Project</string>
     <string name="about_description_long">Tor VPN は、オンラインでのプライバシーと自由のための世界最強のツールである Tor と Tor Browser の開発者である %1$s によって開発された、実験的な VPN アプリです。</string>
     <string name="no_internet">インターネットに接続できません</string>

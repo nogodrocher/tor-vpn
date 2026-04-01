@@ -193,4 +193,7 @@
     <string name="beta_report_bugs_description">Puoi aiutarci segnalando eventuali bug riscontrati ai nostri sviluppatori.</string>
     <string name="accessibility_back_button">Indietro</string>
     <string name="added_by_you">Aggiunto da te</string>
+    <string name="bridge_type_added_by_you">%1$s (aggiunto da te)</string>
+    <string name="multiple_added_by_you">Ponti multipli (aggiunti da te)</string>
+    <string name="error_no_email_client">Nessun client di posta elettronica trovato.</string>
 </resources>

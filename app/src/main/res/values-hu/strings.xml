@@ -193,4 +193,5 @@
     <string name="added_by_you">Ön által hozzáadva</string>
     <string name="bridge_type_added_by_you">%1$s (Ön által hozzáadva)</string>
     <string name="multiple_added_by_you">Több híd (Ön által hozzáadva)</string>
+    <string name="error_no_email_client">Nem található email kliens.</string>
 </resources>

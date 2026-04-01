@@ -83,14 +83,14 @@
     <string name="bridge_settings">Stillingar brúar</string>
     <string name="obfs4_built_in">obfs4 (innbyggt)</string>
     <string name="debugging">Villuleit</string>
-    <string name="use_a_bridge">Nota brú</string>
+    <string name="use_a_bridge">Nota brýr</string>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s brú bætt við</item>
-        <item quantity="other">%1$s brúm bætt við</item>
+        <item quantity="one">%1$s brú</item>
+        <item quantity="other">%1$s brýr</item>
     </plurals>
     <string name="bridge_address">Settu inn vistfang brúar</string>
     <string name="current_bridge">Núverandi brú</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (innbyggt)</string>
     <string name="bridge_addresses">Vistföng brúa</string>
     <string name="action_save">Vista</string>
     <string name="snowflake_description">Lætur tenginguna þína líta út eins og þú sért í myndsímtali</string>
@@ -133,7 +133,7 @@
     <string name="name_and_icon">Heiti og táknmynd</string>
     <string name="bridge_bot">Brúa-yrki</string>
     <string name="bot_msg_welcome">Velkominn, lúni ferðalangur</string>
-    <string name="launcher_hint">Veldu táknmynd og heiti fyrir heimaskjáinn þinn og forritabakkann. Sjálfgefin táknmynd og nafn Tor VPN verða áfram notuð í tilkynningum.</string>
+    <string name="launcher_hint">Veldu táknmynd og heiti fyrir heimaskjáinn þinn, forritabakkann og í tilkynningum.</string>
     <string name="label_some_protected">Sum varin</string>
     <string name="whatsapp">WhatsApp</string>
     <string name="action_refresh">Endurlesa</string>
@@ -182,9 +182,16 @@
     <string name="how_to_report_bugs">Hvernig ætti að tilkynna galla</string>
     <string name="start_testing">Byrjaðu prófanir</string>
     <string name="beta_report_bugs_description">Þú getur hjálpað til með því að tilkynna allar villur sem þú finnur til forritaranna.</string>
-    <string name="bridge_address_description">Bættu við einni eða fleiri brúm frá treystum aðilum. Til viðbótar við venjulegar brýr, þá styður Tor VPN eftirfarandi tengileiðir (pluggable transports):</string>
+    <string name="bridge_address_description">Límdu inn vistföng brúa sem þú þekkir</string>
     <string name="external_link">Ytri tengill</string>
     <string name="beta_report_bugs">Tilkynna villur</string>
     <string name="accessibility_back_button">Til baka</string>
     <string name="added_by_you">Bætt við af þér</string>
+    <string name="bridge_type_added_by_you">%1$s (bætt við af þér)</string>
+    <string name="multiple_added_by_you">Margar brýr (bætt við af þér)</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="one">Rangt formað vistfang brúar á línu %2$d</item>
+        <item quantity="other">%1$d rangt formuð vistföng brúa, það fyrsta á línu %2$d</item>
+    </plurals>
+    <string name="error_no_email_client">Ekkert tölvupóstforrit fannst.</string>
 </resources>

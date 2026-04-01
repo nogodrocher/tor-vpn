@@ -73,6 +73,9 @@
     <string name="bridge_settings">橋接設定</string>
     <string name="tor_powered_app">基於 Tor 的應用程式</string>
     <string name="obfs4_built_in">obfs4（內建）</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="other">%1$d Incorrectly formatted bridges, first at line %2$d</item>
+    </plurals>
     <plurals name="n_bridges">
         <item quantity="other">%1$s 橋接點已新增</item>
     </plurals>
@@ -82,7 +85,7 @@
     <string name="ask_bridge_bot">請求橋接器</string>
     <string name="bridge_addresses">橋接點位址</string>
     <string name="circuit_app_description">%1$s 的線路</string>
-    <string name="bridge_address_description">新增一或多個由可信任人士或組熾織提供的橋接器位址。此外對於 vanilla 橋接器，Tor VPN 還支援以下的可插拔傳輸：</string>
+    <string name="bridge_address_description">輸入已知的橋接器位址</string>
     <string name="get_new_bridges">尋找更多橋接器</string>
     <string name="email_bot_subtitle">電子郵件 %s</string>
     <string name="new_connection">%1$s-&gt;%2$s：與 %3$s 的新連接（應用程式 %4$d）</string>
@@ -103,9 +106,9 @@
     <string name="bridges">橋接器</string>
     <string name="down">向下</string>
     <string name="debugging">除錯</string>
-    <string name="use_a_bridge">使用橋接</string>
+    <string name="use_a_bridge">使用橋接器</string>
     <string name="current_bridge">目前使用的橋接器</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (內建)</string>
     <string name="general">一般</string>
     <string name="warnings">警告</string>
     <string name="help">幫助</string>
@@ -129,7 +132,7 @@
     <string name="use_bridges">保存橋接器</string>
     <string name="whatsapp">WhatsApp</string>
     <string name="view_faq">查看我們的問與答</string>
-    <string name="bug_gitlab">在GitLab上</string>
+    <string name="bug_gitlab">GitLab</string>
     <string name="help_description_wip">Tor VPN 正在進行中，有些功能可能無法正常運行。</string>
     <string name="help_description_bug_report">如果你遇到問題且並沒有在問與答當中被解答，請打開錯誤回報或聯繫支援。</string>
     <string name="bug_tor_forum">在 Tor 討論區上</string>
@@ -167,8 +170,8 @@
     <string name="copied_clipboard">已複製至剪貼簿</string>
     <string name="add_bridge">新增橋接器</string>
     <string name="view_support_docs">查看支援文檔</string>
-    <string name="app_name_garden">Garden</string>
-    <string name="app_name_weather">Weather</string>
+    <string name="app_name_garden">花園</string>
+    <string name="app_name_weather">天氣</string>
     <string name="app_name_pingpong">Ping Pong(桌球)</string>
     <string name="about_support_title">由非營利組織開發</string>
     <string name="about_support_description">我們依靠像您這樣的支持者來幫助我們保持 Tor 的穩健和安全，以服務全球數百萬使用者。</string>
@@ -186,4 +189,7 @@
     <string name="beta_report_bugs_description">您可以協助向開發者報告您發現的任何錯誤。</string>
     <string name="accessibility_back_button">返回</string>
     <string name="added_by_you">由您新增</string>
+    <string name="error_no_email_client">找不到電子郵件用戶端。</string>
+    <string name="bridge_type_added_by_you">%1$s（由你增加）</string>
+    <string name="multiple_added_by_you">多個橋接（由你增加）</string>
 </resources>

@@ -82,16 +82,16 @@
     <string name="bridge_settings">Налады моста</string>
     <string name="obfs4_built_in">obfs4 (убудаваны)</string>
     <string name="debugging">Адладка</string>
-    <string name="use_a_bridge">Выкарыстоўвайце мост</string>
+    <string name="use_a_bridge">Выкарыстоўвайце масты</string>
     <plurals name="n_bridges">
-        <item quantity="one">Дададзены %1$s мост</item>
-        <item quantity="few">Дададзена %1$s масты</item>
-        <item quantity="many">Дададзена %1$s мастоў</item>
-        <item quantity="other">Дададзена %1$s мастоў</item>
+        <item quantity="one">%1$s мост</item>
+        <item quantity="few">%1$s масты</item>
+        <item quantity="many">%1$s мастоў</item>
+        <item quantity="other">%1$s мастоў</item>
     </plurals>
     <string name="bridge_address">Увядзіце адрас моста</string>
     <string name="current_bridge">Цяперашні мост</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (убудаваны)</string>
     <string name="bridge_addresses">Адрасы мастоў</string>
     <string name="action_save">Захаваць</string>
     <string name="snowflake_description">Маршрутызацыя злучэння праз проксі-серверы Snowflake для стварэння бачнасці відэазванка</string>
@@ -159,7 +159,7 @@
     <string name="app_name_garden">Сад</string>
     <string name="apps_description">Выберыце праграмы для маршрутызацыі праз Tor</string>
     <string name="refresh_all_circuits">Абнавіць усе ланцужкі?</string>
-    <string name="bridge_address_description">Дадайце адзін або некалькі мастоў ад даверанай асобы ці арганізацыі. Акрамя звычайных мастоў, Tor VPN падтрымлівае наступныя дадатковыя перадатчыкі:</string>
+    <string name="bridge_address_description">Устаўце адрасы мастоў, якія вы ўжо ведаеце</string>
     <string name="new_bridges">Атрымаць новыя масты</string>
     <string name="fetching_bridges">Атрыманне новых мастоў…</string>
     <string name="new_bridges_result">Вашы новыя масты:</string>
@@ -188,4 +188,14 @@
     <string name="obfs4_bridge">Мост obfs4</string>
     <string name="about_description">Даведацца больш пра Tor VPN</string>
     <string name="added_by_you">Дададзена вамі</string>
+    <string name="bridge_type_added_by_you">%1$s (дададзена вамі)</string>
+    <string name="multiple_added_by_you">Некалькі мастоў (дададзена вамі)</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="one">Няправільна адфарматаваны адрас моста ў радку %2$d</item>
+        <item quantity="few">%1$d няправільна адфарматаваныя масты, першы ў радку %2$d</item>
+        <item quantity="many">%1$d няправільна адфарматаваных мастоў, першы ў радку %2$d</item>
+        <item quantity="other">%1$d няправільна адфарматаваных мастоў, першы ў радку %2$d</item>
+    </plurals>
+    <string name="accessibility_back_button">Назад</string>
+    <string name="error_no_email_client">Паштовы кліент не знойдзены.</string>
 </resources>

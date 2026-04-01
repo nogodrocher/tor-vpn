@@ -29,7 +29,7 @@
     <string name="qs_show_error">Mostrar erro</string>
     <string name="remove_bridge">Remover endereço da ponte</string>
     <string name="debugging">Depuração</string>
-    <string name="use_a_bridge">Use uma ponte</string>
+    <string name="use_a_bridge">Usar pontes</string>
     <string name="current_bridge">Ponte atual</string>
     <string name="use_a_bridge_info">As pontes ajudam você a acessar com segurança a rede Tor em locais onde o Tor está bloqueado. Dependendo de onde você estiver, uma ponte pode funcionar melhor que outra.</string>
     <string name="bridge_option_obfs4_built">obfs4 (integrado)</string>
@@ -83,11 +83,11 @@
     <string name="email_bot_subtitle">Email %s</string>
     <string name="web_bot_subtitle">Acesse %s</string>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s ponte adicionada</item>
-        <item quantity="many">%1$s pontes adicionadas</item>
-        <item quantity="other">%1$s pontes adicionadas</item>
+        <item quantity="one">%1$s ponte</item>
+        <item quantity="many">%1$s pontes</item>
+        <item quantity="other">%1$s pontes</item>
     </plurals>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (integrado)</string>
     <string name="label_some_protected">Alguns apps protegidos</string>
     <string name="always_on_vpn_description">Abrir as configurações do sistema Android</string>
     <string name="guide_bullet_text_2">Esta é uma versão de pré-lançamento do app e não é segura para uso em atividades confidenciais.</string>
@@ -168,7 +168,7 @@
     <string name="add_bridge">Adicionar pontes</string>
     <string name="copied_clipboard">Copiado para a área de transferência</string>
     <string name="learn_more">Saiba mais</string>
-    <string name="bridge_address_description">Adicione uma ou mais pontes fornecidas por uma pessoa ou organização confiável. Além das pontes padrão, Tor VPN suporta os seguintes transportes conectáveis:</string>
+    <string name="bridge_address_description">Cole os endereços de ponte que você já conhece</string>
     <string name="app_name_garden">Jardim</string>
     <string name="app_name_weather">Tempo</string>
     <string name="view_support_docs">Veja documentos de apoio</string>
@@ -193,4 +193,7 @@
     </plurals>
     <string name="accessibility_back_button">Voltar</string>
     <string name="added_by_you">Adicionado por você</string>
+    <string name="bridge_type_added_by_you">%1$s (adicionado por você)</string>
+    <string name="multiple_added_by_you">Várias pontes (adicionadas por você)</string>
+    <string name="error_no_email_client">Nenhum cliente de e-mail encontrado.</string>
 </resources>

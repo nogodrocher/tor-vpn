@@ -188,11 +188,12 @@
     <string name="app_name_pingpong">Ping Pong</string>
     <plurals name="n_invalid_bridges">
         <item quantity="one">Dirección de puente con formato incorrecto en la línea %2$d</item>
-        <item quantity="many">%1$d dirección de puente con formato incorrecto en la línea %2$d</item>
-        <item quantity="other"></item>
+        <item quantity="many">%1$d direcciones de puente con formato incorrecto en la línea %2$d</item>
+        <item quantity="other">%1$d direcciones de puente con formato incorrecto en la línea %2$d</item>
     </plurals>
     <string name="accessibility_back_button">Volver</string>
     <string name="added_by_you">Añadido por ti</string>
-    <string name="bridge_type_added_by_you">%1$s (agregado por usted)</string>
+    <string name="bridge_type_added_by_you">%1$s (agregado por ti)</string>
     <string name="multiple_added_by_you">Puentes múltiples (añadidos por ti)</string>
+    <string name="error_no_email_client">No se encontró ningún correo-e de cliente.</string>
 </resources>

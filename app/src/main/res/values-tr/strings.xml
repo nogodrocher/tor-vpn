@@ -88,8 +88,8 @@
     <string name="bridge_settings">Köprü ayarları</string>
     <string name="obfs4_built_in">obfs4 (hazır)</string>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s köprü eklendi</item>
-        <item quantity="other">%1$s köprü eklendi</item>
+        <item quantity="one">%1$s köprü</item>
+        <item quantity="other">%1$s köprü</item>
     </plurals>
     <string name="bridge_address">Köprü adresini yazın</string>
     <string name="bridge_addresses">Köprü adresleri</string>
@@ -191,4 +191,7 @@
     </plurals>
     <string name="accessibility_back_button">Geri</string>
     <string name="added_by_you">Sizin ekledikleriniz</string>
+    <string name="error_no_email_client">Bir e-posta istemcisi bulunamadı.</string>
+    <string name="bridge_type_added_by_you">%1$s (sizin eklediğiniz)</string>
+    <string name="multiple_added_by_you">Bir kaç köprü (sizin eklediğiniz)</string>
 </resources>

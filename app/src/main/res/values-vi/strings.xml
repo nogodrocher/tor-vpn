@@ -66,7 +66,7 @@
     <string name="guide_got_it">Đã hiểu</string>
     <string name="idle_toolbar_title">Tor VPN</string>
     <string name="debugging">Gỡ lỗi</string>
-    <string name="use_a_bridge">Sử dụng cầu Bridge</string>
+    <string name="use_a_bridge">Sử dụng một cầu Bridge</string>
     <string name="snowflake">Cầu Bridge Snowflake</string>
     <string name="none">Không có</string>
     <string name="telegram">Telegram</string>
@@ -161,4 +161,5 @@
     <string name="accessibility_back_button">Quay lại</string>
     <string name="added_by_you">Đã được thêm bởi bạn</string>
     <string name="no_internet">Không có internet</string>
+    <string name="copied_clipboard">Đã sao chép vào bộ nhớ tạm</string>
 </resources>

@@ -35,9 +35,9 @@
     <string name="none">Ei mitään</string>
     <string name="telegram">Telegram</string>
     <string name="bridges">Sillat</string>
-    <string name="use_a_bridge">Käytä siltaa</string>
+    <string name="use_a_bridge">Käytä siltoja</string>
     <string name="current_bridge">Nykyinen silta</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (sisäänrakennettu)</string>
     <string name="web">Verkko</string>
     <string name="general">Yleiset</string>
     <string name="appearance">Ulkoasu</string>
@@ -154,7 +154,7 @@
     <string name="routed_over_country">Reititetty %1$s:n välityksellä</string>
     <string name="obfs4_description">Naamioi liikenteesi satunnaiseksi dataksi</string>
     <string name="snowflake_description">Naamioi liikenteesi videopuheluksi</string>
-    <string name="bridge_address_description">Lisää yksi tai useampi luotettavan henkilön tai organisaation tarjoama silta. Tavallisten siltojen lisäksi Tor VPN tukee seuraavia kytkettäviä siirtoyhteyksiä:</string>
+    <string name="bridge_address_description">Lisää entuudestaan tuntemasi siltojen osoitteet</string>
     <string name="get_new_bridges_description">Koska siltaosoitteet eivät ole julkisia, sinun on pyydettävä niitä Tor Projectilta.</string>
     <string name="ask_bridge_bot">Pyydä siltoja</string>
     <string name="launcher_hint">Valitse kuvake ja nimi, jotka näkyvät kotinäytössä, sovellusvalikossa ja ilmoituksissa.</string>
@@ -191,4 +191,5 @@
         <item quantity="other">%1$d Väärin muotoiltuja siltoje osoitteita, ensimmäinen rivillä %2$d</item>
     </plurals>
     <string name="added_by_you">Lisäämäsi</string>
+    <string name="error_no_email_client">Sähköpostiohjelmaa ei löytynyt.</string>
 </resources>

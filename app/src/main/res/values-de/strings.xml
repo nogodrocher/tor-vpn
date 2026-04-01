@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Tor VPN</string>
-    <string name="action_connect">Verbinde dich</string>
-    <string name="action_disconnect">Trenne die Verbindung</string>
+    <string name="action_connect">Verbinden</string>
+    <string name="action_disconnect">Trennen</string>
     <string name="action_copy_logs">Kopiere die Protokolle</string>
     <string name="state_disconnected">Die Verbindung wurde getrennt</string>
     <string name="guide_bullet_text_1">Vergesse nicht Fehler an unsere Entwickler zu melden.</string>
-    <string name="action_configure">Konfiguriere es</string>
-    <string name="action_cancel">Abbruch</string>
-    <string name="action_reconnect">Verbinde dich neu</string>
-    <string name="action_try_again">Versuche es erneut</string>
-    <string name="action_protect_all_apps">Alle Anwendungen sollen geschützt werden</string>
-    <string name="action_protect_this_app">Diese Anwendung soll geschützt werden</string>
+    <string name="action_configure">Konfigurieren</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_reconnect">Neu verbinden</string>
+    <string name="action_try_again">Erneut versuchen</string>
+    <string name="action_protect_all_apps">Alle Apps schützen</string>
+    <string name="action_protect_this_app">Diese App schützen</string>
     <string name="action_start">VPN starten</string>
     <string name="action_stop">Stoppe die virtuelle Verbindung</string>
     <string name="state_connected">Gebunden</string>
@@ -24,11 +24,11 @@
     <string name="apps_description_all_protected">Alle Anwendungen geschützt</string>
     <string name="tor_logs">Tor-Logs</string>
     <string name="always_on_vpn">Immer eingeschaltetes VPN</string>
-    <string name="action_save">Speichere</string>
+    <string name="action_save">Speichern</string>
     <string name="app_routing_browsers">Browser</string>
     <string name="action_refresh_circuits">Kanäle aktualisieren</string>
     <string name="app_routing_tor_apps">Tor-betriebene Apps</string>
-    <string name="label_not_protected">Es gibt keine Anwendung die unter aktiven Schutz ist</string>
+    <string name="label_not_protected">Keine geschützt</string>
     <string name="label_some_protected">Einige geschützt</string>
     <string name="always_on_vpn_description">Öffne die Android System Einstellungen</string>
     <string name="guide_bullet_head_1">Melde die Fehler</string>

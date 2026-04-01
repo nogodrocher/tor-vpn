@@ -193,4 +193,5 @@
     <string name="added_by_you">თქვენი დამატებული</string>
     <string name="bridge_type_added_by_you">%1$s (თქვენ მიერ დამატებული)</string>
     <string name="multiple_added_by_you">რამდენიმე ხიდი (თქვენ მიერ დამატებული)</string>
+    <string name="error_no_email_client">ელფოსტის პროგრამა არაა.</string>
 </resources>
