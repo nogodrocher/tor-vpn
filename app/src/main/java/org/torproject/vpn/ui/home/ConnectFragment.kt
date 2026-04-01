@@ -114,9 +114,13 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
         applyInsetsToGuideLineBottom(binding.lowerGuidelineActionBtns, requireContext().resources.getDimension(R.dimen.connection_button_lower_guideline))
         binding.lifecycleOwner = viewLifecycleOwner
         binding.viewModel = connectFragmentViewModel
-        initStateFabSpacing = getDpInPx(requireContext(), 0f).toFloat()
-        connectingStateFabSpacing = getDpInPx(requireContext(), (9f)).toFloat() //dp padding between connect - connecting
-        connectedStateFabSpacing = getDpInPx(requireContext(), (25f)).toFloat() //dp padding between connect - stop
+
+        val isRtl = resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+        val rtlFactor = if (isRtl) -1f else 1f
+        initStateFabSpacing = getDpInPx(requireContext(), 0f).toFloat() * rtlFactor
+        connectingStateFabSpacing = getDpInPx(requireContext(), (9f)).toFloat() * rtlFactor //dp padding between connect - connecting
+        connectedStateFabSpacing = getDpInPx(requireContext(), (25f)).toFloat() * rtlFactor //dp padding between connect - stop
+
         animationDuration = resources.getInteger(R.integer.default_transition_anim_duration).toLong()
 
         // Listen for `TRIGGER_ACTION_CONNECT` result
@@ -405,4 +409,3 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
     }
 
 }
-
