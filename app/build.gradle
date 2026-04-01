@@ -67,18 +67,21 @@ android {
         armeabiv7a {
             dimension = "arch"
             versionNameSuffix = "-armeabi-v7a"
+            //noinspection ChromeOsAbiSupport
             ndk.abiFilters 'armeabi-v7a'
             versionCode = (android.defaultConfig.versionCode * 10) + 1
         }
         arm64v8a {
             dimension = "arch"
             versionNameSuffix = "-arm64-v8a"
+            //noinspection ChromeOsAbiSupport
             ndk.abiFilters 'arm64-v8a'
             versionCode = (android.defaultConfig.versionCode * 10) + 2
         }
         x86 {
             dimension = "arch"
             versionNameSuffix = "-x86"
+            //noinspection ChromeOsAbiSupport
             ndk.abiFilters 'x86'
             versionCode = (android.defaultConfig.versionCode * 10) + 3
         }
