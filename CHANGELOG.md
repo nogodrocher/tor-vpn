@@ -4,6 +4,36 @@
 
 <!-- Key: New; Fixed; Improved; Deprecated; Removed; Security; Other -->
 
+## Beta 6 (1.6.0Beta)
+
+![An abstract illustration of a bridge](img/vpn-beta-6.png){width=512px}
+
+Beta 6 (1.6.0Beta) continues to improve Tor VPN's overall stability, with a focus on improving quality of life for bridge users. This release also features an update to onionmasq and other minor improvements.
+
+### New
+
+* Vanilla bridges (i.e. bridges that don’t use a Pluggable Transport) are now supported by onionmasq and Tor VPN.
+
+### Fixed
+
+* Offline support docs (which can be found in `Help > View support docs`) are now synced with the content published on [support.torproject.org/tor-vpn](https://support.torproject.org/tor-vpn/) at the time of release.
+* After selecting a new exit location and swiping back to return to the Connect view, the icon button will update to feature the correct country flag.
+* The locations of exit relays should match the selected exit country more consistently.
+* “WebTunnel” rightfully has a capital T.
+
+### Improved
+
+* Tor logs have been streamlined, with a similar logging level to Tor Browser. In future, we’ll add the option to toggle between normal and verbose logging levels.
+* Tor will respect the order of bridges added by users (from top to bottom) when attempting to establish a connection.
+* Tor VPN now displays error messages when the bridge bot fails to fetch bridges, or the list of apps installed on your device cannot be retrieved.
+* A bug that caused Tor VPN to crash when starting the VPN service should now display an error, without crashing the app. If successful, a more comprehensive fix will follow in a future release.
+
+### Other
+
+* Updated Tor VPN to the most recent version of onionmasq.
+
+---
+
 ## Beta 5 (1.5.0Beta)
 
 ![An illustration of pixelated bugs](img/vpn-beta-5.png){width=512px}
