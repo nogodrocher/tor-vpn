@@ -23,7 +23,7 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
 
     val preferenceHelper = PreferenceHelper(application)
 
-    private val _bridgeLines: MutableLiveData<List<String>> = MutableLiveData(preferenceHelper.bridgeLines.toList())
+    private val _bridgeLines: MutableLiveData<List<String>> = MutableLiveData(preferenceHelper.bridgeLines.distinct())
     val bridgeLines: LiveData<List<String>> get() = _bridgeLines
 
     val helperText: StateFlow<String> = bridgeLines.asFlow().map { bridgeLines ->
@@ -57,10 +57,12 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
         initialValue = ""
     )
 
-    fun addBridgeLine(value: String) {
-        val list = _bridgeLines.value?.toMutableList() ?: emptyList<String>().toMutableList()
+    fun addBridgeLine(value: String): Boolean {
+        val list = _bridgeLines.value?.toMutableList() ?: mutableListOf()
+        if (list.contains(value)) return false
         list.add(value)
         _bridgeLines.value = list
+        return true
     }
 
     fun removeBridgeLine(value: String) {

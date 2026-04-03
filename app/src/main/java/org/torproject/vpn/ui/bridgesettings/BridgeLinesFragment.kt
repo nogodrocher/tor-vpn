@@ -70,12 +70,12 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
             val lastLineEndsWithNewLine = text.endsWith("\n")
             val bridgeEntries = trimmed.split("\n")
 
-            for (element in bridgeEntries) {
+            val entriesToProcess = if (lastLineEndsWithNewLine) bridgeEntries else bridgeEntries.dropLast(1)
+            for (element in entriesToProcess) {
                 handleBridgeLine(binding, element)
             }
 
             if (lastLineEndsWithNewLine) {
-                handleBridgeLine(binding, bridgeEntries.last())
                 binding.textinputBridges.text = null
             } else {
                 binding.textinputBridges.setText(bridgeEntries.last())
@@ -135,8 +135,7 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
 
     private fun handleBridgeLine(binding: FragmentBridgelinesBinding, value: String) {
         val trimmedLine = value.trim()
-        if (trimmedLine.isNotEmpty()) {
-            viewModel.addBridgeLine(trimmedLine)
+        if (trimmedLine.isNotEmpty() && viewModel.addBridgeLine(trimmedLine)) {
             addChipView(binding, trimmedLine)
         }
     }
