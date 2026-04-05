@@ -218,7 +218,7 @@ class TorVpnService : VpnService() {
         observer = Observer<OnionmasqEvent> { event: OnionmasqEvent ->
             when (event) {
                 is BootstrapEvent -> {
-                    if (event.isReadyForTraffic) {
+                    if (event.isReadyForTraffic && event.bootstrapPercent == 100) {
                         VpnStatusObservable.update(ConnectionState.CONNECTED)
                     }
                     LogObservable.getInstance()
