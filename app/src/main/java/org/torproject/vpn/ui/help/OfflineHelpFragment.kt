@@ -68,18 +68,19 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
             .setDomain("localhost")
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(view.context))
             .build()
-        binding.wvHelp.webViewClient = LocalContentWebViewClient(assetLoader)
-        binding.wvHelp.loadUrl("file:///android_asset/help/$fileName")
-        binding.wvHelp.setBackgroundColor(ResourcesCompat.getColor(view.resources, R.color.surface, null))
-        activity?.onBackPressedDispatcher?.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
+        val backCallback = object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
                 if (binding.wvHelp.canGoBack()) {
                     binding.wvHelp.goBack()
-                } else {
-                    findNavController().popBackStack()
                 }
+                isEnabled = binding.wvHelp.canGoBack()
             }
-        })
+        }
+        activity?.onBackPressedDispatcher?.addCallback(viewLifecycleOwner, backCallback)
+
+        binding.wvHelp.webViewClient = LocalContentWebViewClient(assetLoader, backCallback)
+        binding.wvHelp.loadUrl("file:///android_asset/help/$fileName")
+        binding.wvHelp.setBackgroundColor(ResourcesCompat.getColor(view.resources, R.color.surface, null))
 
         ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
             val systemBarInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -101,7 +102,14 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
     }
 
 
-    private inner class LocalContentWebViewClient(private val assetLoader: WebViewAssetLoader) : WebViewClientCompat() {
+    private inner class LocalContentWebViewClient(
+        private val assetLoader: WebViewAssetLoader,
+        private val backCallback: OnBackPressedCallback
+    ) : WebViewClientCompat() {
+        override fun doUpdateVisitedHistory(view: WebView, url: String, isReload: Boolean) {
+            backCallback.isEnabled = view.canGoBack()
+        }
+
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             val url = request.url.toString()
             // Check if the URL is external, open in separate browser
