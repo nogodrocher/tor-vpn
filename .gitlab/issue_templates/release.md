@@ -27,11 +27,11 @@
     - the [work around](https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/scripts/pre_release.sh?ref_type=heads#L25) is to download the json files manually from [weblate](https://hosted.weblate.org/api/components/tor/tor-vpn/translations/) and run `python3 scripts/get-l10n.py deps/translation -f deps/weblate`
 - [ ] Create merge-request with above changes
 - [ ] Merge
-- [ ] Tag vpn
+- [ ] Tag vpn: `git tag -sa 1.X.0Beta -m "1.x.0Beta release"` and `git push origin tag 1.x.0Beta`
 
 #### Building
 
-- [ ] Checkout latest `vpn` tag
+- [ ] Checkout latest `vpn` tag (`1.X.0Beta`)
 - [ ] Build VPN on two build machines:
   - Run `scripts/reproducible_build.sh`
   - Note: One of these should be run on a tb-build-0x machine and have the results published for the signing step
@@ -45,14 +45,20 @@
 
 #### Publishing
 - [ ] Publish to Play Store
-  - Create new release
+  - Create new Open Testing release
   - Upload .aab
   - Add copy from UX team provided in issue
-  - dial up Open Testing to 100% 
+  - dial up Open Testing to 100%
+  - Make sure to "Submit changes for review"
 - [ ] Update F-Droid
-  - clone https://gitlab.com/fdroid/fdroiddata/
-  - [ ] edit metadata/org.torproject.vpn.yml
-    - Update `versionName` and `versionCode` lines x4 (*note: the versionCode is unique per arch, `versionCode * 10 + archOffset`*)
-    - Update `commit` to the current releases's commit x4
-    - Update `CurrentVersion` and `CurrentVersionCode` at the bottom of the file
-  - [ ] Create an MR
+  - Once new tag and build is published, FDroid `check updates` step may pick it up and apply it automatically 
+    - *note: will only be possible once signed build is published at https://dist.torproject.org/torvpn*
+    - check: https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/org.torproject.vpn.yml
+  - if not and need manual update:
+    - clone https://gitlab.com/fdroid/fdroiddata/
+    - [ ] edit metadata/org.torproject.vpn.yml
+      - Add 4 arch specific stanzas with the new `commit`, `versionName`, and `versionCode` (*note: the versionCode is unique per arch, `versionCode * 10 + archOffset`*)
+      - Update `CurrentVersion` and `CurrentVersionCode` at the bottom
+      - example: https://gitlab.com/fdroid/fdroiddata/-/commit/e4ad2e359bfa68e281d7590a9cbb0c1f2abc371b
+      - Update `CurrentVersion` and `CurrentVersionCode` at the bottom of the file
+    - [ ] Create an MR
