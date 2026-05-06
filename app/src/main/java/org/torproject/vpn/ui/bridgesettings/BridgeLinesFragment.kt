@@ -123,13 +123,17 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
             }
         }
 
-
         // calculate the positioning of the snackbar and the minimal and maximal height of the
         // bridge line input field
         val snackBarHeight = calculateSnackBarHeight(view)
+
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             binding.root.doOnPreDraw {
                 listener = binding.root.onKeyboardVisibilityChanged { isVisible, keyboardSize ->
+
+                    // Abort if the fragment's view has been destroyed to prevent a NullPointerException
+                    if (_binding == null) return@onKeyboardVisibilityChanged
+
                     Log.d(TAG, "+++++++++++++ onKeyboardVisibilityChanged!")
                     val bottomGuideLineEnd = if (!isVisible) {
                         // keyboard is not visible: set bottomGuideline above system navigation bar
@@ -140,6 +144,7 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
                         // by snackbarHeight, so that the snackbar is actually visible just above the keyboard
                         keyboardSize - snackBarHeight
                     }
+
                     binding.bottomGuideline.setGuidelineEnd(bottomGuideLineEnd)
                     calculateScrollViewHeightConstraints(keyboardSize, 0)
                     binding.textinputBridges.requestLayout()
