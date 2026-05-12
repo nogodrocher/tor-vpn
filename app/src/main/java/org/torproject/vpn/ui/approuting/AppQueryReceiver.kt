@@ -24,7 +24,10 @@ class AppQueryReceiver : BroadcastReceiver() {
         intent.data?.encodedSchemeSpecificPart?.let { packageName ->
             when (intent.action) {
                 Intent.ACTION_PACKAGE_ADDED -> {
-                    appManager.onAppIdChanged(true, packageName)
+                    if (!intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) {
+                        appManager.onAppIdChanged(true, packageName)
+                    }
+
                 }
 
                 Intent.ACTION_PACKAGE_REMOVED -> {
