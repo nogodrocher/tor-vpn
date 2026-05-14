@@ -1,43 +1,53 @@
 <!--
-* Use this issue template for reporting a new bug.
+* Use this template to report a bug that affects Tor VPN.
 -->
 
-### Summary
+## Summary
+<!-- A brief description of the issue. -->
 
 
 
-### Steps to reproduce:
+## Environment
 
-1. step 1
-2. step 2
+|                                                    |                             |
+|----------------------------------------------------|-----------------------------|
+| **Tor VPN version**                                |                             |
+| **Android version**                                |                             |
+| **Device model** (Found in Settings → About phone) |                             |
+| **Installation method**                            | Google Play / F-Droid / APK |
+| **Is Tor blocked in your country or region?**      | Yes / No / Not sure         |
+
+## Steps to reproduce
+
+1. ...
+2. ...
 3. ...
 
-### What is the current bug behavior?
+## Expected behavior
+<!-- What did you expect to happen? -->
 
 
 
-### What is the expected behavior?
+## Actual behaviour
+<!-- What happened instead? -->
 
 
 
-### Environment
 
-<!--
-Please fill in the following information in bug reports, removing the comments like this one in brackets.
--->
-
-- Version: e.g. 0.10
-- Android version
-- Phone model (Info in Settings -> About phone)
-- Install method: google play, f-droid, apk, etc
-- etc...
-
-### Relevant logs and/or screenshots:
+## Screenshot
+<!-- If applicable, attach a screenshot of the problem. -->
 
 
 
-### Possible fixes:
+## Tor logs
+<!-- Only required for connectivity issues. 
+You can copy your logs from the app via Help → Report a bug. -->
 
-
+<details>
+<summary>Tor logs</summary>
+```
+Paste logs here...
+```
+</details>
 
 /label ~bug

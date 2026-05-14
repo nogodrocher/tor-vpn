@@ -1,16 +1,21 @@
 <!--
-* Use this issue template for creating a new release.
+* Use this template when creating a new release.
 -->
 
-## Release 1.x.xXXXX
+## Changelog
 
-### Steps
+```
+For the full changelog, please see here:
+https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
+```
 
-#### Onionmasq
+## Steps
+
+### Onionmasq
 
 - [ ] Tag `onionmasq`
 
-#### Vpn
+### Vpn
 
 - [ ] Update version and version code in `app/build.gradle`
   - bump `android.defaultConfig.versionCode` by 1
@@ -29,7 +34,7 @@
 - [ ] Merge
 - [ ] Tag vpn: `git tag -sa 1.X.0Beta -m "1.x.0Beta release"` and `git push origin tag 1.x.0Beta`
 
-#### Building
+### Building
 
 - [ ] Checkout latest `vpn` tag (`1.X.0Beta`)
 - [ ] Build VPN on two build machines:
@@ -37,13 +42,13 @@
   - Note: One of these should be run on a tb-build-0x machine and have the results published for the signing step
 - [ ] Ensure matching hashes on reproducible builds from >= 2 builders
 
-#### Code Signing
+### Code Signing
 - [ ] Sign
   - [ ] hand off to signer
     - https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/issues with "Release Prep - Tor VPN" template
   - [ ] results published in https://dist.torproject.org/torvpn/
 
-#### Publishing
+### Publishing
 - [ ] Publish to Play Store
   - Create new Open Testing release
   - Upload .aab
