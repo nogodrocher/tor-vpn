@@ -196,4 +196,6 @@
     <string name="bridge_type_added_by_you">%1$s (agregado por ti)</string>
     <string name="multiple_added_by_you">Puentes múltiples (añadidos por ti)</string>
     <string name="error_no_email_client">No se encontró ningún correo-e de cliente.</string>
+    <string name="retry">Reintentar</string>
+    <string name="error_loading_apps">Incapaz de cargar aplicaciones instaladas. Mostrando datos de caché.</string>
 </resources>

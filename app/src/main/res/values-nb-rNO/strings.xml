@@ -194,4 +194,6 @@
     <string name="multiple_added_by_you">Flere broer (lagt til av deg)</string>
     <string name="added_by_you">Lagt til av deg</string>
     <string name="error_no_email_client">Ingen e-post-klient ble funnet.</string>
+    <string name="retry">Prøv igjen</string>
+    <string name="error_loading_apps">Kunne ikke laste installerte apper. Viser mellomlagrede data.</string>
 </resources>

@@ -200,4 +200,6 @@
     <string name="bridge_type_added_by_you">%1$s (curtha leis agatsa)</string>
     <string name="multiple_added_by_you">Droichid iolracha (curtha leis agatsa)</string>
     <string name="error_no_email_client">Níor aimsíodh aon chliant ríomhphoist.</string>
+    <string name="error_loading_apps">Ní féidir aipeanna suiteáilte a luchtú. Tá sonraí taisceáilte á thaispeáint.</string>
+    <string name="retry">Déan iarracht eile</string>
 </resources>

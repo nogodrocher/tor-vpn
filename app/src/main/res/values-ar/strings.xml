@@ -202,4 +202,6 @@
     <string name="bridge_type_added_by_you">%1$s (أُضيف بواسطتك)</string>
     <string name="multiple_added_by_you">جسور متعددة (أُضيفت بواسطتك)</string>
     <string name="error_no_email_client">لم يُعثر على أي عميل للبريد الإلكتروني.</string>
+    <string name="error_loading_apps">تعذر تحميل التطبيقات المثبتة. يتم عرض البيانات المخزنة مؤقتًا.</string>
+    <string name="retry">حاول مجددًا</string>
 </resources>

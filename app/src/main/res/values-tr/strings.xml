@@ -194,4 +194,7 @@
     <string name="error_no_email_client">Bir e-posta istemcisi bulunamadı.</string>
     <string name="bridge_type_added_by_you">%1$s (sizin eklediğiniz)</string>
     <string name="multiple_added_by_you">Bir kaç köprü (sizin eklediğiniz)</string>
+    <string name="error_loading_apps">Kurulu uygulamalar yüklenemiyor. Önbelleğe alınan veriler gösteriliyor.</string>
+    <string name="retry">Yeniden dene</string>
+    <string name="duplicate_addresses">Yinelenen köprü adresleri kaldırıldı.</string>
 </resources>

@@ -194,4 +194,7 @@
     <string name="bridge_type_added_by_you">%1$s (თქვენ მიერ დამატებული)</string>
     <string name="multiple_added_by_you">რამდენიმე ხიდი (თქვენ მიერ დამატებული)</string>
     <string name="error_no_email_client">ელფოსტის პროგრამა არაა.</string>
+    <string name="error_loading_apps">ვერ იტვირთება დაყენებული პროგრამები. გამოჩნდება მომარაგებული მონაცემები.</string>
+    <string name="retry">გამეორება</string>
+    <string name="duplicate_addresses">ხიდების გამეორებული მისამართები მოცილებულია.</string>
 </resources>

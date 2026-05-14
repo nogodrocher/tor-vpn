@@ -192,4 +192,6 @@
     <string name="error_no_email_client">找不到電子郵件用戶端。</string>
     <string name="bridge_type_added_by_you">%1$s（由你增加）</string>
     <string name="multiple_added_by_you">多個橋接（由你增加）</string>
+    <string name="error_loading_apps">無法載入已安裝的應用程式，正在顯示快取資料。</string>
+    <string name="retry">重試</string>
 </resources>

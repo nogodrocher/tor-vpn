@@ -192,4 +192,6 @@
     <string name="bridge_type_added_by_you">%1$s (あなたによって追加されました)</string>
     <string name="multiple_added_by_you">複数のブリッジ (あなたによって追加されました)</string>
     <string name="error_no_email_client">メールクライアントが見つかりませんでした。</string>
+    <string name="error_loading_apps">インストールされているアプリを読み込めません。キャッシュされたデータを表示しています。</string>
+    <string name="retry">再試行</string>
 </resources>

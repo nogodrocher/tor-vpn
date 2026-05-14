@@ -46,10 +46,10 @@
     <string name="bridges">Broar</string>
     <string name="app_routing_browsers">Webbläsare</string>
     <string name="app_routing_other_apps">Andra appar</string>
-    <string name="guide_got_it">Då förstår jag</string>
+    <string name="guide_got_it">Jag förstår</string>
     <string name="report_bug">Rapportera ett fel</string>
     <string name="contact_support">Kontakta supporten</string>
-    <string name="email">Email</string>
+    <string name="email">E-post</string>
     <string name="action_refresh">Uppdatera</string>
     <string name="change">Ändra</string>
     <string name="about">Om</string>
@@ -68,7 +68,7 @@
     <string name="connect_direct_to_tor">Anslut direkt till Tor</string>
     <string name="action_copy_logs">Kopiera loggar</string>
     <string name="apps_description_all_protected">Alla appar skyddade</string>
-    <string name="guide_bullet_head_2">Men gör inget riskfyllt</string>
+    <string name="guide_bullet_head_2">Men gör inget riskabelt</string>
     <string name="quickstart">Anslut automatiskt</string>
     <string name="name_and_icon">Namn och ikon</string>
     <string name="whatsapp">WhatsApp</string>
@@ -85,17 +85,17 @@
     <string name="notification_channel_name">Tor VPN-meddelanden</string>
     <string name="notification_channel_description">Visar uppdateringar om Tor VPN.</string>
     <string name="guide_bullet_text_2">Detta är en förhandsversion av appen och den är inte säker att använda för känsliga aktiviteter.</string>
-    <string name="label_not_protected">Ingen skyddad</string>
+    <string name="label_not_protected">Inga skyddade</string>
     <string name="title_guide">Denna app är mycket\nexperimentell</string>
     <string name="label_some_protected">Vissa skyddade</string>
     <string name="guide_bullet_head_1">Rapportera buggar</string>
     <string name="error_view_logs">Visa Tor-loggar</string>
     <string name="app_routing_tor_apps">Tor-drivna appar</string>
-    <string name="always_on_vpn_description">Öppna Androids Systeminställningar</string>
+    <string name="always_on_vpn_description">Öppna Androids systeminställningar</string>
     <string name="guide_bullet_text_1">Glöm inte att rapportera eventuella buggar som du hittar till våra utvecklare.</string>
     <string name="privacy_policy">Integritetspolicy</string>
     <string name="advanced">Avancerat</string>
-    <string name="open_source_licenses">Open source-licenser</string>
+    <string name="open_source_licenses">Licenser för öppen källkod</string>
     <string name="app_icon">Programikon</string>
     <string name="connect_automatically">Anslut automatiskt</string>
     <string name="use_a_bridge_info">Broar hjälper dig att säkert komma åt Tor-nätverket på platser där Tor är blockerat. Beroende på var du är kan en bro fungera bättre än en annan.</string>
@@ -123,11 +123,11 @@
     <string name="action_reload_circuits">Ladda om kretsar</string>
     <string name="fetching_bridges">Hämtar dina nya broar…</string>
     <string name="about_description">Ta reda på mer om Tor VPN</string>
-    <string name="about_description_long">Tor VPN är en experimentell VPN-app gjord av %1$s, utvecklare av Tor och Tor Browser – världens starkaste verktyg för integritet och frihet på nätet.</string>
+    <string name="about_description_long">Tor VPN är en experimentell VPN-app utvecklad av %1$s, utvecklare av Tor och Tor Browser – världens starkaste verktyg för integritet och frihet på nätet.</string>
     <string name="bridge_option_obfs4_built">obfs4 (inbyggd)</string>
     <string name="snowflake_built_in">Snowflake (inbyggd)</string>
-    <string name="get_new_bridges_description">Eftersom broadresser inte är offentliga, måste du begära en från Tor-projektet.</string>
-    <string name="help_description_bug_report">Om du stöter på ett problem som inte besvaras av vår vanliga frågor, öppna en felrapport eller kontakta support.</string>
+    <string name="get_new_bridges_description">Eftersom broadresser inte är offentliga måste du begära en från Tor-projektet.</string>
+    <string name="help_description_bug_report">Om du stöter på ett problem som inte besvaras i våra vanliga frågor, öppna en felrapport eller kontakta support.</string>
     <string name="current_state">Aktuellt tillstånd:</string>
     <string name="action_paste_bridges">Klistra in dina broadresser här</string>
     <string name="launcher_hint">Välj en ikon och ett namn som ska visas på startskärmen, i applådan och i aviseringar.</string>
@@ -169,8 +169,8 @@
     <string name="app_name_weather">Väder</string>
     <string name="about_support_action">Donera nu</string>
     <string name="learn_more">Läs mer</string>
-    <string name="about_support_title">Tillverkad av en ideell organisation</string>
-    <string name="about_support_description">Vi förlitar oss på supportrar som du för att hålla Tor robust och säkert för miljontals människor världen över.</string>
+    <string name="about_support_title">Skapad av en ideell organisation</string>
+    <string name="about_support_description">Vi förlitar oss på stödgivare som du för att hålla Tor robust och säkert för miljontals människor världen över.</string>
     <string name="beta_intro">Välkommen till betaversionen. Innan du börjar finns det några saker du bör veta:</string>
     <string name="beta_test_thoroughly">Testa noggrant</string>
     <string name="beta_test_description">Detta är en tidig utgåva avsedd för testning och återkoppling.</string>
@@ -183,4 +183,5 @@
     <string name="beta_report_bugs_description">Du kan hjälpa till genom att rapportera eventuella fel du hittar till våra utvecklare.</string>
     <string name="accessibility_back_button">Tillbaka</string>
     <string name="added_by_you">Tillagt av dig</string>
+    <string name="error_no_email_client">Ingen e-postklient hittades.</string>
 </resources>

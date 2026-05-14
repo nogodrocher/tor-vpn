@@ -192,4 +192,7 @@
     <plurals name="n_invalid_bridges">
         <item quantity="other">%1$d 个网桥格式错误，第一个位于第 %2$d 行</item>
     </plurals>
+    <string name="error_loading_apps">无法加载已安装的应用。正在显示缓存数据。</string>
+    <string name="retry">重试</string>
+    <string name="duplicate_addresses">重复的网桥地址已移除。</string>
 </resources>

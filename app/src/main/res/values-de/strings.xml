@@ -194,4 +194,6 @@
     <string name="bridge_type_added_by_you">%1$s (von dir hinzugefügt)</string>
     <string name="multiple_added_by_you">Mehrere Brücken (von dir hinzugefügt)</string>
     <string name="error_no_email_client">Kein E-Mail-Client gefunden.</string>
+    <string name="error_loading_apps">Installierte Apps können nicht geladen werden. Es werden zwischengespeicherte Daten angezeigt.</string>
+    <string name="retry">Erneut versuchen</string>
 </resources>

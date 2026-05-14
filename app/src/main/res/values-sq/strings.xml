@@ -194,4 +194,7 @@
     <string name="bridge_type_added_by_you">%1$s (shtuar nga ju)</string>
     <string name="multiple_added_by_you">Ura të shumta (shtuar nga ju)</string>
     <string name="error_no_email_client">S’u gjet klient email.</string>
+    <string name="retry">Riprovo</string>
+    <string name="error_loading_apps">S’arrihet të ngarkohen aplikacione të instaluar. Po shfaqen të dhëna prej fshehtine.</string>
+    <string name="duplicate_addresses">U hoqën adresa të përsëdytura urash.</string>
 </resources>

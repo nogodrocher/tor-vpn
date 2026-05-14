@@ -145,7 +145,7 @@
     <string name="obfs4_bridge">Mostek obfs4</string>
     <string name="version">Wersja</string>
     <string name="last_updated">Ostatnio zaktualizowana</string>
-    <string name="tor_project">Tor Project</string>
+    <string name="tor_project">Projekt Tor</string>
     <string name="about">Informacje</string>
     <string name="about_description">Dowiedz się więcej o Tor VPN</string>
     <string name="about_description_long">Tor VPN to eksperymentalna aplikacja VPN stworzona przez %1$s, twórców sieci Tor i przeglądarki Tor Browser — najsilniejszych na świecie narzędzi zapewniających prywatność i wolność w Internecie.</string>
@@ -176,7 +176,7 @@
     <string name="beta_risks">Poznaj ryzyko</string>
     <string name="about_support_title">Stworzona przez organizację non-profit</string>
     <string name="about_support_description">Polegamy na wsparciu takich osób jak Ty, które nam pomagają dbać o to, aby sieć Tor pozostała niezawodna i bezpieczna dla milionów ludzi na całym świecie.</string>
-    <string name="about_support_action">Wpłać teraz</string>
+    <string name="about_support_action">Przekaż darowiznę teraz</string>
     <string name="beta_intro">Witamy w wersji beta. Zanim zaczniesz, jest kilka rzeczy, o których należy wiedzieć:</string>
     <string name="beta_test_thoroughly">Dokładnie przetestuj</string>
     <string name="beta_test_description">Jest to wydanie wersji wczesnej, przeznaczone do testowania i przesyłania opinii.</string>
@@ -198,4 +198,7 @@
     <string name="bridge_type_added_by_you">%1$s (dodany przez Ciebie)</string>
     <string name="multiple_added_by_you">Wiele mostków (dodanych przez Ciebie)</string>
     <string name="error_no_email_client">Nie znaleziono klienta poczty e-mail.</string>
+    <string name="error_loading_apps">Nie można załadować zainstalowanych aplikacji. Wyświetlane są dane z pamięci podręcznej.</string>
+    <string name="retry">Ponów</string>
+    <string name="duplicate_addresses">Usunięto zduplikowane adresy mostków.</string>
 </resources>

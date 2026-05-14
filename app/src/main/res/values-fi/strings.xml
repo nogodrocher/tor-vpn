@@ -91,8 +91,8 @@
     <string name="bot_msg_results">Tässä ovat siltasi</string>
     <string name="use_bridges">Tallenna sillat</string>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s silta lisätty</item>
-        <item quantity="other">%1$s siltaa lisätty</item>
+        <item quantity="one">%1$s silta</item>
+        <item quantity="other">%1$s siltaa</item>
     </plurals>
     <string name="action_refresh">Virkistä</string>
     <string name="change">Vaihda</string>
