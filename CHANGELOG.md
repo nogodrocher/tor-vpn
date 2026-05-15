@@ -4,6 +4,35 @@
 
 <!-- Key: New; Fixed; Improved; Deprecated; Removed; Security; Other -->
 
+## Beta 7 (1.7.0Beta)
+
+![An illustration of pixelated bugs](img/vpn-beta-5.png){width=512px}
+
+Beta 7 (1.7.0Beta) introduces fixes for several bugs affecting Tor VPN's user interface. This release also features an update to onionmasq and other minor improvements.
+
+### New
+
+* Tor VPN now targets Android API 36.
+* Slovak localization has been added.
+
+### Fixed
+
+* Apps that have been excluded from the VPN no longer switch to protected after receiving an app update.
+* Large buttons on the Connect view are no longer cropped or awkwardly positioned for right-to-left (RTL) languages.
+* Navigating backwards now behaves as expected when browsing the support docs.
+
+### Improved
+
+* Tor VPN does a better job of verifying that bootsrapping has reached 100% before displaying a "Connected" status.
+* When adding bridges, duplicate bridge lines are now removed automatically.
+
+### Other
+
+* Updated Tor VPN to the most recent version of onionmasq.
+* Updated other app dependencies (e.g. Glide, Gson, webkit).
+
+---
+
 ## Beta 6 (1.6.0Beta)
 
 ![An abstract illustration of a bridge](img/vpn-beta-6.png){width=512px}
