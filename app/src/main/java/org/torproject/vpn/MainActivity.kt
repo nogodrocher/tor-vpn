@@ -63,6 +63,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.navView.addOnLayoutChangeListener { view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
             viewModel.setNavigationBarHeight(bottom - top)
+            // in case the bottom navigation bar should be hidden, make sure that the bottom navigation bar is always moved completely out of the screen after rotation
             if (!appBarConfiguration.topLevelDestinations.contains(navController.currentDestination?.id)) {
                 hideBottomNavigationView(view as BottomNavigationView, false)
             }
@@ -93,22 +94,13 @@ class MainActivity : AppCompatActivity() {
         return navController.navigateUp() || super.onSupportNavigateUp()
     }
 
-    private fun isGestureNavigation(): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return false
-        val insets = ViewCompat.getRootWindowInsets(binding.root) ?: return false
-        val tappable = insets.getInsets(WindowInsetsCompat.Type.tappableElement())
-        return tappable.bottom == 0
-    }
-
     private fun hideBottomNavigationView(view: BottomNavigationView, animate: Boolean = true) {
         view.clearAnimation()
         val duration = if (animate) 300L else 0L
         view.animate().translationY(view.height.toFloat()).duration = duration
-        @Suppress("DEPRECATION")
-        if (Build.VERSION.SDK_INT in Build.VERSION_CODES.Q..Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             window.isNavigationBarContrastEnforced = true
-        }
-        if (!isGestureNavigation()) {
+        } else {
             @Suppress("DEPRECATION")
             window.navigationBarColor = 0x80000000.toInt()
         }
@@ -118,12 +110,12 @@ class MainActivity : AppCompatActivity() {
         view.clearAnimation()
         val duration = if (animate) 300L else 0L
         view.animate().translationY(0f).duration = duration
-        @Suppress("DEPRECATION")
-        if (Build.VERSION.SDK_INT in Build.VERSION_CODES.Q..Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             window.isNavigationBarContrastEnforced = false
+        } else {
+            @Suppress("DEPRECATION")
+            window.navigationBarColor = Color.TRANSPARENT
         }
-        @Suppress("DEPRECATION")
-        window.navigationBarColor = Color.TRANSPARENT
     }
 
     override fun onDestroy() {
@@ -131,3 +123,4 @@ class MainActivity : AppCompatActivity() {
         _binding = null
     }
 }
+
