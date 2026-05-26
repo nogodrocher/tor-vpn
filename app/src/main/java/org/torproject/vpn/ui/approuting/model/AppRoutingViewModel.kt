@@ -17,7 +17,6 @@ import kotlinx.coroutines.withContext
 import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.CELL
 import org.torproject.vpn.ui.approuting.data.AppListResult
 import org.torproject.vpn.ui.approuting.data.AppManager
-import org.torproject.vpn.utils.Event
 import org.torproject.vpn.utils.PreferenceHelper.Companion.CACHED_APPS
 import org.torproject.vpn.utils.PreferenceHelper.Companion.PROTECT_ALL_APPS
 import org.torproject.vpn.vpn.VpnServiceCommand
@@ -26,7 +25,7 @@ import org.torproject.vpn.vpn.VpnStatusObservable
 class AppRoutingViewModel(application: Application) : AndroidViewModel(application) {
     private val appList: MutableLiveData<List<AppItemModel>> = MutableLiveData<List<AppItemModel>>()
     private val isLoadingAppList = MutableLiveData<Boolean>()
-    private val _errorEvent = MutableLiveData<Event<String>>()
+    private val _showError = MutableLiveData(false)
 
 
     private val appManager: AppManager = AppManager(application)
@@ -92,9 +91,7 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
                 if (hasChanges) {
                     appList.postValue(apps)
                 }
-                if (result is AppListResult.Error) {
-                    _errorEvent.postValue(Event(result.message))
-                }
+                _showError.postValue(result is AppListResult.Error)
                 isLoadingAppList.postValue(false)
             }
         }
@@ -149,6 +146,7 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun retryLoadApps() {
+        _showError.postValue(false)
         loadApps()
     }
 
@@ -160,8 +158,8 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
         return isLoadingAppList
     }
 
-    fun getObservableErrorEvent(): LiveData<Event<String>> {
-        return _errorEvent
+    fun getObservableShowError(): LiveData<Boolean> {
+        return _showError
     }
 
     private fun getAppList(): List<AppItemModel> {

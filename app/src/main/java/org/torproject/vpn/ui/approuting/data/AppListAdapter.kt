@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import org.torproject.vpn.R
+import org.torproject.vpn.databinding.AppRoutingErrorCardBinding
 import org.torproject.vpn.databinding.AppRoutingTableHeaderBinding
 import org.torproject.vpn.databinding.AppShowAppsViewBinding
 import org.torproject.vpn.databinding.AppSwitchItemViewBinding
@@ -34,6 +35,7 @@ class AppListAdapter(
         const val HORIZONTAL_RECYCLER_VIEW = 2
         const val TABLE_HEADER_VIEW = 3
         const val SHOW_APPS_VIEW = 4
+        const val ERROR_CARD_VIEW = 5
 
         val TAG: String = AppListAdapter::class.java.simpleName
     }
@@ -41,7 +43,9 @@ class AppListAdapter(
     var items: MutableList<AppItemModel> = list.toMutableList()
     var onItemModelChanged: ((pos: Int, item: AppItemModel) -> Unit)? = null
     var onProtectAllAppsChanged: ((isChecked: Boolean) -> Unit)? = null
+    var onRetryClicked: (() -> Unit)? = null
     private var isExpanded = false
+    private var isErrorVisible = false
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val viewHolder: RecyclerView.ViewHolder = when (viewType) {
@@ -54,6 +58,7 @@ class AppListAdapter(
             }
             TABLE_HEADER_VIEW -> TableHeaderViewHolder(AppRoutingTableHeaderBinding.inflate(LayoutInflater.from(parent.context), parent, false))
             SHOW_APPS_VIEW -> ShowAppsViewHolder(AppShowAppsViewBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+            ERROR_CARD_VIEW -> ErrorCardViewHolder(AppRoutingErrorCardBinding.inflate(LayoutInflater.from(parent.context), parent, false))
             else -> AppListTitleViewHolder(AppTitleViewBinding.inflate(LayoutInflater.from(parent.context), parent, false))
         }
         return viewHolder
@@ -70,9 +75,10 @@ class AppListAdapter(
         when (items[position].viewType) {
             SECTION_HEADER_VIEW -> (holder as AppListTitleViewHolder).bind(items[position])
             HORIZONTAL_RECYCLER_VIEW -> (holder as HorizontalRecyclerViewItemViewHolder).bind(items[position], torAppsAdapter)
-            CELL -> (holder as AppListItemViewHolder).bind(items[position], position)
+            CELL -> (holder as AppListItemViewHolder).bind(items[position])
             TABLE_HEADER_VIEW -> (holder as TableHeaderViewHolder).bind(items[position])
             SHOW_APPS_VIEW -> (holder as ShowAppsViewHolder).bind(items[position])
+            ERROR_CARD_VIEW -> (holder as ErrorCardViewHolder).bind()
         }
     }
 
@@ -120,6 +126,23 @@ class AppListAdapter(
         }
     }
 
+    fun showErrorCard() {
+        if (isErrorVisible) return
+        isErrorVisible = true
+        items.add(1, AppItemModel(ERROR_CARD_VIEW))
+        notifyItemInserted(1)
+    }
+
+    fun hideErrorCard() {
+        if (!isErrorVisible) return
+        isErrorVisible = false
+        val errorIndex = items.indexOfFirst { it.viewType == ERROR_CARD_VIEW }
+        if (errorIndex != -1) {
+            items.removeAt(errorIndex)
+            notifyItemRemoved(errorIndex)
+        }
+    }
+
     inner class ShowAppsViewHolder(val binding: AppShowAppsViewBinding) :
         RecyclerView.ViewHolder(binding.root) {
         @SuppressLint("NotifyDataSetChanged")
@@ -152,10 +175,8 @@ class AppListAdapter(
     inner class AppListItemViewHolder(val binding: AppSwitchItemViewBinding) :
         RecyclerView.ViewHolder(binding.root) {
         private val TAG = "AppListItemViewHolder";
-        private var pos = -1
 
-        fun bind(appItem: AppItemModel, pos: Int) {
-            this.pos = pos
+        fun bind(appItem: AppItemModel) {
             appItem.appId?.also {
                 Log.d("--->", "load icn for ${appItem.appId}")
                 Glide.with(binding.root.context)
@@ -192,11 +213,17 @@ class AppListAdapter(
             }
             binding.smItemSwitch.setOnCheckedChangeListener { switchBtn, isChecked ->
                 if (switchBtn.isPressed) {
-                    val itemModel = items[pos]
-                    itemModel.isRoutingEnabled = isChecked
-                    binding.ivCircuit.isVisible = isChecked
-                    // pos - 1: the first item is the header view, which is manually added only here in AppListAdapter
-                    onItemModelChanged?.invoke(pos - 1, itemModel)
+                    val currentPos = bindingAdapterPosition
+                    if (currentPos != RecyclerView.NO_POSITION) {
+                        val itemModel = items[currentPos]
+                        itemModel.isRoutingEnabled = isChecked
+                        binding.ivCircuit.isVisible = isChecked
+                        // Calculate the data position offset:
+                        // - 1 for the header view
+                        // - 2 for the error card if it's currently visible
+                        val offset = 1 + (if (isErrorVisible) 1 else 0)
+                        onItemModelChanged?.invoke(currentPos - offset, itemModel)
+                    }
                 }
             }
         }
@@ -223,6 +250,15 @@ class AppListAdapter(
                 if (switchBtn.isPressed) {
                     onProtectAllAppsChanged?.invoke(isChecked)
                 }
+            }
+        }
+    }
+
+    inner class ErrorCardViewHolder(val binding: AppRoutingErrorCardBinding) :
+        RecyclerView.ViewHolder(binding.root) {
+        fun bind() {
+            binding.btnRetry.setOnClickListener {
+                onRetryClicked?.invoke()
             }
         }
     }

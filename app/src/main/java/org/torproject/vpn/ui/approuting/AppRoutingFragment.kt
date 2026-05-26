@@ -13,7 +13,6 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentAppRoutingBinding
@@ -53,6 +52,7 @@ class AppRoutingFragment : Fragment(R.layout.fragment_app_routing) {
         )
         appListAdapter?.onItemModelChanged = viewModel::onItemModelChanged
         appListAdapter?.onProtectAllAppsChanged = viewModel::onProtectAllAppsPrefsChanged
+        appListAdapter?.onRetryClicked = viewModel::retryLoadApps
         binding.rvAppList.adapter = appListAdapter
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.rvAppList) { view, windowInsets ->
@@ -75,13 +75,11 @@ class AppRoutingFragment : Fragment(R.layout.fragment_app_routing) {
         viewModel.getObservableAppList().observe(viewLifecycleOwner) {
             appListAdapter?.update(it)
         }
-        viewModel.getObservableErrorEvent().observe(viewLifecycleOwner) { event ->
-            event.getContentIfNotHandled()?.let { message ->
-                Snackbar.make(binding.appRoutingContainer, message, Snackbar.LENGTH_INDEFINITE)
-                    .setAction(R.string.retry) {
-                        viewModel.retryLoadApps()
-                    }
-                    .show()
+        viewModel.getObservableShowError().observe(viewLifecycleOwner) { showError ->
+            if (showError) {
+                appListAdapter?.showErrorCard()
+            } else {
+                appListAdapter?.hideErrorCard()
             }
         }
 
@@ -118,6 +116,7 @@ class AppRoutingFragment : Fragment(R.layout.fragment_app_routing) {
         super.onDestroyView()
         appListAdapter?.onItemModelChanged = null
         appListAdapter?.onProtectAllAppsChanged = null
+        appListAdapter?.onRetryClicked = null
         appListAdapter = null
     }
 
