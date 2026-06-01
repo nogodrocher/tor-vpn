@@ -130,6 +130,21 @@
                     android:background="@drawable/bg_config_item_square"
                     android:onClick="@{handler::onTorLogsClicked}" />
 
+                <org.torproject.vpn.ui.base.view.IconTextEntryView
+                    android:id="@+id/verbose_logs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:hideDrawable="true"
+                    app:hideSwitch="false"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:secondaryText="@string/verbose_logs_settings_description"
+                    app:checked="@{viewModel.verboseLogs}"
+                    android:background="@drawable/bg_config_item_square"
+                    app:text="@string/verbose_logs"
+                    app:singleLineTile="false"
+                    app:subTitleMaxLines="4"/>
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">

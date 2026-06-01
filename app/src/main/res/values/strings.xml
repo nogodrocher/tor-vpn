@@ -225,4 +225,12 @@
     <string name="error_loading_apps">Unable to load installed apps. Showing cached data.</string>
     <string name="retry">Retry</string>
     <string name="duplicate_addresses">Duplicate bridge addresses removed.</string>
+    <string name="enable_verbose_logs_description">Verbose logs may include private information such as the addresses of sites you have connected to. This can be useful to diagnose specific issues.</string>
+    <string name="enable_verbose_logs">Enable verbose logs?</string>
+    <string name="enable">Enable</string>
+    <string name="disable_verbose_logs_description">Disabling verbose logs will permanently delete any logs that have been captured up to this point. This action cannot be undone.</string>
+    <string name="disable_verbose_logs">Disable and delete verbose logs?</string>
+    <string name="disable">Disable</string>
+    <string name="verbose_logs_settings_description">Include extra detail for troubleshooting</string>
+    <string name="verbose_logs">Verbose logs</string>
 </resources>

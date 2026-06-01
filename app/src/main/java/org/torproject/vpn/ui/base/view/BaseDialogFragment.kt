@@ -2,17 +2,19 @@ package org.torproject.vpn.ui.base.view
 
 import android.app.AlertDialog
 import android.app.Dialog
+import android.content.DialogInterface
 import android.graphics.Color.TRANSPARENT
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import android.view.LayoutInflater
+import android.view.View.GONE
 import android.view.Window
+import androidx.core.graphics.drawable.toDrawable
 import androidx.fragment.app.DialogFragment
 import org.torproject.onionmasq.OnionMasq
 import org.torproject.onionmasq.errors.ProxyStoppedException
+import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentDialogBinding
-import androidx.core.graphics.drawable.toDrawable
+import org.torproject.vpn.utils.PreferenceHelper
 
 class BaseDialogFragment : DialogFragment(R.layout.fragment_dialog) {
 
@@ -22,6 +24,8 @@ class BaseDialogFragment : DialogFragment(R.layout.fragment_dialog) {
 
         const val TYPE_REFRESH_ALL_CIRCUITS = 0
         const val TYPE_REFRESH_APP_CIRCUIT = 1
+        const val TYPE_ENABLE_VERBOSE_LOGS = 2
+        const val TYPE_DISABLE_VERBOSE_LOGS = 3
 
 
         fun createRefreshAllCircuitsDialog(): BaseDialogFragment {
@@ -40,6 +44,19 @@ class BaseDialogFragment : DialogFragment(R.layout.fragment_dialog) {
             fragment.arguments = args
             return fragment
         }
+
+        fun createEnableVerboseLogsDialog(enabled: Boolean, onCancelListener: OnCancelInterface): BaseDialogFragment {
+            val fragment = BaseDialogFragment()
+            val args = Bundle()
+            args.putInt(VIEW_TYPE, if (enabled) {
+                TYPE_ENABLE_VERBOSE_LOGS
+            } else {
+                TYPE_DISABLE_VERBOSE_LOGS
+            })
+            fragment.arguments = args
+            fragment.onCancelListener = onCancelListener
+            return fragment
+        }
     }
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -54,13 +71,28 @@ class BaseDialogFragment : DialogFragment(R.layout.fragment_dialog) {
             requestFeature(Window.FEATURE_NO_TITLE)
         }
 
-
         return dialog
     }
+
+    override fun onCancel(dialog: DialogInterface) {
+        super.onCancel(dialog)
+        onCancelListener?.onCancel()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        onCancelListener = null
+    }
+
+    interface OnCancelInterface {
+        fun onCancel()
+    }
+    var onCancelListener: OnCancelInterface? = null
 
     private fun bind(type: Int, binding: FragmentDialogBinding) {
         binding.tvActionCancel.setOnClickListener{ _ ->
             dismiss()
+            onCancelListener?.onCancel()
         }
         binding.tvAction.setText(R.string.action_refresh)
 
@@ -92,7 +124,32 @@ class BaseDialogFragment : DialogFragment(R.layout.fragment_dialog) {
                     }
                     dismiss()
                 }
-            } else -> {}
+            }
+            TYPE_ENABLE_VERBOSE_LOGS -> {
+                binding.ivHeader.visibility = GONE
+                binding.tvDescription.setText(R.string.enable_verbose_logs_description)
+                binding.tvHeader.setText(R.string.enable_verbose_logs)
+                binding.tvAction.setText(R.string.enable)
+                binding.tvAction.setOnClickListener { _ ->
+                    LogObservable.getInstance().setVerboseLogs(true)
+                    PreferenceHelper(binding.root.context).verboseLogging = true
+                    dismiss()
+                }
+            }
+
+            TYPE_DISABLE_VERBOSE_LOGS -> {
+                binding.ivHeader.visibility = GONE
+                binding.tvDescription.setText(R.string.disable_verbose_logs_description)
+                binding.tvHeader.setText(R.string.disable_verbose_logs)
+                binding.tvAction.setText(R.string.disable)
+                binding.tvAction.setOnClickListener { _ ->
+                    LogObservable.getInstance().setVerboseLogs(false)
+                    LogObservable.getInstance().clearLogs()
+                    PreferenceHelper(binding.root.context).verboseLogging = false
+                    dismiss()
+                }
+            }
+            else -> {}
         }
     }
 

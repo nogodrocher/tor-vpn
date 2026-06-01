@@ -3,6 +3,7 @@ package org.torproject.vpn.ui.configure
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import android.view.View
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -12,6 +13,7 @@ import androidx.navigation.fragment.findNavController
 import org.torproject.vpn.MainActivityViewModel
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentConfigureBinding
+import org.torproject.vpn.ui.base.view.BaseDialogFragment
 import org.torproject.vpn.ui.configure.model.ConfigureFragmentViewModel
 import org.torproject.vpn.utils.navigateSafe
 import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
@@ -40,10 +42,11 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
 
         binding.quickstart.isChecked = configureFragmentViewModel.startOnBoot.value
         binding.quickstart.setOnCheckedChangeListener(configureFragmentViewModel::onStartOnBootChanged)
+        binding.verboseLogs.isChecked = configureFragmentViewModel.verboseLogs.value
+        setCheckedChangeListener(binding)
 
         binding.exitLocation.subtitle = configureFragmentViewModel.exitNodeCountry
         binding.bridges.subtitle = configureFragmentViewModel.selectedBridgeType
-
         activityViewModel.bottomNavBarHeight.observe(viewLifecycleOwner) { height ->
             binding.spacer.post {
                 val params = binding.spacer.layoutParams
@@ -71,6 +74,21 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
                 0
             )
             return@setOnApplyWindowInsetsListener windowInsets
+        }
+    }
+
+    fun setCheckedChangeListener(binding: FragmentConfigureBinding) {
+        binding.verboseLogs.setOnCheckedChangeListener { button, isChecked ->
+            if (button.isPressed) {
+                val dialog = BaseDialogFragment.createEnableVerboseLogsDialog(isChecked, object : BaseDialogFragment.OnCancelInterface {
+                    override fun onCancel() {
+                        binding.verboseLogs.setOnCheckedChangeListener(null);
+                        binding.verboseLogs.isChecked = !isChecked
+                        setCheckedChangeListener(binding)
+                    }
+                })
+                dialog.show(parentFragmentManager, "ENABLE_VERBOSE_LOGS_DIALOG")
+            }
         }
     }
 

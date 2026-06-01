@@ -45,6 +45,21 @@ class ConfigureFragmentViewModel(application: Application) : AndroidViewModel(ap
         preferenceHelper.startOnBoot
     )
 
+    val verboseLogs: StateFlow<Boolean> = callbackFlow {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
+            if (PreferenceHelper.VERBOSE_LOGGING == changedKey) {
+                trySend(preferenceHelper.verboseLogging)
+            }
+        }
+        trySend(preferenceHelper.verboseLogging)
+        preferenceHelper.registerListener(listener)
+        awaitClose { preferenceHelper.unregisterListener(listener) }
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.Lazily,
+        preferenceHelper.verboseLogging
+    )
+
     val exitNodeCountry: String
         get() {
             val app = getApplication<Application>()
