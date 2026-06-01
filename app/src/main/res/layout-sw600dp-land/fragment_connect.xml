@@ -119,7 +119,7 @@
                 android:id="@+id/tv_connect_action_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
                 android:paddingHorizontal="@dimen/compact_padding"
                 tools:background="@drawable/av_connect_to_cancel"
                 android:clickable="true"
@@ -131,9 +131,9 @@
                 android:contentDescription="@{viewModel.connectButtonContentDescription}"
                 android:textAppearance="@style/button_text_connect"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toEndOf="@+id/cl_selection_exit_inner"
+                app:layout_constraintEnd_toStartOf="@+id/cl_selection_exit_inner"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:visibility="visible" />
 
@@ -150,9 +150,9 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/tv_connect_action_btn"
+                app:layout_constraintStart_toEndOf="@+id/tv_connect_action_btn"
                 app:layout_constraintHorizontal_chainStyle="packed"
-                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:visibility="visible"
                 android:visibility="@{viewModel.exitNodeSelectionVisibility}"
@@ -167,7 +167,7 @@
                     app:layout_constraintHorizontal_chainStyle="packed"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/ic_globe_hemisphere_west" />
+                    app:srcCompat="@drawable/ic_globe" />
 
                 <ImageView
                     android:id="@+id/imageView6"

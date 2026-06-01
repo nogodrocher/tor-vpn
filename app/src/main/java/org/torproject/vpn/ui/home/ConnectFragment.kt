@@ -116,7 +116,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
         binding.viewModel = connectFragmentViewModel
 
         val isRtl = resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
-        val rtlFactor = if (isRtl) -1f else 1f
+        val rtlFactor = if (isRtl) 1f else -1f
         initStateFabSpacing = getDpInPx(requireContext(), 0f).toFloat() * rtlFactor
         connectingStateFabSpacing = getDpInPx(requireContext(), (9f)).toFloat() * rtlFactor //dp padding between connect - connecting
         connectedStateFabSpacing = getDpInPx(requireContext(), (25f)).toFloat() * rtlFactor //dp padding between connect - stop
