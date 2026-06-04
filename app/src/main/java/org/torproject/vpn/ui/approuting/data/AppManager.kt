@@ -147,7 +147,7 @@ class AppManager(private val context: Context) {
         } catch (e: PackageQueryException) {
             Log.e(TAG, "Failed to query installed apps", e)
             val cachedApps = loadCachedApps()
-            return AppListResult.Error(cachedApps, context.getString(R.string.error_loading_apps))
+            return AppListResult.Error(cachedApps)
         }
         val installedBrowserPackageNames = getInstalledBrowserPackages()
         val installedBrowsersApps = mutableListOf<AppItemModel>()
