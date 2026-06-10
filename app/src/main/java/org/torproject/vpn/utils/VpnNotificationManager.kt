@@ -7,8 +7,10 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.provider.Settings
 import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
+import androidx.core.app.PendingIntentCompat
 import org.torproject.vpn.MainActivity
 import org.torproject.vpn.R
 import org.torproject.vpn.vpn.ConnectionState
@@ -21,7 +23,9 @@ class VpnNotificationManager(val context: Context) {
 
     companion object {
         const val NOTIFICATION_ID = 1533082945
+        private const val DNS_ERROR_NOTIFICATION_ID = 100
         private const val NOTIFICATION_CHANNEL_NEWSTATUS_ID = "TORVPN_NOTIFICATION_CHANNEL_NEWSTATUS_ID"
+        private const val NOTIFICATION_CHANNEL_ERROR_ID = "ARTI_NOTIFICATION_CHANNEL_ERROR_ID"
     }
 
     private val notificationManager: NotificationManager
@@ -101,6 +105,39 @@ class VpnNotificationManager(val context: Context) {
         notificationManager.notify(NOTIFICATION_ID,  notificationBuilder.build())
     }
 
+    fun notifyPrivateDnsError() {
+        if (!notificationManager.areNotificationsEnabled()) return
+
+        val pendingIntent = PendingIntentCompat.getActivity(
+            context,
+            0,
+            Intent(Settings.ACTION_WIRELESS_SETTINGS),
+            0,
+            false
+        )
+
+        val action = NotificationCompat.Action.Builder(
+            android.R.drawable.ic_menu_manage,
+            context.getString(R.string.action_settings),
+            pendingIntent
+        ).build()
+
+        val title = context.getString(R.string.error_private_dns_title)
+        val notification = NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ERROR_ID)
+            .setContentTitle(title)
+            .setContentText(context.getString(R.string.error_private_dns_message))
+            .setSmallIcon(R.drawable.notification)
+            .setContentIntent(getContentPendingIntent())
+            .addAction(action)
+            .setTicker(title)
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(true)
+            .setOngoing(true)
+            .build()
+
+        notificationManager.notify(DNS_ERROR_NOTIFICATION_ID, notification)
+    }
+
     private fun getDataUsageText(dataUsage: DataUsage): String {
         return String.format("↓%s %s - ↑%s %s",
             dataUsage.formattedDownstreamData,
@@ -138,6 +175,7 @@ class VpnNotificationManager(val context: Context) {
             context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             createNotificationChannel(notificationManager)
+            createErrorNotificationChannel(notificationManager)
         }
         return notificationManager
     }
@@ -155,6 +193,18 @@ class VpnNotificationManager(val context: Context) {
         channel.description = description
         // Register the channel with the system; you can't change the importance
         // or other notification behaviors after this
+        notificationManager.createNotificationChannel(channel)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun createErrorNotificationChannel(notificationManager: NotificationManager) {
+        val channel = NotificationChannel(
+            NOTIFICATION_CHANNEL_ERROR_ID,
+            context.getString(R.string.error_notification_channel_name),
+            NotificationManager.IMPORTANCE_HIGH
+        ).apply {
+            description = context.getString(R.string.error_notification_channel_description)
+        }
         notificationManager.createNotificationChannel(channel)
     }
 

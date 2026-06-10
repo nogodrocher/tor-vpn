@@ -10,7 +10,15 @@ import org.torproject.vpn.utils.updateDataUsage
 import java.util.concurrent.atomic.AtomicBoolean
 
 enum class ConnectionState {
-    INIT /*shows 'connect'*/, CONNECTING /*shows 'cancel'*/,CONNECTED, DISCONNECTING, DISCONNECTED, CONNECTION_ERROR
+    // shows 'connect
+    INIT,
+    // shows 'cancel'
+    CONNECTING,
+    CONNECTED,
+    DISCONNECTING,
+    DISCONNECTED,
+    CONNECTION_ERROR,
+    PRIVATE_DNS_ERROR
 }
 
 object VpnStatusObservable {

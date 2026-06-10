@@ -31,6 +31,7 @@ import org.torproject.onionmasq.OnionMasq
 import org.torproject.onionmasq.events.BootstrapEvent
 import org.torproject.onionmasq.events.ClosedConnectionEvent
 import org.torproject.onionmasq.events.ConnectivityEvent
+import org.torproject.onionmasq.events.DNSConnectivityEvent
 import org.torproject.onionmasq.events.FailedConnectionEvent
 import org.torproject.onionmasq.events.NewConnectionEvent
 import org.torproject.onionmasq.events.NewDirectoryEvent
@@ -167,7 +168,7 @@ class TorVpnService : VpnService() {
         } else if (action == ACTION_STOP_VPN) {
             actionDebouncer.enqueueTask(taskID, ACTION_STOP_VPN, Priority.HIGH) {
                 Log.v(TAG, "service ($taskID): enqueued task launched ACTION_STOP_VPN")
-                stop(false, taskID)
+                stop(ConnectionState.DISCONNECTING, taskID)
             }
         } else {
             Log.v(TAG, "service ($taskID): unknown action: $action" )
@@ -180,7 +181,7 @@ class TorVpnService : VpnService() {
         // implementation of super.onRevoke
         Log.d(TAG, "service: onRevoke")
         actionDebouncer.enqueueTask(-1, ACTION_STOP_VPN, Priority.HIGH) {
-            stop(false, -1)
+            stop(ConnectionState.DISCONNECTING, -1)
         }
     }
 
@@ -189,20 +190,17 @@ class TorVpnService : VpnService() {
         job.cancel()
         Log.d(TAG, "service: onDestroy")
         notificationManager.cancelNotifications()
-        if (VpnStatusObservable.statusLiveData.value !== ConnectionState.CONNECTION_ERROR) {
+        val errors = listOf(ConnectionState.CONNECTION_ERROR, ConnectionState.PRIVATE_DNS_ERROR)
+        if (VpnStatusObservable.statusLiveData.value !in errors) {
             VpnStatusObservable.update(ConnectionState.DISCONNECTED)
         }
         connectivityHandler.unregister()
         logObservable = null
     }
 
-    private fun stop(onError: Boolean, taskID: Int) {
+    private fun stop(state: ConnectionState, taskID: Int) {
         Log.v(TAG, "service ($taskID): stopping")
-        if (onError) {
-            VpnStatusObservable.update(ConnectionState.CONNECTION_ERROR)
-        } else {
-            VpnStatusObservable.update(ConnectionState.DISCONNECTING)
-        }
+        VpnStatusObservable.update(state)
         actionDebouncer.cancel()
         startCoroutineScope.cancel()
         OnionMasq.stop()
@@ -307,6 +305,15 @@ class TorVpnService : VpnService() {
                 is ConnectivityEvent -> {
                     VpnStatusObservable.updateInternetConnectivity(event.hasInternetConnectivity)
                 }
+                is DNSConnectivityEvent -> {
+                    if (connectivityHandler.isPrivateDnsEnforced()) {
+                        notificationManager.notifyPrivateDnsError()
+                        stop(ConnectionState.PRIVATE_DNS_ERROR, -1)
+                        LogObservable.getInstance().addLog(
+                            getString(R.string.error_private_dns_message)
+                        )
+                    }
+                }
             }
         }
     }
@@ -338,8 +345,12 @@ class TorVpnService : VpnService() {
         builder.addRoute("::", 0)
         builder.addAddress("169.254.42.1", 16)
         builder.addAddress("fc00::", 7)
-        builder.addDnsServer("169.254.42.53")
-        builder.addDnsServer("fe80::53")
+        if (connectivityHandler.isPrivateDnsEnforced()) {
+            throw SecurityException("Private DNS is enforced on the device with specific hostname")
+        } else {
+            builder.addDnsServer("169.254.42.53");
+            builder.addDnsServer("fe80::53");
+        }
         builder.allowFamily(OsConstants.AF_INET)
         builder.allowFamily(OsConstants.AF_INET6)
         builder.setMtu(1500)
@@ -401,7 +412,10 @@ class TorVpnService : VpnService() {
     private fun handleException(e: Exception, msg: String, taskID: Int) {
         Log.w(TAG, "($taskID): $msg")
         e.printStackTrace()
-        stop(true, taskID)
+        when (e) {
+            is SecurityException -> stop(ConnectionState.PRIVATE_DNS_ERROR, taskID)
+            else -> stop(ConnectionState.CONNECTION_ERROR, taskID)
+        }
     }
 
     private fun getBridgeLines(): String? {

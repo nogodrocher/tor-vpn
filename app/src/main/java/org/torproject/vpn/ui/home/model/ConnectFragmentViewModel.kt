@@ -7,6 +7,7 @@ import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.os.Build
+import android.provider.Settings
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
@@ -21,10 +22,14 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.torproject.onionmasq.BridgeLineParser
+import org.torproject.onionmasq.ConnectivityHandler
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.approuting.data.AppManager
@@ -34,12 +39,14 @@ import org.torproject.vpn.utils.PreferenceHelper.Companion.SHOULD_SHOW_GUIDE
 import org.torproject.vpn.utils.bridgeType
 import org.torproject.vpn.utils.getBridgeTypeLabel
 import org.torproject.vpn.utils.getFlagByCountryCode
+import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.ConnectionState.CONNECTED
 import org.torproject.vpn.vpn.ConnectionState.CONNECTING
 import org.torproject.vpn.vpn.ConnectionState.CONNECTION_ERROR
 import org.torproject.vpn.vpn.ConnectionState.DISCONNECTED
 import org.torproject.vpn.vpn.ConnectionState.DISCONNECTING
 import org.torproject.vpn.vpn.ConnectionState.INIT
+import org.torproject.vpn.vpn.ConnectionState.PRIVATE_DNS_ERROR
 import org.torproject.vpn.vpn.DataUsage
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
@@ -59,6 +66,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
     private val _prepareVpn = MutableLiveData<Intent?>()
     private val appManager = AppManager(application)
     private val preferenceHelper = PreferenceHelper(application)
+    private val connectivityHandler = ConnectivityHandler(application)
 
     val prepareVpn: LiveData<Intent?> = _prepareVpn
 
@@ -116,6 +124,27 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
             started = SharingStarted.Lazily,
             initialValue = VpnStatusObservable.statusLiveData.value ?: INIT
         )
+
+    private val initState = State()
+    val state = connectionState.scan(initState) { past, current ->
+        State(previous = past.current, current = current)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), initState)
+
+    fun checkIsPrivateDnsEnforced() {
+        if (connectivityHandler.isPrivateDnsEnforced) {
+            VpnStatusObservable.update(PRIVATE_DNS_ERROR)
+        } else {
+            when (state.value.previous) {
+                INIT -> VpnStatusObservable.update(INIT)
+                else -> VpnStatusObservable.update(DISCONNECTED)
+            }
+        }
+    }
+
+    init {
+        checkIsPrivateDnsEnforced()
+    }
+
     val internetConnectivity = VpnStatusObservable.hasInternetConnectivity
         .stateIn(
             scope = viewModelScope,
@@ -124,47 +153,60 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
         )
 
     val toolBarTitle: StateFlow<String> = combine(
-        connectionState,
+        state,
         internetConnectivity
     ) {
-        connState, inetConnectivity ->
-        return@combine when (connState) {
+        state, inetConnectivity ->
+        return@combine when (state.current) {
             INIT -> application.getString(R.string.idle_toolbar_title)
             CONNECTING -> if (inetConnectivity) application.getString(R.string.state_connecting) else application.getString(R.string.no_internet)
             CONNECTED -> if (inetConnectivity) application.getString(R.string.state_connected) else application.getString(R.string.no_internet)
             DISCONNECTING -> if (inetConnectivity) application.getString(R.string.state_disconnecting)else application.getString(R.string.no_internet)
             DISCONNECTED -> application.getString(R.string.state_disconnected)
-            else -> {
-                ""
+            PRIVATE_DNS_ERROR -> {
+                if (state.previous == INIT) {
+                    application.getString(R.string.idle_toolbar_title)
+                } else {
+                    application.getString(R.string.state_disconnected)
+                }
             }
+            else -> null
         }
-    }.stateIn(
-        scope = viewModelScope,
-        SharingStarted.Lazily,
-        initialValue = ""
-    )
+    }.filterNotNull().stateIn(viewModelScope, SharingStarted.Lazily, "")
 
-    val connectButtonText: StateFlow<String> = connectionState.map { connectionState ->
-        when (connectionState) {
+    val connectButtonText: StateFlow<String> = state.mapNotNull { state ->
+        when (state.current) {
             INIT -> application.getString(R.string.action_connect)
             CONNECTING -> application.getString(R.string.action_cancel)
             DISCONNECTING -> application.getString(R.string.action_reconnect)
             DISCONNECTED -> application.getString(R.string.action_reconnect)
             CONNECTION_ERROR -> application.getString(R.string.action_try_again)
-            else -> {
-                return@map ""
+            PRIVATE_DNS_ERROR -> {
+                if (state.previous == INIT) {
+                    application.getString(R.string.action_connect)
+                } else {
+                    application.getString(R.string.action_reconnect)
+                }
             }
+            else -> null
         }
     }.stateIn(scope = viewModelScope, SharingStarted.WhileSubscribed(), initialValue = "")
 
-    val connectButtonContentDescription: StateFlow<String> = connectionState.map { connectionState ->
-        when (connectionState) {
+    val connectButtonContentDescription: StateFlow<String> = state.map { state ->
+        when (state.current) {
             INIT -> application.getString(R.string.action_connect) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_disconnected)
             CONNECTING -> application.getString(R.string.action_cancel) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_connecting)
             DISCONNECTING -> application.getString(R.string.action_reconnect) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_disconnecting)
             DISCONNECTED -> application.getString(R.string.action_reconnect) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_disconnected)
             CONNECTION_ERROR -> application.getString(R.string.action_try_again) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_disconnected)
             CONNECTED -> application.getString(R.string.action_stop) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_connected)
+            PRIVATE_DNS_ERROR -> {
+                if (state.previous == INIT) {
+                    application.getString(R.string.action_connect) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_disconnected)
+                } else {
+                    application.getString(R.string.action_reconnect) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_disconnected)
+                }
+            }
         }
     }.stateIn(scope = viewModelScope, SharingStarted.WhileSubscribed(), initialValue = "")
 
@@ -243,7 +285,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
             CONNECTED -> attemptDisconnect()
             CONNECTION_ERROR -> attemptConnect()
             DISCONNECTING -> attemptConnect()
-            DISCONNECTED -> attemptConnect()
+            PRIVATE_DNS_ERROR, DISCONNECTED -> attemptConnect()
         }
     }
 
@@ -368,4 +410,11 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
         VpnStatusObservable.update(CONNECTING)
         prepareToStartVPN()
     }
+
+    fun openSettings() = Intent(Settings.ACTION_WIRELESS_SETTINGS).also { intent ->
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        application.startActivity(intent)
+    }
+
+    fun openHelp(): Nothing = TODO("Override when we have a help page")
 }

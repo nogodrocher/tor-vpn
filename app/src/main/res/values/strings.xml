@@ -13,6 +13,8 @@
     <string name="label_not_protected">None protected</string>
     <string name="label_some_protected">Some protected</string>
     <string name="action_refresh">Refresh</string>
+    <string name="action_settings">Open Settings</string>
+    <string name="action_learn">Learn more</string>
     <!-- notifications actions -->
     <string name="action_start">Start VPN</string>
     <string name="action_stop">Stop VPN</string>
@@ -35,6 +37,9 @@
 
     <string name="notification_channel_description">Shows updates about Tor VPN.</string>
     <string name="notification_channel_name">Tor VPN notifications</string>
+
+    <string name="error_notification_channel_name">Error notifications</string>
+    <string name="error_notification_channel_description">Shows errors about Tor VPN</string>
 
     <!-- configuration screen -->
     <string name="apps">Apps</string>
@@ -63,6 +68,9 @@
     <string name="guide_bullet_head_2">But don\'t do anything risky</string>
     <string name="guide_bullet_text_1">Don\'t forget to report any bugs you find back to our developers.</string>
     <string name="guide_bullet_text_2">This is a pre-release version of the app, and is not safe to use for sensitive activities.</string>
+    <string name="error_private_dns_title">Change your Private DNS settings to connect</string>
+    <string name="error_private_dns_message">Tor VPN does not support using a specific hostname for Private DNS.This bypasses Tor and can reveal the sites you visit to your DNS provider.\n\nIn Settings, set Private DNS to Automatic or Off.</string>
+    <string name="error_private_dns_hint">Private DNS updated</string>
     <!-- Download or upload per second, e.g. 0.54 KB/s -->
     <string name="stats_delta">%1$s/s</string>
 

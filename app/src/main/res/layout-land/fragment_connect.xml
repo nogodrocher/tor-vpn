@@ -123,6 +123,7 @@
                 tools:background="@drawable/av_connect_to_cancel"
                 android:clickable="true"
                 android:elevation="0dp"
+                android:enabled="@{viewModel.connectionState != ConnectionState.PRIVATE_DNS_ERROR}"
                 android:focusable="true"
                 android:gravity="center"
                 android:onClick="@{()->viewModel.connectStateButtonClicked()}"

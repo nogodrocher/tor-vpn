@@ -24,6 +24,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import org.torproject.onionmasq.logging.LogObservable
@@ -213,6 +214,21 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
             }
         }
 
+        viewLifecycleOwner.lifecycleScope.launch {
+            connectFragmentViewModel.state.collect { state ->
+                if (state.previous == ConnectionState.PRIVATE_DNS_ERROR) {
+                    Snackbar.make(
+                        binding.root,
+                        R.string.error_private_dns_hint,
+                        Snackbar.LENGTH_SHORT
+                    ).apply {
+                        anchorView = binding.tvConnectActionBtn
+                        show()
+                    }
+                }
+            }
+        }
+
         setFragmentResultListener(ExitSelectionFragment.REQUEST_KEY) { key, bundle ->
             val preferenceChanged = bundle.getBoolean(ExitSelectionFragment.REQUEST_KEY)
             if (preferenceChanged) {
@@ -229,6 +245,11 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
 
 
         return binding.root
+    }
+
+    override fun onResume() {
+        super.onResume()
+        connectFragmentViewModel.checkIsPrivateDnsEnforced()
     }
 
     override fun onDestroyView() {
@@ -257,6 +278,10 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                 showErrorTransition()
             }
             ConnectionState.DISCONNECTING -> showDisconnectingTransition()
+
+            ConnectionState.PRIVATE_DNS_ERROR -> {
+                showDisconnectedTransition()
+            }
         }
         currentVpnState = vpnState
     }

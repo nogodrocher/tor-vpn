@@ -340,4 +340,11 @@
         <item name="iconTint">@color/on_surface</item>
     </style>
 
+    <style name="snackBarBackground" parent="Widget.Material3.Snackbar">
+        <item name="backgroundTint">@color/inverse_surface</item>
+    </style>
+
+    <style name="snackBarText" parent="Widget.Material3.Snackbar.TextView">
+        <item name="android:textColor">@color/inverse_on_surface</item>
+    </style>
 </resources>

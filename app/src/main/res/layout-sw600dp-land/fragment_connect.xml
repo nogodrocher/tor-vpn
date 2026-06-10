@@ -124,6 +124,7 @@
                 tools:background="@drawable/av_connect_to_cancel"
                 android:clickable="true"
                 android:elevation="0dp"
+                android:enabled="@{viewModel.connectionState != ConnectionState.PRIVATE_DNS_ERROR}"
                 android:focusable="true"
                 android:gravity="center"
                 android:onClick="@{()->viewModel.connectStateButtonClicked()}"
@@ -190,6 +191,19 @@
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+            android:id="@+id/error_dns"
+            layout="@layout/error_dns"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="50dp"
+            android:layout_marginVertical="25dp"
+            android:visibility="@{viewModel.connectionState == ConnectionState.PRIVATE_DNS_ERROR ? View.VISIBLE: View.GONE}"
+            app:layout_constraintBottom_toTopOf="@+id/cl_exit_selection_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:visibility="gone" />
 
         <include
             android:id="@+id/include_error"
