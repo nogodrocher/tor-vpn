@@ -9,9 +9,11 @@ import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.content.pm.Signature
 import android.os.Build
+import android.os.Process
 import android.text.TextUtils
 import android.util.Log
 import androidx.annotation.WorkerThread
+import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.net.toUri
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
@@ -38,16 +40,6 @@ class AppManager(private val context: Context) {
     companion object {
         val TAG = AppManager::class.java.simpleName
 
-        private val LAUNCHER_CATEGORIES = listOf(
-            Intent.CATEGORY_LAUNCHER,
-            Intent.CATEGORY_LEANBACK_LAUNCHER
-        )
-
-        // Process-wide cache of packages that expose a launcher activity. Computing it requires
-        // PackageManager queries, so cache it across AppManager instances and invalidate it on
-        // package add/remove broadcasts (see onAppIdChanged).
-        @Volatile
-        private var cachedLauncherPackages: Set<String>? = null
         val TOR_POWERED_APP_PACKAGE_NAMES: Map<String, List<String>> = hashMapOf(
             // cwtch
             Pair("im.cwtch.flwtch", listOf(
@@ -106,16 +98,32 @@ class AppManager(private val context: Context) {
     }
 
     /**
-     * Checks if the app is system app or not.
+     * Classifies a package as a system app (vs. a user-facing app).
+     *
+     * A real user app runs under an application UID and is neither a runtime resource overlay
+     * (RRO) nor an APEX system module. Pre-installed (FLAG_SYSTEM) packages are additionally
+     * screened with heuristics that catch core AOSP/system-image packages carrying no real UI.
      */
-    private fun isSystemApp(packageInfo: PackageInfo, launcherPackages: Set<String>): Boolean {
-        val flags = packageInfo.applicationInfo?.flags
-        val hasSystemFlag = flags != null && ((flags and ApplicationInfo.FLAG_SYSTEM) != 0 ||
-                (flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0)
-        // Play-delivered background components (e.g. GMS/mainline modules) are installed in
-        // /data/app and carry no system flag, yet they have no launcher icon and were never
-        // deliberately installed by the user. Treat launcher-less apps as system apps too.
-        return hasSystemFlag || !launcherPackages.contains(packageInfo.packageName)
+    private fun isSystemApp(packageInfo: PackageInfo): Boolean {
+        val applicationInfo = packageInfo.applicationInfo ?: return true
+        if (packageInfo.packageName.isEmpty()) return true
+
+        if (applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0) {
+            if (packageInfo.packageName.endsWith(".resources")) return true
+            if (applicationInfo.loadLabel(pm).startsWith(packageInfo.packageName)) return true
+            if (packageInfo.versionName?.endsWith("system image") == true) return true
+            if (packageInfo.versionName?.endsWith("-initial") == true) return true
+            if (packageInfo.versionName == Build.VERSION.RELEASE &&
+                PackageInfoCompat.getLongVersionCode(packageInfo) == Build.VERSION.SDK_INT.toLong()) {
+                return true
+            }
+        }
+
+        if (!Process.isApplicationUid(applicationInfo.uid)) return true
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && packageInfo.isApex) return true
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && applicationInfo.isResourceOverlay) return true
+
+        return false
     }
 
     @WorkerThread
@@ -164,7 +172,6 @@ class AppManager(private val context: Context) {
             return AppListResult.Error(cachedApps, context.getString(R.string.error_loading_apps))
         }
         val installedBrowserPackageNames = getInstalledBrowserPackages()
-        val launcherPackages = getLauncherPackages()
         val installedBrowsersApps = mutableListOf<AppItemModel>()
         val installedTorApps = mutableListOf<AppItemModel>()
         val protectAllApps = preferenceHelper.protectAllApps
@@ -189,7 +196,7 @@ class AppManager(private val context: Context) {
                             installedTorApps.add(it)
                         } else if (it.isBrowserApp == true) {
                             installedBrowsersApps.add(it)
-                        } else if (isSystemApp(pm.getPackageInfo(appInfo.packageName, 0), launcherPackages)) {
+                        } else if (isSystemApp(pm.getPackageInfo(appInfo.packageName, 0))) {
                             systemApps.add(it)
                         } else {
                             installedOtherApps.add(it)
@@ -304,23 +311,6 @@ class AppManager(private val context: Context) {
         return null
     }
 
-    private fun getLauncherPackages(): Set<String> {
-        cachedLauncherPackages?.let { return it }
-        val packages = mutableSetOf<String>()
-        val mainIntent = Intent(Intent.ACTION_MAIN)
-        for (category in LAUNCHER_CATEGORIES) {
-            val intent = Intent(mainIntent).addCategory(category)
-            val resolved = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                pm.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_ALL.toLong()))
-            } else {
-                @Suppress("DEPRECATION")
-                pm.queryIntentActivities(intent, PackageManager.MATCH_ALL)
-            }
-            resolved.mapTo(packages) { it.activityInfo.packageName }
-        }
-        return packages.also { cachedLauncherPackages = it }
-    }
-
     private fun  getInstalledBrowserPackages() :  List<String> {
         val queryBrowsersIntent = Intent()
             .setAction(Intent.ACTION_VIEW)
@@ -403,8 +393,6 @@ class AppManager(private val context: Context) {
     }
 
     fun onAppIdChanged(added: Boolean, packageName: String?) {
-        // A package was installed/removed, so the cached launcher set may be stale.
-        cachedLauncherPackages = null
         CoroutineScope(Dispatchers.IO).launch {
             packageName?.let { appId ->
                 val protectedAppsList = preferenceHelper.protectedApps
