@@ -30,11 +30,39 @@
             app:layout_constraintStart_toEndOf="@id/ivAppImage"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/ivCircuit"
+            app:layout_constraintEnd_toStartOf="@+id/ivNoInternet"
             android:paddingHorizontal="@dimen/compact_padding"
             android:singleLine="true"
             android:ellipsize="end"
             tools:text="a long test that should not touch the divider letsee" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivNoInternet"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_globe_off"
+            android:contentDescription="@string/app_routing_no_internet_permission"
+            app:layout_constraintStart_toEndOf="@id/tvTitle"
+            app:layout_constraintEnd_toStartOf="@+id/ivGmsLabel"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:tint="#C4C8FF"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivGmsLabel"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="@dimen/compact_padding"
+            android:src="@drawable/ic_google_logo"
+            android:contentDescription="@string/app_routing_uses_google_services"
+            app:layout_constraintStart_toEndOf="@id/ivNoInternet"
+            app:layout_constraintEnd_toStartOf="@+id/ivCircuit"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:visibility="gone"
+            tools:visibility="visible" />
 
         <ImageView
             android:id="@+id/ivCircuit"

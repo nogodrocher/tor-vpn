@@ -195,6 +195,8 @@ class AppListAdapter(
                 binding.ivAppImage.setImageDrawable(null)
             }
             binding.tvTitle.text = appItem.text
+            binding.ivGmsLabel.isVisible = appItem.gmsUsage?.usesGoogleServices == true
+            binding.ivNoInternet.isVisible = appItem.hasInternetPermission == false
             val isRoutingEnabled = appItem.isRoutingEnabled == true
             binding.ivCircuit.isVisible = isRoutingEnabled
             binding.smItemSwitch.isChecked = isRoutingEnabled

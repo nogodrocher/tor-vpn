@@ -26,6 +26,7 @@ import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.HORIZONTAL
 import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.SECTION_HEADER_VIEW
 import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.SHOW_APPS_VIEW
 import org.torproject.vpn.ui.approuting.model.AppItemModel
+import org.torproject.vpn.ui.approuting.model.GmsUsage
 import org.torproject.vpn.utils.PreferenceHelper
 import java.lang.reflect.Type
 
@@ -33,6 +34,7 @@ import java.lang.reflect.Type
 class AppManager(private val context: Context) {
     val preferenceHelper: PreferenceHelper = PreferenceHelper(context)
     private val pm: PackageManager = context.packageManager
+    private val gmsDetector = GmsDetector(pm)
 
 
     companion object {
@@ -117,7 +119,7 @@ class AppManager(private val context: Context) {
             .mapNotNull { appItemModel -> appItemModel.appId }
             .toSet()
         val installedPackageNames = installedPackages
-            .mapNotNull { applicationInfo -> applicationInfo?.packageName }
+            .map { packageInfo -> packageInfo.packageName }
             .toSet()
         if (cachedPackageNames == installedPackageNames) {
             return
@@ -165,23 +167,26 @@ class AppManager(private val context: Context) {
         }
 
         val torPoweredAppPackages = TOR_POWERED_APP_PACKAGE_NAMES.keys.toList()
-        for (appInfo in installedPackages) {
+        for (packageInfo in installedPackages) {
+            val appInfo = packageInfo.applicationInfo
             if (appInfo != null &&
-                appInfo.packageName != BuildConfig.APPLICATION_ID) {
+                packageInfo.packageName != BuildConfig.APPLICATION_ID) {
                 try {
-                    createAppItemModel(appInfo, installedBrowserPackageNames, torPoweredAppPackages, protectedApps, protectAllApps)?.also {
+                    val gmsUsage = gmsDetector.detectGmsUsage(packageInfo)
+                    val hasInternet = packageInfo.requestedPermissions?.contains(INTERNET) == true
+                    createAppItemModel(appInfo, installedBrowserPackageNames, torPoweredAppPackages, protectedApps, protectAllApps, gmsUsage, hasInternet)?.also {
                         if (it.hasTorSupport == true) {
                             installedTorApps.add(it)
                         } else if (it.isBrowserApp == true) {
                             installedBrowsersApps.add(it)
-                        } else if (isSystemApp(pm.getPackageInfo(appInfo.packageName, 0))) {
+                        } else if (isSystemApp(packageInfo)) {
                             systemApps.add(it)
                         } else {
                             installedOtherApps.add(it)
                         }
                     }
                 } catch (e: PackageManager.NameNotFoundException){
-                    Log.e(TAG, "app not found ${appInfo.packageName}",e)
+                    Log.e(TAG, "app not found ${packageInfo.packageName}",e)
                 }
             }
         }
@@ -220,12 +225,22 @@ class AppManager(private val context: Context) {
         return queryInstalledApps(protectedApps)
     }
 
-    private fun getInstalledPackages(): List<ApplicationInfo?> {
+    /**
+     * True if the app can reach the internet, either directly via the [INTERNET] permission or
+     * indirectly by delegating network I/O to Google services (GMS/GSF) — see [GmsDetector].
+     */
+    private fun hasInternetAccess(packageInfo: PackageInfo): Boolean =
+        packageInfo.requestedPermissions?.contains(INTERNET) == true ||
+                gmsDetector.detectGmsUsage(packageInfo).usesGoogleServices
+
+    private fun getInstalledPackages(): List<PackageInfo> {
+        // GET_PERMISSIONS exposes requestedPermissions (INTERNET filter + GMS permission detection);
+        // GET_META_DATA exposes applicationInfo.metaData (GMS SDK version marker).
+        val flags = PackageManager.GET_PERMISSIONS or PackageManager.GET_META_DATA
         return try {
-            // only add apps which are allowed to use internet
-            pm.getInstalledPackages(PackageManager.GET_PERMISSIONS).filter {
-                it.requestedPermissions?.contains(INTERNET) == true
-            }.map { it.applicationInfo }
+            // only add apps which can reach the internet directly (INTERNET permission)
+            // or indirectly through Google services (GMS/GSF)
+            pm.getInstalledPackages(flags).filter { hasInternetAccess(it) }
         } catch (e: Exception) {
             return try {
                 pm.getInstalledApplications(PackageManager.GET_META_DATA)
@@ -233,17 +248,12 @@ class AppManager(private val context: Context) {
                         try {
                             // Use flags correctly based on API version
                             val pkgInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                pm.getPackageInfo(app.packageName, PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong()))
+                                pm.getPackageInfo(app.packageName, PackageManager.PackageInfoFlags.of(flags.toLong()))
                             } else {
-                                pm.getPackageInfo(app.packageName, PackageManager.GET_PERMISSIONS)
+                                pm.getPackageInfo(app.packageName, flags)
                             }
-
-                            // Filter for apps with INTERNET permission
-                            if (pkgInfo.requestedPermissions?.contains(INTERNET) == true) {
-                                app
-                            } else {
-                                null
-                            }
+                            // Keep apps with direct (INTERNET) or indirect (GMS/GSF) network access
+                            if (hasInternetAccess(pkgInfo)) pkgInfo else null
                         } catch (e: PackageManager.NameNotFoundException) {
                             Log.w(TAG, "Package disappeared during iteration: ${app.packageName}")
                             null
@@ -264,7 +274,9 @@ class AppManager(private val context: Context) {
         browserPackages: List<String> = listOf(),
         torPackages: List<String> = listOf(),
         protectedApps: Set<String>? = setOf(),
-        protectAllApps: Boolean
+        protectAllApps: Boolean,
+        gmsUsage: GmsUsage? = null,
+        hasInternetPermission: Boolean = true
     ): AppItemModel? {
         var appName = applicationInfo.loadLabel(pm) as? String
         if (TextUtils.isEmpty(appName))
@@ -281,7 +293,9 @@ class AppManager(private val context: Context) {
                 (protectedApps?.contains(packageName) ?:run { false }) || protectAllApps,
                 protectAllApps,
                 browserPackages.contains(packageName),
-                torPackages.contains(packageName))
+                torPackages.contains(packageName),
+                gmsUsage,
+                hasInternetPermission)
         } ?: run {
             Log.d(TAG, "no app name found for ${applicationInfo.packageName}")
         }

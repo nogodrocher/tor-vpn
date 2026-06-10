@@ -12,6 +12,8 @@ data class AppItemModel (
     var protectAllApps: Boolean?,
     val isBrowserApp: Boolean?,
     val hasTorSupport: Boolean?,
+    val gmsUsage: GmsUsage?,
+    val hasInternetPermission: Boolean?,
     val appList: List<AppItemModel>?) : Comparable<AppItemModel> {
     constructor(viewType: Int,
                 text: String,
@@ -20,12 +22,14 @@ data class AppItemModel (
                 isRoutingEnabled: Boolean?,
                 protectAllApps: Boolean?,
                 isBrowserApp: Boolean?,
-                hasTorSupport: Boolean?) : this(viewType, text, appId, uid, isRoutingEnabled, protectAllApps, isBrowserApp, hasTorSupport, null)
+                hasTorSupport: Boolean?,
+                gmsUsage: GmsUsage?,
+                hasInternetPermission: Boolean?) : this(viewType, text, appId, uid, isRoutingEnabled, protectAllApps, isBrowserApp, hasTorSupport, gmsUsage, hasInternetPermission, null)
     constructor(viewType: Int,
-                text: String) : this(viewType, text, null, null, null, null, null, null, null)
-    constructor(viewType: Int, appList: List<AppItemModel>?) : this(viewType, "", null, null, /*null,*/ null, null, null, null, appList)
-    constructor(viewType: Int, protectAllApps: Boolean?) : this(viewType, "", null, null, null, protectAllApps, null, null, null)
-    constructor(viewType: Int) : this(viewType, "", null, null, null, null, null, null, null)
+                text: String) : this(viewType, text, null, null, null, null, null, null, null, null, null)
+    constructor(viewType: Int, appList: List<AppItemModel>?) : this(viewType, "", null, null, /*null,*/ null, null, null, null, null, null, appList)
+    constructor(viewType: Int, protectAllApps: Boolean?) : this(viewType, "", null, null, null, protectAllApps, null, null, null, null, null)
+    constructor(viewType: Int) : this(viewType, "", null, null, null, null, null, null, null, null, null)
 
     companion object {
         fun fromJson(json: String): AppItemModel {
@@ -56,6 +60,8 @@ data class AppItemModel (
         if (isRoutingEnabled != other.isRoutingEnabled) return false
         if (isBrowserApp != other.isBrowserApp) return false
         if (hasTorSupport != other.hasTorSupport) return false
+        if (gmsUsage != other.gmsUsage) return false
+        if (hasInternetPermission != other.hasInternetPermission) return false
         if (appList != other.appList) return false
 
         return true
@@ -70,6 +76,8 @@ data class AppItemModel (
         result = 31 * result + (isRoutingEnabled?.hashCode() ?: 0)
         result = 31 * result + (isBrowserApp?.hashCode() ?: 0)
         result = 31 * result + (hasTorSupport?.hashCode() ?: 0)
+        result = 31 * result + (gmsUsage?.hashCode() ?: 0)
+        result = 31 * result + (hasInternetPermission?.hashCode() ?: 0)
         result = 31 * result + (appList?.hashCode() ?: 0)
         return result
     }
