@@ -47,22 +47,17 @@ class CircuitCardAdapter(val appName: String, val preferenceHelper: PreferenceHe
         fun bind(item: CircuitCountryCodes) {
             val context = binding.root.context
             binding.expandedContainer.tvApp.text = appName
-            if (preferenceHelper.useBridge) {
-                val guardNodeText = when (preferenceHelper.bridgeType) {
-                    BridgeType.Obfs4,
-                    BridgeType.Manual -> context.getString(R.string.obfs4_bridge)
-                    BridgeType.Snowflake -> context.getString(R.string.snowflake)
-                    BridgeType.None -> getCountryByCode(context, item.countryCodes[0])
-                }
-                binding.expandedContainer.tvEntryNode.text = guardNodeText
-                binding.expandedContainer.tvChange.visibility = if (preferenceHelper.bridgeType != BridgeType.None) VISIBLE else GONE
-            } else {
-                binding.expandedContainer.tvEntryNode.text = getCountryByCode(context, item.countryCodes[0])
-                binding.expandedContainer.tvChange.visibility = GONE
+            val guardNodeText = when (preferenceHelper.bridgeType) {
+                BridgeType.Obfs4,
+                BridgeType.Manual -> context.getString(R.string.obfs4_bridge)
+                BridgeType.Snowflake -> context.getString(R.string.snowflake)
+                BridgeType.None -> getCountryByCode(context, item.countryCodes[0])
             }
+            binding.expandedContainer.tvEntryNode.text = guardNodeText
+            binding.expandedContainer.tvChange.visibility = if (preferenceHelper.bridgeType != BridgeType.None) VISIBLE else GONE
             binding.expandedContainer.tvRelayNode.text = getCountryByCode(context, item.countryCodes[1])
             binding.expandedContainer.tvExitNode.text = getCountryByCode(context, item.countryCodes[2])
-            binding.expandedContainer.ivCountryFlagEntryNode.visibility = if ((preferenceHelper.useBridge && preferenceHelper.bridgeType != BridgeType.None) || item.countryCodes[0] == null) GONE else VISIBLE
+            binding.expandedContainer.ivCountryFlagEntryNode.visibility = if (preferenceHelper.bridgeType != BridgeType.None || item.countryCodes[0] == null) GONE else VISIBLE
             binding.expandedContainer.ivCountryFlagEntryNode.setImageDrawable(
                 getFlagByCountryCode(context,  item.countryCodes[0])
             )

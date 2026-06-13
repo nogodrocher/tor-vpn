@@ -61,10 +61,6 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
 
         syncStatusBarWithCollapsingToolbar(binding.appBar)
 
-        binding.switchUseBridge.setOnCheckedChangeListener { buttonView, isChecked ->
-            viewModel.onUseBridgeChanged(buttonView, isChecked)
-        }
-
         parentFragmentManager.setFragmentResultListener(
             BridgeBotFragment.REQUEST_KEY_BRIDGE_SAVE_RESULT,
             viewLifecycleOwner
@@ -149,6 +145,12 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
 
     private fun setupRadioButtonViews() {
         // Set up click listeners for custom radio button views
+        binding.radioDisabled.setOnRadioButtonClickListener {
+            clearAllRadioButtons()
+            binding.radioDisabled.isChecked = true
+            viewModel.selectBridgeDisabled()
+        }
+
         binding.radioObfs4.setOnRadioButtonClickListener {
             clearAllRadioButtons()
             binding.radioObfs4.isChecked = true
@@ -174,6 +176,7 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
     }
 
     private fun clearAllRadioButtons() {
+        binding.radioDisabled.isChecked = false
         binding.radioObfs4.isChecked = false
         binding.radioSnowflake.isChecked = false
         binding.radioManual.isChecked = false
@@ -182,6 +185,7 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
     private fun updateSelectedRadioButton() {
         clearAllRadioButtons()
         when (viewModel.getSelectedBridgeTypeId()) {
+            R.id.radio_disabled -> binding.radioDisabled.isChecked = true
             R.id.radio_obfs4 -> binding.radioObfs4.isChecked = true
             R.id.radio_snowflake -> binding.radioSnowflake.isChecked = true
             R.id.radio_manual -> binding.radioManual.isChecked = true

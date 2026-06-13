@@ -57,27 +57,6 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
         started = SharingStarted.Lazily,
         initialValue = View.VISIBLE
     )
-    fun onUseBridgeChanged(compoundButton: CompoundButton, isChecked: Boolean) {
-        preferenceHelper.useBridge = isChecked
-        if (isChecked && preferenceHelper.bridgeType == BridgeType.None) {
-            preferenceHelper.bridgeType = BridgeType.Obfs4
-        }
-        updateVPNSettings()
-    }
-
-    val useBridge = callbackFlow {
-        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
-            if (PreferenceHelper.USE_BRIDGE == changedKey) {
-                trySend(preferenceHelper.useBridge)
-            }
-        }
-        preferenceHelper.registerListener(listener)
-        awaitClose { preferenceHelper.unregisterListener(listener) }
-    }.stateIn(
-        viewModelScope,
-        SharingStarted.Lazily,
-        preferenceHelper.useBridge
-    )
 
     val telegramDrawable = telegramActivityInfo.asFlow().map { info ->
         return@map info?.applicationInfo?.loadIcon(application.packageManager)
@@ -110,6 +89,9 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
 
     val formattedWebBotSubtitle: SpannableString
         get() = getFormattedWebBotSubtitle(getApplication())
+
+    val noBridgeAccessibilityDescription: String
+        get() = "${application.getString(R.string.bridge_option_no_bridge)}; ${application.getString(R.string.bridge_option_no_bridge_description)}"
 
     val snowflakeAccessibilityDescription: String
         get() = "${application.getString(R.string.snowflake)}; ${application.getString(R.string.snowflake_description)}"
@@ -210,8 +192,13 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
             BridgeType.Obfs4 -> R.id.radio_obfs4
             BridgeType.Snowflake -> R.id.radio_snowflake
             BridgeType.Manual -> R.id.radio_manual
-            else -> R.id.rb_none
+            BridgeType.None -> R.id.radio_disabled
         }
+    }
+
+    fun selectBridgeDisabled() {
+        preferenceHelper.bridgeType = BridgeType.None
+        updateVPNSettings()
     }
 
     fun selectBuiltInObfs4() {

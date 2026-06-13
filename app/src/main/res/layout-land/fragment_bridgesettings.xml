@@ -54,19 +54,6 @@
                 android:orientation="vertical"
                 android:paddingBottom="@dimen/activity_horizontal_margin">
 
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/switch_use_bridge"
-                    style="@style/super_toggle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/activity_horizontal_margin"
-                    android:layout_marginVertical="@dimen/compact_padding"
-                    android:checked="@{viewModel.useBridge}"
-                    android:text="@string/use_a_bridge"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
                 <TextView
                     android:id="@+id/tv_bridge_info"
                     style="@style/connection_bridge_info"
@@ -83,7 +70,7 @@
                     android:layout_height="wrap_content"
                     android:paddingHorizontal="@dimen/activity_horizontal_margin"
                     android:paddingVertical="@dimen/default_padding"
-                    android:text="@string/built_in_bridges" />
+                    android:text="@string/bridge_options" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -99,11 +86,14 @@
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent">
 
-                        <com.google.android.material.radiobutton.MaterialRadioButton
-                            android:id="@+id/rb_none"
-                            android:layout_width="0dp"
-                            android:layout_height="0dp"
-                            android:visibility="gone" />
+                        <org.torproject.vpn.ui.base.view.RadioButtonItemView
+                            android:id="@+id/radio_disabled"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@{viewModel.noBridgeAccessibilityDescription}"
+                            app:title="@string/bridge_option_no_bridge"
+                            app:subtitle="@string/bridge_option_no_bridge_description"
+                            app:showEditIcon="false" />
 
                         <org.torproject.vpn.ui.base.view.RadioButtonItemView
                             android:id="@+id/radio_obfs4"

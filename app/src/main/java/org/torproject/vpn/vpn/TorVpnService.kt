@@ -66,7 +66,8 @@ class TorVpnService : VpnService() {
 
     private var logObservable: LogObservable? = null
 
-
+    private val useBridge: Boolean
+        get() = preferenceHelper.bridgeType != BridgeType.None
     private val binder: IBinder = TorVpnServiceBinder(WeakReference(this))
 
     private val job = SupervisorJob()
@@ -399,7 +400,7 @@ class TorVpnService : VpnService() {
     }
 
     private fun getBridgeLines(): String? {
-        if (!preferenceHelper.useBridge) {
+        if (!useBridge) {
             return null
         }
 
@@ -435,7 +436,7 @@ class TorVpnService : VpnService() {
         // the tor-circuits though
         if (preferenceHelper.protectAllApps) {
             // exclude tor-vpn in case  we use bridges
-            if (preferenceHelper.useBridge) {
+            if (useBridge) {
                 builder.addDisallowedApplication(BuildConfig.APPLICATION_ID)
             }
             return
@@ -449,7 +450,7 @@ class TorVpnService : VpnService() {
             for (appPackage in includedApps) {
                 try {
                     packageManager.getPackageInfo(appPackage, 0)
-                    if (BuildConfig.APPLICATION_ID == appPackage && preferenceHelper.useBridge) {
+                    if (BuildConfig.APPLICATION_ID == appPackage && useBridge) {
                         // always exclude TorVPN in case we use bridges
                         continue
                     }

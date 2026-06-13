@@ -113,6 +113,9 @@
     <string name="use_a_bridge">Use bridges</string>
     <string name="use_a_bridge_info">Bridges help you securely access the Tor network in places where Tor is blocked. Depending on where you are, one bridge may work better than another.</string>
     <string name="current_bridge">Current bridge</string>
+    <string name="bridge_options">Bridge options</string>
+    <string name="bridge_option_no_bridge">No bridges</string>
+    <string name="bridge_option_no_bridge_description">Connects directly to the Tor network</string>
     <string name="bridge_option_obfs4_built">obfs4 (built-in)</string>
     <!-- content description for bridge settings image button in connection screen -->
     <string name="bridge_settings">Bridge settings</string>

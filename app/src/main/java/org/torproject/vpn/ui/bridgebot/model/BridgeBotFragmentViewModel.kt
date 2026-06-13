@@ -164,7 +164,6 @@ class BridgeBotFragmentViewModel(application: Application) : AndroidViewModel(ap
         if (bridgeLineList.isEmpty()) {
             preferenceHelper.bridgeType = PreferenceHelper.Companion.BridgeType.None
         } else {
-            preferenceHelper.useBridge = true
             preferenceHelper.bridgeType = PreferenceHelper.Companion.BridgeType.Manual
         }
         _botState.postValue(BotState.SAVED_BRIDGES)
