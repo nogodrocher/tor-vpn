@@ -2,10 +2,10 @@ package org.torproject.vpn.utils
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.util.Log
 import androidx.annotation.VisibleForTesting
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.CELL
 import org.torproject.vpn.ui.approuting.model.AppItemModel
 import org.torproject.vpn.ui.iconsetting.model.LauncherDefault
 import java.lang.reflect.Type
@@ -31,6 +31,10 @@ class PreferenceHelper(context: Context) {
         const val EXIT_NODE_COUNTRIES = "exit_node_countries"
         const val VERBOSE_LOGGING = "verbose_logging"
 
+        private const val PREF_VERSION = 1 // BUMP THIS MANUALLY ON ADDING NEW MIGRATION STEP
+        private const val MIGRATION_VERSION = "migration_version"
+        private const val USE_BRIDGE = "use_bridge"
+
         enum class BridgeType {
             Obfs4,
             Snowflake,
@@ -38,6 +42,8 @@ class PreferenceHelper(context: Context) {
             None
         }
     }
+
+    private val TAG = PreferenceHelper::class.java.simpleName
 
     private val sharedPreference =
         context.applicationContext.getSharedPreferences(TOR_VPN_SP, Context.MODE_PRIVATE)
@@ -142,4 +148,41 @@ class PreferenceHelper(context: Context) {
         sharedPreference.edit(commit = true) { clear() }
     }
 
+    fun runMigrationsIfRequired() {
+        val oldVersion = sharedPreference.getInt(MIGRATION_VERSION, 0)
+
+        // Run required migrations on version upgrade for existing installs
+        if (oldVersion != PREF_VERSION) {
+            val newVersion = upgradeIfNeeded(oldVersion)
+            sharedPreference.edit { putInt(MIGRATION_VERSION, newVersion) }
+        } else {
+            Log.i(TAG, "No need to run migrations")
+        }
+    }
+
+    private fun upgradeIfNeeded(oldVersion: Int): Int {
+        Log.i(TAG, "Upgrading from version $oldVersion to version $PREF_VERSION")
+        var currentVersion = oldVersion
+
+        // Add new migrations / defaults below this point
+        // Always bump currentVersion at the end of migration for next release
+
+        // 21 (1.7.0Beta) -> 22 (1.8.0Beta)
+        if (currentVersion == 0) {
+            // If user selected a bridge but turned off global switch, migrate it to none
+            if (!sharedPreference.getBoolean(USE_BRIDGE, false) && bridgeType != BridgeType.None) {
+                bridgeType = BridgeType.None
+            }
+            currentVersion++
+        }
+
+        // Add new migrations / defaults above this point.
+        if (currentVersion != PREF_VERSION) {
+            Log.e(TAG, "Upgrading to version $PREF_VERSION left it at $currentVersion instead")
+        } else {
+            Log.i(TAG, "Finished running required migrations!")
+        }
+
+        return currentVersion
+    }
 }
