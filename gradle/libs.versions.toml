@@ -1,5 +1,5 @@
 [versions]
-androidGradlePlugin = "8.13.2"
+androidGradlePlugin = "9.2.1"
 kotlinGradlePlugin = "2.3.21"
 kotlinCoroutines = "1.10.2"
 constraintlayout = "2.2.1"
@@ -15,13 +15,13 @@ workRuntimeKtx = "2.11.2"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
+android-legacy-kapt = { id = "com.android.legacy-kapt", version.ref = "androidGradlePlugin" }
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlinGradlePlugin" }
 
 [libraries]
 # Kotlin
 androidx-navigation-safe-args-gradle-plugin = { module = "androidx.navigation:navigation-safe-args-gradle-plugin", version.ref = "navigationSafeArgsGradlePlugin" }
-kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlinGradlePlugin" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinCoroutines" }
 
 # Annotation processing
@@ -85,8 +85,7 @@ retrofit = [
 ]
 
 kotlin = [
-    'kotlinx-coroutines-android',
-    'kotlin-stdlib'
+    'kotlinx-coroutines-android'
 ]
 
 commonTest = [

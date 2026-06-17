@@ -3,8 +3,7 @@ import com.android.build.OutputFile
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
-    id 'kotlin-kapt'
+    alias(libs.plugins.android.legacy.kapt)
     id 'androidx.navigation.safeargs.kotlin'
 }
 
@@ -108,10 +107,6 @@ android {
     buildFeatures {
         dataBinding = true
         buildConfig = true
-    }
-
-    tasks.register('wrapper', Wrapper) {
-        gradleVersion = '9.0'
     }
 
     tasks.register("prepareKotlinBuildScriptModel") {}
