@@ -75,7 +75,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
-            VpnServiceCommand.startVpn(context)
+            VpnServiceCommand.startVpn(context = context, requireConnectivity = true)
         } else {
             //this indicates that the permission request failed almost instantly. One of the reason could be that other VPN has always-on flag started.
             if (System.currentTimeMillis() - vpnPermissionDialogStartTime < 200) {

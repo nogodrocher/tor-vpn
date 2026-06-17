@@ -16,7 +16,10 @@ class OnBootReceiver : BroadcastReceiver() {
         context?.let {
             if (PreferenceHelper(context).startOnBoot && !VpnStatusObservable.isAlwaysOnBooting.get()) {
                 if (VpnServiceCommand.prepareVpn(context) == null) {
-                    VpnServiceCommand.startVpn(context)
+                    // Networking is often not yet available right after boot. Defer the actual
+                    // connection attempt until the device reports connectivity instead of racing
+                    // the radio and failing immediately.
+                    VpnServiceCommand.startVpn(context = context, requireConnectivity = true)
                 } else {
                     // retry to prepare and start the VPN but with some UI to show possible errors
                     val startIntent = Intent(context, MainActivity::class.java)
