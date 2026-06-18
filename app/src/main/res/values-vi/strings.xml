@@ -67,7 +67,7 @@
     <string name="idle_toolbar_title">Tor VPN</string>
     <string name="debugging">Gỡ lỗi</string>
     <string name="use_a_bridge">Sử dụng một cầu Bridge</string>
-    <string name="snowflake">Cầu Bridge Snowflake</string>
+    <string name="snowflake">Snowflake (dựng sẵn)</string>
     <string name="none">Không có</string>
     <string name="telegram">Telegram</string>
     <string name="web">Web</string>
@@ -130,7 +130,7 @@
     <string name="use_a_bridge_info">Các cầu Bridge giúp bạn truy cập một cách an toàn mạng lưới Tor Network tại những nơi mà Tor bị chặn. Dựa vào nơi mà bạn ở, một cầu Bridge này có thể sẽ hoạt động tốt hơn cầu Bridge khác.</string>
     <string name="obfs4_bridge">Cầu Bridge obfs4</string>
     <plurals name="n_bridges">
-        <item quantity="other">%1$s cầu Bridge đã được thêm vào</item>
+        <item quantity="other">%1$s cầu nối</item>
     </plurals>
     <string name="launcher_hint">Lựa chọn một biểu tượng và tên riêng dành cho ngăn kéo màn hình home screen và app ứng dụng của bạn. Biểu tượng cùng với tên mặc định của VPN Tor sẽ vẫn được sử dụng trong mục thông báo noti.</string>
     <string name="view_faq">Xem mục Các câu hỏi thường gặp của chúng tôi</string>
@@ -162,4 +162,46 @@
     <string name="added_by_you">Đã được thêm bởi bạn</string>
     <string name="no_internet">Không có internet</string>
     <string name="copied_clipboard">Đã sao chép vào bộ nhớ tạm</string>
+    <string name="app_routing_show_apps">Hiển thị %1$s các ứng dụng</string>
+    <string name="app_routing_hide_apps">Ẩn %1$s các ứng dụng</string>
+    <string name="about_tor_vpn">Về Tor VPN</string>
+    <string name="default_icon_and_name">Biểu tượng và tên mặc định</string>
+    <string name="no_bridge">Không sử dụng cầu nối</string>
+    <string name="bridge_type_added_by_you">%1$s (được thêm bởi bạn)</string>
+    <string name="multiple_added_by_you">Nhiều cầu nối (được thêm bởi bạn)</string>
+    <string name="bridge_address_description">Dán các địa chỉ cầu nối mà bạn biết</string>
+    <string name="app_name_garden">Vườn</string>
+    <string name="app_name_weather">Thời tiết</string>
+    <string name="app_name_pingpong">Ping Pong</string>
+    <string name="view_support_docs">Xem tài liệu hỗ trợ</string>
+    <string name="the_internet">Internet</string>
+    <string name="about_support_title">Sáng lập bởi tổ chức phi lợi nhuận</string>
+    <string name="about_support_description">Chúng tôi dựa vào người hỗ trợ như bạn để giúp giữ Tor luôn mạnh mẽ và an toàn cho hàng triệu người khắp thế giới.</string>
+    <string name="beta_intro">Chào mừng tới bản thử nghiệm. Trước khi bắt đầu, có vài điều bạn nên biết:</string>
+    <plurals name="n_invalid_bridges">
+        <item quantity="other">%1$d định dạng cầu nối không đúng, ở dòng đầu tiên là %2$d</item>
+    </plurals>
+    <string name="current_state">Trạng thái hiện hành:</string>
+    <string name="beta_test_thoroughly">Kiểm tra kỹ lưỡng</string>
+    <string name="beta_test_description">Đây là bản truy cập sớm nhằm kiểm thử và nêu phản hồi.</string>
+    <string name="beta_risks">Hiểu rõ rủi ro</string>
+    <string name="beta_risks_description">Bản thử nghiệm có thể gây rò rỉ thông tin và không nên dùng cho hoạt động nhạy cảm.</string>
+    <string name="how_to_report_bugs">Cách để báo cáo lỗi</string>
+    <string name="external_link">Đường dẫn bên ngoài</string>
+    <string name="start_testing">Bắt đầu thử nghiệm</string>
+    <string name="beta_report_bugs">Báo cáo lỗi</string>
+    <string name="beta_report_bugs_description">Bạn có thể giúp bằng cách báo cáo lỗi bạn tìm thấy cho nhà phát triển.</string>
+    <string name="error_no_email_client">Không thấy máy khách thư điện tử.</string>
+    <string name="error_loading_apps">Không thể tải danh sách ứng dụng</string>
+    <string name="error_loading_apps_body">Thay vào đó, hiển thị kết quả đã được lưu đệm. Vài ứng dụng có thể thiếu hoặc cũ.</string>
+    <string name="retry">Thử lại</string>
+    <string name="duplicate_addresses">Các địa chỉ cầu nối trùng lặp bị loại bỏ.</string>
+    <string name="enable">Bật lên</string>
+    <string name="enable_verbose_logs_description">Nhật ký chi tiết có thể bao gồm thông tin riêng tư như địa chỉ của các trang web bạn đã kết nối. Điều này có thể hữu ích để chẩn đoán các sự cố cụ thể.</string>
+    <string name="enable_verbose_logs">Bật nhật ký chi tiết ?</string>
+    <string name="disable_verbose_logs_description">Tắt nhật ký chi tiết sẽ xóa vĩnh viễn mọi nhật ký đã được ghi lại tới thời điểm này. Điều này không thể được hoàn tác.</string>
+    <string name="disable_verbose_logs">Tắt và xóa nhật ký chi tiết?</string>
+    <string name="disable">Tắt</string>
+    <string name="verbose_logs_settings_description">Bao gồm thông tin bổ sung cho giải quyết vấn đề</string>
+    <string name="verbose_logs">Nhật ký chi tiết</string>
 </resources>

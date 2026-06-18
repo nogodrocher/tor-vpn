@@ -191,4 +191,17 @@
     <string name="added_by_you">Ditambahkan oleh Anda</string>
     <string name="bridge_type_added_by_you">%1$s (ditambahkan oleh Anda)</string>
     <string name="multiple_added_by_you">Beberapa jembatan (ditambahkan oleh Anda)</string>
+    <string name="error_no_email_client">Tidak ada aplikasi email yang ditemukan.</string>
+    <string name="error_loading_apps">Tidak dapat memuat daftar aplikasi</string>
+    <string name="error_loading_apps_body">Menampilkan hasil yang tersimpan di cache sebagai gantinya. Beberapa aplikasi mungkin tidak ada atau sudah tidak mutakhir.</string>
+    <string name="retry">Coba lagi</string>
+    <string name="duplicate_addresses">Alamat bridge duplikat telah dihapus.</string>
+    <string name="enable_verbose_logs_description">Log verbose dapat memuat informasi pribadi seperti alamat situs yang telah Anda hubungi. Ini dapat berguna untuk mendiagnosis masalah tertentu.</string>
+    <string name="enable_verbose_logs">Aktifkan log verbose?</string>
+    <string name="enable">Aktifkan</string>
+    <string name="disable_verbose_logs_description">Menonaktifkan log verbose akan menghapus secara permanen semua log yang telah direkam hingga saat ini. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="disable_verbose_logs">Nonaktifkan dan hapus log verbose?</string>
+    <string name="disable">Nonaktifkan</string>
+    <string name="verbose_logs_settings_description">Sertakan detail tambahan untuk pemecahan masalah</string>
+    <string name="verbose_logs">Log verbose</string>
 </resources>

@@ -200,6 +200,16 @@
     <string name="bridge_type_added_by_you">%1$s (curtha leis agatsa)</string>
     <string name="multiple_added_by_you">Droichid iolracha (curtha leis agatsa)</string>
     <string name="error_no_email_client">Níor aimsíodh aon chliant ríomhphoist.</string>
-    <string name="error_loading_apps">Ní féidir aipeanna suiteáilte a luchtú. Tá sonraí taisceáilte á thaispeáint.</string>
+    <string name="error_loading_apps">Níorbh fhéidir liosta na n-aipeanna a lódáil</string>
     <string name="retry">Déan iarracht eile</string>
+    <string name="duplicate_addresses">Seoltaí droichid dhúblacha bainte.</string>
+    <string name="error_loading_apps_body">Ag taispeáint torthaí taisceáilte ina ionad. Seans go bhfuil roinnt aipeanna ar iarraidh nó as dáta.</string>
+    <string name="enable_verbose_logs_description">D’fhéadfadh faisnéis phríobháideach a bheith i logaí mionsonraithe amhail seoltaí suíomhanna a bhfuil tú ceangailte leo. Is féidir leis seo a bheith úsáideach chun fadhbanna sonracha a dhiagnóisiú.</string>
+    <string name="enable_verbose_logs">Cumasaigh logaí foclacha?</string>
+    <string name="enable">Cumasaigh</string>
+    <string name="disable_verbose_logs_description">Má dhíchumasaítear logaí foclacha, scriosfar aon logaí atá gafa go dtí seo go buan. Ní féidir an gníomh seo a chealú.</string>
+    <string name="disable_verbose_logs">Logaí foclacha a dhíchumasú agus a scriosadh?</string>
+    <string name="disable">Díchumasaigh</string>
+    <string name="verbose_logs_settings_description">Cuir sonraí breise san áireamh le haghaidh fabhtcheartaithe</string>
+    <string name="verbose_logs">Logaí fócasacha</string>
 </resources>

@@ -194,7 +194,16 @@
     <string name="error_no_email_client">Bir e-posta istemcisi bulunamadı.</string>
     <string name="bridge_type_added_by_you">%1$s (sizin eklediğiniz)</string>
     <string name="multiple_added_by_you">Bir kaç köprü (sizin eklediğiniz)</string>
-    <string name="error_loading_apps">Kurulu uygulamalar yüklenemiyor. Önbelleğe alınan veriler gösteriliyor.</string>
+    <string name="error_loading_apps">Uygulama listesi yüklenemedi</string>
     <string name="retry">Yeniden dene</string>
     <string name="duplicate_addresses">Yinelenen köprü adresleri kaldırıldı.</string>
+    <string name="error_loading_apps_body">Bunun yerine önbellekteki sonuçlar gösteriliyor. Bazı uygulamalar eksik veya güncel olmayabilir.</string>
+    <string name="enable_verbose_logs_description">Ayrıntılı günlük kayıtları, bağlandığınız sitelerin adresleri gibi kişisel bilgileri içerebilir. Bu, belirli sorunları tespit etmek için yararlı olabilir.</string>
+    <string name="enable_verbose_logs">Ayrıntılı günlük kaydı etkinleştirilsin mi?</string>
+    <string name="enable">Etkinleştir</string>
+    <string name="disable_verbose_logs_description">Ayrıntılı günlük kaydını devre dışı bırakmak, o ana kadar kaydedilen tüm günlük kayıtlarını kalıcı olarak silecektir. Bu işlem geri alınamaz.</string>
+    <string name="disable_verbose_logs">Ayrıntılı günlük kaydı devre dışı bırakılıp silinsin mi?</string>
+    <string name="disable">Devre dışı bırak</string>
+    <string name="verbose_logs_settings_description">Sorun giderme için ek ayrıntıları dahil et</string>
+    <string name="verbose_logs">Ayrıntılı günlük kayıtları</string>
 </resources>

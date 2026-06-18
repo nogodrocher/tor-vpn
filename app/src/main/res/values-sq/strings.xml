@@ -195,6 +195,15 @@
     <string name="multiple_added_by_you">Ura të shumta (shtuar nga ju)</string>
     <string name="error_no_email_client">S’u gjet klient email.</string>
     <string name="retry">Riprovo</string>
-    <string name="error_loading_apps">S’arrihet të ngarkohen aplikacione të instaluar. Po shfaqen të dhëna prej fshehtine.</string>
+    <string name="error_loading_apps">S’u arrit të ngarkohej listë aplikacionesh</string>
     <string name="duplicate_addresses">U hoqën adresa të përsëdytura urash.</string>
+    <string name="error_loading_apps_body">Në vend të kësaj po shfaqen përfundime të ruajtur në fshehtinë. Disa aplikacione mund të mungojnë, ose të mos jenë të përditësuar.</string>
+    <string name="enable_verbose_logs_description">Regjistrat e hollësishëm mund të përmbajnë informacion privat, bie fjala adresat e sajteve te të cilët jeni lidhur. Kjo mund të jetë e dobishme për të diagnostikuar probleme specifike.</string>
+    <string name="enable_verbose_logs">Të aktivizohen regjistra të hollësishëm?</string>
+    <string name="enable">Aktivizoji</string>
+    <string name="disable_verbose_logs_description">Çaktivizimi i regjistrave të hollësishëm do të fshijë përgjithnjë çfarëdo regjistrash që janë krijuar deri në këtë pikë. Ky veprim s’mund të zhbëhet.</string>
+    <string name="disable_verbose_logs">Të çaktivizohen dhe të fshihen regjistra të hollësishëm?</string>
+    <string name="disable">Çaktivizoji</string>
+    <string name="verbose_logs_settings_description">Përfshi hollësi shtesë, për diagnostikim</string>
+    <string name="verbose_logs">Regjistra të hollësishëm</string>
 </resources>

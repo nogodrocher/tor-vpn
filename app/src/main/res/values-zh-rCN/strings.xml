@@ -192,7 +192,16 @@
     <plurals name="n_invalid_bridges">
         <item quantity="other">%1$d 个网桥格式错误，第一个位于第 %2$d 行</item>
     </plurals>
-    <string name="error_loading_apps">无法加载已安装的应用。正在显示缓存数据。</string>
+    <string name="error_loading_apps">无法加载应用列表</string>
     <string name="retry">重试</string>
     <string name="duplicate_addresses">重复的网桥地址已移除。</string>
+    <string name="error_loading_apps_body">将显示缓存结果。部分应用可能缺失或已过时。</string>
+    <string name="enable_verbose_logs_description">详细日志可能包含隐私信息，例如您连接过的网站地址。这有助于排查特定问题。</string>
+    <string name="enable_verbose_logs">启用详细日志？</string>
+    <string name="enable">启用</string>
+    <string name="disable_verbose_logs_description">禁用详细日志将永久删除迄今为止已捕获的任何日志。此操作无法撤销。</string>
+    <string name="disable_verbose_logs">禁用并删除详细日志？</string>
+    <string name="disable">禁用</string>
+    <string name="verbose_logs_settings_description">包含用于故障排除的额外详细信息</string>
+    <string name="verbose_logs">详细日志</string>
 </resources>

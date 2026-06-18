@@ -196,4 +196,5 @@
     <string name="error_no_email_client">Ekkert tölvupóstforrit fannst.</string>
     <string name="error_loading_apps">Mistókst að hlaða inn uppsettum forritum. Birti gögn úr biðminni.</string>
     <string name="retry">Reyna aftur</string>
+    <string name="duplicate_addresses">Tvítekin vistföng brúa fjarlægð.</string>
 </resources>

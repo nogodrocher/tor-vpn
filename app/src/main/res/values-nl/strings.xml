@@ -48,7 +48,7 @@
     <string name="tor_logs">Tor-logboeken</string>
     <string name="always_on_vpn">Altijd VPN</string>
     <string name="unknown">Onbekend</string>
-    <string name="signal">Signaal</string>
+    <string name="signal">Signal</string>
     <string name="qs_error">Verbindingsfout</string>
     <string name="appearance">Uiterlijk</string>
     <string name="report_bug">Rapporteer een bug</string>
@@ -193,4 +193,8 @@
     <string name="start_testing">Start met testen</string>
     <string name="beta_report_bugs">Problemen melden</string>
     <string name="beta_report_bugs_description">Je kunt helpen door eventuele bugs die je tegenkomt te melden aan onze ontwikkelaars.</string>
+    <string name="error_loading_apps">Laden geïnstalleerde apps mislukt. Cache wordt getoond.</string>
+    <string name="duplicate_addresses">Dubbele bruggen verwijderd.</string>
+    <string name="error_no_email_client">Geen e-mailapp gevonden.</string>
+    <string name="retry">Opnieuw proberen</string>
 </resources>

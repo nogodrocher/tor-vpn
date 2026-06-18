@@ -9,10 +9,10 @@
     <string name="down">Para baixo</string>
     <string name="this_browser">Este navegador</string>
     <string name="circuits">Circuitos</string>
-    <string name="use_a_bridge">Utilizar uma ponte</string>
+    <string name="use_a_bridge">Usar Pontes</string>
     <string name="current_bridge">Ponte atual</string>
     <string name="bridges">Pontes</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (integrado)</string>
     <string name="none">Nenhuma</string>
     <string name="telegram">Telegram</string>
     <string name="help">Ajuda</string>
@@ -131,9 +131,9 @@
     <string name="exit_location">Localização de sair</string>
     <string name="obfs4_bridge">Ponte obfs4</string>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s ponte adicionada</item>
-        <item quantity="many">%1$s pontes adicionadas</item>
-        <item quantity="other">%1$s pontes adicionadas</item>
+        <item quantity="one">%1$s ponte</item>
+        <item quantity="many">%1$s de pontes</item>
+        <item quantity="other">%1$s pontes</item>
     </plurals>
     <string name="bug_gitlab">No GitLab</string>
     <string name="connect_direct_to_tor">Ligar diretamente ao Tor</string>
@@ -173,7 +173,7 @@
     <string name="app_name_pingpong">Ping pong</string>
     <string name="learn_more">Saiba mais</string>
     <string name="about_support_action">Doar agora</string>
-    <string name="bridge_address_description">Adicione uma ou mais pontes fornecidas por uma pessoa ou organização confiável. Além das pontes \"vanilla\", Tor VPN suporta os seguintes transportes conetáveis:</string>
+    <string name="bridge_address_description">Cole os endereços de ponte que já conhece</string>
     <string name="about_support_title">Criado por uma organização sem fins lucrativos</string>
     <string name="about_support_description">Nós contamos com os apoiantes como você para nos ajudar a manter o Tor robusto e seguro para milhões de pessoas em todo o mundo.</string>
     <string name="beta_intro">Bem-vindo à versão Beta. Antes de começar, há algumas coisas que deveria saber:</string>
@@ -187,4 +187,8 @@
     <string name="beta_report_bugs">Reportar erros</string>
     <string name="beta_report_bugs_description">Pode ajudar a reportar quaisquer erros que encontrar para os nossos programadores.</string>
     <string name="added_by_you">Adicionada por si</string>
+    <string name="bridge_type_added_by_you">%1$s (adicionado por ti)</string>
+    <string name="multiple_added_by_you">Várias pontes (adicionadas por ti)</string>
+    <string name="accessibility_back_button">Voltar</string>
+    <string name="error_no_email_client">Nenhum cliente de e-mail encontrado.</string>
 </resources>
