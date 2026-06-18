@@ -4,6 +4,28 @@
 
 <!-- Key: New; Fixed; Improved; Deprecated; Removed; Security; Other -->
 
+## Beta 8 (1.8.0Beta)
+![An illustration of pixelated bugs](img/vpn-beta-5.png){width=512px}
+Beta 8 (1.8.0Beta) introduces a few UI improvements and extends the bridge support.
+
+### New
+* Support for new bridge settings, such as SNI imitation
+* Ability to toggle Tor logs between default and verbose output
+
+### Fixed
+* Semi-transparent background behind the 3-button navigation bar improves readability of help pages and facilitates navigation
+
+### Improved
+* More recognizable globe icons for exit node selection
+* Improved error handling layout in the app selection screen (props to Divyam)
+* Improved UX for manual bridge selection, ensuring manually added bridges are automatically selected for use
+* Improved translations
+
+### Other
+* updated Arti (Rust tor client) to 2.3.0 v2
+
+---
+
 ## Beta 7 (1.7.0Beta)
 
 ![An illustration of pixelated bugs](img/vpn-beta-5.png){width=512px}
