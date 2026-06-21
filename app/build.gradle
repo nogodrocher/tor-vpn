@@ -4,6 +4,7 @@ import com.android.build.OutputFile
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.android.legacy.kapt)
+    alias(libs.plugins.jetbrains.kotlin.compose)
     alias(libs.plugins.jetbrains.kotlin.serialization)
     id 'androidx.navigation.safeargs.kotlin'
 }
@@ -108,6 +109,7 @@ android {
     buildFeatures {
         dataBinding = true
         buildConfig = true
+        compose = true
     }
 
     tasks.register("prepareKotlinBuildScriptModel") {}
@@ -142,4 +144,11 @@ dependencies {
     //tried this, still not sure we require this so commented for time being.
 /*    implementation("androidx.datastore:datastore-preferences:1.0.0")*/
 
+    // Compose
+    implementation platform(libs.androidx.compose.bom)
+    implementation libs.bundles.compose
+    debugImplementation libs.bundles.composeDebug
+
+    // Navigation3
+    implementation libs.bundles.navigation3
 }
