@@ -5,24 +5,36 @@
 <!-- Key: New; Fixed; Improved; Deprecated; Removed; Security; Other -->
 
 ## Beta 8 (1.8.0Beta)
-![An illustration of pixelated bugs](img/vpn-beta-5.png){width=512px}
-Beta 8 (1.8.0Beta) introduces a few UI improvements and extends the bridge support.
+
+![A screenshot of VPN Beta 8](img/vpn-beta-8.png){width=512px}
+
+Beta 8 (1.8.0Beta) adds support for additional bridge flags, plus the ability to toggle between normal and verbose Tor logs. This release also features an update to Arti and several small refinements to the user interface.
 
 ### New
-* Support for new bridge settings, such as SNI imitation
-* Ability to toggle Tor logs between default and verbose output
+
+* Additional bridge flags, including for Server Name Indication (SNI) spoofing, are now supported by Tor VPN.
+* Verbose Tor logs can now be manually enabled in Configure to capture extra detail to help with troubleshooting.
 
 ### Fixed
-* Semi-transparent background behind the 3-button navigation bar improves readability of help pages and facilitates navigation
+
+* Added a (previously missing) translucent background to the 3-button navigation bar to improve readability when overlaying other content.
 
 ### Improved
-* More recognizable globe icons for exit node selection
-* Improved error handling layout in the app selection screen (props to Divyam)
-* Improved UX for manual bridge selection, ensuring manually added bridges are automatically selected for use
-* Improved translations
+
+* The icon used for the exit location button has been swapped to a more recognizable globe.
+* Swapped the snackbar added in Beta 6 for the Apps retrieval error to a more permanent card.
+* Bridges provided by you are now selected automatically for use when added.
+* Updated and improved translations, especially German.
 
 ### Other
-* updated Arti (Rust tor client) to 2.3.0 v2
+
+* Updated Arti, our modern Tor client written in Rust, to Arti 2.3.0 (7 May 2026).
+
+### Community Contributions
+
+Thank you to the following volunteers who contributed their expertise, labor and time to this release:
+
+* @ahujadivyam 
 
 ---
 
@@ -34,8 +46,7 @@ Beta 7 (1.7.0Beta) introduces fixes for several bugs affecting Tor VPN's user in
 
 ### New
 
-* Tor VPN now targets Android API 36.
-* Slovak localization has been added.
+* Tor VPN now supports the Slovak language.
 
 ### Fixed
 
@@ -50,8 +61,9 @@ Beta 7 (1.7.0Beta) introduces fixes for several bugs affecting Tor VPN's user in
 
 ### Other
 
+* Tor VPN now targets Android API 36.
 * Updated Tor VPN to the most recent version of onionmasq.
-* Updated other app dependencies (e.g. Glide, Gson, webkit).
+* Updated other dependencies like Glide, Gson, and WebKit.
 
 ---
 
