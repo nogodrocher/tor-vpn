@@ -13,8 +13,6 @@ import android.text.TextUtils
 import android.util.Log
 import androidx.annotation.WorkerThread
 import androidx.core.net.toUri
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -26,8 +24,8 @@ import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.HORIZONTAL
 import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.SECTION_HEADER_VIEW
 import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.SHOW_APPS_VIEW
 import org.torproject.vpn.ui.approuting.model.AppItemModel
+import org.torproject.vpn.utils.Json
 import org.torproject.vpn.utils.PreferenceHelper
-import java.lang.reflect.Type
 
 
 class AppManager(private val context: Context) {
@@ -208,7 +206,7 @@ class AppManager(private val context: Context) {
         preferenceHelper.updateAppSettings(
             protectAllApps = (sortedBrowsers.size + sortedOtherApps.size + systemApps.size) == protectedApps.size,
             protectedApps = protectedApps,
-            cachedApps = Gson().toJson(resultList)
+            cachedApps = Json.encodeToString(resultList)
         )
 
         return AppListResult.Success(resultList)
@@ -311,13 +309,9 @@ class AppManager(private val context: Context) {
         }
 
     fun loadCachedApps(): List<AppItemModel> {
-        val gson = Gson()
-        val appItemModelListType: Type = object : TypeToken<ArrayList<AppItemModel?>?>() {}.type
-        return gson.fromJson<List<AppItemModel>>(preferenceHelper.cachedApps, appItemModelListType)?.let { list ->
-            sortCachedApps(list)
-        } ?: run {
-            emptyList()
-        }
+        return preferenceHelper.cachedApps?.let { apps ->
+            sortCachedApps(Json.decodeFromString(apps))
+        } ?: emptyList()
     }
 
     private fun sortCachedApps(list: List<AppItemModel>): List<AppItemModel> {

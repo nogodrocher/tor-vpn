@@ -15,8 +15,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.asFlow
 import androidx.lifecycle.viewModelScope
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -31,6 +29,7 @@ import org.torproject.onionmasq.BridgeLineParser
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.approuting.model.AppItemModel
+import org.torproject.vpn.utils.Json
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.PreferenceHelper.Companion.PROTECTED_APPS
@@ -330,18 +329,15 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
         }
         preferenceHelper.updateAppSettings(
             protectedApps = protectedApps,
-            cachedApps =  Gson().toJson(mutableList),
+            cachedApps =  Json.encodeToString(mutableList),
             protectAllApps = isChecked
         )
     }
 
     private fun loadCachedApps(): List<AppItemModel> {
-        val gson = Gson()
-        val appItemModelListType: Type = object : TypeToken<ArrayList<AppItemModel?>?>() {}.type
-        return gson.fromJson<List<AppItemModel>>(preferenceHelper.cachedApps, appItemModelListType)
-            ?: run {
-            emptyList()
-        }
+        return preferenceHelper.cachedApps?.let { apps ->
+            Json.decodeFromString(apps)
+        } ?: emptyList()
     }
 
     private fun attemptCancel() {

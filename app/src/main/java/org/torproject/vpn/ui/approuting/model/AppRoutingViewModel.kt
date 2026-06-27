@@ -6,7 +6,6 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.SharingStarted
@@ -17,6 +16,7 @@ import kotlinx.coroutines.withContext
 import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.CELL
 import org.torproject.vpn.ui.approuting.data.AppListResult
 import org.torproject.vpn.ui.approuting.data.AppManager
+import org.torproject.vpn.utils.Json
 import org.torproject.vpn.utils.PreferenceHelper.Companion.CACHED_APPS
 import org.torproject.vpn.utils.PreferenceHelper.Companion.PROTECT_ALL_APPS
 import org.torproject.vpn.vpn.VpnServiceCommand
@@ -103,7 +103,7 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
         val protectedApps = updateProtectedAppList(model)
         appManager.preferenceHelper.updateAppSettings(
             protectedApps = protectedApps,
-            cachedApps = Gson().toJson(mutableList),
+            cachedApps = Json.encodeToString(mutableList),
             protectAllApps = mutableList.filter { it.viewType == CELL }.size == protectedApps.size
         )
         appList.postValue(mutableList)
@@ -133,7 +133,7 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
         appManager.preferenceHelper.updateAppSettings(
             protectedApps = protectedApps,
             protectAllApps = protectAllApps,
-            cachedApps = Gson().toJson(mutableList)
+            cachedApps = Json.encodeToString(mutableList)
         )
         appList.postValue(mutableList)
     }

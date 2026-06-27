@@ -1,10 +1,11 @@
 package org.torproject.vpn.circumvention
 
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
-import com.google.gson.annotations.SerializedName
-
+@Serializable
 data class BuiltInBridgesResponse(
-    @SerializedName("meek-azure")
+    @SerialName("meek-azure")
     val meek_azure: List<String>,
     val obfs4: List<String>,
     val snowflake: List<String>

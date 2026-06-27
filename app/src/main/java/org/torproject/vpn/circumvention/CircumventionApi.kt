@@ -1,12 +1,14 @@
 package org.torproject.vpn.circumvention
 
 import okhttp3.CertificatePinner
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
+import org.torproject.vpn.utils.Json
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
@@ -39,7 +41,9 @@ object ServiceBuilder {
 
     private val retrofit = Retrofit.Builder()
         .baseUrl("https://bridges.torproject.org/moat/circumvention/")
-        .addConverterFactory(GsonConverterFactory.create())
+        .addConverterFactory(
+            Json.asConverterFactory("application/json; charset=utf-8".toMediaType())
+        )
         .client(client)
         .build()
 

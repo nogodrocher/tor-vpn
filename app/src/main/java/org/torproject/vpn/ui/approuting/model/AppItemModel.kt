@@ -1,8 +1,9 @@
 package org.torproject.vpn.ui.approuting.model
 
-import com.google.gson.Gson
-import com.google.gson.GsonBuilder
+import kotlinx.serialization.Serializable
+import org.torproject.vpn.utils.Json
 
+@Serializable
 data class AppItemModel (
     val viewType: Int,
     val text: String,
@@ -29,8 +30,7 @@ data class AppItemModel (
 
     companion object {
         fun fromJson(json: String): AppItemModel {
-            val builder = GsonBuilder()
-            return builder.create().fromJson(json, AppItemModel::class.java)
+            return Json.decodeFromString(json)
         }
     }
 
@@ -39,8 +39,7 @@ data class AppItemModel (
     }
 
     override fun toString(): String {
-        val json = Gson().toJson(this)
-        return json
+        return Json.encodeToString(this)
     }
 
     // protectAllApps is excluded on purpose, so that List<AppItemModel> comparisons for

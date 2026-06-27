@@ -31,6 +31,7 @@ import androidx.lifecycle.Lifecycle
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.transition.MaterialContainerTransform
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.serialization.json.Json
 import org.torproject.onionmasq.BridgeLineParser
 import org.torproject.onionmasq.BridgeLineParser.getIPtConfigFrom
 import org.torproject.vpn.R
@@ -39,6 +40,16 @@ import java.io.BufferedReader
 import java.text.SimpleDateFormat
 import java.util.Locale
 
+/**
+ * Reusable configuration for JSON serialization
+ */
+val Json = Json {
+    prettyPrint = true
+    ignoreUnknownKeys = true
+    coerceInputValues = true
+    explicitNulls = false
+    encodeDefaults = true
+}
 
 fun getTextColorAnimation(
     textView: TextView,

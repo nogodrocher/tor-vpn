@@ -4,11 +4,8 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
 import androidx.annotation.VisibleForTesting
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import org.torproject.vpn.ui.approuting.model.AppItemModel
 import org.torproject.vpn.ui.iconsetting.model.LauncherDefault
-import java.lang.reflect.Type
 import androidx.core.content.edit
 
 private const val TOR_VPN_SP: String = "tor-vpn"
@@ -84,13 +81,10 @@ class PreferenceHelper(context: Context) {
     // cachedTorApps returns a list of appIds of tor-powered apps installed on the device
     val cachedTorApps: List<String>
         get() {
-            val gson = Gson()
-            val appItemModelListType: Type = object : TypeToken<ArrayList<AppItemModel?>?>() {}.type
-            return gson.fromJson<List<AppItemModel>>(cachedApps, appItemModelListType)?.
-            filter { it.hasTorSupport ?: false }?.
-            mapNotNull { it.appId  } ?: run {
-                return@run emptyList()
-            }
+            val apps = cachedApps ?: return emptyList()
+            return Json.decodeFromString<List<AppItemModel>>(apps)
+                .filter { it.hasTorSupport ?: false }
+                .mapNotNull { it.appId  }
         }
 
 
@@ -114,18 +108,17 @@ class PreferenceHelper(context: Context) {
         get() {
             try {
                 val json = sharedPreference.getString(BRIDGE_LINES, null) ?: return emptyList()
-                val type: Type = object : TypeToken<List<String>>() {}.type
-                return Gson().fromJson(json, type) ?: emptyList()
+                return Json.decodeFromString<List<String>>(json)
             } catch (_: ClassCastException) {
                 // Legacy StringSet stored under this key — migrate to JSON list
                 val legacySet = sharedPreference.getStringSet(BRIDGE_LINES, null) ?: return emptyList()
                 val list = legacySet.toList()
                 sharedPreference.edit { remove(BRIDGE_LINES) }
-                sharedPreference.edit { putString(BRIDGE_LINES, Gson().toJson(list)) }
+                sharedPreference.edit { putString(BRIDGE_LINES, Json.encodeToString(list)) }
                 return list
             }
         }
-        set(value) = sharedPreference.edit { putString(BRIDGE_LINES, Gson().toJson(value)) }
+        set(value) = sharedPreference.edit { putString(BRIDGE_LINES, Json.encodeToString(value)) }
 
     var relayCountries
         get() = sharedPreference.getStringSet(EXIT_NODE_COUNTRIES, mutableSetOf<String>()) as Set<String>
