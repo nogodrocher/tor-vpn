@@ -1,0 +1,32 @@
+package org.torproject.vpn.ui.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
+
+/**
+ * Navigation display for compose screens
+ * @param startDestination Starting destination for the app
+ * @param onCloseRequest Callback to close app when there are no more screens left in backstack
+ */
+@Composable
+fun NavDisplay(startDestination: Destination, onCloseRequest: () -> Unit) {
+    val backstack = rememberNavBackStack(startDestination)
+
+    fun onNavigateUp() = if (backstack.size > 1) backstack.removeLastOrNull() else onCloseRequest()
+
+    NavDisplay(
+        backStack = backstack,
+        onBack = ::onNavigateUp,
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator()
+        ),
+        entryProvider = entryProvider {
+            // TODO: Add navigation entries here
+        }
+    )
+}
