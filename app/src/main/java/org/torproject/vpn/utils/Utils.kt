@@ -32,7 +32,6 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.transition.MaterialContainerTransform
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.json.Json
 import org.torproject.onionmasq.BridgeLineParser
 import org.torproject.onionmasq.BridgeLineParser.getIPtConfigFrom
@@ -203,17 +202,17 @@ fun getFormattedDate(timestamp: Long, locale: Locale?): String? {
     return sdf.format(timestamp)
 }
 
-fun updateDataUsage(dataUsage: StateFlow<DataUsage>, downstream: Long, upstream: Long): DataUsage {
-    val lastDataUsage: DataUsage = dataUsage.value
-    val updatedDataUsage = DataUsage()
-    updatedDataUsage.downstreamData = downstream
-    updatedDataUsage.upstreamData = upstream
-    val timeDelta = Math.max((updatedDataUsage.timeStamp - lastDataUsage.timeStamp) / 1000, 1)
-    updatedDataUsage.upstreamDataPerSec =
-        (updatedDataUsage.upstreamData - lastDataUsage.upstreamData) / timeDelta
-    updatedDataUsage.downstreamDataPerSec =
-        (updatedDataUsage.downstreamData - lastDataUsage.downstreamData) / timeDelta
-    return updatedDataUsage
+fun updateDataUsage(lastDataUsage: DataUsage, downstreamData: Long, upstreamData: Long): DataUsage {
+    val currentTimeStamp = System.currentTimeMillis()
+    val timeDelta = ((currentTimeStamp - lastDataUsage.timeStamp) / 1000).coerceAtLeast(1)
+
+    return DataUsage(
+        downstreamData = downstreamData,
+        upstreamData = upstreamData,
+        timeStamp = currentTimeStamp,
+        upstreamDataPerSec = (upstreamData - lastDataUsage.upstreamData) / timeDelta,
+        downstreamDataPerSec = (downstreamData - lastDataUsage.downstreamData) / timeDelta
+    )
 }
 
 fun formatBits(bits: Long): String {

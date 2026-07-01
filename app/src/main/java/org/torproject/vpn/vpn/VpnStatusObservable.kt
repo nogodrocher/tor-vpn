@@ -46,7 +46,7 @@ object VpnStatusObservable {
     }
 
     fun updateDataUsage(downstream: Long, upstream: Long) {
-        val updatedDataUsage = updateDataUsage(dataUsage, downstream, upstream)
+        val updatedDataUsage = updateDataUsage(dataUsage.value, downstream, upstream)
         _dataUsage.update { updatedDataUsage }
     }
 

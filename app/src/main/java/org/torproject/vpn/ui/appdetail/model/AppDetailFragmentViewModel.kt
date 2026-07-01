@@ -86,7 +86,7 @@ class AppDetailFragmentViewModel(application: Application) : AndroidViewModel(ap
             timer.schedule(object: TimerTask() {
                 override fun run() {
                     appUID.value?.let { id ->
-                        _dataUsage.update { updateDataUsage(dataUsage, OnionMasq.getBytesReceivedForApp(id.toLong()), OnionMasq.getBytesSentForApp(id.toLong())) }
+                        _dataUsage.update { updateDataUsage(dataUsage.value, OnionMasq.getBytesReceivedForApp(id.toLong()), OnionMasq.getBytesSentForApp(id.toLong())) }
                         _circuitList.postValue(OnionMasq.getCircuitCountryCodesForAppUid(id))
                     }
                 }
