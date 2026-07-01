@@ -122,7 +122,7 @@ android {
         disable.addAll("MissingTranslation", "VectorPath", "UnusedResources", "IconLocation", "ContentDescription", "RtlSymmetry", "GradleDependency")
         abortOnError true
         warningsAsErrors true
-        disable.addAll("AndroidGradlePluginVersion", "DiscouragedApi", "Typos", "ObsoleteSdkInt") // because ci is not respecting baseline for some reason
+        disable.addAll("AndroidGradlePluginVersion", "DiscouragedApi", "Typos") // because ci is not respecting baseline for some reason
     }
 }
 
