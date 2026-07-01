@@ -9,6 +9,7 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Resources
+import android.graphics.Bitmap
 import android.os.Build
 import android.graphics.Color
 import android.graphics.drawable.Drawable
@@ -22,6 +23,7 @@ import androidx.annotation.ColorRes
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.Guideline
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.toBitmap
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
@@ -39,6 +41,8 @@ import org.torproject.vpn.vpn.DataUsage
 import java.io.BufferedReader
 import java.text.SimpleDateFormat
 import java.util.Locale
+
+private const val TAG = "Utils"
 
 /**
  * Reusable configuration for JSON serialization
@@ -447,3 +451,22 @@ fun setupFragmentContainerInsets(
     }
 
 }
+
+/**
+ * Loads icon for the given package as bitmap
+ */
+fun getIconForPackage(context: Context, packageName: String): Bitmap {
+    return try {
+        val packageInfo = context.packageManager.getPackageInfo(packageName, 0)
+        val icon = packageInfo.applicationInfo!!.loadIcon(context.packageManager)
+        if (icon.intrinsicWidth > 0 && icon.intrinsicHeight > 0) {
+            icon.toBitmap(96, 96)
+        } else {
+            context.packageManager.defaultActivityIcon.toBitmap(96, 96)
+        }
+    } catch (exception: Exception) {
+        Log.e(TAG, "Failed to get icon for package!", exception)
+        context.packageManager.defaultActivityIcon.toBitmap(96, 96)
+    }
+}
+
