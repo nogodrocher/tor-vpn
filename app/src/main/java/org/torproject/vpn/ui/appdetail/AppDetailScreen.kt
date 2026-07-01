@@ -1,0 +1,317 @@
+package org.torproject.vpn.ui.appdetail
+
+import android.util.Log
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewWrapper
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import org.torproject.onionmasq.circuit.CircuitCountryCodes
+import org.torproject.vpn.R
+import org.torproject.vpn.ui.appdetail.menu.AppDetailMenu
+import org.torproject.vpn.ui.appdetail.menu.MenuItem
+import org.torproject.vpn.ui.appdetail.model.AppDetailViewModel
+import org.torproject.vpn.ui.approuting.model.App
+import org.torproject.vpn.ui.composable.CircuitListItem
+import org.torproject.vpn.ui.composable.DataUsage
+import org.torproject.vpn.ui.composable.TopAppBar
+import org.torproject.vpn.ui.preview.AppPreviewProvider
+import org.torproject.vpn.ui.preview.ThemePreviewProvider
+import org.torproject.vpn.ui.theme.appIconSizeMDPI
+import org.torproject.vpn.utils.getLaunchIntent
+import org.torproject.vpn.vpn.DataUsage
+import org.torproject.vpn.vpn.VpnStatusObservable
+import kotlin.uuid.Uuid
+
+private const val TAG = "AppDetailScreen"
+
+@Composable
+fun AppDetailScreen(
+    app: App,
+    onNavigateUp: () -> Unit = {},
+    viewModel: AppDetailViewModel = viewModel()
+) {
+
+    LaunchedEffect(key1 = Unit) {
+        viewModel.onInit(app)
+    }
+
+    val context = LocalContext.current
+
+    val isRouting by viewModel.isRouting.collectAsStateWithLifecycle()
+    val circuits by viewModel.circuits.collectAsStateWithLifecycle()
+    val dataUsage by viewModel.dataUsage.collectAsStateWithLifecycle()
+
+    ScreenContent(
+        app = app,
+        hasTorSupport = viewModel.hasTorSupport(app.uid),
+        isRouting = isRouting,
+        dataUsage = dataUsage,
+        circuits = circuits,
+        isVPNActive = VpnStatusObservable.isVPNActive(),
+        onNavigateUp = onNavigateUp,
+        onRoutingToggled = { enabled -> viewModel.updateRouting(enabled, app.packageName) },
+        onOpenApp = {
+            try {
+                context.startActivity(getLaunchIntent(context, app.packageName))
+            } catch (exception: Exception) {
+                Log.e(TAG, "Failed to launch ${app.packageName}", exception)
+            }
+        },
+        onRefreshCircuit = { viewModel.refreshCircuit(app.uid) }
+    )
+}
+
+@Composable
+fun ScreenContent(
+    app: App,
+    hasTorSupport: Boolean = false,
+    isRouting: Boolean = true,
+    dataUsage: DataUsage = DataUsage(),
+    circuits: List<CircuitCountryCodes> = emptyList(),
+    isVPNActive: Boolean = false,
+    onNavigateUp: () -> Unit = {},
+    onRoutingToggled: (enabled: Boolean) -> Unit = {},
+    onOpenApp: () -> Unit = {},
+    onRefreshCircuit: () -> Unit = {}
+) {
+    var shouldShowRefreshDialog by rememberSaveable { mutableStateOf(false) }
+
+    if (shouldShowRefreshDialog) {
+        RefreshDialog(
+            onDismiss = { shouldShowRefreshDialog = false },
+            onConfirm = {
+                shouldShowRefreshDialog = false
+                onRefreshCircuit()
+            }
+        )
+    }
+
+    @Composable
+    fun Menu() {
+        AppDetailMenu(hasTorSupport = hasTorSupport, isVPNActive = isVPNActive) { menuItem ->
+            when (menuItem) {
+                MenuItem.REFRESH_CIRCUIT -> { shouldShowRefreshDialog = true }
+            }
+        }
+    }
+
+    @Composable
+    fun DetailsTorSupport() {
+        Card(
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+            )
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.activity_horizontal_margin),
+                        vertical = dimensionResource(R.dimen.activity_vertical_margin)
+                    )
+            ) {
+                Text(
+                    text = stringResource(R.string.tor_powered_app),
+                    style = MaterialTheme.typography.bodyLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+
+                Text(
+                    text = stringResource(
+                        R.string.description_independent_tor_powered_app,
+                        app.name
+                    ),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+
+                TextButton(
+                    onClick = onOpenApp,
+                    enabled = getLaunchIntent(LocalContext.current, app.packageName) != null
+                ) {
+                    Text(
+                        modifier = Modifier.fillMaxWidth(),
+                        text = stringResource(R.string.action_open_app, app.name),
+                        style = MaterialTheme.typography.labelLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.End
+                    )
+                }
+            }
+        }
+    }
+
+    @Composable
+    fun DetailsNoTorSupport() {
+        Card(
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+            )
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Min),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                DataUsage(
+                    modifier = Modifier.weight(1F),
+                    icon = painterResource(R.drawable.ic_trend_down),
+                    title = stringResource(R.string.down),
+                    dataUsage = dataUsage.formattedDownstreamData
+                )
+
+                VerticalDivider()
+
+                DataUsage(
+                    modifier = Modifier.weight(1F),
+                    icon = painterResource(R.drawable.ic_trend_up),
+                    title = stringResource(R.string.up),
+                    dataUsage = dataUsage.formattedUpstreamData
+                )
+            }
+        }
+
+        ListItem(
+            onClick = { onRoutingToggled(!isRouting) },
+            content = {
+                Text(text = stringResource(R.string.action_protect_this_app))
+            },
+            trailingContent = {
+                Switch(
+                    checked = isRouting,
+                    onCheckedChange = { onRoutingToggled(!isRouting) }
+                )
+            }
+        )
+
+        if (circuits.isNotEmpty()) {
+            Text(
+                text = stringResource(R.string.circuits),
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            LazyColumn(modifier = Modifier.fillMaxWidth()) {
+                items(items = circuits, key = { Uuid.random() }) { circuitCountryCodes ->
+                    CircuitListItem(
+                        appName = app.name,
+                        circuitCountryCodes = circuitCountryCodes
+                    )
+                }
+            }
+        }
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                onNavigateUp = onNavigateUp,
+                actions = { Menu() }
+            )
+        }
+    ) { paddingValues ->
+        Column(
+            modifier = Modifier
+                .padding(paddingValues)
+                .fillMaxSize()
+                .padding(dimensionResource(R.dimen.default_padding)),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.default_padding)
+            )
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.compact_padding)
+                ),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Image(
+                    modifier = Modifier
+                        .requiredSize(appIconSizeMDPI)
+                        .clip(CircleShape),
+                    bitmap = app.icon,
+                    contentDescription = null
+                )
+
+                Text(
+                    text = app.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            when {
+                hasTorSupport -> DetailsTorSupport()
+                else -> DetailsNoTorSupport()
+            }
+        }
+    }
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@Preview
+@Composable
+private fun AppDetailScreenPreviewWithTor(@PreviewParameter(AppPreviewProvider::class) app: App) {
+    ScreenContent(
+        app = app,
+        isVPNActive = true,
+        hasTorSupport = true,
+    )
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@Preview
+@Composable
+private fun AppDetailScreenPreviewNoTor(@PreviewParameter(AppPreviewProvider::class) app: App) {
+    ScreenContent(
+        app = app,
+        hasTorSupport = false,
+        isVPNActive = true,
+        circuits = listOf(CircuitCountryCodes(arrayListOf("US", "JP", "BR", "ZA", "DE")))
+    )
+}

@@ -17,9 +17,7 @@ import kotlinx.serialization.Serializable
 data class App(
     val name: String,
     val packageName: String,
-    val uid: Int,
-    val isRoutingEnabled: Boolean,
-    val hasTorSupport: Boolean,
+    val uid: Long,
     val category: Category
 ) {
     @get:Composable

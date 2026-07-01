@@ -8,6 +8,8 @@ import android.animation.TimeAnimator
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.os.Build
@@ -20,6 +22,7 @@ import android.view.View
 import android.view.animation.AccelerateInterpolator
 import android.widget.TextView
 import androidx.annotation.ColorRes
+import androidx.annotation.DrawableRes
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.Guideline
 import androidx.core.content.ContextCompat
@@ -247,7 +250,8 @@ fun getDpInPx(context: Context, dp: Float): Int {
     return (dp * scale + 0.5f).toInt()
 }
 
-fun getFlagByCountryCode(context: Context, countryCode: String?): Drawable? {
+@DrawableRes
+fun getFlagResByCountryCode(context: Context, countryCode: String?): Int? {
     if (countryCode.isNullOrEmpty()) {
         return null
     }
@@ -267,7 +271,11 @@ fun getFlagByCountryCode(context: Context, countryCode: String?): Drawable? {
     val drawableName = "flag_${firstLetter.toString(16)}_${secondLetter.toString(16)}"
 
     @SuppressLint("DiscouragedApi") // TODO: "Maintain pair of available flags and country codes in a file to avoid this"
-    val resID: Int = context.resources.getIdentifier(drawableName, "drawable", context.packageName)
+    return context.resources.getIdentifier(drawableName, "drawable", context.packageName)
+}
+
+fun getFlagByCountryCode(context: Context, countryCode: String?): Drawable? {
+    val resID: Int = getFlagResByCountryCode(context, countryCode) ?: return null
     return try {
         ContextCompat.getDrawable(context, resID)
     } catch (e: Resources.NotFoundException) {
@@ -469,3 +477,29 @@ fun getIconForPackage(context: Context, packageName: String): Bitmap {
     }
 }
 
+/**
+ * Returns a launch intent for the package if exists
+ */
+fun getLaunchIntent(context: Context, packageName: String): Intent? {
+    val intent = when {
+        isTv(context) -> context.packageManager.getLeanbackLaunchIntentForPackage(packageName)
+        else -> context.packageManager.getLaunchIntentForPackage(packageName)
+    } ?: return null
+
+    return intent.apply {
+        addCategory(
+            if (isTv(context)) {
+                Intent.CATEGORY_LEANBACK_LAUNCHER
+            } else {
+                Intent.CATEGORY_LAUNCHER
+            }
+        )
+    }
+}
+
+/**
+ * Whether this device is TV
+ */
+private fun isTv(context: Context): Boolean {
+    return context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+}

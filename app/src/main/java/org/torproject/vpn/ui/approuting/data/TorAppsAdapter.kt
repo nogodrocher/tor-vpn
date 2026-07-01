@@ -3,15 +3,14 @@ package org.torproject.vpn.ui.approuting.data
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import org.torproject.vpn.databinding.AppItemViewBinding
-import org.torproject.vpn.ui.approuting.AppRoutingFragmentDirections
+import org.torproject.vpn.extensions.navigateTo
 import org.torproject.vpn.ui.approuting.model.AppItemModel
 import org.torproject.vpn.ui.glide.ApplicationInfoModel
-import org.torproject.vpn.utils.navigateSafe
+import org.torproject.vpn.ui.navigation.Destination
 
 class TorAppsAdapter(list: List<AppItemModel> = emptyList()) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
@@ -56,13 +55,9 @@ class TorAppsAdapter(list: List<AppItemModel> = emptyList()) : RecyclerView.Adap
             binding.tvAppTitle.text = appItem.text
             binding.root.setOnClickListener {
                 if (appItem.appId != null && appItem.uid != null) {
-                    val action = AppRoutingFragmentDirections.actionNavigationAppRoutingToAppDetailFragment(
-                        argAppUID = appItem.uid,
-                        argAppId = appItem.appId,
-                        argAppName = appItem.text,
-                        argIsBrowser = appItem.isBrowserApp ?: false,
-                        argHasTorSupport = appItem.hasTorSupport ?: false)
-                    binding.root.findNavController().navigateSafe(action)
+                    binding.root.context.navigateTo(
+                        Destination.AppDetail(appItem.toApp())
+                    )
                 }
             }
         }

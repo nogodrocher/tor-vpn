@@ -6,7 +6,6 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
-import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
@@ -17,11 +16,11 @@ import org.torproject.vpn.databinding.AppShowAppsViewBinding
 import org.torproject.vpn.databinding.AppSwitchItemViewBinding
 import org.torproject.vpn.databinding.AppTitleViewBinding
 import org.torproject.vpn.databinding.HorizontalRecyclerViewItemBinding
-import org.torproject.vpn.ui.approuting.AppRoutingFragmentDirections
+import org.torproject.vpn.extensions.navigateTo
 import org.torproject.vpn.ui.approuting.model.AppItemModel
 import org.torproject.vpn.ui.glide.ApplicationInfoModel
+import org.torproject.vpn.ui.navigation.Destination
 import org.torproject.vpn.utils.PreferenceHelper
-import org.torproject.vpn.utils.navigateSafe
 
 class AppListAdapter(
     list: List<AppItemModel> = emptyList(),
@@ -200,15 +199,9 @@ class AppListAdapter(
             binding.smItemSwitch.isChecked = isRoutingEnabled
             binding.root.setOnClickListener {
                 if (appItem.appId != null && appItem.uid != null) {
-                    val action =
-                        AppRoutingFragmentDirections.actionNavigationAppRoutingToAppDetailFragment(
-                            argAppUID = appItem.uid,
-                            argAppId = appItem.appId,
-                            argAppName = appItem.text,
-                            argIsBrowser = appItem.isBrowserApp ?: false,
-                            argHasTorSupport = appItem.hasTorSupport ?: false
-                        )
-                    binding.root.findNavController().navigateSafe(action)
+                    binding.root.context.navigateTo(
+                        Destination.AppDetail(appItem.toApp())
+                    )
                 }
             }
             binding.smItemSwitch.setOnCheckedChangeListener { switchBtn, isChecked ->
