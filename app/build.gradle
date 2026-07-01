@@ -122,7 +122,6 @@ android {
         disable.addAll("MissingTranslation", "VectorPath", "UnusedResources", "IconLocation", "ContentDescription", "RtlSymmetry", "GradleDependency")
         abortOnError true
         warningsAsErrors true
-        baseline file('lint-baseline.xml')
         disable.addAll("AndroidGradlePluginVersion", "DiscouragedApi", "Typos", "ObsoleteSdkInt") // because ci is not respecting baseline for some reason
     }
 }
