@@ -95,7 +95,6 @@ class AppDetailFragmentViewModel(application: Application) : AndroidViewModel(ap
     }
 
     override fun onCleared() {
-        super.onCleared()
         timer.cancel()
         packageManager = null
     }
