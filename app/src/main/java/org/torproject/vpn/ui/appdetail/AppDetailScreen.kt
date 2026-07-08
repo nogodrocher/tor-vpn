@@ -1,5 +1,6 @@
 package org.torproject.vpn.ui.appdetail
 
+import android.annotation.SuppressLint
 import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +20,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,6 +30,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -46,6 +51,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.launch
 import org.torproject.onionmasq.circuit.CircuitCountryCodes
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.appdetail.menu.AppDetailMenu
@@ -90,12 +96,16 @@ fun AppDetailScreen(
     val dataUsage by viewModel.dataUsage.collectAsStateWithLifecycle()
     val connectionState by VpnStatusObservable.statusLiveData.collectAsStateWithLifecycle()
 
+    val coroutineScope = rememberCoroutineScope()
+    val snackBarHostState = remember { SnackbarHostState() }
+
     ScreenContent(
         app = app,
         hasTorSupport = viewModel.hasTorSupport(app.uid),
         isRouting = isRouting,
         dataUsage = dataUsage,
         circuits = circuits,
+        snackBarHostState = snackBarHostState,
         isVPNActive = connectionState == ConnectionState.CONNECTED,
         onNavigateUp = onNavigateUp,
         onRoutingToggled = { enabled -> viewModel.updateRouting(enabled, app.packageName) },
@@ -104,6 +114,12 @@ fun AppDetailScreen(
                 context.startActivity(getLaunchIntent(context, app.packageName))
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to launch ${app.packageName}", exception)
+                coroutineScope.launch {
+                    @SuppressLint("LocalContextGetResourceValueCall")
+                    snackBarHostState.showSnackbar(
+                        message = context.getString(R.string.error_app_open)
+                    )
+                }
             }
         },
         onRefreshCircuit = { viewModel.refreshCircuit(app.uid) }
@@ -116,6 +132,7 @@ fun ScreenContent(
     hasTorSupport: Boolean = false,
     isRouting: Boolean = true,
     dataUsage: DataUsage = DataUsage(),
+    snackBarHostState: SnackbarHostState = SnackbarHostState(),
     circuits: List<CircuitCountryCodes> = emptyList(),
     isVPNActive: Boolean = false,
     onNavigateUp: () -> Unit = {},
@@ -257,6 +274,9 @@ fun ScreenContent(
     }
 
     Scaffold(
+        snackbarHost = {
+            SnackbarHost(hostState = snackBarHostState)
+        },
         topBar = {
             TopAppBar(
                 onNavigateUp = onNavigateUp,
