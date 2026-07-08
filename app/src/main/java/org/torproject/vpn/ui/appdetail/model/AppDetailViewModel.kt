@@ -40,17 +40,18 @@ class AppDetailViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun onInit(app: App) {
         isRouting.value = preferenceHelper.protectedApps.contains(app.packageName)
-        viewModelScope.launch {
-            while (isActive) {
-                dataUsage.value = updateDataUsage(
-                    dataUsage.value,
-                    OnionMasq.getBytesReceivedForApp(app.uid),
-                    OnionMasq.getBytesSentForApp(app.uid)
-                )
-                circuits.value = OnionMasq.getCircuitCountryCodesForAppUid(app.uid.toInt())
+    }
 
-                delay(1.seconds)
-            }
+    suspend fun onDataUsage(app: App) {
+        while (true) {
+            dataUsage.value = updateDataUsage(
+                dataUsage.value,
+                OnionMasq.getBytesReceivedForApp(app.uid),
+                OnionMasq.getBytesSentForApp(app.uid)
+            )
+            circuits.value = OnionMasq.getCircuitCountryCodesForAppUid(app.uid.toInt())
+
+            delay(1.seconds)
         }
     }
 

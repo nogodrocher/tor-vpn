@@ -41,7 +41,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.torproject.onionmasq.circuit.CircuitCountryCodes
 import org.torproject.vpn.R
@@ -67,14 +70,20 @@ private const val TAG = "AppDetailScreen"
 fun AppDetailScreen(
     app: App,
     onNavigateUp: () -> Unit = {},
-    viewModel: AppDetailViewModel = viewModel()
+    viewModel: AppDetailViewModel = viewModel(key = app.packageName)
 ) {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
 
-    LaunchedEffect(key1 = Unit) {
+    LaunchedEffect(key1 = app) {
         viewModel.onInit(app)
     }
 
-    val context = LocalContext.current
+    LaunchedEffect(key1 = lifecycleOwner, key2 = app) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            viewModel.onDataUsage(app)
+        }
+    }
 
     val isRouting by viewModel.isRouting.collectAsStateWithLifecycle()
     val circuits by viewModel.circuits.collectAsStateWithLifecycle()
