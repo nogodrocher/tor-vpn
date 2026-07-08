@@ -1,5 +1,6 @@
 package org.torproject.vpn
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -34,5 +35,13 @@ class ComposeActivity : ComponentActivity() {
                 )
             }
         }
+    }
+
+    override fun finish() {
+        Intent(this, MainActivity::class.java).also { intent ->
+            intent.flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            startActivity(intent)
+        }
+        super.finish()
     }
 }
