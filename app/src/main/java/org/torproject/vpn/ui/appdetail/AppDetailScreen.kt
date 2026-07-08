@@ -56,6 +56,7 @@ import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.appIconSizeMDPI
 import org.torproject.vpn.utils.getLaunchIntent
+import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.DataUsage
 import org.torproject.vpn.vpn.VpnStatusObservable
 import kotlin.uuid.Uuid
@@ -78,6 +79,7 @@ fun AppDetailScreen(
     val isRouting by viewModel.isRouting.collectAsStateWithLifecycle()
     val circuits by viewModel.circuits.collectAsStateWithLifecycle()
     val dataUsage by viewModel.dataUsage.collectAsStateWithLifecycle()
+    val connectionState by VpnStatusObservable.statusLiveData.collectAsStateWithLifecycle()
 
     ScreenContent(
         app = app,
@@ -85,7 +87,7 @@ fun AppDetailScreen(
         isRouting = isRouting,
         dataUsage = dataUsage,
         circuits = circuits,
-        isVPNActive = VpnStatusObservable.isVPNActive(),
+        isVPNActive = connectionState == ConnectionState.CONNECTED,
         onNavigateUp = onNavigateUp,
         onRoutingToggled = { enabled -> viewModel.updateRouting(enabled, app.packageName) },
         onOpenApp = {
