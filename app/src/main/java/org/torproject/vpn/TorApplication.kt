@@ -5,9 +5,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.torproject.onionmasq.OnionMasq
-import org.torproject.onionmasq.utils.Utils
-import org.torproject.vpn.ui.approuting.AppQueryReceiver
 import org.torproject.vpn.ui.approuting.data.AppManager
+import org.torproject.vpn.ui.approuting.data.AppQueryReceiver
 import org.torproject.vpn.utils.PreferenceHelper
 
 class TorApplication: Application() {
@@ -19,8 +18,7 @@ class TorApplication: Application() {
         AppQueryReceiver.register(this)
         val appManager = AppManager(this)
         CoroutineScope(Dispatchers.IO).launch {
-            appManager.checkNewInstalledApps()
-            OnionMasq.setExcludedUids(appManager.getTorPoweredApps());
+            OnionMasq.setExcludedUids(appManager.getInstalledTorPoweredAppsUid());
         }
     }
 }

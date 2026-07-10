@@ -23,9 +23,16 @@ import android.view.animation.AccelerateInterpolator
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalLocale
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.Guideline
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -462,7 +469,18 @@ fun setupFragmentContainerInsets(
 /**
  * Loads icon for the given package as bitmap
  */
-fun getIconForPackage(context: Context, packageName: String): Bitmap {
+@Composable
+fun getIconForPackage(
+    packageName: String,
+    context: Context = LocalContext.current,
+    isPreview: Boolean = LocalInspectionMode.current
+): ImageBitmap {
+    if (isPreview) {
+        return createBitmap(1, 1).apply {
+            eraseColor(Color.GRAY)
+        }.asImageBitmap()
+    }
+
     return try {
         val packageInfo = context.packageManager.getPackageInfo(packageName, 0)
         val icon = packageInfo.applicationInfo!!.loadIcon(context.packageManager)
@@ -474,7 +492,7 @@ fun getIconForPackage(context: Context, packageName: String): Bitmap {
     } catch (exception: Exception) {
         Log.e(TAG, "Failed to get icon for package!", exception)
         context.packageManager.defaultActivityIcon.toBitmap(96, 96)
-    }
+    }.asImageBitmap()
 }
 
 /**

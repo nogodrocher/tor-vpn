@@ -2,7 +2,6 @@ package org.torproject.vpn.ui.navigation
 
 import kotlinx.serialization.Serializable
 import androidx.navigation3.runtime.NavKey
-import org.torproject.vpn.ui.approuting.model.App
 
 /**
  * Destinations for navigation in compose
@@ -11,5 +10,8 @@ import org.torproject.vpn.ui.approuting.model.App
 sealed interface Destination : NavKey {
 
     @Serializable
-    data class AppDetail(val app: App) : Destination
+    data object AppRouting : Destination
+
+    @Serializable
+    data class AppDetail(val packageName: String) : Destination
 }

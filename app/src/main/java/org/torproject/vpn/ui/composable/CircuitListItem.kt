@@ -19,13 +19,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.util.fastForEach
 import org.torproject.onionmasq.circuit.CircuitCountryCodes
 import org.torproject.vpn.R
-import org.torproject.vpn.ui.approuting.model.App
-import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.spacingSizeSmall
 import org.torproject.vpn.ui.theme.spacingSizeVerySmall
@@ -115,9 +112,9 @@ fun CircuitListItem(
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
-private fun CircuitListItemPreview(@PreviewParameter(AppPreviewProvider::class) app: App) {
+private fun CircuitListItemPreview() {
     CircuitListItem(
-        appName = app.name,
+        appName = "Tor VPN",
         circuitCountryCodes = CircuitCountryCodes(arrayListOf("US", "JP", "BR", "ZA", "DE"))
     )
 }

@@ -31,6 +31,7 @@ import org.torproject.vpn.MainActivity
 import org.torproject.vpn.MainActivity.Companion.KEY_ACTION
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentConnectBinding
+import org.torproject.vpn.extensions.navigateTo
 import org.torproject.vpn.ui.exitselection.ExitSelectionFragment
 import org.torproject.vpn.ui.home.model.ACTION_APPS
 import org.torproject.vpn.ui.home.model.ACTION_CONNECTION
@@ -38,6 +39,7 @@ import org.torproject.vpn.ui.home.model.ACTION_EXIT_NODE_SELECTION
 import org.torproject.vpn.ui.home.model.ACTION_LOGS
 import org.torproject.vpn.ui.home.model.ACTION_REQUEST_NOTIFICATION_PERMISSION
 import org.torproject.vpn.ui.home.model.ConnectFragmentViewModel
+import org.torproject.vpn.ui.navigation.Destination
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyInsetsToGuideLineBottom
 import org.torproject.vpn.utils.applyInsetsToViewPadding
@@ -189,15 +191,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                                 )
                             }
                             ACTION_APPS -> {
-                                val shared = FragmentNavigatorExtras(
-                                    binding.includeStats.clAppsCard to "apps_container_transform"
-                                )
-                                findNavController().navigate(
-                                    R.id.action_navigation_connect_to_appRoutingFragment,
-                                    null,
-                                    null,
-                                    shared
-                                )
+                                requireContext().navigateTo(Destination.AppRouting)
                             }
                             ACTION_CONNECTION ->{
 

@@ -9,8 +9,6 @@ import android.view.View.GONE
 import android.view.Window
 import androidx.core.graphics.drawable.toDrawable
 import androidx.fragment.app.DialogFragment
-import org.torproject.onionmasq.OnionMasq
-import org.torproject.onionmasq.errors.ProxyStoppedException
 import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentDialogBinding
@@ -21,18 +19,8 @@ class BaseDialogFragment : DialogFragment(R.layout.fragment_dialog) {
     companion object {
         const val VIEW_TYPE: String = "viewType"
 
-        const val TYPE_REFRESH_ALL_CIRCUITS = 0
         const val TYPE_ENABLE_VERBOSE_LOGS = 2
         const val TYPE_DISABLE_VERBOSE_LOGS = 3
-
-
-        fun createRefreshAllCircuitsDialog(): BaseDialogFragment {
-            val fragment = BaseDialogFragment()
-            val args = Bundle()
-            args.putInt(VIEW_TYPE, TYPE_REFRESH_ALL_CIRCUITS)
-            fragment.arguments = args
-            return fragment
-        }
 
         fun createEnableVerboseLogsDialog(enabled: Boolean, onCancelListener: OnCancelInterface): BaseDialogFragment {
             val fragment = BaseDialogFragment()
@@ -86,19 +74,6 @@ class BaseDialogFragment : DialogFragment(R.layout.fragment_dialog) {
         binding.tvAction.setText(R.string.action_refresh)
 
         when (type) {
-            TYPE_REFRESH_ALL_CIRCUITS -> {
-                binding.ivHeader.setImageResource(R.drawable.ic_refresh_all)
-                binding.tvHeader.setText(R.string.refresh_all_circuits)
-                binding.tvDescription.setText(R.string.reload_all_circuits_description)
-                binding.tvAction.setOnClickListener { _ ->
-                    try {
-                        OnionMasq.refreshCircuits()
-                    } catch (e: ProxyStoppedException) {
-                        e.printStackTrace()
-                    }
-                    dismiss()
-                }
-            }
             TYPE_ENABLE_VERBOSE_LOGS -> {
                 binding.ivHeader.visibility = GONE
                 binding.tvDescription.setText(R.string.enable_verbose_logs_description)

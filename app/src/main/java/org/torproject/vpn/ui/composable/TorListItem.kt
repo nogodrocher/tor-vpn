@@ -1,0 +1,78 @@
+package org.torproject.vpn.ui.composable
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewWrapper
+import org.torproject.vpn.R
+import org.torproject.vpn.ui.preview.ThemePreviewProvider
+import org.torproject.vpn.ui.theme.appIconSizeMDPI
+import org.torproject.vpn.ui.theme.spacingSizeVerySmall
+import org.torproject.vpn.utils.getIconForPackage
+
+/**
+ * Composable to display details about an app which is powered by Tor
+ * @see AppListItem
+ */
+@Composable
+fun TorListItem(
+    modifier: Modifier = Modifier,
+    appName: String,
+    packageName: String,
+    onClick: () -> Unit = {}
+) {
+    Column(
+        modifier = modifier.clickable(onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(
+            space = dimensionResource(R.dimen.compact_padding)
+        )
+    ) {
+        Card(
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+            )
+        ) {
+            Image(
+                modifier = Modifier
+                    .padding(spacingSizeVerySmall)
+                    .requiredSize(appIconSizeMDPI)
+                    .clip(CircleShape),
+                bitmap = getIconForPackage(packageName = packageName),
+                contentDescription = null
+            )
+        }
+
+        Text(
+            text = appName,
+            style = MaterialTheme.typography.labelMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@Preview
+@Composable
+private fun TorListItemPreview() {
+    TorListItem(
+        appName = "Tor VPN",
+        packageName = "org.torproject.vpn",
+    )
+}

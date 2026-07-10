@@ -1,42 +1,29 @@
-package org.torproject.vpn.ui.approuting
+package org.torproject.vpn.ui.approuting.data
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import org.torproject.vpn.ui.approuting.data.AppManager
 
 class AppQueryReceiver : BroadcastReceiver() {
 
-    val TAG = AppQueryReceiver::class.java.simpleName
-
     override fun onReceive(context: Context?, intent: Intent?) {
-        if (context == null || intent == null ||
-            (intent.action != Intent.ACTION_PACKAGE_ADDED &&
-                    intent.action != Intent.ACTION_PACKAGE_REMOVED)
-        ) {
-            return
-        }
+        if (context != null && intent?.data != null) {
+            val appManager = AppManager(context)
+            val packageName = intent.data!!.encodedSchemeSpecificPart
 
-
-        val appManager = AppManager(context)
-
-        intent.data?.encodedSchemeSpecificPart?.let { packageName ->
             when (intent.action) {
                 Intent.ACTION_PACKAGE_ADDED -> {
                     if (!intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) {
-                        appManager.onAppIdChanged(true, packageName)
+                        appManager.updateAppRouting(true, packageName)
                     }
-
                 }
 
                 Intent.ACTION_PACKAGE_REMOVED -> {
                     if (!intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) {
-                        appManager.onAppIdChanged(false, packageName)
+                        appManager.updateAppRouting(false, packageName)
                     }
                 }
-
-                else -> {}
             }
         }
     }

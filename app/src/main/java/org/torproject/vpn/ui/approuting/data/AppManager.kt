@@ -2,40 +2,161 @@ package org.torproject.vpn.ui.approuting.data
 
 import android.Manifest.permission.INTERNET
 import android.content.Context
-import android.content.Intent
 import android.content.pm.ApplicationInfo
-import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
-import android.content.pm.ResolveInfo
 import android.content.pm.Signature
 import android.os.Build
-import android.text.TextUtils
 import android.util.Log
-import androidx.annotation.WorkerThread
-import androidx.core.net.toUri
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.torproject.onionmasq.OnionMasq
-import org.torproject.vpn.BuildConfig
-import org.torproject.vpn.R
-import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.CELL
-import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.HORIZONTAL_RECYCLER_VIEW
-import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.SECTION_HEADER_VIEW
-import org.torproject.vpn.ui.approuting.data.AppListAdapter.Companion.SHOW_APPS_VIEW
-import org.torproject.vpn.ui.approuting.model.AppItemModel
-import org.torproject.vpn.utils.Json
 import org.torproject.vpn.utils.PreferenceHelper
 
-
 class AppManager(private val context: Context) {
-    val preferenceHelper: PreferenceHelper = PreferenceHelper(context)
-    private val pm: PackageManager = context.packageManager
 
+    val preferenceHelper: PreferenceHelper = PreferenceHelper(context)
+    val packageManager: PackageManager = context.packageManager
+
+    val fastTorPoweredApps: Map<String, ApplicationInfo>
+        field = mutableMapOf()
+
+    val fastNonTorPoweredApps: Map<String, ApplicationInfo>
+        field = mutableMapOf()
+
+    val fastAllAppLabels: Map<String, String>
+        field = mutableMapOf()
+
+    private val TAG = AppManager::class.java.simpleName
+
+    init {
+        // Fetch app list in advance in background so that we don't need to cache things
+        CoroutineScope(Dispatchers.IO).launch {
+            getInstalledTorPoweredApps()
+            getInstalledNonTorPoweredApps()
+            fastAllAppLabels.putAll(getAllAppLabels())
+        }
+    }
+
+    /**
+     * Returns an array of tor powered apps uid installed on the device
+     */
+    fun getInstalledTorPoweredAppsUid(): LongArray {
+        return getInstalledTorPoweredApps().values.map { applicationInfo ->
+            applicationInfo.uid.toLong()
+        }.toLongArray()
+    }
+
+    /**
+     * Returns a map of package name and application info of installed apps that are
+     * powered by Tor
+     */
+    fun getInstalledTorPoweredApps(): Map<String, ApplicationInfo> {
+        return TOR_POWERED_APP_PACKAGE_NAMES.filter { (packageName, _) ->
+            try {
+                isValidTorPoweredApp(packageName)
+            } catch (_: PackageManager.NameNotFoundException) {
+                // package not found, ignore
+                false
+            }
+        }.mapNotNull { (packageName, _) ->
+            packageManager.getApplicationInfo(packageName, 0)
+        }.associateByTo(fastTorPoweredApps) { it.packageName }
+    }
+
+    /**
+     * Returns a map of packageName and ApplicationInfo of installed apps that are not
+     * powered by Tor
+     */
+    fun getInstalledNonTorPoweredApps(): MutableMap<String, ApplicationInfo> {
+        val flags = PackageManager.GET_PERMISSIONS
+        val packages = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.getInstalledPackages(
+                PackageManager.PackageInfoFlags.of(flags.toLong())
+            )
+        } else {
+            packageManager.getInstalledPackages(flags)
+        }
+        return packages.filter { it.requestedPermissions?.contains(INTERNET) == true }
+            .mapNotNull { if (!isValidTorPoweredApp(it.packageName)) it.applicationInfo else null }
+            .associateByTo(fastNonTorPoweredApps) { it.packageName }
+    }
+
+    /**
+     * Updates the internal stored set of apps protected by VPN
+     */
+    fun updateAppRouting(enable: Boolean, packageName: String) {
+        CoroutineScope(Dispatchers.IO).launch {
+            when {
+                TOR_POWERED_APP_PACKAGE_NAMES.contains(packageName) -> {
+                    if (isValidTorPoweredApp(packageName)) {
+                        OnionMasq.setExcludedUids(getInstalledTorPoweredAppsUid())
+                    }
+                }
+
+                !enable -> preferenceHelper.protectedApps.remove(packageName)
+                else -> preferenceHelper.protectedApps.add(packageName)
+            }
+        }
+    }
+
+    /**
+     * Checks whether a given package is a valid Tor powered app by comparing signatures
+     */
+    fun isValidTorPoweredApp(packageName: String) : Boolean {
+        if (!TOR_POWERED_APP_PACKAGE_NAMES.contains(packageName)) {
+            Log.e(TAG, "Package name is not assigned to a registered tor-powered app.")
+            return false
+        }
+
+        try {
+            val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+            } else {
+                @Suppress("DEPRECATION")
+                packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNATURES)
+            }
+
+            val signatures = when {
+                Build.VERSION.SDK_INT < Build.VERSION_CODES.P -> {
+                    @Suppress("DEPRECATION")
+                    packageInfo.signatures
+                }
+
+                packageInfo.signingInfo?.hasMultipleSigners() == true -> {
+                    packageInfo.signingInfo?.apkContentsSigners
+                }
+
+                else -> packageInfo.signingInfo?.signingCertificateHistory
+            } ?: emptyArray<Signature>()
+
+            signatures.forEach { signature ->
+                val signatureString = signature.toByteArray().joinToString(separator = "") { byte ->
+                    String.format("%02X", byte)
+                }
+
+                return TOR_POWERED_APP_PACKAGE_NAMES[packageName]?.contains(signatureString) == true
+            }
+        } catch (exception: Exception) {
+            Log.e(TAG, "Error verifying app signature", exception)
+            return false
+        }
+
+        Log.e(TAG, "The signature for the Tor-powered app $packageName does not match the expected signature!")
+        return false
+    }
+
+    /**
+     * Returns a map of package name and their user readable names
+     */
+    private fun getAllAppLabels(): Map<String, String> {
+        return (fastTorPoweredApps + fastNonTorPoweredApps).mapValues { (_, applicationInfo) ->
+            applicationInfo.loadLabel(packageManager).toString()
+        }
+    }
 
     companion object {
-        val TAG = AppManager::class.java.simpleName
-        val TOR_POWERED_APP_PACKAGE_NAMES: Map<String, List<String>> = hashMapOf(
+        private val TOR_POWERED_APP_PACKAGE_NAMES: Map<String, List<String>> = hashMapOf(
             // cwtch
             Pair("im.cwtch.flwtch", listOf(
                 "3082058830820370A003020102021438FAEF2EB2FC779A569410AA63DFB77F5FFFC58C300D06092A864886F70D01010B05003074310B3009060355040613025553311330110603550408130A43616C69666F726E6961311630140603550407130D4D6F756E7461696E205669657731143012060355040A130B476F6F676C6520496E632E3110300E060355040B1307416E64726F69643110300E06035504031307416E64726F69643020170D3231303532363230353733325A180F32303531303532363230353733325A3074310B3009060355040613025553311330110603550408130A43616C69666F726E6961311630140603550407130D4D6F756E7461696E205669657731143012060355040A130B476F6F676C6520496E632E3110300E060355040B1307416E64726F69643110300E06035504031307416E64726F696430820222300D06092A864886F70D01010105000382020F003082020A0282020100D3643EA961ED5C24C09D0F800FBF23E1A647139797164487F1EEEB8CB6A1617490EA67EB995866302B91C5FFC3747166DD911E7F4F590EC73D98A01F5FABB4E30C665F4A5BF58D4E07386A34A6B31C3C5B09ECFDEE7D5FE3CF8518E1F1FD4D24D873A1EDBFE7144F525A20501FF64DE0AE73C354DC4339C0ABF31CCB257634D56B7AB363083F67795A608F3C1AE768792A5F743DBE5C618306087BD41398EEA437324255B9897DCF36994CF725667367D0C3316B73AAB7FB8154FBB3442DE6F512836F81CAEDF1ABE92E82DD835F57CCE65D976B71D50838E276023955CAEF415614B01BF59E23E8EC34EBAE8E0A1E84AF55EF3620EFD4AB94AAB2454D7BC38107C520445D4B4ACEC11A5D95E6D8833C49250AF29212CB385C71A87FBDD408DA144061D42CAF75D6D01C65744D2C0578EB74B5C8A80915D2ECEFC7F80E7B88B9B969B18F8381FB164978A8036F2CEFCCE9C4F280DBE7336B234BF00486DF02F188BAC45A5C3F4E756B975714BE098F98BB51812C14C85DB0DC2C87A05521C36D3D5F68C294734F0E8FC6CD1AEE4AC798B3AB0CF07D9A384CD8A8B3DDF597F72476647EA0901E6A370DDACD06B2F71980004DA749CC95A87B44219E9A5A9DACDB8499B069EC3D92CFF9D5BD2A6EAE4624C20736D0C31AD9DA5AF21033019A9E968C82C48123E6BBBB11E5ED0D0714431B72BC428326E5FC3057F7B9A1AA9069B50203010001A310300E300C0603551D13040530030101FF300D06092A864886F70D01010B050003820201007EF7434EB5C22974493BF7E5C2731A010DE2EA5256B855B5E5BF7E520F95A165D4A2AC25AADC0028AEB4C901F5BA3A615576B33580B49070BB2E477640F8CB0B7DF18476B0F287D4D960EA129161D0BA7E30C0B768A73A7782286CD4AA4BF2DA3D3E638DF65F1A72FADA7A40E5385AD087D9CFC52EBB6AC2AAB8C058FFB58D690DBEFAC9858E9AA3914983FBC75A0962F5741D41FE1118E9CA729C5BBE24F4E0301D39DF3BB4DC16A1BFDAF0CC9EE948E0133CAF1B6744C9F25BB865CC834E30D5A5B9728766B813292EFDE3F25A0F0C90561859F02F5B5B0E70343C903B4C37588E27CF49D421267FB6FCF42F7083CC9051BBE0673B574AF8739FF31C7929848C937E645CBEF73B8B9544B6EEA1B22BFFEF2D0DDA5742169355466C389D5A578D42591176A033CB5CE2ED87E36DD92B81FCEF66289A424C0D6A575AD0DCEC99349CF31E1052D7F4816FF16D08DAD67F91E7552E279329A8F458C7C2C18014A2F5FDA77C546F8A31450320A62AE1BE0DE03FC3921372CAE0372D75D34841107943EFE8E8610EE2C089BAF30E1B391F4594060F0959191FF779E79F2A69E9F3E9EADC0D1BB8849485AE971AF0EB8B8D2515329D30F5969010435DCE34BEF30A71750801191E8858FE5FE4CF454EA0682838908DA5241A9B903E567F745AAAFB2964A3A05D0185F9588FD5A9231F9EF6F6523DC9451F63CB7EAEC61D208DEFA36E",
@@ -72,362 +193,4 @@ class AppManager(private val context: Context) {
             )),
         )
     }
-
-
-    /**
-     * Get application uids of tor-powered apps installed on the device.
-     */
-    fun getTorPoweredApps(): LongArray {
-        val uids = listOf<Long>().toMutableList()
-        for (appPackage in TOR_POWERED_APP_PACKAGE_NAMES.keys) {
-            try {
-                val uid = pm.getPackageUid(appPackage, 0)
-                if (hasValidSignature(appPackage)) {
-                    uids.add(uid.toLong())
-                }
-            } catch (_: PackageManager.NameNotFoundException) {
-                // package not found, ignore
-            }
-        }
-        return uids.toLongArray()
-    }
-
-    /**
-     * Checks if the app is system app or not.
-     */
-    private fun isSystemApp(packageInfo: PackageInfo): Boolean {
-        val flags = packageInfo.applicationInfo?.flags
-        return flags != null && ((flags and ApplicationInfo.FLAG_SYSTEM) != 0 ||
-                (flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0)
-
-    }
-
-    @WorkerThread
-    fun checkNewInstalledApps() {
-        val installedPackages = try {
-            getInstalledPackages()
-        } catch (e: PackageQueryException) {
-            Log.e(TAG, "Failed to check new installed apps", e)
-            return
-        }
-        val cachedPackageNames = loadCachedApps()
-            .filter { appItemModel -> appItemModel.viewType == CELL }
-            .mapNotNull { appItemModel -> appItemModel.appId }
-            .toSet()
-        val installedPackageNames = installedPackages
-            .mapNotNull { applicationInfo -> applicationInfo?.packageName }
-            .toSet()
-        if (cachedPackageNames == installedPackageNames) {
-            return
-        }
-        val newRemovedPackageNames = cachedPackageNames.minus(installedPackageNames)
-        val newInstalledPackageNames = installedPackageNames
-            .minus(cachedPackageNames)
-        val protectedApps = preferenceHelper.protectedApps
-
-        if (newInstalledPackageNames.isNotEmpty()) {
-            protectedApps.addAll(newInstalledPackageNames.toSet())
-        }
-        if (newRemovedPackageNames.isNotEmpty()) {
-            protectedApps.removeAll(newRemovedPackageNames.toSet())
-        }
-
-        // ensure that Tor powered apps are never part of protectedApps, since they are handled separately
-        protectedApps.removeAll(TOR_POWERED_APP_PACKAGE_NAMES.keys)
-        queryInstalledApps(protectedApps)
-    }
-
-    @WorkerThread
-    @Synchronized
-    private fun queryInstalledApps(protectedApps: MutableSet<String>) : AppListResult {
-        val installedPackages = try {
-            getInstalledPackages()
-        } catch (e: PackageQueryException) {
-            Log.e(TAG, "Failed to query installed apps", e)
-            val cachedApps = loadCachedApps()
-            return AppListResult.Error(cachedApps)
-        }
-        val installedBrowserPackageNames = getInstalledBrowserPackages()
-        val installedBrowsersApps = mutableListOf<AppItemModel>()
-        val installedTorApps = mutableListOf<AppItemModel>()
-        val protectAllApps = preferenceHelper.protectAllApps
-        val installedOtherApps = mutableListOf<AppItemModel>()
-        val systemApps = mutableListOf<AppItemModel>()
-
-        try {
-            val system = pm.getApplicationInfo("android", PackageManager.GET_META_DATA)
-            createAppItemModel(system, protectedApps = protectedApps, protectAllApps = protectAllApps)?.also {
-                systemApps.add(it)
-            }
-        } catch (e: PackageManager.NameNotFoundException) {
-        }
-
-        val torPoweredAppPackages = TOR_POWERED_APP_PACKAGE_NAMES.keys.toList()
-        for (appInfo in installedPackages) {
-            if (appInfo != null &&
-                appInfo.packageName != BuildConfig.APPLICATION_ID) {
-                try {
-                    createAppItemModel(appInfo, installedBrowserPackageNames, torPoweredAppPackages, protectedApps, protectAllApps)?.also {
-                        if (it.hasTorSupport == true) {
-                            installedTorApps.add(it)
-                        } else if (it.isBrowserApp == true) {
-                            installedBrowsersApps.add(it)
-                        } else if (isSystemApp(pm.getPackageInfo(appInfo.packageName, 0))) {
-                            systemApps.add(it)
-                        } else {
-                            installedOtherApps.add(it)
-                        }
-                    }
-                } catch (e: PackageManager.NameNotFoundException){
-                    Log.e(TAG, "app not found ${appInfo.packageName}",e)
-                }
-            }
-        }
-
-        val sortedTorApps = installedTorApps.sorted()
-        val sortedBrowsers = installedBrowsersApps.sorted()
-        val sortedOtherApps = installedOtherApps.sorted()
-        val resultList = mutableListOf<AppItemModel>()
-        if (sortedTorApps.isNotEmpty()) {
-            resultList.add(AppItemModel(SECTION_HEADER_VIEW, context.getString(R.string.app_routing_tor_apps)))
-            resultList.add(AppItemModel(HORIZONTAL_RECYCLER_VIEW, appList = sortedTorApps.sortedBy { it.text.lowercase() }))
-        }
-        if (sortedBrowsers.isNotEmpty()) {
-            resultList.add(AppItemModel(SECTION_HEADER_VIEW, context.getString(R.string.app_routing_browsers)))
-            resultList.addAll(sortedBrowsers.sortedBy { it.text.lowercase() })
-            resultList.add(AppItemModel(SECTION_HEADER_VIEW, context.getString(R.string.app_routing_other_apps)))
-        }
-        resultList.addAll(sortedOtherApps)
-
-        resultList.add(AppItemModel(SECTION_HEADER_VIEW, context.getString(R.string.app_routing_system_apps)))
-        resultList.add(AppItemModel(SHOW_APPS_VIEW, systemApps.size.toString()))
-        resultList.addAll(systemApps.sortedBy { it.text.lowercase() })
-
-        preferenceHelper.updateAppSettings(
-            protectAllApps = (sortedBrowsers.size + sortedOtherApps.size + systemApps.size) == protectedApps.size,
-            protectedApps = protectedApps,
-            cachedApps = Json.encodeToString(resultList)
-        )
-
-        return AppListResult.Success(resultList)
-    }
-
-    @WorkerThread
-    fun queryInstalledApps() : AppListResult {
-        val protectedApps = preferenceHelper.protectedApps
-        return queryInstalledApps(protectedApps)
-    }
-
-    private fun getInstalledPackages(): List<ApplicationInfo?> {
-        return try {
-            // only add apps which are allowed to use internet
-            pm.getInstalledPackages(PackageManager.GET_PERMISSIONS).filter {
-                it.requestedPermissions?.contains(INTERNET) == true
-            }.map { it.applicationInfo }
-        } catch (e: Exception) {
-            return try {
-                pm.getInstalledApplications(PackageManager.GET_META_DATA)
-                    .mapNotNull { app ->
-                        try {
-                            // Use flags correctly based on API version
-                            val pkgInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                pm.getPackageInfo(app.packageName, PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong()))
-                            } else {
-                                pm.getPackageInfo(app.packageName, PackageManager.GET_PERMISSIONS)
-                            }
-
-                            // Filter for apps with INTERNET permission
-                            if (pkgInfo.requestedPermissions?.contains(INTERNET) == true) {
-                                app
-                            } else {
-                                null
-                            }
-                        } catch (e: PackageManager.NameNotFoundException) {
-                            Log.w(TAG, "Package disappeared during iteration: ${app.packageName}")
-                            null
-                        } catch (e: Exception) {
-                            Log.w(TAG, "Failed to query package: ${app.packageName}", e)
-                            null
-                        }
-                    }
-            } catch (e: Exception) {
-                Log.e(TAG, "Fallback getInstalledApplications() failed", e)
-                throw PackageQueryException("Failed to query installed packages", e)
-            }
-        }
-    }
-
-    private fun createAppItemModel(
-        applicationInfo: ApplicationInfo,
-        browserPackages: List<String> = listOf(),
-        torPackages: List<String> = listOf(),
-        protectedApps: Set<String>? = setOf(),
-        protectAllApps: Boolean
-    ): AppItemModel? {
-        var appName = applicationInfo.loadLabel(pm) as? String
-        if (TextUtils.isEmpty(appName))
-            appName = applicationInfo.packageName
-
-        appName?.also {
-            val appUID = applicationInfo.uid
-            val packageName = applicationInfo.packageName
-            return AppItemModel(
-                CELL,
-                it,
-                packageName,
-                appUID,
-                (protectedApps?.contains(packageName) ?:run { false }) || protectAllApps,
-                protectAllApps,
-                browserPackages.contains(packageName),
-                torPackages.contains(packageName))
-        } ?: run {
-            Log.d(TAG, "no app name found for ${applicationInfo.packageName}")
-        }
-
-        return null
-    }
-
-    private fun  getInstalledBrowserPackages() :  List<String> {
-        val queryBrowsersIntent = Intent()
-            .setAction(Intent.ACTION_VIEW)
-            .addCategory(Intent.CATEGORY_BROWSABLE)
-            .setData("https://".toUri())
-
-        val installedBrowsers = mutableListOf<ResolveInfo>()
-        installedBrowsers.addAll(
-            pm.queryIntentActivities(
-                queryBrowsersIntent,
-                PackageManager.MATCH_ALL
-            )
-        )
-
-        val browserPackageNames = mutableListOf<String>()
-            for (browser in installedBrowsers) {
-                browserPackageNames.add(browser.activityInfo.packageName)
-            }
-            return browserPackageNames
-        }
-
-    fun loadCachedApps(): List<AppItemModel> {
-        return preferenceHelper.cachedApps?.let { apps ->
-            sortCachedApps(Json.decodeFromString(apps))
-        } ?: emptyList()
-    }
-
-    private fun sortCachedApps(list: List<AppItemModel>): List<AppItemModel> {
-        val installedBrowsersApps = mutableListOf<AppItemModel>()
-        var installedTorApps: AppItemModel? = null
-        val installedOtherApps = mutableListOf<AppItemModel>()
-        val systemApps = mutableListOf<AppItemModel>()
-        var inSystemSection = false
-        var systemAppsCount: String? = null
-
-        for (model in list) {
-            when (model.viewType) {
-                HORIZONTAL_RECYCLER_VIEW -> installedTorApps = model
-                SHOW_APPS_VIEW -> {
-                    inSystemSection = true
-                    systemAppsCount = model.text
-                }
-                CELL -> {
-                    if (inSystemSection) {
-                        systemApps.add(model)
-                    } else if (model.isBrowserApp == true) {
-                        installedBrowsersApps.add(model)
-                    } else {
-                        installedOtherApps.add(model)
-                    }
-                }
-                else -> { /* skip headers */ }
-            }
-        }
-
-        val sortedBrowsers = installedBrowsersApps.sortedBy { it.text.lowercase() }
-        val sortedOtherApps = installedOtherApps.sortedBy { it.text.lowercase() }
-        val sortedSystemApps = systemApps.sortedBy { it.text.lowercase() }
-        val resultList = mutableListOf<AppItemModel>()
-
-        if (installedTorApps != null) {
-            resultList.add(AppItemModel(SECTION_HEADER_VIEW, context.getString(R.string.app_routing_tor_apps)))
-            resultList.add(installedTorApps)
-        }
-        if (sortedBrowsers.isNotEmpty()) {
-            resultList.add(AppItemModel(SECTION_HEADER_VIEW, context.getString(R.string.app_routing_browsers)))
-            resultList.addAll(sortedBrowsers)
-            resultList.add(AppItemModel(SECTION_HEADER_VIEW, context.getString(R.string.app_routing_other_apps)))
-        }
-        resultList.addAll(sortedOtherApps)
-        resultList.add(AppItemModel(SECTION_HEADER_VIEW, context.getString(R.string.app_routing_system_apps)))
-        resultList.add(AppItemModel(SHOW_APPS_VIEW, systemAppsCount ?: sortedSystemApps.size.toString()))
-        resultList.addAll(sortedSystemApps)
-
-        return resultList
-    }
-
-    fun onAppIdChanged(added: Boolean, packageName: String?) {
-        CoroutineScope(Dispatchers.IO).launch {
-            packageName?.let { appId ->
-                val protectedAppsList = preferenceHelper.protectedApps
-
-                if (TOR_POWERED_APP_PACKAGE_NAMES.contains(appId)) {
-                    if (hasValidSignature(appId)) {
-                        OnionMasq.setExcludedUids(getTorPoweredApps())
-                    }
-                } else if (added && !protectedAppsList.contains(appId)) {
-                    protectedAppsList.add(appId)
-                } else if (!added) {
-                    protectedAppsList.remove(appId)
-                }
-
-                queryInstalledApps(protectedAppsList)
-            }
-        }
-    }
-
-    /**
-     * hasValidSignature returns true if
-     * - the package name is part of the TOR_POWERED_APP_PACKAGE_NAMES and
-     * - _any_ of an apps signatures (the package manager returns) matches the hexadecimal representations of the signatures in the TOR_POWERED_APP_PACKAGE_NAMES
-     * In case there are multiple signers of an app, _any_ of those signatures can match in order to return true.
-     * In case signatures of an app have been rotated over time, _any_ of the signatures used in the past can match in order to return true.
-     */
-    fun hasValidSignature(packageName: String) : Boolean {
-        if (!TOR_POWERED_APP_PACKAGE_NAMES.contains(packageName)) {
-            Log.e(TAG, "Package name is not assigned to a registered tor-powered app.")
-            return false
-        }
-
-        try {
-            val packageInfo: PackageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                pm.getPackageInfo(packageName, PackageManager.GET_SIGNING_CERTIFICATES)
-            } else {
-                pm.getPackageInfo(packageName, PackageManager.GET_SIGNATURES)
-            }
-
-            val signatures = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
-                packageInfo.signatures ?: emptyArray<Signature>()
-            } else if (packageInfo.signingInfo?.hasMultipleSigners() == true) {
-                packageInfo.signingInfo?.apkContentsSigners ?: emptyArray<Signature>()
-            } else {
-                packageInfo.signingInfo?.signingCertificateHistory ?: emptyArray<Signature>()
-            }
-
-            for (signature in signatures) {
-                val signatureString = signature.toByteArray().joinToString(separator = "") { byte ->
-                    String.format("%02X", byte)
-                }
-
-                if (TOR_POWERED_APP_PACKAGE_NAMES[packageName]?.contains(signatureString) ?: false) {
-                    return true
-                }
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "Error verifying app signature", e)
-            return false
-        }
-
-        Log.e(TAG, "The signature for the Tor-powered app $packageName does not match the expected signature!")
-        return false
-    }
-
 }

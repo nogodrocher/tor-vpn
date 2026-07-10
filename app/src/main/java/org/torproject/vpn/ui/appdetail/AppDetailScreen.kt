@@ -44,7 +44,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -57,13 +56,12 @@ import org.torproject.vpn.R
 import org.torproject.vpn.ui.appdetail.menu.AppDetailMenu
 import org.torproject.vpn.ui.appdetail.menu.MenuItem
 import org.torproject.vpn.ui.appdetail.model.AppDetailViewModel
-import org.torproject.vpn.ui.approuting.model.App
 import org.torproject.vpn.ui.composable.CircuitListItem
 import org.torproject.vpn.ui.composable.DataUsage
 import org.torproject.vpn.ui.composable.TopAppBar
-import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.appIconSizeMDPI
+import org.torproject.vpn.utils.getIconForPackage
 import org.torproject.vpn.utils.getLaunchIntent
 import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.DataUsage
@@ -74,20 +72,20 @@ private const val TAG = "AppDetailScreen"
 
 @Composable
 fun AppDetailScreen(
-    app: App,
+    packageName: String,
     onNavigateUp: () -> Unit = {},
-    viewModel: AppDetailViewModel = viewModel(key = app.packageName)
+    viewModel: AppDetailViewModel = viewModel(key = packageName)
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    LaunchedEffect(key1 = app) {
-        viewModel.onInit(app)
+    LaunchedEffect(key1 = packageName) {
+        viewModel.onInit(packageName)
     }
 
-    LaunchedEffect(key1 = lifecycleOwner, key2 = app) {
+    LaunchedEffect(key1 = lifecycleOwner, key2 = packageName) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            viewModel.onDataUsage(app)
+            viewModel.onDataUsage()
         }
     }
 
@@ -100,20 +98,21 @@ fun AppDetailScreen(
     val snackBarHostState = remember { SnackbarHostState() }
 
     ScreenContent(
-        app = app,
-        hasTorSupport = viewModel.hasTorSupport(app.uid),
+        packageName = packageName,
+        appName = viewModel.getAppLabel(),
+        hasTorSupport = viewModel.hasTorSupport(),
         isRouting = isRouting,
         dataUsage = dataUsage,
         circuits = circuits,
         snackBarHostState = snackBarHostState,
         isVPNActive = connectionState == ConnectionState.CONNECTED,
         onNavigateUp = onNavigateUp,
-        onRoutingToggled = { enabled -> viewModel.updateRouting(enabled, app.packageName) },
+        onRoutingToggled = { enabled -> viewModel.updateRouting(enabled) },
         onOpenApp = {
             try {
-                context.startActivity(getLaunchIntent(context, app.packageName))
+                context.startActivity(getLaunchIntent(context, packageName))
             } catch (exception: Exception) {
-                Log.e(TAG, "Failed to launch ${app.packageName}", exception)
+                Log.e(TAG, "Failed to launch $packageName", exception)
                 coroutineScope.launch {
                     @SuppressLint("LocalContextGetResourceValueCall")
                     snackBarHostState.showSnackbar(
@@ -122,13 +121,14 @@ fun AppDetailScreen(
                 }
             }
         },
-        onRefreshCircuit = { viewModel.refreshCircuit(app.uid) }
+        onRefreshCircuit = { viewModel.refreshCircuit() }
     )
 }
 
 @Composable
 fun ScreenContent(
-    app: App,
+    appName: String,
+    packageName: String,
     hasTorSupport: Boolean = false,
     isRouting: Boolean = true,
     dataUsage: DataUsage = DataUsage(),
@@ -186,18 +186,18 @@ fun ScreenContent(
                 Text(
                     text = stringResource(
                         R.string.description_independent_tor_powered_app,
-                        app.name
+                        appName
                     ),
                     style = MaterialTheme.typography.bodyMedium
                 )
 
                 TextButton(
                     onClick = onOpenApp,
-                    enabled = getLaunchIntent(LocalContext.current, app.packageName) != null
+                    enabled = getLaunchIntent(LocalContext.current, packageName) != null
                 ) {
                     Text(
                         modifier = Modifier.fillMaxWidth(),
-                        text = stringResource(R.string.action_open_app, app.name),
+                        text = stringResource(R.string.action_open_app, appName),
                         style = MaterialTheme.typography.labelLarge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -265,7 +265,7 @@ fun ScreenContent(
             LazyColumn(modifier = Modifier.fillMaxWidth()) {
                 items(items = circuits, key = { Uuid.random() }) { circuitCountryCodes ->
                     CircuitListItem(
-                        appName = app.name,
+                        appName =appName,
                         circuitCountryCodes = circuitCountryCodes
                     )
                 }
@@ -304,12 +304,12 @@ fun ScreenContent(
                     modifier = Modifier
                         .requiredSize(appIconSizeMDPI)
                         .clip(CircleShape),
-                    bitmap = app.icon,
+                    bitmap = getIconForPackage(packageName = packageName),
                     contentDescription = null
                 )
 
                 Text(
-                    text = app.name,
+                    text = appName,
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -327,9 +327,10 @@ fun ScreenContent(
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
-private fun AppDetailScreenPreviewWithTor(@PreviewParameter(AppPreviewProvider::class) app: App) {
+private fun AppDetailScreenPreviewWithTor() {
     ScreenContent(
-        app = app,
+        appName = "Tor VPN",
+        packageName = "org.torproject.vpn",
         isVPNActive = true,
         hasTorSupport = true,
     )
@@ -338,9 +339,10 @@ private fun AppDetailScreenPreviewWithTor(@PreviewParameter(AppPreviewProvider::
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
-private fun AppDetailScreenPreviewNoTor(@PreviewParameter(AppPreviewProvider::class) app: App) {
+private fun AppDetailScreenPreviewNoTor() {
     ScreenContent(
-        app = app,
+        appName = "Tor VPN",
+        packageName = "org.torproject.vpn",
         hasTorSupport = false,
         isVPNActive = true,
         circuits = listOf(CircuitCountryCodes(arrayListOf("US", "JP", "BR", "ZA", "DE")))

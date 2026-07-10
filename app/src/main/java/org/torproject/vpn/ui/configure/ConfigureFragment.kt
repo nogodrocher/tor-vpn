@@ -13,8 +13,10 @@ import androidx.navigation.fragment.findNavController
 import org.torproject.vpn.MainActivityViewModel
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentConfigureBinding
+import org.torproject.vpn.extensions.navigateTo
 import org.torproject.vpn.ui.base.view.BaseDialogFragment
 import org.torproject.vpn.ui.configure.model.ConfigureFragmentViewModel
+import org.torproject.vpn.ui.navigation.Destination
 import org.torproject.vpn.utils.navigateSafe
 import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
@@ -93,7 +95,7 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
     }
 
     override fun onAppsClicked(v: View) {
-        findNavController().navigateSafe(R.id.action_configureFragment_to_appRoutingFragment)
+        requireContext().navigateTo(Destination.AppRouting)
     }
 
     override fun onAppIconClicked(v: View) {

@@ -72,12 +72,4 @@ data class AppItemModel (
         result = 31 * result + (appList?.hashCode() ?: 0)
         return result
     }
-
-    // TODO: Delete this class when app routing is also in compose
-    fun toApp() = App(
-        name = text,
-        packageName = appId!!,
-        uid = uid!!.toLong(),
-        category = Category.OTHER
-    )
 }

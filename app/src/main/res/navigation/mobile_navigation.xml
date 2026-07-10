@@ -11,14 +11,6 @@
         android:label="@string/action_configure"
         tools:layout="@layout/fragment_configure">
         <action
-            android:id="@+id/action_configureFragment_to_appRoutingFragment"
-            app:destination="@id/appRoutingFragment"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right"
-            />
-        <action
             android:id="@+id/action_configureFragment_to_appearanceFragment"
             app:destination="@id/iconSettingsFragment"
             app:enterAnim="@anim/slide_in_right"
@@ -108,9 +100,6 @@
             app:popExitAnim="@anim/slide_out_right"
             />
         <action
-            android:id="@+id/action_navigation_connect_to_appRoutingFragment"
-            app:destination="@id/appRoutingFragment" />
-        <action
             android:id="@+id/action_navigation_connect_to_BridgesSettingsFragment"
             app:destination="@id/bridgeSettingsFragment"
             />
@@ -139,11 +128,6 @@
             />
 
     </fragment>
-    <fragment
-        android:id="@+id/appRoutingFragment"
-        android:name="org.torproject.vpn.ui.approuting.AppRoutingFragment"
-        android:label="AppRoutingFragment"
-        tools:layout="@layout/fragment_app_routing" />
     <fragment
         android:id="@+id/exitNodeFragment"
         android:name="org.torproject.vpn.ui.exitselection.ExitSelectionFragment"
