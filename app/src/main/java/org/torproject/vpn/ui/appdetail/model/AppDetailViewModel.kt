@@ -1,10 +1,11 @@
 package org.torproject.vpn.ui.appdetail.model
 
 import android.app.Application
-import android.content.pm.ApplicationInfo
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.application
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +20,10 @@ import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
 import kotlin.time.Duration.Companion.seconds
 
-class AppDetailViewModel(application: Application) : AndroidViewModel(application) {
+class AppDetailViewModel(
+    private val application: Application,
+    private val packageName: String
+) : AndroidViewModel(application) {
 
     private val appManager = AppManager(application)
     private val preferenceHelper = PreferenceHelper(application)
@@ -33,14 +37,9 @@ class AppDetailViewModel(application: Application) : AndroidViewModel(applicatio
         field = MutableStateFlow(DataUsage())
 
     val isRouting: StateFlow<Boolean>
-        field = MutableStateFlow(true)
+        field = MutableStateFlow(preferenceHelper.protectedApps.contains(packageName))
 
-    private lateinit var applicationInfo: ApplicationInfo
-
-    fun onInit(packageName: String) {
-        isRouting.value = preferenceHelper.protectedApps.contains(packageName)
-        applicationInfo = appManager.packageManager.getApplicationInfo(packageName, 0)
-    }
+    private val applicationInfo = appManager.packageManager.getApplicationInfo(packageName, 0)
 
     suspend fun onDataUsage() {
         while (true) {
@@ -60,12 +59,12 @@ class AppDetailViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun hasTorSupport(): Boolean {
-        return appManager.isValidTorPoweredApp(applicationInfo.packageName)
+        return appManager.isValidTorPoweredApp(packageName)
     }
 
     fun updateRouting(enabled: Boolean) {
         isRouting.value = enabled
-        appManager.updateAppRouting(enabled, applicationInfo.packageName)
+        appManager.updateAppRouting(enabled, packageName)
         if (VpnStatusObservable.isVPNActive()) {
             VpnServiceCommand.startVpn(application)
         }
@@ -76,6 +75,17 @@ class AppDetailViewModel(application: Application) : AndroidViewModel(applicatio
             OnionMasq.refreshCircuitsForApp(applicationInfo.uid.toLong())
         } catch (exception: ProxyStoppedException) {
             Log.e(TAG, "Failed to refresh circuit", exception)
+        }
+    }
+
+    companion object {
+        fun factory(packageName: String) = viewModelFactory {
+            initializer {
+                AppDetailViewModel(
+                    application = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]!!,
+                    packageName = packageName
+                )
+            }
         }
     }
 }

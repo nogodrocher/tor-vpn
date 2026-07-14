@@ -74,14 +74,13 @@ private const val TAG = "AppDetailScreen"
 fun AppDetailScreen(
     packageName: String,
     onNavigateUp: () -> Unit = {},
-    viewModel: AppDetailViewModel = viewModel(key = packageName)
+    viewModel: AppDetailViewModel = viewModel(
+        key = packageName,
+        factory = AppDetailViewModel.factory(packageName)
+    )
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-
-    LaunchedEffect(key1 = packageName) {
-        viewModel.onInit(packageName)
-    }
 
     LaunchedEffect(key1 = lifecycleOwner, key2 = packageName) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
