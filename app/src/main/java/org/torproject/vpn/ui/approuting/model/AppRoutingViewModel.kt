@@ -17,17 +17,18 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
 
     private val appManager = AppManager(application)
     private val preferenceHelper = PreferenceHelper(application)
+    private val _apps = appManager.getInstalledApps()
 
     private val TAG = AppRoutingViewModel::class.java.simpleName
 
     val torPoweredApps: StateFlow<Set<String>>
-        field = MutableStateFlow(appManager.fastTorPoweredApps.keys)
+        field = MutableStateFlow(appManager.getInstalledTorPoweredApps().keys)
 
     val apps: StateFlow<Set<String>>
-        field = MutableStateFlow(appManager.fastNonTorPoweredApps.keys)
+        field = MutableStateFlow(getNonTorPoweredApps())
 
     fun getLabel(packageName: String): String {
-        return appManager.fastAllAppLabels.getValue(packageName)
+        return _apps.getValue(packageName).loadLabel(appManager.packageManager).toString()
     }
 
     fun isRoutingEnabled(packageName: String): Boolean {
@@ -46,6 +47,12 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
             OnionMasq.refreshCircuits()
         } catch (exception: ProxyStoppedException) {
             Log.e(TAG, "Failed to refresh circuit", exception)
+        }
+    }
+
+    private fun getNonTorPoweredApps(): Set<String> {
+        return _apps.keys.toMutableSet().apply {
+            removeAll(appManager.getInstalledTorPoweredApps().keys)
         }
     }
 }

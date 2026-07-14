@@ -18,25 +18,7 @@ class AppManager(private val context: Context) {
     val preferenceHelper: PreferenceHelper = PreferenceHelper(context)
     val packageManager: PackageManager = context.packageManager
 
-    val fastTorPoweredApps: Map<String, ApplicationInfo>
-        field = mutableMapOf()
-
-    val fastNonTorPoweredApps: Map<String, ApplicationInfo>
-        field = mutableMapOf()
-
-    val fastAllAppLabels: Map<String, String>
-        field = mutableMapOf()
-
     private val TAG = AppManager::class.java.simpleName
-
-    init {
-        // Fetch app list in advance in background so that we don't need to cache things
-        CoroutineScope(Dispatchers.IO).launch {
-            getInstalledTorPoweredApps()
-            getInstalledNonTorPoweredApps()
-            fastAllAppLabels.putAll(getAllAppLabels())
-        }
-    }
 
     /**
      * Returns an array of tor powered apps uid installed on the device
@@ -61,14 +43,13 @@ class AppManager(private val context: Context) {
             }
         }.mapNotNull { (packageName, _) ->
             packageManager.getApplicationInfo(packageName, 0)
-        }.associateByTo(fastTorPoweredApps) { it.packageName }
+        }.associateBy { it.packageName }
     }
 
     /**
-     * Returns a map of packageName and ApplicationInfo of installed apps that are not
-     * powered by Tor
+     * Returns a map of packageName and ApplicationInfo of installed apps
      */
-    fun getInstalledNonTorPoweredApps(): MutableMap<String, ApplicationInfo> {
+    fun getInstalledApps(): Map<String, ApplicationInfo> {
         val flags = PackageManager.GET_PERMISSIONS
         val packages = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             packageManager.getInstalledPackages(
@@ -78,8 +59,8 @@ class AppManager(private val context: Context) {
             packageManager.getInstalledPackages(flags)
         }
         return packages.filter { it.requestedPermissions?.contains(INTERNET) == true }
-            .mapNotNull { if (!isValidTorPoweredApp(it.packageName)) it.applicationInfo else null }
-            .associateByTo(fastNonTorPoweredApps) { it.packageName }
+            .mapNotNull { it.applicationInfo }
+            .associateBy { it.packageName }
     }
 
     /**
@@ -144,15 +125,6 @@ class AppManager(private val context: Context) {
 
         Log.e(TAG, "The signature for the Tor-powered app $packageName does not match the expected signature!")
         return false
-    }
-
-    /**
-     * Returns a map of package name and their user readable names
-     */
-    private fun getAllAppLabels(): Map<String, String> {
-        return (fastTorPoweredApps + fastNonTorPoweredApps).mapValues { (_, applicationInfo) ->
-            applicationInfo.loadLabel(packageManager).toString()
-        }
     }
 
     companion object {
