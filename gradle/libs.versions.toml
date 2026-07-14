@@ -154,6 +154,10 @@ debug = [
     'onionmasq-debug'
 ]
 
+staging = [
+    'onionmasq-debug'
+]
+
 release = [
     'onionmasq-release'
 ]

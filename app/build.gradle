@@ -48,6 +48,10 @@ android {
                 signingConfig = signingConfigs.release
             }
         }
+        staging {
+            initWith(buildTypes.release)
+            signingConfig = signingConfigs.debug
+        }
     }
 
     // Gradle builds do one build. Splits create multiple outputs from that. BuildConfig is only generated
@@ -146,6 +150,7 @@ dependencies {
     testImplementation libs.bundles.test
 
     debugImplementation libs.bundles.debug
+    stagingImplementation libs.bundles.staging
     releaseImplementation libs.bundles.release
     //tried this, still not sure we require this so commented for time being.
 /*    implementation("androidx.datastore:datastore-preferences:1.0.0")*/
