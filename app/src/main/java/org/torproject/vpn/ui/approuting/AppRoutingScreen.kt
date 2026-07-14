@@ -1,6 +1,7 @@
 package org.torproject.vpn.ui.approuting
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -141,7 +142,10 @@ fun ScreenContent(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = paddingValues.calculateTopPadding())
+                .padding(top = paddingValues.calculateTopPadding()),
+            contentPadding = PaddingValues(
+                bottom = paddingValues.calculateBottomPadding()
+            )
         ) {
             item(key = "ProtectHeader") {
                 ProtectHeader()
