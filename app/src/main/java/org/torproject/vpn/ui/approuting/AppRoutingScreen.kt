@@ -25,6 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.torproject.vpn.R
@@ -35,9 +37,11 @@ import org.torproject.vpn.ui.composable.AppListItem
 import org.torproject.vpn.ui.composable.CategoryHeader
 import org.torproject.vpn.ui.composable.TopAppBar
 import org.torproject.vpn.ui.composable.TorListItem
+import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.spacingSizeUltraSmall
 import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.VpnStatusObservable
+import kotlin.random.Random
 
 @Composable
 fun AppRoutingScreen(
@@ -188,4 +192,30 @@ fun ScreenContent(
             }
         }
     }
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@Preview
+@Composable
+private fun AppRoutingScreenPreviewPartialProtected() {
+    ScreenContent(
+        apps = (4..15).map { "Test app $it" }.toSet(),
+        torPoweredApps = (1..3).map { "Test app $it" }.toSet(),
+        protectedApps = setOf("Test app 5", "Test app 7"),
+        onLoadLabel = { it }
+    )
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@Preview
+@Composable
+private fun AppRoutingScreenPreviewAllProtected() {
+    val nonTorPoweredApps = (4..15).map { "Test app $it" }.toSet()
+    ScreenContent(
+        apps = nonTorPoweredApps,
+        torPoweredApps = (1..3).map { "Test app $it" }.toSet(),
+        protectedApps = nonTorPoweredApps,
+        isProtectAllAppsEnabled = true,
+        onLoadLabel = { it }
+    )
 }

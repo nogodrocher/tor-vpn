@@ -160,6 +160,7 @@ dependencies {
     implementation platform(libs.androidx.compose.bom)
     implementation libs.bundles.compose
     debugImplementation libs.bundles.composeDebug
+    stagingImplementation libs.bundles.composeDebug
 
     // Navigation3
     implementation libs.bundles.navigation3
