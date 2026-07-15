@@ -27,11 +27,10 @@ import kotlinx.coroutines.launch
 import org.torproject.onionmasq.BridgeLineParser
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
+import org.torproject.vpn.database.app.Routing
 import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
-import org.torproject.vpn.utils.PreferenceHelper.Companion.PROTECTED_APPS
-import org.torproject.vpn.utils.PreferenceHelper.Companion.PROTECT_ALL_APPS
 import org.torproject.vpn.utils.PreferenceHelper.Companion.SHOULD_SHOW_GUIDE
 import org.torproject.vpn.utils.bridgeType
 import org.torproject.vpn.utils.getBridgeTypeLabel
@@ -45,7 +44,6 @@ import org.torproject.vpn.vpn.ConnectionState.INIT
 import org.torproject.vpn.vpn.DataUsage
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
-import java.lang.reflect.Type
 import java.util.Locale
 
 /**
@@ -274,49 +272,26 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
         }
     }
 
-    val allAppsProtected: StateFlow<Boolean> = callbackFlow {
-        val listener = OnSharedPreferenceChangeListener { _, changedKey ->
-            if (PROTECT_ALL_APPS == changedKey) {
-                trySend(preferenceHelper.protectAllApps)
-            }
-        }
-        trySend(preferenceHelper.protectAllApps)
-        preferenceHelper.registerListener(listener)
-        awaitClose { preferenceHelper.unregisterListener(listener) }
-    }.stateIn(
-        viewModelScope,
-        SharingStarted.Lazily,
-        preferenceHelper.protectAllApps
-    )
+    val allAppsProtected = appManager.globalRouting.map { routing ->
+        routing == Routing.ALL
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), true)
 
-    private val someAppsProtected: StateFlow<Boolean> = callbackFlow {
-        val listener = OnSharedPreferenceChangeListener { _, changedKey ->
-            if (PROTECTED_APPS == changedKey) {
-                trySend(preferenceHelper.protectedApps.isNotEmpty())
-            }
+    private val allProtectedLabel = application.getString(R.string.apps_description_all_protected)
+    val appProtectionLabel = appManager.globalRouting.map { routing ->
+        when (routing) {
+            Routing.ALL -> allProtectedLabel
+            Routing.SOME -> application.getString(R.string.label_some_protected)
+            Routing.NONE -> application.getString(R.string.label_not_protected)
         }
-        trySend(preferenceHelper.protectedApps.isNotEmpty())
-        preferenceHelper.registerListener(listener)
-        awaitClose { preferenceHelper.unregisterListener(listener) }
-    }.stateIn(
-        viewModelScope,
-        SharingStarted.Lazily,
-        preferenceHelper.protectedApps.isNotEmpty()
-    )
-
-    val appProtectionLabel: StateFlow<String> = allAppsProtected.combine(someAppsProtected) { allApps, someApps ->
-        if (allApps) {
-            application.getString(R.string.apps_description_all_protected)
-        } else if (someApps) {
-            application.getString(R.string.label_some_protected)
-        } else {
-            application.getString(R.string.label_not_protected)
-        }
-    }.stateIn(viewModelScope, SharingStarted.Lazily, "")
-
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), allProtectedLabel)
 
     fun onProtectAppsChanged() {
-        appManager.protectAllApps(allAppsProtected.value)
+        viewModelScope.launch {
+            appManager.protectAllApps(allAppsProtected.value)
+            if (VpnStatusObservable.isVPNActive()) {
+                VpnServiceCommand.startVpn(getApplication())
+            }
+        }
     }
 
     private fun attemptCancel() {
@@ -351,12 +326,6 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
         if (vpnIntent != null) {
             _prepareVpn.postValue(vpnIntent)
         } else {
-            VpnServiceCommand.startVpn(getApplication())
-        }
-    }
-
-    fun updateVPNSettings() {
-        if (VpnStatusObservable.isVPNActive()) {
             VpnServiceCommand.startVpn(getApplication())
         }
     }

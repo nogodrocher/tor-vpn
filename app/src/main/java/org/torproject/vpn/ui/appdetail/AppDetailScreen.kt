@@ -44,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -53,12 +54,16 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.launch
 import org.torproject.onionmasq.circuit.CircuitCountryCodes
 import org.torproject.vpn.R
+import org.torproject.vpn.database.app.App
+import org.torproject.vpn.database.app.Category
 import org.torproject.vpn.ui.appdetail.menu.AppDetailMenu
 import org.torproject.vpn.ui.appdetail.menu.MenuItem
 import org.torproject.vpn.ui.appdetail.model.AppDetailViewModel
 import org.torproject.vpn.ui.composable.CircuitListItem
+import org.torproject.vpn.ui.composable.ContainedLoadingIndicator
 import org.torproject.vpn.ui.composable.DataUsage
 import org.torproject.vpn.ui.composable.TopAppBar
+import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.appIconSizeMDPI
 import org.torproject.vpn.utils.getIconForPackage
@@ -88,7 +93,7 @@ fun AppDetailScreen(
         }
     }
 
-    val protectedApps by viewModel.protectedApps.collectAsStateWithLifecycle()
+    val app by viewModel.app.collectAsStateWithLifecycle()
     val circuits by viewModel.circuits.collectAsStateWithLifecycle()
     val dataUsage by viewModel.dataUsage.collectAsStateWithLifecycle()
     val connectionState by VpnStatusObservable.statusLiveData.collectAsStateWithLifecycle()
@@ -96,40 +101,41 @@ fun AppDetailScreen(
     val coroutineScope = rememberCoroutineScope()
     val snackBarHostState = remember { SnackbarHostState() }
 
-    ScreenContent(
-        packageName = packageName,
-        appName = viewModel.getAppLabel(),
-        hasTorSupport = viewModel.hasTorSupport(),
-        isRouting = protectedApps.contains(packageName),
-        dataUsage = dataUsage,
-        circuits = circuits,
-        snackBarHostState = snackBarHostState,
-        isVPNActive = connectionState == ConnectionState.CONNECTED,
-        onNavigateUp = onNavigateUp,
-        onRoutingToggled = { enabled -> viewModel.updateRouting(enabled) },
-        onOpenApp = {
-            try {
-                context.startActivity(getLaunchIntent(context, packageName))
-            } catch (exception: Exception) {
-                Log.e(TAG, "Failed to launch $packageName", exception)
-                coroutineScope.launch {
-                    @SuppressLint("LocalContextGetResourceValueCall")
-                    snackBarHostState.showSnackbar(
-                        message = context.getString(R.string.error_app_open)
-                    )
-                }
-            }
-        },
-        onRefreshCircuit = { viewModel.refreshCircuit() }
-    )
+    when {
+        app != null -> {
+            ScreenContent(
+                app = app!!,
+                dataUsage = dataUsage,
+                circuits = circuits,
+                snackBarHostState = snackBarHostState,
+                isVPNActive = connectionState == ConnectionState.CONNECTED,
+                onNavigateUp = onNavigateUp,
+                onRoutingToggled = { enabled -> viewModel.updateRouting(enabled) },
+                onOpenApp = {
+                    try {
+                        context.startActivity(getLaunchIntent(context, packageName))
+                    } catch (exception: Exception) {
+                        Log.e(TAG, "Failed to launch $packageName", exception)
+                        coroutineScope.launch {
+                            @SuppressLint("LocalContextGetResourceValueCall")
+                            snackBarHostState.showSnackbar(
+                                message = context.getString(R.string.error_app_open)
+                            )
+                        }
+                    }
+                },
+                onRefreshCircuit = { viewModel.refreshCircuit() }
+            )
+        }
+
+        else -> ContainedLoadingIndicator()
+    }
 }
 
 @Composable
 fun ScreenContent(
-    appName: String,
-    packageName: String,
-    hasTorSupport: Boolean = false,
-    isRouting: Boolean = true,
+    app: App,
+    hasTorSupport: Boolean = app.category == Category.TOR,
     dataUsage: DataUsage = DataUsage(),
     snackBarHostState: SnackbarHostState = SnackbarHostState(),
     circuits: List<CircuitCountryCodes> = emptyList(),
@@ -185,18 +191,18 @@ fun ScreenContent(
                 Text(
                     text = stringResource(
                         R.string.description_independent_tor_powered_app,
-                        appName
+                        app.name
                     ),
                     style = MaterialTheme.typography.bodyMedium
                 )
 
                 TextButton(
                     onClick = onOpenApp,
-                    enabled = getLaunchIntent(LocalContext.current, packageName) != null
+                    enabled = getLaunchIntent(LocalContext.current, app.packageName) != null
                 ) {
                     Text(
                         modifier = Modifier.fillMaxWidth(),
-                        text = stringResource(R.string.action_open_app, appName),
+                        text = stringResource(R.string.action_open_app, app.name),
                         style = MaterialTheme.typography.labelLarge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -240,14 +246,14 @@ fun ScreenContent(
         }
 
         ListItem(
-            onClick = { onRoutingToggled(!isRouting) },
+            onClick = { onRoutingToggled(!app.isRoutingEnabled) },
             content = {
                 Text(text = stringResource(R.string.action_protect_this_app))
             },
             trailingContent = {
                 Switch(
-                    checked = isRouting,
-                    onCheckedChange = { onRoutingToggled(!isRouting) }
+                    checked = app.isRoutingEnabled,
+                    onCheckedChange = { onRoutingToggled(!app.isRoutingEnabled) }
                 )
             }
         )
@@ -264,7 +270,7 @@ fun ScreenContent(
             LazyColumn(modifier = Modifier.fillMaxWidth()) {
                 items(items = circuits, key = { Uuid.random() }) { circuitCountryCodes ->
                     CircuitListItem(
-                        appName =appName,
+                        appName = app.name,
                         circuitCountryCodes = circuitCountryCodes
                     )
                 }
@@ -303,12 +309,12 @@ fun ScreenContent(
                     modifier = Modifier
                         .requiredSize(appIconSizeMDPI)
                         .clip(CircleShape),
-                    bitmap = getIconForPackage(packageName = packageName),
+                    bitmap = getIconForPackage(packageName = app.packageName),
                     contentDescription = null
                 )
 
                 Text(
-                    text = appName,
+                    text = app.name,
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -326,22 +332,19 @@ fun ScreenContent(
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
-private fun AppDetailScreenPreviewWithTor() {
+private fun AppDetailScreenPreviewWithTor(@PreviewParameter(AppPreviewProvider::class) app: App) {
     ScreenContent(
-        appName = "Tor VPN",
-        packageName = "org.torproject.vpn",
-        isVPNActive = true,
-        hasTorSupport = true,
+        app = app,
+        isVPNActive = true
     )
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
-private fun AppDetailScreenPreviewNoTor() {
+private fun AppDetailScreenPreviewNoTor(@PreviewParameter(AppPreviewProvider::class) app: App) {
     ScreenContent(
-        appName = "Tor VPN",
-        packageName = "org.torproject.vpn",
+        app = app,
         hasTorSupport = false,
         isVPNActive = true,
         circuits = listOf(CircuitCountryCodes(arrayListOf("US", "JP", "BR", "ZA", "DE")))

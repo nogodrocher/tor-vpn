@@ -9,14 +9,14 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import org.torproject.onionmasq.OnionMasq
 import org.torproject.onionmasq.circuit.CircuitCountryCodes
 import org.torproject.onionmasq.errors.ProxyStoppedException
-import org.torproject.vpn.extensions.observe
 import org.torproject.vpn.ui.approuting.data.AppManager
-import org.torproject.vpn.utils.PreferenceHelper
-import org.torproject.vpn.utils.PreferenceHelper.Companion.PROTECTED_APPS
 import org.torproject.vpn.utils.updateDataUsage
 import org.torproject.vpn.vpn.DataUsage
 import org.torproject.vpn.vpn.VpnServiceCommand
@@ -29,7 +29,6 @@ class AppDetailViewModel(
 ) : AndroidViewModel(application) {
 
     private val appManager = AppManager(application)
-    private val preferenceHelper = PreferenceHelper(application)
 
     private val TAG = AppDetailViewModel::class.java.simpleName
 
@@ -39,43 +38,36 @@ class AppDetailViewModel(
     val dataUsage: StateFlow<DataUsage>
         field = MutableStateFlow(DataUsage())
 
-    val protectedApps = preferenceHelper.observe(PROTECTED_APPS, viewModelScope) {
-        preferenceHelper.protectedApps
-    }
-
-    private val applicationInfo = appManager.packageManager.getApplicationInfo(packageName, 0)
+    val app = appManager.getApp(packageName)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     suspend fun onDataUsage() {
         while (true) {
-            dataUsage.value = updateDataUsage(
-                dataUsage.value,
-                OnionMasq.getBytesReceivedForApp(applicationInfo.uid.toLong()),
-                OnionMasq.getBytesSentForApp(applicationInfo.uid.toLong())
-            )
-            circuits.value = OnionMasq.getCircuitCountryCodesForAppUid(applicationInfo.uid)
+            app.value?.let {
+                dataUsage.value = updateDataUsage(
+                    dataUsage.value,
+                    OnionMasq.getBytesReceivedForApp(it.uid.toLong()),
+                    OnionMasq.getBytesSentForApp(it.uid.toLong())
+                )
+                circuits.value = OnionMasq.getCircuitCountryCodesForAppUid(it.uid)
+            }
 
             delay(1.seconds)
         }
     }
 
-    fun getAppLabel(): String {
-        return applicationInfo.loadLabel(appManager.packageManager).toString()
-    }
-
-    fun hasTorSupport(): Boolean {
-        return appManager.isValidTorPoweredApp(packageName)
-    }
-
     fun updateRouting(enabled: Boolean) {
-        appManager.updateAppRouting(enabled, packageName)
-        if (VpnStatusObservable.isVPNActive()) {
-            VpnServiceCommand.startVpn(application)
+        viewModelScope.launch {
+            appManager.protectApp(enabled, packageName)
+            if (VpnStatusObservable.isVPNActive()) {
+                VpnServiceCommand.startVpn(application)
+            }
         }
     }
 
     fun refreshCircuit() {
         try {
-            OnionMasq.refreshCircuitsForApp(applicationInfo.uid.toLong())
+            OnionMasq.refreshCircuitsForApp(app.value!!.uid.toLong())
         } catch (exception: ProxyStoppedException) {
             Log.e(TAG, "Failed to refresh circuit", exception)
         }

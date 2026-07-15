@@ -18,7 +18,8 @@ class TorApplication: Application() {
         AppQueryReceiver.register(this)
         val appManager = AppManager(this)
         CoroutineScope(Dispatchers.IO).launch {
-            OnionMasq.setExcludedUids(appManager.getInstalledTorPoweredAppsUid());
+            OnionMasq.setExcludedUids(appManager.getInstalledTorPoweredAppsUid())
+            appManager.updateAppDatabase()
         }
     }
 }

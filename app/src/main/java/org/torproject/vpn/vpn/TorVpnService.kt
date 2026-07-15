@@ -22,6 +22,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.torproject.onionmasq.ConnectivityHandler
@@ -37,6 +38,8 @@ import org.torproject.onionmasq.logging.LogHelper
 import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
+import org.torproject.vpn.database.app.Routing
+import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.Priority
@@ -61,6 +64,7 @@ class TorVpnService : VpnService() {
 
     private lateinit var notificationManager: VpnNotificationManager
     private lateinit var logHelper: LogHelper
+    private lateinit var appManager: AppManager
     private lateinit var preferenceHelper: PreferenceHelper
     private lateinit var connectivityHandler : ConnectivityHandler
 
@@ -106,6 +110,7 @@ class TorVpnService : VpnService() {
         Log.d(TAG, "service: onCreate")
         notificationManager = VpnNotificationManager(this)
         logHelper = LogHelper()
+        appManager = AppManager(this)
         preferenceHelper = PreferenceHelper(this)
         logObservable = LogObservable.getInstance()
         connectivityHandler = ConnectivityHandler(this)
@@ -325,7 +330,7 @@ class TorVpnService : VpnService() {
         collectionJob?.cancel()
     }
 
-    private fun prepareVpnProfile(): Builder {
+    private suspend fun prepareVpnProfile(): Builder {
         val builder = Builder()
         applyAppFilter(builder)
         builder.setSession("TorVPN session")
@@ -367,10 +372,10 @@ class TorVpnService : VpnService() {
             }
             Log.v(TAG, "service ($taskID): prepare startCoroutineScope")
 
-            val builder = prepareVpnProfile()
-            val fd = builder.establish()
             val waitCoroutineStarted = CountDownLatch(1)
             startCoroutineScope.launch {
+                val builder = prepareVpnProfile()
+                val fd = builder.establish()
                 waitCoroutineStarted.countDown()
                 Log.v(TAG, "service ($taskID): startCoroutineScope - start Onionmasq")
                 try {
@@ -430,11 +435,11 @@ class TorVpnService : VpnService() {
      * Adds selected app into 'allowed apps' for current vpn connection. Only selected apps will use VPN.
      * @param builder VPN Builder
      */
-    private fun applyAppFilter(builder: Builder) {
+    private suspend fun applyAppFilter(builder: Builder) {
         val packageManager = packageManager
         // all apps will be routed over the VPN's tun interface, tor-powered apps will be routed outside
         // the tor-circuits though
-        if (preferenceHelper.protectAllApps) {
+        if (appManager.globalRouting.first() == Routing.ALL) {
             // exclude tor-vpn in case  we use bridges
             if (useBridge) {
                 builder.addDisallowedApplication(BuildConfig.APPLICATION_ID)
@@ -444,17 +449,17 @@ class TorVpnService : VpnService() {
 
         // included apps are apps that have not been manually disabled as well as all tor-powered apps
         // the latter are additionally set to be routed outside the tor-circuits
-        val includedApps: Set<String> = preferenceHelper.protectedApps
+        val includedApps = appManager.protectedApps.first()
         // filtering, allow a subset of installed apps
         if (includedApps.isNotEmpty()) {
-            for (appPackage in includedApps) {
+            for (app in includedApps) {
                 try {
-                    packageManager.getPackageInfo(appPackage, 0)
-                    if (BuildConfig.APPLICATION_ID == appPackage && useBridge) {
+                    packageManager.getPackageInfo(app.packageName, 0)
+                    if (BuildConfig.APPLICATION_ID == app.packageName && useBridge) {
                         // always exclude TorVPN in case we use bridges
                         continue
                     }
-                    builder.addAllowedApplication(appPackage)
+                    builder.addAllowedApplication(app.packageName)
                 } catch (e: PackageManager.NameNotFoundException) {
                     // The app is selected but isn't installed anymore.
                 }

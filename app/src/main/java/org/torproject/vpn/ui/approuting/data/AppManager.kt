@@ -2,35 +2,52 @@ package org.torproject.vpn.ui.approuting.data
 
 import android.Manifest.permission.INTERNET
 import android.content.Context
+import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
+import android.content.pm.ResolveInfo
 import android.content.pm.Signature
 import android.os.Build
 import android.util.Log
+import androidx.core.net.toUri
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 import org.torproject.onionmasq.OnionMasq
+import org.torproject.vpn.database.AppDatabase
+import org.torproject.vpn.database.app.App
+import org.torproject.vpn.database.app.Category
 import org.torproject.vpn.utils.PreferenceHelper
+import kotlin.collections.contains
+import kotlin.collections.toLongArray
 
 class AppManager(private val context: Context) {
 
     val preferenceHelper: PreferenceHelper = PreferenceHelper(context)
     val packageManager: PackageManager = context.packageManager
 
+    val torApps get() = appDao.torApps()
+    val nonTorApps get() = appDao.nonTorApps()
+    val protectedApps get() = appDao.protectedApps()
+    val globalRouting get() = appDao.globalRouting()
+
+    private val browserPackages = getInstalledBrowserPackages()
+    private val appDao = AppDatabase
+        .getDatabase(context)
+        .appDao()
+
     private val TAG = AppManager::class.java.simpleName
+
+    fun getApp(packageName: String): Flow<App> {
+        return appDao.getApp(packageName)
+    }
 
     /**
      * Returns an array of tor powered apps uid installed on the device
      */
     fun getInstalledTorPoweredAppsUid(): LongArray {
-        return getInstalledTorPoweredApps().values.map { applicationInfo ->
-            applicationInfo.uid.toLong()
-        }.toLongArray()
-    }
-
-    /**
-     * Returns a map of package name and application info of installed apps that are
-     * powered by Tor
-     */
-    fun getInstalledTorPoweredApps(): Map<String, ApplicationInfo> {
         return TOR_POWERED_APP_PACKAGE_NAMES.filter { (packageName, _) ->
             try {
                 isValidTorPoweredApp(packageName)
@@ -39,23 +56,45 @@ class AppManager(private val context: Context) {
                 false
             }
         }.mapNotNull { (packageName, _) ->
-            packageManager.getApplicationInfo(packageName, 0)
-        }.associateBy { it.packageName }
+            packageManager.getApplicationInfo(packageName, 0).uid.toLong()
+        }.toLongArray()
     }
 
-    /**
-     * Returns a set of package name of installed apps that are not powered by Tor
-     */
-    fun getNonTorPoweredApps(): Set<String> {
-        return getInstalledApps().keys.toMutableSet().apply {
-            removeAll(getInstalledTorPoweredApps().keys)
+    suspend fun protectAllApps(enabled: Boolean) {
+        appDao.updateGlobalRouting(enabled)
+    }
+
+    suspend fun protectApp(enable: Boolean, packageName: String) {
+        appDao.updateRouting(packageName, enable)
+    }
+
+    fun updateAppDatabase(packageName: String, isInstalled: Boolean) {
+        CoroutineScope(Dispatchers.IO).launch {
+            if (isValidTorPoweredApp(packageName)) {
+                OnionMasq.setExcludedUids(getInstalledTorPoweredAppsUid())
+            }
+
+            if (isInstalled) {
+                val flags = PackageManager.GET_PERMISSIONS
+                val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    packageManager.getPackageInfo(
+                        packageName,
+                        PackageManager.PackageInfoFlags.of(flags.toLong())
+                    )
+                } else {
+                    packageManager.getPackageInfo(packageName, flags)
+                }
+                mapToApp(packageInfo)?.let { app -> appDao.insert(listOf(app))  }
+            } else {
+                appDao.delete(packageName)
+            }
         }
     }
 
     /**
-     * Returns a map of packageName and ApplicationInfo of installed apps
+     * Updates the internal database with the installed applications
      */
-    fun getInstalledApps(): Map<String, ApplicationInfo> {
+    suspend fun updateAppDatabase() {
         val flags = PackageManager.GET_PERMISSIONS
         val packages = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             packageManager.getInstalledPackages(
@@ -64,43 +103,17 @@ class AppManager(private val context: Context) {
         } else {
             packageManager.getInstalledPackages(flags)
         }
-        return packages.filter { it.requestedPermissions?.contains(INTERNET) == true }
-            .mapNotNull { it.applicationInfo }
-            .associateBy { it.packageName }
-    }
 
-    /**
-     * Updates internal stored set of apps when global protection/routing is enabled or disabled
-     */
-    fun protectAllApps(enabled: Boolean) {
-        preferenceHelper.protectAllApps = enabled
-        preferenceHelper.protectedApps = when {
-            enabled -> getNonTorPoweredApps().toMutableSet()
-            else -> mutableSetOf()
-        }
-    }
-
-    /**
-     * Updates the internal stored set of apps protected by VPN
-     */
-    fun updateAppRouting(enable: Boolean, packageName: String) {
-        if (TOR_POWERED_APP_PACKAGE_NAMES.contains(packageName)) {
-            if (isValidTorPoweredApp(packageName)) {
-                OnionMasq.setExcludedUids(getInstalledTorPoweredAppsUid())
-            }
-        }
-
-        preferenceHelper.protectedApps = preferenceHelper.protectedApps.apply {
-            if (enable) add(packageName) else remove(packageName)
-        }
+        appDao.insert(
+            packages.mapNotNull { packageInfo -> mapToApp(packageInfo) }
+        )
     }
 
     /**
      * Checks whether a given package is a valid Tor powered app by comparing signatures
      */
-    fun isValidTorPoweredApp(packageName: String) : Boolean {
+    private fun isValidTorPoweredApp(packageName: String) : Boolean {
         if (!TOR_POWERED_APP_PACKAGE_NAMES.contains(packageName)) {
-            Log.i(TAG, "Package name is not assigned to a registered tor-powered app.")
             return false
         }
 
@@ -141,6 +154,50 @@ class AppManager(private val context: Context) {
         return false
     }
 
+    private fun isSystemApp(packageInfo: PackageInfo): Boolean {
+        val flags = packageInfo.applicationInfo?.flags
+        return flags != null && ((flags and ApplicationInfo.FLAG_SYSTEM) != 0 ||
+                (flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0)
+
+    }
+
+    private fun getInstalledBrowserPackages(): List<String> {
+        val queryBrowsersIntent = Intent()
+            .setAction(Intent.ACTION_VIEW)
+            .addCategory(Intent.CATEGORY_BROWSABLE)
+            .setData("https://".toUri())
+
+        val installedBrowsers = mutableListOf<ResolveInfo>()
+        installedBrowsers.addAll(
+            packageManager.queryIntentActivities(
+                queryBrowsersIntent,
+                PackageManager.MATCH_ALL
+            )
+        )
+
+        val browserPackageNames = mutableListOf<String>()
+        for (browser in installedBrowsers) {
+            browserPackageNames.add(browser.activityInfo.packageName)
+        }
+        return browserPackageNames
+    }
+
+    private fun mapToApp(packageInfo: PackageInfo): App? {
+        val applicationInfo = packageInfo.applicationInfo ?: return null
+        return App(
+            packageName = packageInfo.packageName,
+            name = applicationInfo.loadLabel(packageManager).toString(),
+            uid = applicationInfo.uid,
+            category = when {
+                isValidTorPoweredApp(packageInfo.packageName) -> Category.TOR
+                browserPackages.contains(packageInfo.packageName) -> Category.BROWSER
+                isSystemApp(packageInfo) -> Category.SYSTEM
+                else -> Category.OTHER
+            },
+            isRoutingEnabled = true,
+            hasInternetPermission = packageInfo.requestedPermissions?.contains(INTERNET) == true
+        )
+    }
     companion object {
         private val TOR_POWERED_APP_PACKAGE_NAMES: Map<String, List<String>> = hashMapOf(
             // cwtch

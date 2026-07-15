@@ -30,6 +30,7 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.torproject.vpn.R
+import org.torproject.vpn.database.app.App
 import org.torproject.vpn.ui.approuting.menu.AppRoutingMenu
 import org.torproject.vpn.ui.approuting.menu.MenuItem
 import org.torproject.vpn.ui.approuting.model.AppRoutingViewModel
@@ -51,21 +52,18 @@ fun AppRoutingScreen(
 ) {
     val apps by viewModel.apps.collectAsStateWithLifecycle()
     val torPoweredApps by viewModel.torPoweredApps.collectAsStateWithLifecycle()
-    val protectedApps by viewModel.protectedApps.collectAsStateWithLifecycle()
     val isProtectAllAppsEnabled by viewModel.isProtectAllAppsEnabled.collectAsStateWithLifecycle()
     val connectionState by VpnStatusObservable.statusLiveData.collectAsStateWithLifecycle()
 
     ScreenContent(
         apps = apps,
         torPoweredApps = torPoweredApps,
-        protectedApps = protectedApps,
         isProtectAllAppsEnabled = isProtectAllAppsEnabled,
         onProtectAllAppsToggled = { enabled -> viewModel.protectAllApps(enabled) },
         onNavigateUp = onNavigateUp,
         onNavigateToAppDetail = onNavigateToAppDetail,
         isVPNActive = connectionState == ConnectionState.CONNECTED,
         onRefreshCircuits = { viewModel.refreshCircuits() },
-        onLoadLabel = { packageName -> viewModel.getLabel(packageName) },
         onUpdateRoutingStatus = { packageName, enabled ->
             viewModel.updateRouting(packageName, enabled)
         }
@@ -74,14 +72,12 @@ fun AppRoutingScreen(
 
 @Composable
 fun ScreenContent(
-    apps: Set<String> = emptySet(),
-    torPoweredApps: Set<String> = emptySet(),
-    protectedApps: Set<String> = emptySet(),
+    apps: List<App> = emptyList(),
+    torPoweredApps: List<App> = emptyList(),
     isVPNActive: Boolean = false,
     isProtectAllAppsEnabled: Boolean = false,
     onProtectAllAppsToggled: (enabled: Boolean) -> Unit = {},
     onRefreshCircuits: () -> Unit = {},
-    onLoadLabel: (packageName: String) -> String = { "" },
     onUpdateRoutingStatus: (packageName: String, enabled: Boolean) -> Unit = { _, _ -> },
     onNavigateUp: () -> Unit = {},
     onNavigateToAppDetail: (packageName: String) -> Unit = {}
@@ -171,23 +167,25 @@ fun ScreenContent(
                         ),
                     horizontalArrangement = Arrangement.spacedBy(spacingSizeUltraSmall)
                 ) {
-                    items(items = torPoweredApps.toList(), key = { it }) { packageName ->
+                    items(items = torPoweredApps, key = { it.packageName }) { app ->
                         TorListItem(
-                            appName = onLoadLabel(packageName),
-                            packageName = packageName,
-                            onClick = { onNavigateToAppDetail(packageName) }
+                            appName = app.name,
+                            packageName = app.packageName,
+                            onClick = { onNavigateToAppDetail(app.packageName) }
                         )
                     }
                 }
             }
 
-            items(items = apps.toList(), key = { it }) { packageName ->
+            items(items = apps, key = { it.packageName }) { app ->
                 AppListItem(
-                    appName = onLoadLabel(packageName),
-                    packageName = packageName,
-                    isRoutingEnabled = protectedApps.contains(packageName),
-                    onRoutingToggled = { enabled -> onUpdateRoutingStatus(packageName, enabled) },
-                    onClick = { onNavigateToAppDetail(packageName) }
+                    appName = app.name,
+                    packageName = app.packageName,
+                    isRoutingEnabled = app.isRoutingEnabled,
+                    onClick = { onNavigateToAppDetail(app.packageName) },
+                    onRoutingToggled = { enabled ->
+                        onUpdateRoutingStatus(app.packageName, enabled)
+                    }
                 )
             }
         }
@@ -198,12 +196,7 @@ fun ScreenContent(
 @Preview
 @Composable
 private fun AppRoutingScreenPreviewPartialProtected() {
-    ScreenContent(
-        apps = (4..15).map { "Test app $it" }.toSet(),
-        torPoweredApps = (1..3).map { "Test app $it" }.toSet(),
-        protectedApps = setOf("Test app 5", "Test app 7"),
-        onLoadLabel = { it }
-    )
+    ScreenContent()
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
@@ -211,11 +204,5 @@ private fun AppRoutingScreenPreviewPartialProtected() {
 @Composable
 private fun AppRoutingScreenPreviewAllProtected() {
     val nonTorPoweredApps = (4..15).map { "Test app $it" }.toSet()
-    ScreenContent(
-        apps = nonTorPoweredApps,
-        torPoweredApps = (1..3).map { "Test app $it" }.toSet(),
-        protectedApps = nonTorPoweredApps,
-        isProtectAllAppsEnabled = true,
-        onLoadLabel = { it }
-    )
+    ScreenContent()
 }

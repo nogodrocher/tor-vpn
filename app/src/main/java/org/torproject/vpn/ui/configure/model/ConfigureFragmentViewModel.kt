@@ -10,10 +10,11 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.torproject.vpn.R
+import org.torproject.vpn.database.app.Routing
+import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.bridgeType
@@ -27,6 +28,7 @@ class ConfigureFragmentViewModel(application: Application) : AndroidViewModel(ap
     companion object {
         val TAG = ConfigureFragmentViewModel::class.java.simpleName
     }
+    private val appManager = AppManager(application)
     private val preferenceHelper = PreferenceHelper(application)
 
 
@@ -110,49 +112,18 @@ class ConfigureFragmentViewModel(application: Application) : AndroidViewModel(ap
         false
     )
 
-    private val allAppsProtected: StateFlow<Boolean> = callbackFlow {
-        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
-            if (PreferenceHelper.PROTECT_ALL_APPS == changedKey) {
-                trySend(preferenceHelper.protectAllApps)
-            }
-        }
-        trySend(preferenceHelper.protectAllApps)
-        preferenceHelper.registerListener(listener)
-        awaitClose { preferenceHelper.unregisterListener(listener) }
-    }.stateIn(
-        viewModelScope,
-        SharingStarted.Lazily,
-        preferenceHelper.protectAllApps
-    )
-
-    private val someAppsProtected: StateFlow<Boolean> = callbackFlow {
-        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
-            if (PreferenceHelper.PROTECTED_APPS == changedKey) {
-                trySend(preferenceHelper.protectedApps.isNotEmpty())
-            }
-        }
-        trySend(preferenceHelper.protectedApps.isNotEmpty())
-        preferenceHelper.registerListener(listener)
-        awaitClose { preferenceHelper.unregisterListener(listener) }
-    }.stateIn(
-        viewModelScope,
-        SharingStarted.Lazily,
-        preferenceHelper.protectedApps.isNotEmpty()
-    )
-
     fun onStartOnBootChanged(compoundButton: CompoundButton, isChecked: Boolean) {
         if (compoundButton.isPressed) {
             preferenceHelper.startOnBoot = isChecked
         }
     }
 
-    val appProtectionLabel: StateFlow<String> = allAppsProtected.combine(someAppsProtected) { allApps, someApps ->
-        if (allApps) {
-            application.getString(R.string.apps_description_all_protected)
-        } else if (someApps) {
-            application.getString(R.string.label_some_protected)
-        } else {
-            application.getString(R.string.label_not_protected)
+    private val allProtectedLabel = application.getString(R.string.apps_description_all_protected)
+    val appProtectionLabel = appManager.globalRouting.map { routing ->
+        when (routing) {
+            Routing.ALL -> allProtectedLabel
+            Routing.SOME -> application.getString(R.string.label_some_protected)
+            Routing.NONE -> application.getString(R.string.label_not_protected)
         }
-    }.stateIn(viewModelScope, SharingStarted.Lazily, "")
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), allProtectedLabel)
 }

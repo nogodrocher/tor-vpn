@@ -6,6 +6,8 @@ plugins {
     alias(libs.plugins.android.legacy.kapt)
     alias(libs.plugins.jetbrains.kotlin.compose)
     alias(libs.plugins.jetbrains.kotlin.serialization)
+    alias(libs.plugins.androidx.room3)
+    alias(libs.plugins.google.ksp)
     id 'androidx.navigation.safeargs.kotlin'
 }
 
@@ -164,4 +166,12 @@ dependencies {
 
     // Navigation3
     implementation libs.bundles.navigation3
+
+    // Room
+    ksp libs.androidx.room3.compiler
+    implementation libs.bundles.room3
+}
+
+room3 {
+    schemaDirectory "$projectDir/schemas"
 }

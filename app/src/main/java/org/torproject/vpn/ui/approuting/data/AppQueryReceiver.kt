@@ -15,13 +15,13 @@ class AppQueryReceiver : BroadcastReceiver() {
             when (intent.action) {
                 Intent.ACTION_PACKAGE_ADDED -> {
                     if (!intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) {
-                        appManager.updateAppRouting(true, packageName)
+                        appManager.updateAppDatabase(packageName, true)
                     }
                 }
 
                 Intent.ACTION_PACKAGE_REMOVED -> {
                     if (!intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) {
-                        appManager.updateAppRouting(false, packageName)
+                        appManager.updateAppDatabase(packageName, false)
                     }
                 }
             }
