@@ -47,17 +47,21 @@ fun AppRoutingScreen(
 ) {
     val apps by viewModel.apps.collectAsStateWithLifecycle()
     val torPoweredApps by viewModel.torPoweredApps.collectAsStateWithLifecycle()
+    val protectedApps by viewModel.protectedApps.collectAsStateWithLifecycle()
+    val isProtectAllAppsEnabled by viewModel.isProtectAllAppsEnabled.collectAsStateWithLifecycle()
     val connectionState by VpnStatusObservable.statusLiveData.collectAsStateWithLifecycle()
 
     ScreenContent(
         apps = apps,
         torPoweredApps = torPoweredApps,
+        protectedApps = protectedApps,
+        isProtectAllAppsEnabled = isProtectAllAppsEnabled,
+        onProtectAllAppsToggled = { enabled -> viewModel.protectAllApps(enabled) },
         onNavigateUp = onNavigateUp,
         onNavigateToAppDetail = onNavigateToAppDetail,
         isVPNActive = connectionState == ConnectionState.CONNECTED,
         onRefreshCircuits = { viewModel.refreshCircuits() },
         onLoadLabel = { packageName -> viewModel.getLabel(packageName) },
-        onLoadRoutingStatus = { packageName -> viewModel.isRoutingEnabled(packageName) },
         onUpdateRoutingStatus = { packageName, enabled ->
             viewModel.updateRouting(packageName, enabled)
         }
@@ -68,12 +72,12 @@ fun AppRoutingScreen(
 fun ScreenContent(
     apps: Set<String> = emptySet(),
     torPoweredApps: Set<String> = emptySet(),
+    protectedApps: Set<String> = emptySet(),
     isVPNActive: Boolean = false,
     isProtectAllAppsEnabled: Boolean = false,
     onProtectAllAppsToggled: (enabled: Boolean) -> Unit = {},
     onRefreshCircuits: () -> Unit = {},
     onLoadLabel: (packageName: String) -> String = { "" },
-    onLoadRoutingStatus: (packageName: String) -> Boolean = { false },
     onUpdateRoutingStatus: (packageName: String, enabled: Boolean) -> Unit = { _, _ -> },
     onNavigateUp: () -> Unit = {},
     onNavigateToAppDetail: (packageName: String) -> Unit = {}
@@ -177,7 +181,7 @@ fun ScreenContent(
                 AppListItem(
                     appName = onLoadLabel(packageName),
                     packageName = packageName,
-                    isRoutingEnabled = onLoadRoutingStatus(packageName),
+                    isRoutingEnabled = protectedApps.contains(packageName),
                     onRoutingToggled = { enabled -> onUpdateRoutingStatus(packageName, enabled) },
                     onClick = { onNavigateToAppDetail(packageName) }
                 )

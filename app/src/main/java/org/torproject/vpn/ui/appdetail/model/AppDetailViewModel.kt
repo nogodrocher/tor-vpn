@@ -4,6 +4,7 @@ import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.delay
@@ -12,8 +13,10 @@ import kotlinx.coroutines.flow.StateFlow
 import org.torproject.onionmasq.OnionMasq
 import org.torproject.onionmasq.circuit.CircuitCountryCodes
 import org.torproject.onionmasq.errors.ProxyStoppedException
+import org.torproject.vpn.extensions.observe
 import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.PreferenceHelper
+import org.torproject.vpn.utils.PreferenceHelper.Companion.PROTECTED_APPS
 import org.torproject.vpn.utils.updateDataUsage
 import org.torproject.vpn.vpn.DataUsage
 import org.torproject.vpn.vpn.VpnServiceCommand
@@ -36,8 +39,9 @@ class AppDetailViewModel(
     val dataUsage: StateFlow<DataUsage>
         field = MutableStateFlow(DataUsage())
 
-    val isRouting: StateFlow<Boolean>
-        field = MutableStateFlow(preferenceHelper.protectedApps.contains(packageName))
+    val protectedApps = preferenceHelper.observe(PROTECTED_APPS, viewModelScope) {
+        preferenceHelper.protectedApps
+    }
 
     private val applicationInfo = appManager.packageManager.getApplicationInfo(packageName, 0)
 
@@ -63,7 +67,6 @@ class AppDetailViewModel(
     }
 
     fun updateRouting(enabled: Boolean) {
-        isRouting.value = enabled
         appManager.updateAppRouting(enabled, packageName)
         if (VpnStatusObservable.isVPNActive()) {
             VpnServiceCommand.startVpn(application)

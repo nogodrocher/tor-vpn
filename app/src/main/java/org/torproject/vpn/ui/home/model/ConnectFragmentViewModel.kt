@@ -8,7 +8,6 @@ import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.view.View
-import android.widget.CompoundButton
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
@@ -28,8 +27,7 @@ import kotlinx.coroutines.launch
 import org.torproject.onionmasq.BridgeLineParser
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
-import org.torproject.vpn.ui.approuting.model.AppItemModel
-import org.torproject.vpn.utils.Json
+import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.PreferenceHelper.Companion.PROTECTED_APPS
@@ -62,6 +60,7 @@ const val ACTION_CONNECTION = 115
 class ConnectFragmentViewModel(private val application: Application) : AndroidViewModel(application) {
 
     private val _prepareVpn = MutableLiveData<Intent?>()
+    private val appManager = AppManager(application)
     private val preferenceHelper = PreferenceHelper(application)
 
     val prepareVpn: LiveData<Intent?> = _prepareVpn
@@ -316,28 +315,8 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
     }.stateIn(viewModelScope, SharingStarted.Lazily, "")
 
 
-    fun onProtectAppsChanged(compoundButton: CompoundButton, isChecked: Boolean) {
-        val mutableList = loadCachedApps()
-        val protectedApps = emptySet<String>().toMutableSet()
-        mutableList.onEach {
-            it.isRoutingEnabled = isChecked
-            if (isChecked) {
-                it.appId?.let { appId ->
-                    protectedApps.add(appId)
-                }
-            }
-        }
-        preferenceHelper.updateAppSettings(
-            protectedApps = protectedApps,
-            cachedApps =  Json.encodeToString(mutableList),
-            protectAllApps = isChecked
-        )
-    }
-
-    private fun loadCachedApps(): List<AppItemModel> {
-        return preferenceHelper.cachedApps?.let { apps ->
-            Json.decodeFromString(apps)
-        } ?: emptyList()
+    fun onProtectAppsChanged() {
+        appManager.protectAllApps(allAppsProtected.value)
     }
 
     private fun attemptCancel() {

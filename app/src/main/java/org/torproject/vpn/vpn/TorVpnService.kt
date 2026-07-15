@@ -444,7 +444,7 @@ class TorVpnService : VpnService() {
 
         // included apps are apps that have not been manually disabled as well as all tor-powered apps
         // the latter are additionally set to be routed outside the tor-circuits
-        val includedApps: Set<String> = preferenceHelper.protectedApps.plus(preferenceHelper.cachedTorApps)
+        val includedApps: Set<String> = preferenceHelper.protectedApps
         // filtering, allow a subset of installed apps
         if (includedApps.isNotEmpty()) {
             for (appPackage in includedApps) {

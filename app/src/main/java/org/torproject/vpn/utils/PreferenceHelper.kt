@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
 import androidx.annotation.VisibleForTesting
-import org.torproject.vpn.ui.approuting.model.AppItemModel
 import org.torproject.vpn.ui.iconsetting.model.LauncherDefault
 import androidx.core.content.edit
 
@@ -16,10 +15,7 @@ class PreferenceHelper(context: Context) {
         const val PROTECTED_APPS: String = "protected_apps"
         const val PROTECT_ALL_APPS: String = "protect_all_apps"
         const val SHOULD_SHOW_GUIDE: String = "should_show_guide"
-        const val CACHED_APPS: String = "cached_apps"
-        const val START_TIME: String = "start_time"
         const val START_ON_BOOT: String = "start_on_boot"
-        const val WARNINGS_ENABLED: String = "warnings_enabled"
         const val EXIT_NODE_COUNTRY: String = "exit_node_country"
         const val AUTOMATIC_EXIT_NODE_SELECTION: String = "automatic_exit_node_selection"
         const val BRIDGE_TYPE = "bridge_type"
@@ -57,36 +53,14 @@ class PreferenceHelper(context: Context) {
         get() = sharedPreference.getString(LAUNCHER_CLASS, LauncherDefault::class.java.name)!!
         set(value) = sharedPreference.edit { putString(LAUNCHER_CLASS, value) }
 
-    fun updateAppSettings(protectAllApps: Boolean, protectedApps: MutableSet<String>, cachedApps: String) {
-        sharedPreference.edit(commit = !isRunningOnMainThread()) {
-            putBoolean(PROTECT_ALL_APPS, protectAllApps)
-            putStringSet(PROTECTED_APPS, protectedApps)
-            putString(CACHED_APPS, cachedApps)
-        }
-    }
-
-    val protectAllApps
+    var protectAllApps
         get() = sharedPreference.getBoolean(PROTECT_ALL_APPS, true)
-
+        set(value) = sharedPreference.edit { putBoolean(PROTECT_ALL_APPS, value) }
 
     var protectedApps: MutableSet<String>
         get() = sharedPreference.getStringSet(PROTECTED_APPS, mutableSetOf<String>()).orEmpty().toMutableSet()
         // setter used in tests
         set(value) = sharedPreference.edit(commit = !isRunningOnMainThread()) { putStringSet(PROTECTED_APPS, value) }
-
-    // cached apps returns a json as string
-    val cachedApps
-        get() = sharedPreference.getString(CACHED_APPS, "[]")
-
-    // cachedTorApps returns a list of appIds of tor-powered apps installed on the device
-    val cachedTorApps: List<String>
-        get() {
-            val apps = cachedApps ?: return emptyList()
-            return Json.decodeFromString<List<AppItemModel>>(apps)
-                .filter { it.hasTorSupport ?: false }
-                .mapNotNull { it.appId  }
-        }
-
 
     var startOnBoot
         get() = sharedPreference.getBoolean(START_ON_BOOT, false)

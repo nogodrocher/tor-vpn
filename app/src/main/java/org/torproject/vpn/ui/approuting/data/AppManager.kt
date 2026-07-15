@@ -7,9 +7,6 @@ import android.content.pm.PackageManager
 import android.content.pm.Signature
 import android.os.Build
 import android.util.Log
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import org.torproject.onionmasq.OnionMasq
 import org.torproject.vpn.utils.PreferenceHelper
 
@@ -47,6 +44,15 @@ class AppManager(private val context: Context) {
     }
 
     /**
+     * Returns a set of package name of installed apps that are not powered by Tor
+     */
+    fun getNonTorPoweredApps(): Set<String> {
+        return getInstalledApps().keys.toMutableSet().apply {
+            removeAll(getInstalledTorPoweredApps().keys)
+        }
+    }
+
+    /**
      * Returns a map of packageName and ApplicationInfo of installed apps
      */
     fun getInstalledApps(): Map<String, ApplicationInfo> {
@@ -64,20 +70,28 @@ class AppManager(private val context: Context) {
     }
 
     /**
+     * Updates internal stored set of apps when global protection/routing is enabled or disabled
+     */
+    fun protectAllApps(enabled: Boolean) {
+        preferenceHelper.protectAllApps = enabled
+        preferenceHelper.protectedApps = when {
+            enabled -> getNonTorPoweredApps().toMutableSet()
+            else -> mutableSetOf()
+        }
+    }
+
+    /**
      * Updates the internal stored set of apps protected by VPN
      */
     fun updateAppRouting(enable: Boolean, packageName: String) {
-        CoroutineScope(Dispatchers.IO).launch {
-            when {
-                TOR_POWERED_APP_PACKAGE_NAMES.contains(packageName) -> {
-                    if (isValidTorPoweredApp(packageName)) {
-                        OnionMasq.setExcludedUids(getInstalledTorPoweredAppsUid())
-                    }
-                }
-
-                !enable -> preferenceHelper.protectedApps.remove(packageName)
-                else -> preferenceHelper.protectedApps.add(packageName)
+        if (TOR_POWERED_APP_PACKAGE_NAMES.contains(packageName)) {
+            if (isValidTorPoweredApp(packageName)) {
+                OnionMasq.setExcludedUids(getInstalledTorPoweredAppsUid())
             }
+        }
+
+        preferenceHelper.protectedApps = preferenceHelper.protectedApps.apply {
+            if (enable) add(packageName) else remove(packageName)
         }
     }
 
@@ -86,7 +100,7 @@ class AppManager(private val context: Context) {
      */
     fun isValidTorPoweredApp(packageName: String) : Boolean {
         if (!TOR_POWERED_APP_PACKAGE_NAMES.contains(packageName)) {
-            Log.e(TAG, "Package name is not assigned to a registered tor-powered app.")
+            Log.i(TAG, "Package name is not assigned to a registered tor-powered app.")
             return false
         }
 

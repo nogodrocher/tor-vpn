@@ -88,7 +88,7 @@ fun AppDetailScreen(
         }
     }
 
-    val isRouting by viewModel.isRouting.collectAsStateWithLifecycle()
+    val protectedApps by viewModel.protectedApps.collectAsStateWithLifecycle()
     val circuits by viewModel.circuits.collectAsStateWithLifecycle()
     val dataUsage by viewModel.dataUsage.collectAsStateWithLifecycle()
     val connectionState by VpnStatusObservable.statusLiveData.collectAsStateWithLifecycle()
@@ -100,7 +100,7 @@ fun AppDetailScreen(
         packageName = packageName,
         appName = viewModel.getAppLabel(),
         hasTorSupport = viewModel.hasTorSupport(),
-        isRouting = isRouting,
+        isRouting = protectedApps.contains(packageName),
         dataUsage = dataUsage,
         circuits = circuits,
         snackBarHostState = snackBarHostState,
