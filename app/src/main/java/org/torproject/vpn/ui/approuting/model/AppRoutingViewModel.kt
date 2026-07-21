@@ -10,7 +10,6 @@ import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import androidx.paging.insertSeparators
-import androidx.paging.map
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -23,8 +22,6 @@ import kotlinx.coroutines.launch
 import org.torproject.onionmasq.OnionMasq
 import org.torproject.onionmasq.errors.ProxyStoppedException
 import org.torproject.vpn.database.app.App
-import org.torproject.vpn.database.app.Category
-import org.torproject.vpn.database.app.Routing
 import org.torproject.vpn.paging.PagingItem
 import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.vpn.VpnServiceCommand
@@ -37,7 +34,7 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
     private val TAG = AppRoutingViewModel::class.java.simpleName
 
     val isProtectAllAppsEnabled = appManager.globalRouting.map { routing ->
-        routing == Routing.ALL
+        routing.isProtectingAllApps
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), true)
 
     val torApps: StateFlow<PagingData<App>>

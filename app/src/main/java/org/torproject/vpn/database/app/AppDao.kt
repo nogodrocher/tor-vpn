@@ -24,28 +24,7 @@ interface AppDao {
             END ASC,
             name ASC
     """)
-    fun nonTorApps(): Flow<List<App>>
-
-    @Query("""
-        SELECT * FROM apps 
-        WHERE category != 'TOR' AND hasInternetPermission = 1
-        ORDER BY
-            CASE category
-                WHEN 'BROWSER' THEN 1
-                WHEN 'OTHER' THEN 2
-                WHEN 'SYSTEM' THEN 3
-                ELSE 4
-            END ASC,
-            name ASC
-    """)
     fun pagedNonTorApps(): PagingSource<Int, App>
-
-    @Query("""
-        SELECT * FROM apps
-        WHERE category = 'TOR' AND hasInternetPermission = 1
-        ORDER BY name ASC
-    """)
-    fun torApps(): PagingSource<Int, App>
 
     @Query("""
         SELECT * FROM apps
@@ -55,7 +34,7 @@ interface AppDao {
     fun pagedTorApps(): PagingSource<Int, App>
 
     @Query("SELECT * FROM apps WHERE isRoutingEnabled = 1")
-    fun protectedApps(): Flow<List<App>>
+    fun protectedApps(): List<App>
 
     @Query("SELECT * FROM apps WHERE packageName = :packageName")
     fun getApp(packageName: String): Flow<App>

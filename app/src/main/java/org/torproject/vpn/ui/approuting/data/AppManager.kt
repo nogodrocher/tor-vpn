@@ -20,8 +20,6 @@ import org.torproject.vpn.database.AppDatabase
 import org.torproject.vpn.database.app.App
 import org.torproject.vpn.database.app.Category
 import org.torproject.vpn.utils.PreferenceHelper
-import kotlin.collections.contains
-import kotlin.collections.toLongArray
 
 class AppManager(private val context: Context) {
 

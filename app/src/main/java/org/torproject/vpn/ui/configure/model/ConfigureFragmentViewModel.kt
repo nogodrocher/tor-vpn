@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.torproject.vpn.R
-import org.torproject.vpn.database.app.Routing
 import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
@@ -120,10 +119,6 @@ class ConfigureFragmentViewModel(application: Application) : AndroidViewModel(ap
 
     private val allProtectedLabel = application.getString(R.string.apps_description_all_protected)
     val appProtectionLabel = appManager.globalRouting.map { routing ->
-        when (routing) {
-            Routing.ALL -> allProtectedLabel
-            Routing.SOME -> application.getString(R.string.label_some_protected)
-            Routing.NONE -> application.getString(R.string.label_not_protected)
-        }
+        application.getString(routing.localizedTitle)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), allProtectedLabel)
 }
