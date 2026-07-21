@@ -88,6 +88,13 @@ fun ScreenContent(
     onNavigateUp: () -> Unit = {},
     onNavigateToAppDetail: (packageName: String) -> Unit = {}
 ) {
+    /*
+     * For some reason paging3 frequently out-of-nowhere invalidates the list which causes
+     * the loading animation to play again even if the keys are same causing a glitching effect.
+     *
+     * Save the initial loading state to make sure we don't replay the loading animation again.
+     */
+    var initialLoad by rememberSaveable { mutableStateOf(true) }
     var shouldShowRefreshDialog by rememberSaveable { mutableStateOf(false) }
 
     if (shouldShowRefreshDialog) {
@@ -157,48 +164,50 @@ fun ScreenContent(
                 bottom = paddingValues.calculateBottomPadding()
             )
         ) {
-            item(key = "ProtectHeader") {
-                ProtectHeader()
-            }
-
-            item(key = "torapps") {
-                // If there are no tor apps, there is nothing to show
-                if (torApps.itemCount == 0) return@item
-
-                CategoryHeader(category = stringResource(R.string.app_routing_tor_apps))
-
-                LazyRow(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            horizontal = dimensionResource(R.dimen.default_padding),
-                            vertical = dimensionResource(R.dimen.compact_padding)
-                        ),
-                    horizontalArrangement = Arrangement.spacedBy(spacingSizeUltraSmall)
-                ) {
-                    items(
-                        count = torApps.itemCount,
-                        key = torApps.itemKey { it.packageName }
-                    ) { index ->
-                        torApps[index]?.let { app ->
-                            TorListItem(
-                                appName = app.name,
-                                packageName = app.packageName,
-                                onClick = { onNavigateToAppDetail(app.packageName) }
-                            )
-                        }
-                    }
-                }
-            }
-
-            when (nonTorApps.loadState.refresh) {
-                is LoadState.Loading -> {
+            when {
+                nonTorApps.loadState.refresh is LoadState.Loading && initialLoad -> {
                     item(key = "nonTorLoadingIndicator") {
                         ContainedLoadingIndicator()
                     }
                 }
 
                 else -> {
+                    initialLoad = false
+
+                    item(key = "ProtectHeader") {
+                        ProtectHeader()
+                    }
+
+                    item(key = "torapps") {
+                        // If there are no tor apps, there is nothing to show
+                        if (torApps.itemCount == 0) return@item
+
+                        CategoryHeader(category = stringResource(R.string.app_routing_tor_apps))
+
+                        LazyRow(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(
+                                    horizontal = dimensionResource(R.dimen.default_padding),
+                                    vertical = dimensionResource(R.dimen.compact_padding)
+                                ),
+                            horizontalArrangement = Arrangement.spacedBy(spacingSizeUltraSmall)
+                        ) {
+                            items(
+                                count = torApps.itemCount,
+                                key = torApps.itemKey { it.packageName }
+                            ) { index ->
+                                torApps[index]?.let { app ->
+                                    TorListItem(
+                                        appName = app.name,
+                                        packageName = app.packageName,
+                                        onClick = { onNavigateToAppDetail(app.packageName) }
+                                    )
+                                }
+                            }
+                        }
+                    }
+
                     items(
                         count = nonTorApps.itemCount,
                         key = nonTorApps.itemKey { it.itemKey }
