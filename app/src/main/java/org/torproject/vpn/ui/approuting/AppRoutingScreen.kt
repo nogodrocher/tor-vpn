@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -29,20 +28,27 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.paging.LoadState
+import androidx.paging.compose.LazyPagingItems
+import androidx.paging.compose.collectAsLazyPagingItems
+import androidx.paging.compose.itemKey
 import org.torproject.vpn.R
 import org.torproject.vpn.database.app.App
+import org.torproject.vpn.database.app.Category
+import org.torproject.vpn.extensions.emptyPagingItems
+import org.torproject.vpn.paging.PagingItem
 import org.torproject.vpn.ui.approuting.menu.AppRoutingMenu
 import org.torproject.vpn.ui.approuting.menu.MenuItem
 import org.torproject.vpn.ui.approuting.model.AppRoutingViewModel
 import org.torproject.vpn.ui.composable.AppListItem
 import org.torproject.vpn.ui.composable.CategoryHeader
+import org.torproject.vpn.ui.composable.ContainedLoadingIndicator
 import org.torproject.vpn.ui.composable.TopAppBar
 import org.torproject.vpn.ui.composable.TorListItem
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.spacingSizeUltraSmall
 import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.VpnStatusObservable
-import kotlin.random.Random
 
 @Composable
 fun AppRoutingScreen(
@@ -50,14 +56,14 @@ fun AppRoutingScreen(
     onNavigateToAppDetail: (packageName: String) -> Unit,
     viewModel: AppRoutingViewModel = viewModel()
 ) {
-    val apps by viewModel.apps.collectAsStateWithLifecycle()
-    val torPoweredApps by viewModel.torPoweredApps.collectAsStateWithLifecycle()
+    val nonTorApps = viewModel.nonTorApps.collectAsLazyPagingItems()
+    val torApps = viewModel.torApps.collectAsLazyPagingItems()
     val isProtectAllAppsEnabled by viewModel.isProtectAllAppsEnabled.collectAsStateWithLifecycle()
     val connectionState by VpnStatusObservable.statusLiveData.collectAsStateWithLifecycle()
 
     ScreenContent(
-        apps = apps,
-        torPoweredApps = torPoweredApps,
+        nonTorApps = nonTorApps,
+        torApps = torApps,
         isProtectAllAppsEnabled = isProtectAllAppsEnabled,
         onProtectAllAppsToggled = { enabled -> viewModel.protectAllApps(enabled) },
         onNavigateUp = onNavigateUp,
@@ -72,8 +78,8 @@ fun AppRoutingScreen(
 
 @Composable
 fun ScreenContent(
-    apps: List<App> = emptyList(),
-    torPoweredApps: List<App> = emptyList(),
+    nonTorApps: LazyPagingItems<PagingItem> = emptyPagingItems(),
+    torApps: LazyPagingItems<App> = emptyPagingItems(),
     isVPNActive: Boolean = false,
     isProtectAllAppsEnabled: Boolean = false,
     onProtectAllAppsToggled: (enabled: Boolean) -> Unit = {},
@@ -155,7 +161,10 @@ fun ScreenContent(
                 ProtectHeader()
             }
 
-            item(key = "tor.apps") {
+            item(key = "torapps") {
+                // If there are no tor apps, there is nothing to show
+                if (torApps.itemCount == 0) return@item
+
                 CategoryHeader(category = stringResource(R.string.app_routing_tor_apps))
 
                 LazyRow(
@@ -167,26 +176,56 @@ fun ScreenContent(
                         ),
                     horizontalArrangement = Arrangement.spacedBy(spacingSizeUltraSmall)
                 ) {
-                    items(items = torPoweredApps, key = { it.packageName }) { app ->
-                        TorListItem(
-                            appName = app.name,
-                            packageName = app.packageName,
-                            onClick = { onNavigateToAppDetail(app.packageName) }
-                        )
+                    items(
+                        count = torApps.itemCount,
+                        key = torApps.itemKey { it.packageName }
+                    ) { index ->
+                        torApps[index]?.let { app ->
+                            TorListItem(
+                                appName = app.name,
+                                packageName = app.packageName,
+                                onClick = { onNavigateToAppDetail(app.packageName) }
+                            )
+                        }
                     }
                 }
             }
 
-            items(items = apps, key = { it.packageName }) { app ->
-                AppListItem(
-                    appName = app.name,
-                    packageName = app.packageName,
-                    isRoutingEnabled = app.isRoutingEnabled,
-                    onClick = { onNavigateToAppDetail(app.packageName) },
-                    onRoutingToggled = { enabled ->
-                        onUpdateRoutingStatus(app.packageName, enabled)
+            when (nonTorApps.loadState.refresh) {
+                is LoadState.Loading -> {
+                    item(key = "nonTorLoadingIndicator") {
+                        ContainedLoadingIndicator()
                     }
-                )
+                }
+
+                else -> {
+                    items(
+                        count = nonTorApps.itemCount,
+                        key = nonTorApps.itemKey { it.itemKey }
+                    ) { index ->
+                        nonTorApps[index]?.let { pagingItem ->
+                            when (pagingItem) {
+                                is Category -> {
+                                    CategoryHeader(
+                                        category = stringResource(pagingItem.localizedTitle)
+                                    )
+                                }
+
+                                is App -> {
+                                    AppListItem(
+                                        appName = pagingItem.name,
+                                        packageName = pagingItem.packageName,
+                                        isRoutingEnabled = pagingItem.isRoutingEnabled,
+                                        onClick = { onNavigateToAppDetail(pagingItem.packageName) },
+                                        onRoutingToggled = { enabled ->
+                                            onUpdateRoutingStatus(pagingItem.packageName, enabled)
+                                        }
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

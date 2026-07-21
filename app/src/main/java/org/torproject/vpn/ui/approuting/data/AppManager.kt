@@ -28,8 +28,9 @@ class AppManager(private val context: Context) {
     val preferenceHelper: PreferenceHelper = PreferenceHelper(context)
     val packageManager: PackageManager = context.packageManager
 
-    val torApps get() = appDao.torApps()
-    val nonTorApps get() = appDao.nonTorApps()
+    val pagedTorApps get() = appDao.pagedTorApps()
+    val pagedNonTorApps get() = appDao.pagedNonTorApps()
+
     val protectedApps get() = appDao.protectedApps()
     val globalRouting get() = appDao.globalRouting()
 

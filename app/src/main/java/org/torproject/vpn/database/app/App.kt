@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
 import kotlinx.serialization.Serializable
+import org.torproject.vpn.paging.PagingItem
 
 /**
  * Class to hold data about an app
@@ -18,4 +19,8 @@ data class App(
     val category: Category,
     val isRoutingEnabled: Boolean,
     val hasInternetPermission: Boolean
-)
+) : PagingItem {
+
+    override val itemKey: String
+        get() = packageName
+}
