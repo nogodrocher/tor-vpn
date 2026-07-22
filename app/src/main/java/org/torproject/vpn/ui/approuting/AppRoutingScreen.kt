@@ -25,13 +25,16 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.LoadState
+import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.torproject.vpn.R
 import org.torproject.vpn.database.app.App
 import org.torproject.vpn.database.app.Category
@@ -45,10 +48,12 @@ import org.torproject.vpn.ui.composable.CategoryHeader
 import org.torproject.vpn.ui.composable.ContainedLoadingIndicator
 import org.torproject.vpn.ui.composable.TopAppBar
 import org.torproject.vpn.ui.composable.TorListItem
+import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.spacingSizeUltraSmall
 import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.VpnStatusObservable
+import kotlin.random.Random
 
 @Composable
 fun AppRoutingScreen(
@@ -243,14 +248,21 @@ fun ScreenContent(
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
-private fun AppRoutingScreenPreviewPartialProtected() {
-    ScreenContent()
-}
-
-@PreviewWrapper(ThemePreviewProvider::class)
-@Preview
-@Composable
-private fun AppRoutingScreenPreviewAllProtected() {
-    val nonTorPoweredApps = (4..15).map { "Test app $it" }.toSet()
-    ScreenContent()
+private fun AppRoutingScreenPreview(@PreviewParameter(AppPreviewProvider::class) app: App) {
+    val apps = List(15) {
+        val int = Random.nextInt()
+        app.copy(
+            packageName = "$int",
+            name = "Test app $int",
+            isRoutingEnabled = true,
+            category = Category.entries.random()
+        )
+    }
+    val torApps = apps.filter { it.category == Category.TOR }
+    val nonTorApps = apps.filter { it.category != Category.TOR }.map { it as PagingItem }
+    ScreenContent(
+        torApps = MutableStateFlow(PagingData.from(torApps)).collectAsLazyPagingItems(),
+        nonTorApps = MutableStateFlow(PagingData.from(nonTorApps)).collectAsLazyPagingItems(),
+        isProtectAllAppsEnabled = true
+    )
 }
