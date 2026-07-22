@@ -14,7 +14,7 @@ You can download the latest successfully built package from the [Gitlab package 
 More recent builds can be found in the [pipeline](https://gitlab.torproject.org/tpo/applications/vpn/-/pipelines) as well. Find a passing build and download the artifact. To install:
 
 - Extract the archive
-- Run `adb install app/build/outputs/apk/debug/app-debug.apk`
+- Run `adb install app/build/outputs/apk/universal/staging/app-universal-staging.apk`
 
 ## Install
 
