@@ -66,6 +66,7 @@ android {
     flavorDimensions "arch"
     productFlavors {
         universal{
+            getIsDefault().set(true)
             dimension = "arch"
             versionNameSuffix = "-universal"
             versionCode = (android.defaultConfig.versionCode * 10)
