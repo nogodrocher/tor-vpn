@@ -22,8 +22,11 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import org.torproject.vpn.R
+import org.torproject.vpn.database.app.App
+import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.appIconSizeMDPI
 import org.torproject.vpn.utils.getIconForPackage
@@ -35,10 +38,8 @@ import org.torproject.vpn.utils.getIconForPackage
 @Composable
 fun AppListItem(
     modifier: Modifier = Modifier,
-    appName: String,
-    packageName: String,
+    app: App,
     onClick: () -> Unit = {},
-    isRoutingEnabled: Boolean = true,
     onRoutingToggled: (enabled: Boolean) -> Unit = {}
 ) {
     ListItem(
@@ -48,7 +49,7 @@ fun AppListItem(
         onClick = onClick,
         content = {
             Text(
-                text = appName,
+                text = app.name,
                 style = MaterialTheme.typography.bodyLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -59,7 +60,7 @@ fun AppListItem(
                 modifier = Modifier
                     .requiredSize(appIconSizeMDPI)
                     .clip(CircleShape),
-                bitmap = getIconForPackage(packageName = packageName),
+                bitmap = getIconForPackage(packageName = app.packageName),
                 contentDescription = null
             )
         },
@@ -70,7 +71,7 @@ fun AppListItem(
                     space = dimensionResource(R.dimen.default_padding)
                 )
             ) {
-                if (isRoutingEnabled) {
+                if (app.isRoutingEnabled) {
                     Icon(
                         painter = painterResource(R.drawable.circuit),
                         contentDescription = null
@@ -78,8 +79,8 @@ fun AppListItem(
                 }
                 VerticalDivider()
                 Switch(
-                    checked = isRoutingEnabled,
-                    onCheckedChange = { onRoutingToggled(!isRoutingEnabled) }
+                    checked = app.isRoutingEnabled,
+                    onCheckedChange = { onRoutingToggled(!app.isRoutingEnabled) }
                 )
             }
         }
@@ -89,9 +90,6 @@ fun AppListItem(
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
-private fun AppListItemPreview() {
-    AppListItem(
-        appName = "Tor VPN",
-        packageName = "org.torproject.vpn",
-    )
+private fun AppListItemPreview(@PreviewParameter(AppPreviewProvider::class) app: App) {
+    AppListItem(app = app)
 }

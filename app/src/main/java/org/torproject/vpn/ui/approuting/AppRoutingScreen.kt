@@ -204,8 +204,7 @@ fun ScreenContent(
                             ) { index ->
                                 torApps[index]?.let { app ->
                                     TorListItem(
-                                        appName = app.name,
-                                        packageName = app.packageName,
+                                        app = app,
                                         onClick = { onNavigateToAppDetail(app.packageName) }
                                     )
                                 }
@@ -227,9 +226,7 @@ fun ScreenContent(
 
                                 is App -> {
                                     AppListItem(
-                                        appName = pagingItem.name,
-                                        packageName = pagingItem.packageName,
-                                        isRoutingEnabled = pagingItem.isRoutingEnabled,
+                                        app = pagingItem,
                                         onClick = { onNavigateToAppDetail(pagingItem.packageName) },
                                         onRoutingToggled = { enabled ->
                                             onUpdateRoutingStatus(pagingItem.packageName, enabled)

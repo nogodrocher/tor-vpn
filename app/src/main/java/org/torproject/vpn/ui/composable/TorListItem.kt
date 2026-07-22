@@ -21,8 +21,11 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import org.torproject.vpn.R
+import org.torproject.vpn.database.app.App
+import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.appIconSizeMDPI
 import org.torproject.vpn.ui.theme.spacingSizeVerySmall
@@ -35,8 +38,7 @@ import org.torproject.vpn.utils.getIconForPackage
 @Composable
 fun TorListItem(
     modifier: Modifier = Modifier,
-    appName: String,
-    packageName: String,
+    app: App,
     onClick: () -> Unit = {}
 ) {
     Column(
@@ -58,14 +60,14 @@ fun TorListItem(
                     .padding(spacingSizeVerySmall)
                     .requiredSize(appIconSizeMDPI)
                     .clip(CircleShape),
-                bitmap = getIconForPackage(packageName = packageName),
+                bitmap = getIconForPackage(packageName = app.packageName),
                 contentDescription = null
             )
         }
 
         Text(
             modifier = Modifier.fillMaxWidth(),
-            text = appName,
+            text = app.name,
             style = MaterialTheme.typography.labelMedium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -77,9 +79,6 @@ fun TorListItem(
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
-private fun TorListItemPreview() {
-    TorListItem(
-        appName = "Tor VPN",
-        packageName = "org.torproject.vpn",
-    )
+private fun TorListItemPreview(@PreviewParameter(AppPreviewProvider::class) app: App) {
+    TorListItem(app = app)
 }
