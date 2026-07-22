@@ -103,13 +103,13 @@ lintDebug:
     - when: always
 
 # Make Project
-assembleDebug:
+assembleStaging:
   image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
   interruptible: true
   stage: build
   script:
     - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | bash
-    - ./gradlew clean assembleUniversalDebug --stacktrace
+    - ./gradlew clean assembleUniversalStaging --stacktrace
   artifacts:
     paths:
       - app/build/outputs/
@@ -136,7 +136,7 @@ publish:
       variables:
         TAG: "main"
   dependencies: 
-    - assembleDebug
+    - assembleStaging
   script:
     - 'echo "Pushing apk with tag: ${TAG} to gitlab package area"'
     - 'curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file app/build/outputs/apk/universal/debug/app-universal-debug.apk "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/org.torproject.vpn.testing/${TAG}/tor-vpn-debug.apk"'
