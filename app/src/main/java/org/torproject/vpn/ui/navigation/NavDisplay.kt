@@ -8,6 +8,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import org.torproject.vpn.ui.appdetail.AppDetailScreen
 import org.torproject.vpn.ui.approuting.AppRoutingScreen
+import org.torproject.vpn.ui.appsearch.AppSearchScreen
 
 /**
  * Navigation display for compose screens
@@ -37,6 +38,16 @@ fun NavDisplay(startDestination: Destination, onCloseRequest: () -> Unit) {
 
             entry<Destination.AppRouting> {
                 AppRoutingScreen(
+                    onNavigateUp = ::onNavigateUp,
+                    onNavigateToSearch = { backstack.add(Destination.AppSearch) },
+                    onNavigateToAppDetail = { packageName ->
+                        backstack.add(Destination.AppDetail(packageName))
+                    }
+                )
+            }
+
+            entry<Destination.AppSearch> {
+                AppSearchScreen(
                     onNavigateUp = ::onNavigateUp,
                     onNavigateToAppDetail = { packageName ->
                         backstack.add(Destination.AppDetail(packageName))

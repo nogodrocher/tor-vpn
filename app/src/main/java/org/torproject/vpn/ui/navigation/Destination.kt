@@ -14,4 +14,7 @@ sealed interface Destination : NavKey {
 
     @Serializable
     data class AppDetail(val packageName: String) : Destination
+
+    @Serializable
+    data object AppSearch : Destination
 }

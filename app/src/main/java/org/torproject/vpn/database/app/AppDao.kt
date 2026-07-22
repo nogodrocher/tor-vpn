@@ -44,6 +44,15 @@ interface AppDao {
     fun getApp(packageName: String): Flow<App>
 
     @Query("""
+        SELECT * FROM apps
+        WHERE
+            LENGTH(TRIM(:query)) > 0
+            AND (name LIKE '%' || :query || '%' OR packageName LIKE '%' || :query || '%')
+        ORDER BY name ASC
+    """)
+    fun search(query: String): PagingSource<Int, App>
+
+    @Query("""
         INSERT INTO apps (packageName, name, uid, category, isRoutingEnabled)
         VALUES (:packageName, :name, :uid, :category, :isRoutingEnabled)
         ON CONFLICT (packageName) DO UPDATE SET

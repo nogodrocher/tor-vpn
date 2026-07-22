@@ -23,6 +23,7 @@ class PreferenceHelper(context: Context) {
         const val LAUNCHER_CLASS = "launcher_class"
         const val EXIT_NODE_COUNTRIES = "exit_node_countries"
         const val VERBOSE_LOGGING = "verbose_logging"
+        const val RECENT_SEARCHES = "recent_searches"
 
         private const val PREF_VERSION = 1 // BUMP THIS MANUALLY ON ADDING NEW MIGRATION STEP
         private const val MIGRATION_VERSION = "migration_version"
@@ -106,6 +107,10 @@ class PreferenceHelper(context: Context) {
     var shouldMigrateProtectedApps
         get() = sharedPreference.getBoolean(SHOULD_MIGRATE_PROTECTED_APPS, true)
         set(value) = sharedPreference.edit { putBoolean(SHOULD_MIGRATE_PROTECTED_APPS, value) }
+
+    var recentSearches
+        get() = sharedPreference.getStringSet(RECENT_SEARCHES, mutableSetOf())!!
+        set(value) = sharedPreference.edit { putStringSet(RECENT_SEARCHES, value) }
 
     fun registerListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
         sharedPreference.registerOnSharedPreferenceChangeListener(listener)

@@ -101,7 +101,8 @@ fun ScreenContent(
     onNavigateUp: () -> Unit = {},
     onNavigateToAppDetail: (packageName: String) -> Unit = {},
     isCategoryExpanded: (category: Category) -> Boolean = { true },
-    onExpandCategory: (category: Category, expanded: Boolean) -> Unit = { _, _ -> }
+    onExpandCategory: (category: Category, expanded: Boolean) -> Unit = { _, _ -> },
+    onNavigateToSearch: () -> Unit = {}
 ) {
     /*
      * For some reason paging3 frequently out-of-nowhere invalidates the list which causes
@@ -115,7 +116,10 @@ fun ScreenContent(
     if (shouldShowRefreshDialog) {
         RefreshDialog(
             onDismiss = { shouldShowRefreshDialog = false },
-            onConfirm = onRefreshCircuits
+            onConfirm = {
+                shouldShowRefreshDialog = false
+                onRefreshCircuits()
+            }
         )
     }
 
@@ -123,9 +127,8 @@ fun ScreenContent(
     fun Menu() {
         AppRoutingMenu(isVPNActive = isVPNActive) { menuItem ->
             when (menuItem) {
-                MenuItem.REFRESH_CIRCUITS -> {
-                    shouldShowRefreshDialog = true
-                }
+                MenuItem.REFRESH_CIRCUITS -> shouldShowRefreshDialog = true
+                MenuItem.SEARCH -> onNavigateToSearch()
             }
         }
     }

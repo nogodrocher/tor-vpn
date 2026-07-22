@@ -11,6 +11,7 @@ import android.content.pm.Signature
 import android.os.Build
 import android.util.Log
 import androidx.core.net.toUri
+import androidx.paging.PagingSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -42,6 +43,10 @@ class AppManager(private val context: Context) {
 
     fun getApp(packageName: String): Flow<App> {
         return appDao.getApp(packageName)
+    }
+
+    fun search(query: String): PagingSource<Int, App> {
+        return appDao.search(query)
     }
 
     /**

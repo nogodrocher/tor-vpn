@@ -26,6 +26,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import org.torproject.vpn.R
 import org.torproject.vpn.database.app.App
+import org.torproject.vpn.database.app.Category
 import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.appIconSizeMDPI
@@ -65,23 +66,30 @@ fun AppListItem(
             )
         },
         trailingContent =  {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(
-                    space = dimensionResource(R.dimen.default_padding)
+            if (app.category == Category.TOR) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_arrow_up_right),
+                    contentDescription = null
                 )
-            ) {
-                if (app.isRoutingEnabled) {
-                    Icon(
-                        painter = painterResource(R.drawable.circuit),
-                        contentDescription = null
+            } else {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(
+                        space = dimensionResource(R.dimen.default_padding)
+                    )
+                ) {
+                    if (app.isRoutingEnabled) {
+                        Icon(
+                            painter = painterResource(R.drawable.circuit),
+                            contentDescription = null
+                        )
+                    }
+                    VerticalDivider()
+                    Switch(
+                        checked = app.isRoutingEnabled,
+                        onCheckedChange = { onRoutingToggled(!app.isRoutingEnabled) }
                     )
                 }
-                VerticalDivider()
-                Switch(
-                    checked = app.isRoutingEnabled,
-                    onCheckedChange = { onRoutingToggled(!app.isRoutingEnabled) }
-                )
             }
         }
     )
@@ -90,6 +98,18 @@ fun AppListItem(
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
-private fun AppListItemPreview(@PreviewParameter(AppPreviewProvider::class) app: App) {
+private fun AppListItemPreviewNoTor(@PreviewParameter(AppPreviewProvider::class) app: App) {
+    AppListItem(
+        app = app.copy(
+            category = Category.OTHER,
+            isRoutingEnabled = true
+        )
+    )
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@Preview
+@Composable
+private fun AppListItemPreviewWithTor(@PreviewParameter(AppPreviewProvider::class) app: App) {
     AppListItem(app = app)
 }

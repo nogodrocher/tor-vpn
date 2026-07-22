@@ -31,6 +31,12 @@ fun AppRoutingMenu(
                 )
             }
         }
+        IconButton(onClick = { onClick(MenuItem.SEARCH) }) {
+            Icon(
+                painter = painterResource(R.drawable.ic_search),
+                contentDescription = stringResource(R.string.action_search)
+            )
+        }
     }
 }
 
