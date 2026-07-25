@@ -106,6 +106,11 @@ class AppManager(private val context: Context) {
         appDao.insert(
             packages.mapNotNull { packageInfo -> mapToApp(packageInfo) }
         )
+
+        if (preferenceHelper.shouldMigrateProtectedApps) {
+            migrateProtectedAppsToDatabase()
+            preferenceHelper.shouldMigrateProtectedApps = false
+        }
     }
 
     /**
@@ -197,6 +202,25 @@ class AppManager(private val context: Context) {
             hasInternetPermission = packageInfo.requestedPermissions?.contains(INTERNET) == true
         )
     }
+
+    private suspend fun migrateProtectedAppsToDatabase() {
+        if (preferenceHelper.protectAllApps) {
+            Log.d(TAG, "All apps are protected, nothing to migrate")
+            return
+        }
+
+        val protectedApps = preferenceHelper.protectedApps
+        if (protectedApps.isEmpty()) {
+            Log.i(TAG, "Migrating protected apps, none are protected")
+            appDao.updateGlobalRouting(false)
+        } else {
+            Log.i(TAG, "Migrating protected apps, specific are protected")
+            appDao.updateRouting(appDao.packages() - protectedApps, false)
+        }
+
+        Log.i(TAG, "Finished migrating protected apps")
+    }
+
     companion object {
         private val TOR_POWERED_APP_PACKAGE_NAMES: Map<String, List<String>> = hashMapOf(
             // cwtch

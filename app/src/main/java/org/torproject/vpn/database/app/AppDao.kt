@@ -36,6 +36,9 @@ interface AppDao {
     @Query("SELECT * FROM apps WHERE isRoutingEnabled = 1")
     fun protectedApps(): List<App>
 
+    @Query("SELECT packageName FROM apps")
+    fun packages(): List<String>
+
     @Query("SELECT * FROM apps WHERE packageName = :packageName")
     fun getApp(packageName: String): Flow<App>
 
@@ -76,6 +79,11 @@ interface AppDao {
 
     @Query("UPDATE apps SET isRoutingEnabled = :enabled WHERE packageName = :packageName")
     suspend fun updateRouting(packageName: String, enabled: Boolean)
+
+    @Transaction
+    suspend fun updateRouting(packages: List<String>, enabled: Boolean) {
+        packages.forEach { pkg -> updateRouting(pkg, enabled) }
+    }
 
     @Query("UPDATE apps SET isRoutingEnabled = :enabled")
     suspend fun updateGlobalRouting(enabled: Boolean)

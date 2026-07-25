@@ -27,6 +27,7 @@ class PreferenceHelper(context: Context) {
         private const val PREF_VERSION = 1 // BUMP THIS MANUALLY ON ADDING NEW MIGRATION STEP
         private const val MIGRATION_VERSION = "migration_version"
         private const val USE_BRIDGE = "use_bridge"
+        private const val SHOULD_MIGRATE_PROTECTED_APPS = "migrate_protected_apps"
 
         enum class BridgeType {
             Obfs4,
@@ -101,6 +102,10 @@ class PreferenceHelper(context: Context) {
     var verboseLogging
         get() = sharedPreference.getBoolean(VERBOSE_LOGGING, false)
         set(value) = sharedPreference.edit { putBoolean(VERBOSE_LOGGING, value) }
+
+    var shouldMigrateProtectedApps
+        get() = sharedPreference.getBoolean(SHOULD_MIGRATE_PROTECTED_APPS, true)
+        set(value) = sharedPreference.edit { putBoolean(SHOULD_MIGRATE_PROTECTED_APPS, value) }
 
     fun registerListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
         sharedPreference.registerOnSharedPreferenceChangeListener(listener)
