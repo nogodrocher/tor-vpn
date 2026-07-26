@@ -21,7 +21,7 @@ class ComposeActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(scrim = Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(scrim = Color.TRANSPARENT)
+            navigationBarStyle = SystemBarStyle.dark(scrim = Color.argb(0x80, 0x1b, 0x1b, 0x1b))
         )
 
         setContent {
