@@ -47,7 +47,10 @@ interface AppDao {
         SELECT * FROM apps
         WHERE
             LENGTH(TRIM(:query)) > 0
-            AND (name LIKE '%' || :query || '%' OR packageName LIKE '%' || :query || '%')
+            AND (
+                INSTR(LOWER(name), LOWER(:query)) > 0
+                OR INSTR(LOWER(packageName), LOWER(:query)) > 0
+            )
         ORDER BY name ASC
     """)
     fun search(query: String): PagingSource<Int, App>

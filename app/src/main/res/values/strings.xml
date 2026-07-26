@@ -247,4 +247,5 @@
     <string name="search_error_message">Try another search</string>
     <string name="category_header_results">Results</string>
     <string name="category_header_recent">Recent searches</string>
+    <string name="voice_recognition">Voice recognition</string>
 </resources>

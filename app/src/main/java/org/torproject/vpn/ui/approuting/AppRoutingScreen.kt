@@ -60,6 +60,7 @@ import kotlin.random.Random
 fun AppRoutingScreen(
     onNavigateUp: () -> Unit,
     onNavigateToAppDetail: (packageName: String) -> Unit,
+    onNavigateToSearch: () -> Unit,
     viewModel: AppRoutingViewModel = viewModel()
 ) {
     val nonTorApps = viewModel.nonTorApps.collectAsLazyPagingItems()
@@ -76,6 +77,7 @@ fun AppRoutingScreen(
         onProtectAllAppsToggled = { enabled -> viewModel.protectAllApps(enabled) },
         onNavigateUp = onNavigateUp,
         onNavigateToAppDetail = onNavigateToAppDetail,
+        onNavigateToSearch = onNavigateToSearch,
         isVPNActive = connectionState == ConnectionState.CONNECTED,
         isCategoryExpanded = { category -> viewModel.categoryExpansionState.getValue(category) },
         onRefreshCircuits = { viewModel.refreshCircuits() },

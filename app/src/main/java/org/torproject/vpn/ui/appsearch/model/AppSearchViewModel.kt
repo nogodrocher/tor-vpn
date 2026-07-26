@@ -64,7 +64,6 @@ class AppSearchViewModel(application: Application) : AndroidViewModel(applicatio
     fun saveSearchQuery(query: String) {
         // We don't want to save empty queries
         if (query.isBlank()) return
-
         val recentSearches = preferenceHelper.recentSearches.apply {
             add(query)
         }

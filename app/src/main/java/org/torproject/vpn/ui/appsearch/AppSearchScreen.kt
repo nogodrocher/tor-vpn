@@ -1,5 +1,14 @@
 package org.torproject.vpn.ui.appsearch
 
+import android.app.Activity
+import android.content.Intent
+import android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH
+import android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL
+import android.speech.RecognizerIntent.EXTRA_RESULTS
+import android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
+import android.speech.SpeechRecognizer
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -103,6 +112,10 @@ fun ScreenContent(
     val view = LocalView.current
     val context = LocalContext.current
 
+    val isVoiceInputAvailable = remember(context) {
+        SpeechRecognizer.isRecognitionAvailable(context)
+    }
+
     LaunchedEffect(key1 = textFieldState) {
         snapshotFlow { textFieldState.text.toString() }
             .collectLatest { query -> onSearch(query) }
@@ -121,6 +134,22 @@ fun ScreenContent(
         }
         onSearch(rawQuery)
         onSaveSearchQuery(rawQuery)
+    }
+
+    val speechLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val query = result.data?.getStringArrayListExtra(EXTRA_RESULTS)?.firstOrNull()
+            if (!query.isNullOrBlank()) onRequestSearch(query)
+        }
+    }
+
+    fun onRequestVoiceSearch() {
+        Intent(ACTION_RECOGNIZE_SPEECH).also { intent ->
+            intent.putExtra(EXTRA_LANGUAGE_MODEL, LANGUAGE_MODEL_FREE_FORM)
+            speechLauncher.launch(intent)
+        }
     }
 
     val inputField = @Composable {
@@ -164,6 +193,15 @@ fun ScreenContent(
                             contentDescription = stringResource(R.string.action_clear)
                         )
                     }
+                } else {
+                    if (isVoiceInputAvailable) {
+                        IconButton(onClick = ::onRequestVoiceSearch) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_mic),
+                                contentDescription = stringResource(R.string.voice_recognition)
+                            )
+                        }
+                    }
                 }
             }
         )
@@ -203,6 +241,7 @@ fun ScreenContent(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                 },
+                                onClick = { onRequestSearch(query) }
                             )
                         }
                     }
