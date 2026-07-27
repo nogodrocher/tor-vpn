@@ -9,7 +9,7 @@ import android.widget.Toast
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.snackbar.Snackbar
 import org.torproject.onionmasq.logging.LogObservable
@@ -31,13 +31,12 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
         val TAG = BridgeSettingsFragment::class.java.simpleName
     }
 
-    private lateinit var viewModel: BridgeSettingsFragmentViewModel
+    private val viewModel: BridgeSettingsFragmentViewModel by viewModels()
     private var _binding: FragmentBridgesettingsBinding? = null
     private val binding get() = _binding!!
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        viewModel = ViewModelProvider(this)[BridgeSettingsFragmentViewModel::class.java]
         viewModel.load()
         applyDefaultContainerSharedElementTransition()
     }

@@ -3,12 +3,12 @@ package org.torproject.vpn.ui.configure
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
-import android.util.Log
 import android.view.View
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import org.torproject.vpn.MainActivityViewModel
 import org.torproject.vpn.R
@@ -25,16 +25,10 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
         val TAG: String = ConfigureFragment::class.java.simpleName
     }
 
-    private lateinit var configureFragmentViewModel: ConfigureFragmentViewModel
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        configureFragmentViewModel =
-            ViewModelProvider(this)[ConfigureFragmentViewModel::class.java]
-    }
+    private val activityViewModel: MainActivityViewModel by activityViewModels()
+    private val configureFragmentViewModel: ConfigureFragmentViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val activityViewModel = ViewModelProvider(requireActivity())[MainActivityViewModel::class.java]
         val binding = FragmentConfigureBinding.bind(view)
         binding.viewModel = configureFragmentViewModel
         binding.handler = this

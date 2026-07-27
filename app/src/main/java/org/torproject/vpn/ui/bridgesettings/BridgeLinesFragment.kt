@@ -25,8 +25,8 @@ import androidx.core.view.marginTop
 import androidx.core.view.updatePadding
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
@@ -47,15 +47,10 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
         val TAG = BridgeLinesFragment::class.java.simpleName
     }
 
-    private lateinit var viewModel: BridgeLinesFragmentViewModel
+    private val viewModel: BridgeLinesFragmentViewModel by viewModels()
     private var _binding: FragmentBridgelinesBinding? = null
     private val binding get() = _binding!!
     private var listener: ViewTreeObserver.OnGlobalLayoutListener? = null
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        viewModel = ViewModelProvider(this)[BridgeLinesFragmentViewModel::class.java]
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

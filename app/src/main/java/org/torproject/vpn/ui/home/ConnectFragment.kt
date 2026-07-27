@@ -17,9 +17,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResultListener
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.FragmentNavigatorExtras
@@ -59,7 +59,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
 
     private var _binding: FragmentConnectBinding? = null
     private val binding get() = _binding!!
-    private lateinit var connectFragmentViewModel: ConnectFragmentViewModel
+    private val connectFragmentViewModel: ConnectFragmentViewModel by viewModels()
 
     //this is required to store current state that UI is in so we can decide whether to animate to next state
     private lateinit var currentVpnState: ConnectionState
@@ -103,7 +103,6 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
     ): View {
         preferenceHelper = PreferenceHelper(requireContext())
         preferenceHelper.registerListener(this)
-        connectFragmentViewModel = ViewModelProvider(this)[ConnectFragmentViewModel::class.java]
         _binding = FragmentConnectBinding.inflate(inflater, container, false)
         val c = binding.root.context
         applyInsetsToViewPadding(binding.toolbar,

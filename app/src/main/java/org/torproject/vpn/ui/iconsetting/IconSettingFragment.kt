@@ -3,7 +3,7 @@ package org.torproject.vpn.ui.iconsetting
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentIconsettingBinding
@@ -12,15 +12,9 @@ import org.torproject.vpn.ui.iconsetting.model.IconSettingFragmentViewModel
 import org.torproject.vpn.utils.setupFragmentContainerInsets
 
 class IconSettingFragment: Fragment(R.layout.fragment_iconsetting) {
-    private lateinit var viewModel: IconSettingFragmentViewModel
+    private val viewModel: IconSettingFragmentViewModel by viewModels()
     private var _binding: FragmentIconsettingBinding? = null
     private val binding get() = _binding!!
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        viewModel = ViewModelProvider(this)[IconSettingFragmentViewModel::class.java]
-
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

@@ -12,7 +12,6 @@ import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentBridgebotBinding
@@ -21,6 +20,7 @@ import org.torproject.vpn.utils.getDpInPx
 import org.torproject.vpn.utils.getVisibilityAnimator
 import org.torproject.vpn.utils.setupFragmentContainerInsets
 import androidx.core.view.isVisible
+import androidx.fragment.app.viewModels
 
 class BridgeBotFragment: Fragment(R.layout.fragment_bridgebot), ClickHandler, OnSharedPreferenceChangeListener {
 
@@ -30,14 +30,9 @@ class BridgeBotFragment: Fragment(R.layout.fragment_bridgebot), ClickHandler, On
         const val BUNDLE_KEY_SAVE_SUCCESSFUL = "bundle_key_save_successful"
     }
 
-    private lateinit var viewModel: BridgeBotFragmentViewModel
+    private val viewModel: BridgeBotFragmentViewModel by viewModels()
     private var _binding: FragmentBridgebotBinding? = null
     private val binding get() = _binding!!
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        viewModel = ViewModelProvider(this)[BridgeBotFragmentViewModel::class.java]
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

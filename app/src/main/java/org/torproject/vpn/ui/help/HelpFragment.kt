@@ -6,7 +6,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.appbar.AppBarLayout
 import org.torproject.vpn.MainActivityViewModel
@@ -17,6 +17,7 @@ import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
 class HelpFragment : Fragment(R.layout.fragment_help), ClickHandler {
 
+    private val activityViewModel: MainActivityViewModel by activityViewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -38,7 +39,6 @@ class HelpFragment : Fragment(R.layout.fragment_help), ClickHandler {
 
         // set bottom padding for scroll container in landscape mode
         binding.landscapeHelpScrollContainer?.let { container ->
-            val activityViewModel = ViewModelProvider(requireActivity())[MainActivityViewModel::class.java]
             activityViewModel.bottomNavBarHeight.observe(viewLifecycleOwner) { height ->
                 container.updatePadding(
                     left = container.paddingLeft,

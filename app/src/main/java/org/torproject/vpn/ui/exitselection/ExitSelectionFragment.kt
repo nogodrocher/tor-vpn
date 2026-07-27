@@ -11,8 +11,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResult
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -29,7 +29,7 @@ class ExitSelectionFragment : Fragment() {
             val REQUEST_KEY = ExitSelectionFragment::class.java.simpleName
     }
 
-    private lateinit var viewModel: ExitSelectionFragmentViewModel
+    private val viewModel: ExitSelectionFragmentViewModel by viewModels()
     private lateinit var adapter: ExitNodeAdapter
     private var _binding: FragmentExitSelectionBinding? = null
     private val binding get() = _binding!!
@@ -44,7 +44,6 @@ class ExitSelectionFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        viewModel = ViewModelProvider(this)[ExitSelectionFragmentViewModel::class.java]
         _binding = FragmentExitSelectionBinding.inflate(inflater, container, false)
         binding.viewModel = viewModel
         binding.lifecycleOwner = viewLifecycleOwner

@@ -6,7 +6,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.viewModels
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import org.torproject.onionmasq.logging.LogObservable
@@ -16,14 +16,9 @@ import org.torproject.vpn.ui.help.model.ContactSupportFragmentModel
 
 class ContactSupportBottomSheetFragment : BottomSheetDialogFragment(R.layout.fragment_contact_support_bottom_sheet), ContactSupportClickHandler {
 
-    var viewModel: ContactSupportFragmentModel? = null
+    private val viewModel: ContactSupportFragmentModel by viewModels()
     override fun getTheme(): Int = R.style.bottom_sheet_dialog
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        viewModel = ViewModelProvider(this)[ContactSupportFragmentModel::class.java]
-
-    }
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog = BottomSheetDialog(requireContext(), theme)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -84,11 +79,6 @@ class ContactSupportBottomSheetFragment : BottomSheetDialogFragment(R.layout.fra
                 }
             }
         }
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        viewModel = null
     }
 
     override fun onWhatsappClicked(v: View) {
