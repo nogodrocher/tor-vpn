@@ -28,85 +28,72 @@ class ContactSupportBottomSheetFragment : BottomSheetDialogFragment(R.layout.fra
         (dialog as? BottomSheetDialog)?.behavior?.let { behavior ->
             behavior.skipCollapsed = true
         }
-        // the following subscriptions are a workaround since data binding within
-        // the layout file and the view model failed
-        // TODO: refactor this
-        viewModel?.let { model ->
-            model.load()
-            model.emailActivityInfo.observe(viewLifecycleOwner) { info ->
-                if (info != null) {
-                    binding.ivAppImageEmail.setImageDrawable(model.getDrawable(info, R.drawable.ic_dummy_app))
-                } else {
-                    context?.let {
-                        binding.ivAppImageEmail.setImageDrawable(ContextCompat.getDrawable(it, R.drawable.ic_dummy_app))
-                    }
+        viewModel.load()
+        viewModel.emailActivityInfo.observe(viewLifecycleOwner) { info ->
+            if (info != null) {
+                binding.ivAppImageEmail.setImageDrawable(viewModel.getDrawable(info, R.drawable.ic_dummy_app))
+            } else {
+                context?.let {
+                    binding.ivAppImageEmail.setImageDrawable(ContextCompat.getDrawable(it, R.drawable.ic_dummy_app))
                 }
             }
-            model.telegramActivityInfo?.observe(viewLifecycleOwner) { info ->
-                if (info != null) {
-                    binding.ivAppImageTelegram.setImageDrawable(model.getDrawable(info, R.drawable.ic_telegram_default))
-                    binding.tvAppTitleTelegram.text = model.getText(info)
-                    model.setCustomTelegramURLScheme()
-                } else {
-                    context?.let {
-                        binding.ivAppImageTelegram.setImageDrawable(ContextCompat.getDrawable(it, R.drawable.ic_telegram_default))
-                        binding.tvAppTitleTelegram.text = ContextCompat.getString(it, R.string.telegram)
-                    }
+        }
+        viewModel.telegramActivityInfo.observe(viewLifecycleOwner) { info ->
+            if (info != null) {
+                binding.ivAppImageTelegram.setImageDrawable(viewModel.getDrawable(info, R.drawable.ic_telegram_default))
+                binding.tvAppTitleTelegram.text = viewModel.getText(info)
+                viewModel.setCustomTelegramURLScheme()
+            } else {
+                context?.let {
+                    binding.ivAppImageTelegram.setImageDrawable(ContextCompat.getDrawable(it, R.drawable.ic_telegram_default))
+                    binding.tvAppTitleTelegram.text = ContextCompat.getString(it, R.string.telegram)
                 }
             }
-            model.whatsAppActivityInfo.observe(viewLifecycleOwner) { info ->
-                if (info != null) {
-                    binding.ivAppImageWhatsApp.setImageDrawable(model.getDrawable(info, R.drawable.ic_whatsapp_default))
-                    binding.tvAppTitleWhatsApp.text = model.getText(info)
-                    model.setCustomWhatsappURLScheme()
-                } else {
-                    context?.let {
-                        binding.ivAppImageWhatsApp.setImageDrawable(ContextCompat.getDrawable(it, R.drawable.ic_whatsapp_default))
-                        binding.tvAppTitleWhatsApp.text = ContextCompat.getString(it, R.string.whatsapp)
-                    }
+        }
+        viewModel.whatsAppActivityInfo.observe(viewLifecycleOwner) { info ->
+            if (info != null) {
+                binding.ivAppImageWhatsApp.setImageDrawable(viewModel.getDrawable(info, R.drawable.ic_whatsapp_default))
+                binding.tvAppTitleWhatsApp.text = viewModel.getText(info)
+                viewModel.setCustomWhatsappURLScheme()
+            } else {
+                context?.let {
+                    binding.ivAppImageWhatsApp.setImageDrawable(ContextCompat.getDrawable(it, R.drawable.ic_whatsapp_default))
+                    binding.tvAppTitleWhatsApp.text = ContextCompat.getString(it, R.string.whatsapp)
                 }
             }
-            model.signalActivityInfo.observe(viewLifecycleOwner) { info ->
-                if (info != null) {
-                    binding.ivAppImageSignal.setImageDrawable(model.getDrawable(info, R.drawable.ic_signal_default))
-                    binding.tvAppTitleSignal.text = model.getText(info)
-                    model.setCustomSignalURLScheme()
-                } else {
-                    context?.let {
-                        binding.ivAppImageSignal.setImageDrawable(ContextCompat.getDrawable(it, R.drawable.ic_signal_default))
-                        binding.tvAppTitleSignal.text = ContextCompat.getString(it, R.string.signal)
-                    }
+        }
+        viewModel.signalActivityInfo.observe(viewLifecycleOwner) { info ->
+            if (info != null) {
+                binding.ivAppImageSignal.setImageDrawable(viewModel.getDrawable(info, R.drawable.ic_signal_default))
+                binding.tvAppTitleSignal.text = viewModel.getText(info)
+                viewModel.setCustomSignalURLScheme()
+            } else {
+                context?.let {
+                    binding.ivAppImageSignal.setImageDrawable(ContextCompat.getDrawable(it, R.drawable.ic_signal_default))
+                    binding.tvAppTitleSignal.text = ContextCompat.getString(it, R.string.signal)
                 }
             }
         }
     }
 
     override fun onWhatsappClicked(v: View) {
-        viewModel?.whatsappIntent?.let { intent ->
-            startActivity(intent)
-        }
+        startActivity(viewModel.whatsappIntent)
     }
 
     override fun onSignalClicked(v: View) {
-        viewModel?.signalIntent?.let { intent ->
-            startActivity(intent)
-        }
+        startActivity(viewModel.signalIntent)
     }
 
     override fun onTelegramClicked(v: View) {
-        viewModel?.telegramIntent?.let { intent ->
-            startActivity(intent)
-        }
+        startActivity(viewModel.telegramIntent)
     }
 
     override fun onEmailClicked(v: View) {
-        viewModel?.emailIntent?.let { intent ->
-            try {
-                startActivity(intent)
-            } catch (e: ActivityNotFoundException) {
-                LogObservable.getInstance().addLog("No email client found: ${e.message}")
-                Toast.makeText(v.context, R.string.error_no_email_client, Toast.LENGTH_LONG).show()
-            }
+        try {
+            startActivity(viewModel.emailIntent)
+        } catch (e: ActivityNotFoundException) {
+            LogObservable.getInstance().addLog("No email client found: ${e.message}")
+            Toast.makeText(v.context, R.string.error_no_email_client, Toast.LENGTH_LONG).show()
         }
     }
 
