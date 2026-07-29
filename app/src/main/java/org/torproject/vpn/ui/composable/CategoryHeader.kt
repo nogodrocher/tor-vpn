@@ -8,10 +8,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -30,17 +26,10 @@ fun CategoryHeader(
     modifier: Modifier = Modifier,
     category: String,
     canExpand: Boolean = false,
-    isExpandedByDefault: Boolean = false,
+    isExpanded: Boolean = false,
     listSize: Int = 0,
-    onExpand: (expanded: Boolean) -> Unit = {}
+    onExpand: (expand: Boolean) -> Unit = {}
 ) {
-    var isExpanded by rememberSaveable { mutableStateOf(isExpandedByDefault) }
-
-    fun onRequestExpand() {
-        isExpanded = !isExpanded
-        onExpand(isExpanded)
-    }
-
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
             modifier = Modifier.padding(
@@ -56,7 +45,7 @@ fun CategoryHeader(
 
         if (canExpand) {
             ListItem(
-                onClick = ::onRequestExpand,
+                onClick = { onExpand(!isExpanded) },
                 content = {
                     Text(
                         text = if (isExpanded) {

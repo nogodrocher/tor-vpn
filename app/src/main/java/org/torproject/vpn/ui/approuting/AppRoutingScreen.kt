@@ -33,6 +33,7 @@ import androidx.paging.LoadState
 import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
+import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.torproject.vpn.R
@@ -63,20 +64,26 @@ fun AppRoutingScreen(
 ) {
     val nonTorApps = viewModel.nonTorApps.collectAsLazyPagingItems()
     val torApps = viewModel.torApps.collectAsLazyPagingItems()
+    val categoryCount by viewModel.categoryCount.collectAsStateWithLifecycle()
     val isProtectAllAppsEnabled by viewModel.isProtectAllAppsEnabled.collectAsStateWithLifecycle()
     val connectionState by VpnStatusObservable.statusLiveData.collectAsStateWithLifecycle()
 
     ScreenContent(
         nonTorApps = nonTorApps,
         torApps = torApps,
+        categoryCount = categoryCount,
         isProtectAllAppsEnabled = isProtectAllAppsEnabled,
         onProtectAllAppsToggled = { enabled -> viewModel.protectAllApps(enabled) },
         onNavigateUp = onNavigateUp,
         onNavigateToAppDetail = onNavigateToAppDetail,
         isVPNActive = connectionState == ConnectionState.CONNECTED,
+        isCategoryExpanded = { category -> viewModel.categoryExpansionState.getValue(category) },
         onRefreshCircuits = { viewModel.refreshCircuits() },
         onUpdateRoutingStatus = { packageName, enabled ->
             viewModel.updateRouting(packageName, enabled)
+        },
+        onExpandCategory = { category, expanded ->
+            viewModel.updateExpansionState(category, expanded)
         }
     )
 }
@@ -85,13 +92,16 @@ fun AppRoutingScreen(
 fun ScreenContent(
     nonTorApps: LazyPagingItems<PagingItem> = emptyPagingItems(),
     torApps: LazyPagingItems<App> = emptyPagingItems(),
+    categoryCount: Map<Category, Int> = emptyMap(),
     isVPNActive: Boolean = false,
     isProtectAllAppsEnabled: Boolean = false,
     onProtectAllAppsToggled: (enabled: Boolean) -> Unit = {},
     onRefreshCircuits: () -> Unit = {},
     onUpdateRoutingStatus: (packageName: String, enabled: Boolean) -> Unit = { _, _ -> },
     onNavigateUp: () -> Unit = {},
-    onNavigateToAppDetail: (packageName: String) -> Unit = {}
+    onNavigateToAppDetail: (packageName: String) -> Unit = {},
+    isCategoryExpanded: (category: Category) -> Boolean = { true },
+    onExpandCategory: (category: Category, expanded: Boolean) -> Unit = { _, _ -> }
 ) {
     /*
      * For some reason paging3 frequently out-of-nowhere invalidates the list which causes
@@ -200,7 +210,8 @@ fun ScreenContent(
                         ) {
                             items(
                                 count = torApps.itemCount,
-                                key = torApps.itemKey { it.packageName }
+                                key = torApps.itemKey { it.packageName },
+                                contentType = { "app" }
                             ) { index ->
                                 torApps[index]?.let { app ->
                                     TorListItem(
@@ -214,13 +225,25 @@ fun ScreenContent(
 
                     items(
                         count = nonTorApps.itemCount,
-                        key = nonTorApps.itemKey { it.itemKey }
+                        key = nonTorApps.itemKey { it.itemKey },
+                        contentType = nonTorApps.itemContentType {
+                            when (it) {
+                                is Category -> "category"
+                                else -> "app"
+                            }
+                        }
                     ) { index ->
                         nonTorApps[index]?.let { pagingItem ->
                             when (pagingItem) {
                                 is Category -> {
                                     CategoryHeader(
-                                        category = stringResource(pagingItem.localizedTitle)
+                                        category = stringResource(pagingItem.localizedTitle),
+                                        canExpand = pagingItem.canExpand,
+                                        isExpanded = isCategoryExpanded(pagingItem),
+                                        listSize = categoryCount.getOrElse(pagingItem) { 0 },
+                                        onExpand = { expand ->
+                                            onExpandCategory(pagingItem, expand)
+                                        }
                                     )
                                 }
 

@@ -3,6 +3,7 @@ package org.torproject.vpn.database.app
 import androidx.paging.PagingSource
 import androidx.room3.Dao
 import androidx.room3.DaoReturnTypeConverters
+import androidx.room3.MapColumn
 import androidx.room3.Query
 import androidx.room3.Transaction
 import androidx.room3.paging.PagingSourceDaoReturnTypeConverter
@@ -95,4 +96,9 @@ interface AppDao {
         FROM apps
     """)
     fun globalRouting(): Flow<Routing>
+
+    @Query("SELECT category, COUNT(*) AS count FROM apps GROUP BY category")
+    fun categoryCount(): Flow<Map<
+            @MapColumn(columnName = "category") Category,
+            @MapColumn(columnName = "count") Int>>
 }

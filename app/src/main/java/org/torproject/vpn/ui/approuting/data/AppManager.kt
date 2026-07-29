@@ -28,6 +28,7 @@ class AppManager(private val context: Context) {
 
     val pagedTorApps get() = appDao.pagedTorApps()
     val pagedNonTorApps get() = appDao.pagedNonTorApps()
+    val categoryCount get() = appDao.categoryCount()
 
     val protectedApps get() = appDao.protectedApps()
     val globalRouting get() = appDao.globalRouting()
