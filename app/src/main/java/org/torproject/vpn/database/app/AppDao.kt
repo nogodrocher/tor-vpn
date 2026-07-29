@@ -14,7 +14,7 @@ interface AppDao {
 
     @Query("""
         SELECT * FROM apps 
-        WHERE category != 'TOR' AND hasInternetPermission = 1
+        WHERE category != 'TOR'
         ORDER BY
             CASE category
                 WHEN 'BROWSER' THEN 1
@@ -28,7 +28,7 @@ interface AppDao {
 
     @Query("""
         SELECT * FROM apps
-        WHERE category = 'TOR' AND hasInternetPermission = 1
+        WHERE category = 'TOR'
         ORDER BY name ASC
     """)
     fun pagedTorApps(): PagingSource<Int, App>
@@ -43,21 +43,19 @@ interface AppDao {
     fun getApp(packageName: String): Flow<App>
 
     @Query("""
-        INSERT INTO apps (packageName, name, uid, category, isRoutingEnabled, hasInternetPermission)
-        VALUES (:packageName, :name, :uid, :category, :isRoutingEnabled, :hasInternetPermission)
+        INSERT INTO apps (packageName, name, uid, category, isRoutingEnabled)
+        VALUES (:packageName, :name, :uid, :category, :isRoutingEnabled)
         ON CONFLICT (packageName) DO UPDATE SET
             name = excluded.name,
             uid = excluded.uid,
-            category = excluded.category,
-            hasInternetPermission = excluded.hasInternetPermission
+            category = excluded.category
     """)
     suspend fun insert(
         packageName: String,
         name: String,
         uid: Int,
         category: String,
-        isRoutingEnabled: Boolean,
-        hasInternetPermission: Boolean
+        isRoutingEnabled: Boolean
     )
 
     @Transaction
@@ -68,8 +66,7 @@ interface AppDao {
                 name = app.name,
                 uid = app.uid,
                 category = app.category.name,
-                isRoutingEnabled = app.isRoutingEnabled,
-                hasInternetPermission = app.hasInternetPermission
+                isRoutingEnabled = app.isRoutingEnabled
             )
         }
     }

@@ -187,6 +187,7 @@ class AppManager(private val context: Context) {
     }
 
     private fun mapToApp(packageInfo: PackageInfo): App? {
+        if (packageInfo.requestedPermissions?.contains(INTERNET) != true) return null
         val applicationInfo = packageInfo.applicationInfo ?: return null
         return App(
             packageName = packageInfo.packageName,
@@ -198,8 +199,7 @@ class AppManager(private val context: Context) {
                 isSystemApp(packageInfo) -> Category.SYSTEM
                 else -> Category.OTHER
             },
-            isRoutingEnabled = true,
-            hasInternetPermission = packageInfo.requestedPermissions?.contains(INTERNET) == true
+            isRoutingEnabled = true
         )
     }
 

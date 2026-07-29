@@ -16,8 +16,7 @@ class AppPreviewProvider : PreviewParameterProvider<App> {
                 packageName = "org.torproject.vpn",
                 isRoutingEnabled = false,
                 category = Category.TOR,
-                uid = 1097,
-                hasInternetPermission = true
+                uid = 1097
             )
         )
 }

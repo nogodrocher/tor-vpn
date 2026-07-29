@@ -17,8 +17,7 @@ data class App(
     val name: String,
     val uid: Int,
     val category: Category,
-    val isRoutingEnabled: Boolean,
-    val hasInternetPermission: Boolean
+    val isRoutingEnabled: Boolean
 ) : PagingItem {
 
     override val itemKey: String
