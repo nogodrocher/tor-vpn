@@ -282,7 +282,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
 
     fun onProtectAppsChanged() {
         viewModelScope.launch {
-            appManager.protectAllApps(allAppsProtected.value)
+            appManager.protectAllApps(!allAppsProtected.value)
             if (VpnStatusObservable.isVPNActive()) {
                 VpnServiceCommand.startVpn(getApplication())
             }
