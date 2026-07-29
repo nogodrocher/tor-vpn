@@ -223,7 +223,6 @@
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_protect_apps"
-                style="@style/toggle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="24dp"
