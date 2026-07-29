@@ -45,13 +45,13 @@ interface AppDao {
 
     @Query("""
         SELECT * FROM apps
-        WHERE
-            LENGTH(TRIM(:query)) > 0
-            AND (
-                INSTR(LOWER(name), LOWER(:query)) > 0
-                OR INSTR(LOWER(packageName), LOWER(:query)) > 0
-            )
-        ORDER BY name ASC
+        WHERE LENGTH(TRIM(:query)) > 0 AND INSTR(LOWER(name), LOWER(:query)) > 0
+        ORDER BY
+            CASE
+                WHEN INSTR(LOWER(name), LOWER(:query)) = 1 THEN 1
+                ELSE 2
+            END ASC,
+            name ASC
     """)
     fun search(query: String): PagingSource<Int, App>
 
