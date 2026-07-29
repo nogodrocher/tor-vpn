@@ -21,6 +21,7 @@ import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
+import kotlin.collections.toMutableList
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AppSearchViewModel(application: Application) : AndroidViewModel(application) {
@@ -32,7 +33,7 @@ class AppSearchViewModel(application: Application) : AndroidViewModel(applicatio
     val searchResults: StateFlow<PagingData<App>>
         field = MutableStateFlow(PagingData.empty())
 
-    val searchQueries: StateFlow<Set<String>>
+    val searchQueries: StateFlow<List<String>>
         field = MutableStateFlow(preferenceHelper.recentSearches)
 
     init {
@@ -62,17 +63,20 @@ class AppSearchViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun saveSearchQuery(query: String) {
-        // We don't want to save empty queries
-        if (query.isBlank()) return
-        val recentSearches = preferenceHelper.recentSearches.apply {
-            add(query)
+        // We don't want to save empty or duplicate queries
+        if (query.isBlank() || searchQueries.value.any { it.equals(query, ignoreCase = true) }) {
+            return
         }
 
-        preferenceHelper.recentSearches = when {
-            recentSearches.size >= 5 -> recentSearches.toList().takeLast(5).toSet()
+        val recentSearches = searchQueries.value.toMutableList().apply {
+            add(0, query)
+        }
+        val limitedSearches = when {
+            recentSearches.size >= 5 -> recentSearches.take(5)
             else -> recentSearches
         }
 
-        searchQueries.value = preferenceHelper.recentSearches
+        searchQueries.value = limitedSearches
+        preferenceHelper.recentSearches = limitedSearches
     }
 }

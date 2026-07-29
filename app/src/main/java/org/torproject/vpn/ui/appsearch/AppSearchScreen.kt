@@ -97,7 +97,7 @@ fun AppSearchScreen(
 fun ScreenContent(
     onNavigateUp: () -> Unit = {},
     searchResults: LazyPagingItems<App> = emptyPagingItems(),
-    searchQueries: Set<String> = emptySet(),
+    searchQueries: List<String> = emptyList(),
     onSearch: (String) -> Unit = {},
     onNavigateToAppDetail: (packageName: String) -> Unit = {},
     onUpdateRoutingStatus: (packageName: String, enabled: Boolean) -> Unit = { _, _ -> },

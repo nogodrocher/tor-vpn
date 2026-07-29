@@ -108,9 +108,14 @@ class PreferenceHelper(context: Context) {
         get() = sharedPreference.getBoolean(SHOULD_MIGRATE_PROTECTED_APPS, true)
         set(value) = sharedPreference.edit { putBoolean(SHOULD_MIGRATE_PROTECTED_APPS, value) }
 
-    var recentSearches
-        get() = sharedPreference.getStringSet(RECENT_SEARCHES, mutableSetOf())!!
-        set(value) = sharedPreference.edit { putStringSet(RECENT_SEARCHES, value) }
+    var recentSearches: List<String>
+        get() {
+            val jsonString = sharedPreference.getString(RECENT_SEARCHES, null) ?: return emptyList()
+            return Json.decodeFromString(jsonString)
+        }
+        set(value) = sharedPreference.edit {
+            putString(RECENT_SEARCHES, Json.encodeToString(value))
+        }
 
     fun registerListener(listener: SharedPreferences.OnSharedPreferenceChangeListener) {
         sharedPreference.registerOnSharedPreferenceChangeListener(listener)
