@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Theme.TorVPN" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.TorVPN" parent="Theme.Material3.Dark.NoActionBar">
 
         <!-- set material design 3 default color attributes our custom color scheme -->
         <item name="colorPrimary">@color/surface</item>
@@ -60,7 +60,7 @@
 
     <style name="Theme.TorVPN.AppBarOverlay" parent="ThemeOverlay.Material3.Dark.ActionBar" />
 
-    <style name="Theme.TorVPN.PopupOverlay" parent="ThemeOverlay.Material3.Light" />
+    <style name="Theme.TorVPN.PopupOverlay" parent="ThemeOverlay.Material3.Dark" />
 
 
 </resources>
