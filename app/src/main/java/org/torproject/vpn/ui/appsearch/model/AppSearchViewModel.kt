@@ -21,7 +21,6 @@ import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
-import kotlin.collections.toMutableList
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AppSearchViewModel(application: Application) : AndroidViewModel(application) {
@@ -78,5 +77,10 @@ class AppSearchViewModel(application: Application) : AndroidViewModel(applicatio
 
         searchQueries.value = limitedSearches
         preferenceHelper.recentSearches = limitedSearches
+    }
+
+    fun clearSearchQueries() {
+        searchQueries.value = emptyList()
+        preferenceHelper.recentSearches = emptyList()
     }
 }

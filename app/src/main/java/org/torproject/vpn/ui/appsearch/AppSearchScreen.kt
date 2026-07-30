@@ -12,12 +12,15 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.snap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExpandedFullScreenContainedSearchBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -85,6 +88,7 @@ fun AppSearchScreen(
             onSearch = { query -> viewModel.search(query) },
             onNavigateToAppDetail = onNavigateToAppDetail,
             onSaveSearchQuery = { query -> viewModel.saveSearchQuery(query) },
+            onClearSearchQueries = { viewModel.clearSearchQueries() },
             onUpdateRoutingStatus = { packageName, enabled ->
                 viewModel.updateRouting(packageName, enabled)
             }
@@ -100,7 +104,8 @@ fun ScreenContent(
     onSearch: (String) -> Unit = {},
     onNavigateToAppDetail: (packageName: String) -> Unit = {},
     onUpdateRoutingStatus: (packageName: String, enabled: Boolean) -> Unit = { _, _ -> },
-    onSaveSearchQuery: (query: String) -> Unit = {}
+    onSaveSearchQuery: (query: String) -> Unit = {},
+    onClearSearchQueries: () -> Unit = {}
 ) {
     val textFieldState = rememberTextFieldState()
     val searchBarState = rememberContainedSearchBarState(
@@ -230,6 +235,15 @@ fun ScreenContent(
                                 },
                                 onClick = { onRequestSearch(query) }
                             )
+                        }
+
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Button(onClick = onClearSearchQueries) {
+                                Text(text = stringResource(R.string.action_clear_all))
+                            }
                         }
                     }
                 } else {
