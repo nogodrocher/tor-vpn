@@ -16,7 +16,7 @@ navigation = "2.9.8"
 navigation3 = "1.1.4"
 navigationSafeArgsGradlePlugin = "2.9.8"
 retrofit = "3.0.0"
-room = "3.0.0"
+room = "3.0.1"
 serialization = "1.11.0"
 workRuntimeKtx = "2.11.2"
 
