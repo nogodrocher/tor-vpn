@@ -35,15 +35,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -113,9 +109,6 @@ fun ScreenContent(
         animationSpecForCollapse = snap()
     )
 
-    val focusRequester = remember { FocusRequester() }
-    val focusManager = LocalFocusManager.current
-
     LaunchedEffect(key1 = textFieldState) {
         snapshotFlow { textFieldState.text.toString() }
             .collectLatest { query -> onSearch(query) }
@@ -128,7 +121,6 @@ fun ScreenContent(
     fun onRequestSearch(rawQuery: String) {
         val query = rawQuery.trim()
         textFieldState.setTextAndPlaceCursorAtEnd(query)
-        focusManager.clearFocus()
         onSearch(rawQuery)
         onSaveSearchQuery(rawQuery)
     }
@@ -154,7 +146,6 @@ fun ScreenContent(
     )
     val inputField = @Composable {
         SearchBarDefaults.InputField(
-            modifier = Modifier.focusRequester(focusRequester),
             colors = appBarWithSearchColors.searchBarColors.inputFieldColors,
             searchBarState = searchBarState,
             textFieldState = textFieldState,
@@ -176,12 +167,7 @@ fun ScreenContent(
             },
             trailingIcon = {
                 if (textFieldState.text.isNotBlank()) {
-                    IconButton(
-                        onClick = {
-                            textFieldState.clearText()
-                            focusRequester.requestFocus()
-                        }
-                    ) {
+                    IconButton(onClick = { textFieldState.clearText() }) {
                         Icon(
                             painter = painterResource(R.drawable.ic_x),
                             contentDescription = stringResource(R.string.action_clear)

@@ -1,9 +1,10 @@
 package org.torproject.vpn.ui.approuting.menu
 
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -22,7 +23,10 @@ fun AppRoutingMenu(
         onMenuItemClicked(menuItem)
     }
 
-    Box(modifier = modifier) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         if (isVPNActive) {
             IconButton(onClick = { onClick(MenuItem.REFRESH_CIRCUITS) }) {
                 Icon(
