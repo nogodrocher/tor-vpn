@@ -7,6 +7,7 @@ import android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL
 import android.speech.RecognizerIntent.EXTRA_RESULTS
 import android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
 import android.speech.SpeechRecognizer
+import android.view.View
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.snap
@@ -34,12 +35,17 @@ import androidx.compose.material3.rememberContainedSearchBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -109,6 +115,9 @@ fun ScreenContent(
         animationSpecForCollapse = snap()
     )
 
+    // For clearing focus when search button is tapped
+    var view: View? by remember { mutableStateOf(null) }
+
     LaunchedEffect(key1 = textFieldState) {
         snapshotFlow { textFieldState.text.toString() }
             .collectLatest { query -> onSearch(query) }
@@ -121,6 +130,7 @@ fun ScreenContent(
     fun onRequestSearch(rawQuery: String) {
         val query = rawQuery.trim()
         textFieldState.setTextAndPlaceCursorAtEnd(query)
+        view?.clearFocus()
         onSearch(rawQuery)
         onSaveSearchQuery(rawQuery)
     }
@@ -194,6 +204,9 @@ fun ScreenContent(
             containerColor = MaterialTheme.colorScheme.background
         )
     ) {
+        val currentView = LocalView.current
+        SideEffect { view = currentView }
+
         when {
             textFieldState.text.isBlank() -> {
                 // We aren't searching for anything but have past search queries
