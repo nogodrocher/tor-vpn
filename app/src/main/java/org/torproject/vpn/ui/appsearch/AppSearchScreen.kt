@@ -9,39 +9,38 @@ import android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
 import android.speech.SpeechRecognizer
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.snap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.material3.AppBarWithSearch
+import androidx.compose.material3.ExpandedFullScreenContainedSearchBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBarDefaults
+import androidx.compose.material3.SearchBarValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberSearchBarState
+import androidx.compose.material3.rememberContainedSearchBarState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusEvent
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -55,10 +54,8 @@ import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
-import kotlinx.coroutines.android.awaitFrame
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 import org.torproject.vpn.R
 import org.torproject.vpn.database.app.App
 import org.torproject.vpn.extensions.emptyPagingItems
@@ -67,8 +64,6 @@ import org.torproject.vpn.ui.composable.AppListItem
 import org.torproject.vpn.ui.composable.CategoryHeader
 import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
-import org.torproject.vpn.utils.hideKeyboard
-import org.torproject.vpn.utils.showKeyboard
 import kotlin.random.Random
 
 @Composable
@@ -80,17 +75,21 @@ fun AppSearchScreen(
     val searchResults = viewModel.searchResults.collectAsLazyPagingItems()
     val searchQueries by viewModel.searchQueries.collectAsStateWithLifecycle()
 
-    ScreenContent(
-        onNavigateUp = onNavigateUp,
-        searchResults = searchResults,
-        searchQueries = searchQueries,
-        onSearch = { query -> viewModel.search(query) },
-        onNavigateToAppDetail = onNavigateToAppDetail,
-        onSaveSearchQuery = { query -> viewModel.saveSearchQuery(query) },
-        onUpdateRoutingStatus = { packageName, enabled ->
-            viewModel.updateRouting(packageName, enabled)
-        }
-    )
+    // Search results are shown in a BasicEdgeToEdgeDialog which for some reason tries to guess
+    // status and navigation bar colors from this composition local instead of calling standard APIs
+    CompositionLocalProvider(LocalContentColor provides Color.White) {
+        ScreenContent(
+            onNavigateUp = onNavigateUp,
+            searchResults = searchResults,
+            searchQueries = searchQueries,
+            onSearch = { query -> viewModel.search(query) },
+            onNavigateToAppDetail = onNavigateToAppDetail,
+            onSaveSearchQuery = { query -> viewModel.saveSearchQuery(query) },
+            onUpdateRoutingStatus = { packageName, enabled ->
+                viewModel.updateRouting(packageName, enabled)
+            }
+        )
+    }
 }
 
 @Composable
@@ -104,34 +103,27 @@ fun ScreenContent(
     onSaveSearchQuery: (query: String) -> Unit = {}
 ) {
     val textFieldState = rememberTextFieldState()
-    val searchBarState = rememberSearchBarState()
-    val coroutineScope = rememberCoroutineScope()
+    val searchBarState = rememberContainedSearchBarState(
+        initialValue = SearchBarValue.Expanded,
+        animationSpecForCollapse = snap()
+    )
+
     val focusRequester = remember { FocusRequester() }
-
     val focusManager = LocalFocusManager.current
-    val view = LocalView.current
-    val context = LocalContext.current
-
-    val isVoiceInputAvailable = remember(context) {
-        SpeechRecognizer.isRecognitionAvailable(context)
-    }
 
     LaunchedEffect(key1 = textFieldState) {
         snapshotFlow { textFieldState.text.toString() }
             .collectLatest { query -> onSearch(query) }
     }
 
-    LaunchedEffect(key1 = Unit) {
-        awaitFrame()
-        focusRequester.requestFocus()
+    LaunchedEffect(key1 = searchBarState.targetValue) {
+        if (searchBarState.targetValue == SearchBarValue.Collapsed) onNavigateUp()
     }
 
     fun onRequestSearch(rawQuery: String) {
         val query = rawQuery.trim()
         textFieldState.setTextAndPlaceCursorAtEnd(query)
-        coroutineScope.launch {
-            focusManager.clearFocus()
-        }
+        focusManager.clearFocus()
         onSearch(rawQuery)
         onSaveSearchQuery(rawQuery)
     }
@@ -152,16 +144,13 @@ fun ScreenContent(
         }
     }
 
+    val appBarWithSearchColors = SearchBarDefaults.appBarWithSearchColors(
+        searchBarColors = SearchBarDefaults.containedColors(state = searchBarState)
+    )
     val inputField = @Composable {
         SearchBarDefaults.InputField(
-            modifier = Modifier
-                .focusRequester(focusRequester)
-                .onFocusEvent {
-                    // This needs to be done as AppBarWithSearch seems to be blocking keyboard
-                    // unless we also use Expanded variants in conjunction which doesn't allow
-                    // customizing search bar with in it
-                    if (it.hasFocus) showKeyboard(view, context) else hideKeyboard(view, context)
-                },
+            modifier = Modifier.focusRequester(focusRequester),
+            colors = appBarWithSearchColors.searchBarColors.inputFieldColors,
             searchBarState = searchBarState,
             textFieldState = textFieldState,
             onSearch = { query -> onRequestSearch(query) },
@@ -194,7 +183,7 @@ fun ScreenContent(
                         )
                     }
                 } else {
-                    if (isVoiceInputAvailable) {
+                    if (SpeechRecognizer.isRecognitionAvailable(LocalContext.current)) {
                         IconButton(onClick = ::onRequestVoiceSearch) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_mic),
@@ -207,20 +196,18 @@ fun ScreenContent(
         )
     }
 
-    Scaffold(
-        topBar = {
-            AppBarWithSearch(state = searchBarState, inputField = inputField)
-        }
-    ) { paddingValues ->
+    ExpandedFullScreenContainedSearchBar(
+        state = searchBarState,
+        inputField = inputField,
+        colors = appBarWithSearchColors.searchBarColors.copy(
+            containerColor = MaterialTheme.colorScheme.background
+        )
+    ) {
         when {
             textFieldState.text.isBlank() -> {
                 // We aren't searching for anything but have past search queries
                 if (searchQueries.isNotEmpty()) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(paddingValues)
-                    ) {
+                    Column(modifier = Modifier.fillMaxSize()) {
                         CategoryHeader(
                             category = stringResource(R.string.category_header_recent)
                         )
@@ -254,9 +241,7 @@ fun ScreenContent(
                 if (searchResults.itemSnapshotList.isEmpty()) {
                     // We are searching for something but have no matching results
                     Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(paddingValues),
+                        modifier = Modifier.fillMaxSize(),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(
                             dimensionResource(R.dimen.compact_padding),
@@ -281,14 +266,7 @@ fun ScreenContent(
                         )
                     }
                 } else {
-                    LazyColumn(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(top = paddingValues.calculateTopPadding()),
-                        contentPadding = PaddingValues(
-                            bottom = paddingValues.calculateBottomPadding()
-                        )
-                    ) {
+                    LazyColumn(modifier = Modifier.fillMaxSize()) {
                         item {
                             CategoryHeader(
                                 category = stringResource(R.string.category_header_results)

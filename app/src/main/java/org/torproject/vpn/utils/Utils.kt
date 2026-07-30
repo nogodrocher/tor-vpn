@@ -11,7 +11,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Resources
-import android.graphics.Bitmap
 import android.os.Build
 import android.graphics.Color
 import android.graphics.drawable.Drawable
@@ -20,7 +19,6 @@ import android.os.Looper
 import android.util.Log
 import android.view.View
 import android.view.animation.AccelerateInterpolator
-import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
@@ -29,12 +27,9 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
-import androidx.compose.ui.platform.LocalLocale
-import androidx.compose.ui.platform.LocalView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.constraintlayout.widget.Guideline
 import androidx.core.content.ContextCompat
-import androidx.core.content.getSystemService
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.view.ViewCompat
@@ -516,14 +511,6 @@ fun getLaunchIntent(context: Context, packageName: String): Intent? {
             }
         )
     }
-}
-
-fun showKeyboard(view: View, context: Context) {
-    context.getSystemService<InputMethodManager>()!!.showSoftInput(view, 0)
-}
-
-fun hideKeyboard(view: View, context: Context) {
-    context.getSystemService<InputMethodManager>()!!.hideSoftInputFromWindow(view.windowToken, 0)
 }
 
 /**
