@@ -279,9 +279,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
             }
             ConnectionState.DISCONNECTING -> showDisconnectingTransition()
 
-            ConnectionState.PRIVATE_DNS_ERROR -> {
-                showDisconnectedTransition()
-            }
+            ConnectionState.PRIVATE_DNS_ERROR -> showPrivateDnsErrorTransition()
         }
         currentVpnState = vpnState
     }
@@ -412,6 +410,16 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
             binding.clSelectionExitInner.translationX = initStateFabSpacing
             binding.tvConnectActionBtn.setBackgroundResource(R.drawable.bg_btn_connect_interactive)
             binding.tvConnectActionBtn.setTextColor(ContextCompat.getColor(requireContext(), R.color.inverse_on_surface))
+        }
+    }
+
+    private fun showPrivateDnsErrorTransition() {
+        if (currentVpnState == ConnectionState.DISCONNECTING) {
+            // Disconnecting animation is already running
+        } else {
+            binding.clSelectionExitInner.translationX = initStateFabSpacing
+            binding.tvConnectActionBtn.setBackgroundResource(R.drawable.bg_btn_connect_interactive)
+            binding.tvConnectActionBtn.setTextColor(ContextCompat.getColor(requireContext(), R.color.connectingDisabled))
         }
     }
 
