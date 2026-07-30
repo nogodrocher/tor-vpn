@@ -17,8 +17,10 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import org.torproject.vpn.database.app.App
+import org.torproject.vpn.extensions.observe
 import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.PreferenceHelper
+import org.torproject.vpn.utils.PreferenceHelper.Companion.RECENT_SEARCHES
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
 
@@ -32,8 +34,9 @@ class AppSearchViewModel(application: Application) : AndroidViewModel(applicatio
     val searchResults: StateFlow<PagingData<App>>
         field = MutableStateFlow(PagingData.empty())
 
-    val searchQueries: StateFlow<List<String>>
-        field = MutableStateFlow(preferenceHelper.recentSearches)
+    val searchQueries = preferenceHelper.observe(RECENT_SEARCHES, viewModelScope) {
+        preferenceHelper.recentSearches
+    }
 
     init {
         _query.flatMapLatest { query ->
@@ -75,12 +78,10 @@ class AppSearchViewModel(application: Application) : AndroidViewModel(applicatio
             else -> recentSearches
         }
 
-        searchQueries.value = limitedSearches
         preferenceHelper.recentSearches = limitedSearches
     }
 
     fun clearSearchQueries() {
-        searchQueries.value = emptyList()
         preferenceHelper.recentSearches = emptyList()
     }
 }
