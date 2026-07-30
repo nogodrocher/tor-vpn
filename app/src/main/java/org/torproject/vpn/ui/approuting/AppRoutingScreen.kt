@@ -171,22 +171,20 @@ fun ScreenContent(
             )
         }
     ) { paddingValues ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(top = paddingValues.calculateTopPadding()),
-            contentPadding = PaddingValues(
-                bottom = paddingValues.calculateBottomPadding()
-            )
-        ) {
-            when {
-                nonTorApps.loadState.refresh is LoadState.Loading && initialLoad -> {
-                    item(key = "nonTorLoadingIndicator") {
-                        ContainedLoadingIndicator()
-                    }
-                }
+        when {
+            nonTorApps.loadState.refresh is LoadState.Loading && initialLoad -> {
+                ContainedLoadingIndicator()
+            }
 
-                else -> {
+            else -> {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = paddingValues.calculateTopPadding()),
+                    contentPadding = PaddingValues(
+                        bottom = paddingValues.calculateBottomPadding()
+                    )
+                ) {
                     initialLoad = false
 
                     item(key = "ProtectHeader") {
