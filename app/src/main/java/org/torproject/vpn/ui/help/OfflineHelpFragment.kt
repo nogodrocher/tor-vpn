@@ -101,7 +101,7 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
         }
         syncStatusBarWithCollapsingToolbar(binding.appBar)
         applyInsetsToViewPadding(binding.appBar, left = true, top = true, right = true, bottom = false)
-        applyInsetsToViewPadding(binding.nsContent, left = true, top = false, right = true, bottom = false)
+        applyInsetsToViewPadding(binding.wvHelpContainer, left = true, top = false, right = true, bottom = false)
     }
 
 

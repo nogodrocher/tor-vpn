@@ -28,24 +28,20 @@
                 app:navigationContentDescription="@string/accessibility_back_button"/>
         </com.google.android.material.appbar.AppBarLayout>
 
-        <androidx.core.widget.NestedScrollView
-            android:id="@+id/ns_content"
+        <FrameLayout
+            android:id="@+id/wv_help_container"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
-            <FrameLayout
-                android:id="@+id/wv_help_container"
+
+            <WebView
+                android:id="@+id/wv_help"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
-                <WebView
-                    android:id="@+id/wv_help"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@color/surface"
-                    android:nestedScrollingEnabled="true"
-                    tools:context="org.torproject.vpn.ui.help.OfflineHelpFragment"/>
-            </FrameLayout>
-        </androidx.core.widget.NestedScrollView>
+                android:layout_height="wrap_content"
+                android:background="@color/surface"
+                android:nestedScrollingEnabled="true"
+                tools:context="org.torproject.vpn.ui.help.OfflineHelpFragment" />
+        </FrameLayout>
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>
