@@ -29,6 +29,7 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
         const val HELP_PAGE_BUG_REPORT = 1
         const val LICENSES = 2;
         const val PRIVACY_POLICY = 3;
+        const val HELP_PAGE_PRIVATE_DNS = 4
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -55,6 +56,9 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
                 PRIVACY_POLICY -> {
                     fileName = "PRIVACY_POLICY.md.html"
                     title = view.context.resources.getString(R.string.privacy_policy)
+                }
+                HELP_PAGE_PRIVATE_DNS -> {
+                    fileName = "offline/tor-vpn/encountering-issues/troubleshooting/index.html#tor-vpn-private-dns"
                 }
                 else -> {
                     // defaults are already set

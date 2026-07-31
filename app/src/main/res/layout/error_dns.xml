@@ -68,7 +68,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/compact_padding"
-                android:onClick="@{()-> viewModel.openHelp()}"
                 android:text="@string/action_learn"
                 android:textColor="@color/primary" />
 

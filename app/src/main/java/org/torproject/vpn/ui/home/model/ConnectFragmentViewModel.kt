@@ -39,7 +39,6 @@ import org.torproject.vpn.utils.PreferenceHelper.Companion.SHOULD_SHOW_GUIDE
 import org.torproject.vpn.utils.bridgeType
 import org.torproject.vpn.utils.getBridgeTypeLabel
 import org.torproject.vpn.utils.getFlagByCountryCode
-import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.ConnectionState.CONNECTED
 import org.torproject.vpn.vpn.ConnectionState.CONNECTING
 import org.torproject.vpn.vpn.ConnectionState.CONNECTION_ERROR
@@ -415,6 +414,4 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         application.startActivity(intent)
     }
-
-    fun openHelp(): Nothing = TODO("Override when we have a help page")
 }
