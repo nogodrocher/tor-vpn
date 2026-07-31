@@ -274,6 +274,16 @@
                       <li>Ensure you do not have another VPN app running. Android does not permit the use of multiple VPN applications at the same time.</li>
                       <li>Please ensure a network firewall application is not running. Firewall application usually use a VPN connection and if running, will prohibit Tor VPN from making any connections.</li>
                     </ul>
+                    <p></p>
+                    <div class="heading-anchor" id="tor-vpn-private-dns"></div>
+                    <p></p>
+                    <h4>Change Private DNS settings</h4>
+                    <p>Tor VPN does not support setting the DNS provider hostname manually as it bypasses Tor and reveals the sites you visit to the DNS provider. When using Tor VPN, DNS resolution occurs over the Tor network. More specifically, by the Tor exit relay in your Tor circuit. If you have configured a DNS hostname on your Android's Network settings you will have to change the settings:</p>
+                    <ul>
+                      <li>Navigate to your Android device's Network and Internet settings.</li>
+                      <li>Tap on 'Private DNS'.</li>
+                      <li>Set it to either 'Off' or 'Automatic'.</li>
+                    </ul>
                     <h4>Check on the Tor VPN application</h4>
                     <p>Taking a look at the Tor VPN logs can be helpful in diagnosing the issue. To fetch the Tor VPN logs:</p>
                     <ul>
