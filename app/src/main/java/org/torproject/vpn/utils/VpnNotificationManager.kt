@@ -125,7 +125,7 @@ class VpnNotificationManager(val context: Context) {
         val title = context.getString(R.string.error_private_dns_title)
         val notification = NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ERROR_ID)
             .setContentTitle(title)
-            .setContentText(context.getString(R.string.error_private_dns_message))
+            .setContentText(context.getString(R.string.notification_private_dns_message))
             .setSmallIcon(R.drawable.notification)
             .setContentIntent(getContentPendingIntent())
             .addAction(action)
