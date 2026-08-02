@@ -197,12 +197,13 @@
             layout="@layout/error_dns"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="50dp"
-            android:layout_marginVertical="25dp"
+            android:layout_margin="40dp"
             android:visibility="@{viewModel.connectionState == ConnectionState.PRIVATE_DNS_ERROR ? View.VISIBLE: View.GONE}"
+            app:layout_constrainedHeight="true"
             app:layout_constraintBottom_toTopOf="@+id/cl_exit_selection_button"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/gradient_view"
             app:viewModel="@{viewModel}"
             tools:visibility="gone" />
 

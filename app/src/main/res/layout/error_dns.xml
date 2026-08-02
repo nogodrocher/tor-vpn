@@ -28,39 +28,52 @@
             app:srcCompat="@drawable/ic_connect_broken"
             app:tint="@color/error" />
 
-        <TextView
-            android:id="@+id/title"
-            style="@style/TextAppearance.Material3.HeadlineSmall"
-            android:layout_width="wrap_content"
+        <ScrollView
+            android:id="@+id/messageView"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:paddingTop="@dimen/list_item_spacing"
-            android:text="@string/error_private_dns_title"
-            android:textAlignment="center"
-            android:textColor="@color/white"
+            android:fillViewport="true"
+            android:layout_marginTop="@dimen/list_item_spacing"
+            app:layout_constrainedHeight="true"
+            app:layout_constraintBottom_toTopOf="@+id/buttonContainer"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/imageView" />
+            app:layout_constraintTop_toBottomOf="@+id/imageView">
 
-        <TextView
-            android:id="@+id/message"
-            style="@style/TextAppearance.Material3.BodyMedium"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingTop="@dimen/list_item_spacing"
-            android:text="@string/error_private_dns_message"
-            android:textColor="@color/on_surface_variant"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/title" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/title"
+                    style="@style/TextAppearance.Material3.HeadlineSmall"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/error_private_dns_title"
+                    android:textAlignment="center"
+                    android:textColor="@color/white" />
+
+                <TextView
+                    android:id="@+id/message"
+                    style="@style/TextAppearance.Material3.BodyMedium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/error_private_dns_message"
+                    android:textColor="@color/on_surface_variant" />
+            </LinearLayout>
+        </ScrollView>
 
         <LinearLayout
-            android:orientation="horizontal"
+            android:id="@+id/buttonContainer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginVertical="@dimen/switch_padding"
+            android:layout_marginTop="@dimen/switch_padding"
+            android:orientation="horizontal"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/message">
+            app:layout_constraintTop_toBottomOf="@+id/messageView">
 
             <Button
                 android:id="@+id/buttonLearn"
@@ -76,11 +89,14 @@
                 style="@style/Widget.Material3.Button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:onClick="@{()-> viewModel.openSettings()}"
                 android:text="@string/action_settings"
                 android:textColor="@color/on_primary"
                 app:backgroundTint="@color/primary"
                 app:rippleColor="@color/on_primary" />
         </LinearLayout>
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
