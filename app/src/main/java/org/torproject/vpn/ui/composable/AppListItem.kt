@@ -73,6 +73,7 @@ fun AppListItem(
                 )
             } else {
                 Row(
+                    modifier = Modifier.height(IntrinsicSize.Min),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(
                         space = dimensionResource(R.dimen.default_padding)
