@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -51,6 +52,7 @@ import org.torproject.vpn.ui.composable.TopAppBar
 import org.torproject.vpn.ui.composable.TorListItem
 import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
+import org.torproject.vpn.ui.theme.heightProtectHeader
 import org.torproject.vpn.ui.theme.spacingSizeUltraSmall
 import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.VpnStatusObservable
@@ -146,6 +148,7 @@ fun ScreenContent(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = heightProtectHeader)
                     .padding(
                         horizontal = dimensionResource(R.dimen.super_toggle_padding),
                         vertical = dimensionResource(R.dimen.compact_padding)
