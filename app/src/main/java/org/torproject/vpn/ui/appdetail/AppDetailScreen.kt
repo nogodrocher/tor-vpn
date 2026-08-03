@@ -238,18 +238,18 @@ fun ScreenContent(
             ) {
                 DataUsage(
                     modifier = Modifier.weight(1F),
-                    icon = painterResource(R.drawable.ic_trend_down),
-                    title = stringResource(R.string.down),
-                    dataUsage = dataUsage.formattedDownstreamData
+                    icon = painterResource(R.drawable.ic_trend_up),
+                    title = stringResource(R.string.up),
+                    dataUsage = dataUsage.formattedUpstreamData
                 )
 
                 VerticalDivider()
 
                 DataUsage(
                     modifier = Modifier.weight(1F),
-                    icon = painterResource(R.drawable.ic_trend_up),
-                    title = stringResource(R.string.up),
-                    dataUsage = dataUsage.formattedUpstreamData
+                    icon = painterResource(R.drawable.ic_trend_down),
+                    title = stringResource(R.string.down),
+                    dataUsage = dataUsage.formattedDownstreamData
                 )
             }
         }
