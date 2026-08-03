@@ -170,6 +170,8 @@ fun ScreenContent(
             leadingIcon = {
                 IconButton(onClick = onNavigateUp) {
                     Icon(
+                        // This is due to overriding LocalContentColor above
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         painter = painterResource(R.drawable.ic_arrow_left),
                         contentDescription = stringResource(R.string.accessibility_back_button)
                     )
