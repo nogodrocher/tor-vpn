@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.lazy.LazyColumn
@@ -66,6 +67,7 @@ import org.torproject.vpn.ui.composable.TopAppBar
 import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.appIconSizeMDPI
+import org.torproject.vpn.ui.theme.heightDataCard
 import org.torproject.vpn.ui.theme.spacingSizeNormal
 import org.torproject.vpn.ui.theme.spacingSizeUltraSmall
 import org.torproject.vpn.utils.getIconForPackage
@@ -232,6 +234,7 @@ fun ScreenContent(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = heightDataCard)
                     .height(IntrinsicSize.Min),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween

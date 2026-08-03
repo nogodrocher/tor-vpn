@@ -11,5 +11,5 @@ val spacingSizeVerySmall = 8.dp
 val spacingSizeSmall = 12.dp
 val spacingSizeNormal = 16.dp
 
-
 val heightProtectHeader = 72.dp
+val heightDataCard = 88.dp
