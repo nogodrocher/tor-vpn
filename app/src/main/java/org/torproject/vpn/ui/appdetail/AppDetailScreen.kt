@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -41,7 +42,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -66,6 +66,8 @@ import org.torproject.vpn.ui.composable.TopAppBar
 import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.appIconSizeMDPI
+import org.torproject.vpn.ui.theme.spacingSizeNormal
+import org.torproject.vpn.ui.theme.spacingSizeUltraSmall
 import org.torproject.vpn.utils.getIconForPackage
 import org.torproject.vpn.utils.getLaunchIntent
 import org.torproject.vpn.vpn.ConnectionState
@@ -189,6 +191,7 @@ fun ScreenContent(
                 )
 
                 Text(
+                    modifier = Modifier.padding(vertical = spacingSizeNormal),
                     text = stringResource(
                         R.string.description_independent_tor_powered_app,
                         app.name
@@ -196,18 +199,23 @@ fun ScreenContent(
                     style = MaterialTheme.typography.bodyMedium
                 )
 
-                TextButton(
-                    onClick = onOpenApp,
-                    enabled = getLaunchIntent(LocalContext.current, app.packageName) != null
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = spacingSizeUltraSmall),
+                    contentAlignment = Alignment.BottomEnd
                 ) {
-                    Text(
-                        modifier = Modifier.fillMaxWidth(),
-                        text = stringResource(R.string.action_open_app, app.name),
-                        style = MaterialTheme.typography.labelLarge,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.End
-                    )
+                    TextButton(
+                        onClick = onOpenApp,
+                        enabled = getLaunchIntent(LocalContext.current, app.packageName) != null
+                    ) {
+                        Text(
+                            text = stringResource(R.string.action_open_app, app.name),
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
             }
         }
