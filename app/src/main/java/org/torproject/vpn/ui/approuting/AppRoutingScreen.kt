@@ -53,7 +53,7 @@ import org.torproject.vpn.ui.composable.TorListItem
 import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.heightProtectHeader
-import org.torproject.vpn.ui.theme.spacingSizeUltraSmall
+import org.torproject.vpn.ui.theme.spacingSizeVerySmall
 import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.VpnStatusObservable
 import kotlin.random.Random
@@ -212,7 +212,7 @@ fun ScreenContent(
                                     horizontal = dimensionResource(R.dimen.default_padding),
                                     vertical = dimensionResource(R.dimen.compact_padding)
                                 ),
-                            horizontalArrangement = Arrangement.spacedBy(spacingSizeUltraSmall)
+                            horizontalArrangement = Arrangement.spacedBy(spacingSizeVerySmall)
                         ) {
                             items(
                                 count = torApps.itemCount,

@@ -3,9 +3,10 @@ package org.torproject.vpn.ui.composable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -27,8 +28,8 @@ import org.torproject.vpn.R
 import org.torproject.vpn.database.app.App
 import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
+import org.torproject.vpn.ui.theme.appIconContainerSize
 import org.torproject.vpn.ui.theme.appIconSizeMDPI
-import org.torproject.vpn.ui.theme.spacingSizeVerySmall
 import org.torproject.vpn.utils.getIconForPackage
 
 /**
@@ -43,7 +44,7 @@ fun TorListItem(
 ) {
     Column(
         modifier = modifier
-            .width(appIconSizeMDPI + (spacingSizeVerySmall * 2))
+            .width(appIconContainerSize)
             .clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(
@@ -51,18 +52,23 @@ fun TorListItem(
         )
     ) {
         Card(
+            modifier = Modifier.requiredSize(appIconContainerSize),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
             )
         ) {
-            Image(
-                modifier = Modifier
-                    .padding(spacingSizeVerySmall)
-                    .requiredSize(appIconSizeMDPI)
-                    .clip(CircleShape),
-                bitmap = getIconForPackage(packageName = app.packageName),
-                contentDescription = null
-            )
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    modifier = Modifier
+                        .requiredSize(appIconSizeMDPI)
+                        .clip(CircleShape),
+                    bitmap = getIconForPackage(packageName = app.packageName),
+                    contentDescription = null
+                )
+            }
         }
 
         Text(

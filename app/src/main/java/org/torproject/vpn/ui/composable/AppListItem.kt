@@ -29,7 +29,7 @@ import org.torproject.vpn.database.app.App
 import org.torproject.vpn.database.app.Category
 import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
-import org.torproject.vpn.ui.theme.appIconSizeMDPI
+import org.torproject.vpn.ui.theme.appIconSizeLDPIPlus
 import org.torproject.vpn.utils.getIconForPackage
 
 /**
@@ -59,7 +59,7 @@ fun AppListItem(
         leadingContent = {
             Image(
                 modifier = Modifier
-                    .requiredSize(appIconSizeMDPI)
+                    .requiredSize(appIconSizeLDPIPlus)
                     .clip(CircleShape),
                 bitmap = getIconForPackage(packageName = app.packageName),
                 contentDescription = null
