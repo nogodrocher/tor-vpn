@@ -196,7 +196,8 @@ fun ScreenContent(
                         R.string.description_independent_tor_powered_app,
                         app.name
                     ),
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Box(
