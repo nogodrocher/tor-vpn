@@ -4,7 +4,9 @@ import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
-import org.torproject.vpn.extensions.withFont
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import org.torproject.vpn.R
 
 /**
  * Default color scheme for Tor VPN
@@ -54,6 +56,6 @@ fun AppTheme(content: @Composable () -> Unit) {
     MaterialExpressiveTheme(
         colorScheme = colorScheme,
         content = content,
-        typography = Typography().withFont(InterFontFamily)
+        typography = Typography(fontFamily = FontFamily(Font(R.font.inter_variable)))
     )
 }
