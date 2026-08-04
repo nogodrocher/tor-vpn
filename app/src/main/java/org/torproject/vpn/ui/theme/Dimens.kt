@@ -6,6 +6,8 @@ val appIconContainerSize = 72.dp
 val appIconSizeMDPI = 48.dp
 val appIconSizeLDPIPlus = 40.dp
 
+val iconSizeDefault = 24.dp
+
 val spacingSizeUltraSmall = 4.dp
 val spacingSizeVerySmall = 8.dp
 val spacingSizeSmall = 12.dp
@@ -13,3 +15,4 @@ val spacingSizeNormal = 16.dp
 
 val heightProtectHeader = 72.dp
 val heightDataCard = 88.dp
+val heightCountryItem = 36.dp

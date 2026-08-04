@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
@@ -24,6 +26,8 @@ import androidx.compose.ui.util.fastForEach
 import org.torproject.onionmasq.circuit.CircuitCountryCodes
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
+import org.torproject.vpn.ui.theme.heightCountryItem
+import org.torproject.vpn.ui.theme.iconSizeDefault
 import org.torproject.vpn.ui.theme.spacingSizeSmall
 import org.torproject.vpn.ui.theme.spacingSizeVerySmall
 import org.torproject.vpn.utils.getCountryByCode
@@ -71,11 +75,13 @@ fun CircuitListItem(
                 contentDescription = null
             )
             Row(
+                modifier = Modifier.widthIn(min = heightCountryItem),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(spacingSizeVerySmall)
             ) {
                 getFlagResByCountryCode(LocalContext.current, code)?.let { flagDrawable ->
                     Image(
+                        modifier = Modifier.requiredSize(iconSizeDefault),
                         painter = painterResource(flagDrawable),
                         contentDescription = null
                     )
