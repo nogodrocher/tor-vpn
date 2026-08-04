@@ -70,6 +70,7 @@ import org.torproject.vpn.ui.theme.appIconSizeMDPI
 import org.torproject.vpn.ui.theme.heightDataCard
 import org.torproject.vpn.ui.theme.spacingSizeNormal
 import org.torproject.vpn.ui.theme.spacingSizeUltraSmall
+import org.torproject.vpn.ui.theme.widthDivider
 import org.torproject.vpn.utils.getIconForPackage
 import org.torproject.vpn.utils.getLaunchIntent
 import org.torproject.vpn.vpn.ConnectionState
@@ -246,7 +247,7 @@ fun ScreenContent(
                     dataUsage = dataUsage.formattedUpstreamData
                 )
 
-                VerticalDivider()
+                VerticalDivider(thickness = widthDivider)
 
                 DataUsage(
                     modifier = Modifier.weight(1F),

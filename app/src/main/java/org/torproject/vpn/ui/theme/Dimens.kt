@@ -13,6 +13,8 @@ val spacingSizeVerySmall = 8.dp
 val spacingSizeSmall = 12.dp
 val spacingSizeNormal = 16.dp
 
+val widthDivider = 2.dp
+
 val heightProtectHeader = 72.dp
 val heightDataCard = 88.dp
 val heightCountryItem = 36.dp

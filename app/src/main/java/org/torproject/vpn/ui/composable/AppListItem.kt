@@ -30,6 +30,7 @@ import org.torproject.vpn.database.app.Category
 import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.appIconSizeLDPIPlus
+import org.torproject.vpn.ui.theme.widthDivider
 import org.torproject.vpn.utils.getIconForPackage
 
 /**
@@ -85,7 +86,7 @@ fun AppListItem(
                             contentDescription = null
                         )
                     }
-                    VerticalDivider()
+                    VerticalDivider(thickness = widthDivider)
                     Switch(
                         checked = app.isRoutingEnabled,
                         onCheckedChange = { onRoutingToggled(!app.isRoutingEnabled) }

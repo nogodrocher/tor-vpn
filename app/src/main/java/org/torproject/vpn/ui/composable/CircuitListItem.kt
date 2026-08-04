@@ -1,5 +1,6 @@
 package org.torproject.vpn.ui.composable
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,6 +31,7 @@ import org.torproject.vpn.ui.theme.heightCountryItem
 import org.torproject.vpn.ui.theme.iconSizeDefault
 import org.torproject.vpn.ui.theme.spacingSizeSmall
 import org.torproject.vpn.ui.theme.spacingSizeVerySmall
+import org.torproject.vpn.ui.theme.widthDivider
 import org.torproject.vpn.utils.getCountryByCode
 import org.torproject.vpn.utils.getFlagResByCountryCode
 
@@ -96,7 +98,12 @@ fun CircuitListItem(
         }
     }
 
-    OutlinedCard {
+    OutlinedCard(
+        border = BorderStroke(
+            width = widthDivider,
+            color = MaterialTheme.colorScheme.outlineVariant
+        )
+    ) {
         Column(modifier = modifier.padding(dimensionResource(R.dimen.super_toggle_padding))) {
             HeaderItem(
                 icon = painterResource(R.drawable.ic_hops_top),
