@@ -199,31 +199,30 @@ fun ScreenContent(
                         ProtectHeader()
                     }
 
-                    item(key = "torapps") {
-                        // If there are no tor apps, there is nothing to show
-                        if (torApps.itemCount == 0) return@item
+                    if (torApps.itemCount > 0) {
+                        item(key = "torapps") {
+                            CategoryHeader(category = stringResource(R.string.app_routing_tor_apps))
 
-                        CategoryHeader(category = stringResource(R.string.app_routing_tor_apps))
-
-                        LazyRow(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(
-                                    horizontal = dimensionResource(R.dimen.default_padding),
-                                    vertical = dimensionResource(R.dimen.compact_padding)
-                                ),
-                            horizontalArrangement = Arrangement.spacedBy(spacingSizeVerySmall)
-                        ) {
-                            items(
-                                count = torApps.itemCount,
-                                key = torApps.itemKey { it.packageName },
-                                contentType = { "app" }
-                            ) { index ->
-                                torApps[index]?.let { app ->
-                                    TorListItem(
-                                        app = app,
-                                        onClick = { onNavigateToAppDetail(app.packageName) }
-                                    )
+                            LazyRow(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(
+                                        horizontal = dimensionResource(R.dimen.default_padding),
+                                        vertical = dimensionResource(R.dimen.compact_padding)
+                                    ),
+                                horizontalArrangement = Arrangement.spacedBy(spacingSizeVerySmall)
+                            ) {
+                                items(
+                                    count = torApps.itemCount,
+                                    key = torApps.itemKey { it.packageName },
+                                    contentType = { "app" }
+                                ) { index ->
+                                    torApps[index]?.let { app ->
+                                        TorListItem(
+                                            app = app,
+                                            onClick = { onNavigateToAppDetail(app.packageName) }
+                                        )
+                                    }
                                 }
                             }
                         }
