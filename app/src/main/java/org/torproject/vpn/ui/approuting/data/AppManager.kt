@@ -155,6 +155,8 @@ class AppManager(private val context: Context) {
 
                 return TOR_POWERED_APP_PACKAGE_NAMES[packageName]?.contains(signatureString) == true
             }
+        } catch (_: PackageManager.NameNotFoundException) {
+            return false
         } catch (exception: Exception) {
             Log.e(TAG, "Error verifying app signature", exception)
             return false
