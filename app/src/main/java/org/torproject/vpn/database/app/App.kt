@@ -22,4 +22,7 @@ data class App(
 
     override val itemKey: String
         get() = packageName
+
+    override val contentType: String
+        get() = "App"
 }

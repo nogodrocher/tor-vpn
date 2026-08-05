@@ -19,4 +19,7 @@ enum class Category(
 
     override val itemKey: String
         get() = this.name
+
+    override val contentType: String
+        get() = "Category"
 }

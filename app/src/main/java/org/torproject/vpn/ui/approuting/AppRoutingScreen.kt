@@ -231,12 +231,7 @@ fun ScreenContent(
                     items(
                         count = nonTorApps.itemCount,
                         key = nonTorApps.itemKey { it.itemKey },
-                        contentType = nonTorApps.itemContentType {
-                            when (it) {
-                                is Category -> "category"
-                                else -> "app"
-                            }
-                        }
+                        contentType = nonTorApps.itemContentType { it.contentType }
                     ) { index ->
                         nonTorApps[index]?.let { pagingItem ->
                             when (pagingItem) {

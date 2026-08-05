@@ -5,4 +5,5 @@ package org.torproject.vpn.paging
  */
 interface PagingItem {
     val itemKey: String
+    val contentType: String
 }
