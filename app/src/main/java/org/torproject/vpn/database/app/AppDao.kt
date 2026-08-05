@@ -87,6 +87,16 @@ interface AppDao {
     @Query("DELETE FROM apps WHERE packageName = :packageName")
     fun delete(packageName: String)
 
+    @Query("DELETE FROM apps WHERE packageName IN (:packages)")
+    suspend fun delete(packages: Set<String>)
+
+    @Transaction
+    suspend fun chunkedDelete(packages: Set<String>) {
+        packages.chunked(500).forEach { chunk ->
+            delete(packages)
+        }
+    }
+
     @Query("UPDATE apps SET isRoutingEnabled = :enabled WHERE packageName = :packageName")
     suspend fun updateRouting(packageName: String, enabled: Boolean)
 

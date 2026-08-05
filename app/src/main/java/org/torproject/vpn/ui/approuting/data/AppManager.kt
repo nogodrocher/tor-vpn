@@ -109,9 +109,12 @@ class AppManager(private val context: Context) {
             packageManager.getInstalledPackages(flags)
         }
 
-        appDao.insert(
-            packages.mapNotNull { packageInfo -> mapToApp(packageInfo) }
-        )
+        val apps = packages.mapNotNull { packageInfo -> mapToApp(packageInfo) }
+        val existingPackages = appDao.packages().toSet()
+        val packagesToDelete = existingPackages - apps.map { it.packageName }.toSet()
+
+        appDao.chunkedDelete(packagesToDelete)
+        appDao.insert(apps)
 
         if (preferenceHelper.shouldMigrateProtectedApps) {
             migrateProtectedAppsToDatabase()
