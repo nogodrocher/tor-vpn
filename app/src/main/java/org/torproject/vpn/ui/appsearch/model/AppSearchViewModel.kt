@@ -41,7 +41,7 @@ class AppSearchViewModel(application: Application) : AndroidViewModel(applicatio
     init {
         _query.flatMapLatest { query ->
             Pager(
-                config = PagingConfig(enablePlaceholders = true, pageSize = 20),
+                config = PagingConfig(enablePlaceholders = false, pageSize = 20),
                 pagingSourceFactory = { appManager.search(query) }
             ).flow
         }

@@ -89,7 +89,7 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     private fun loadApps() {
-        val pagingConfig = PagingConfig(enablePlaceholders = true, pageSize = 20)
+        val pagingConfig = PagingConfig(enablePlaceholders = false, pageSize = 20)
         Pager(config = pagingConfig, pagingSourceFactory = { appManager.pagedTorApps })
             .flow
             .distinctUntilChanged()
