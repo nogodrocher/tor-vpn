@@ -38,8 +38,14 @@ import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
+import androidx.paging.PagingSource
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.transition.MaterialContainerTransform
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.serialization.json.Json
 import org.torproject.onionmasq.BridgeLineParser
 import org.torproject.onionmasq.BridgeLineParser.getIPtConfigFrom
@@ -512,6 +518,18 @@ fun getLaunchIntent(context: Context, packageName: String): Intent? {
         )
     }
 }
+
+/**
+ * Returns a distinct flow of paging objects loaded from the database
+ */
+fun <T : Any> distinctPagedFlow(
+    pageSize: Int = 20,
+    enablePlaceholders: Boolean = false,
+    data: () -> PagingSource<Int, T>
+): Flow<PagingData<T>> = Pager(
+    config = PagingConfig(enablePlaceholders = enablePlaceholders, pageSize = pageSize),
+    pagingSourceFactory = data
+).flow.distinctUntilChanged()
 
 /**
  * Whether this device is TV
