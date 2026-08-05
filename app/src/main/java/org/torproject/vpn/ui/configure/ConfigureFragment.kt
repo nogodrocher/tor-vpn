@@ -102,7 +102,7 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
     }
 
     override fun onAboutClicked(v: View) {
-        findNavController().navigateSafe(R.id.action_configureFragment_to_aboutFragment)
+        requireContext().navigateTo(Destination.About)
     }
 
     override fun onPrivacyPolicyClicked(v: View) {

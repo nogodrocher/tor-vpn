@@ -12,6 +12,7 @@ val spacingSizeUltraSmall = 4.dp
 val spacingSizeVerySmall = 8.dp
 val spacingSizeSmall = 12.dp
 val spacingSizeNormal = 16.dp
+val spacingSizeBig = 24.dp
 
 val widthDivider = 2.dp
 

@@ -17,4 +17,7 @@ sealed interface Destination : NavKey {
 
     @Serializable
     data object AppSearch : Destination
+
+    @Serializable
+    data object About : Destination
 }
