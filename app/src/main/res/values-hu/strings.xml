@@ -206,4 +206,8 @@
     <string name="disable">Tiltás</string>
     <string name="verbose_logs_settings_description">Tartalmaz extra részleteket a hibaelhárításhoz</string>
     <string name="verbose_logs">Részletes naplók</string>
+    <string name="bridge_options">Híd opciók</string>
+    <string name="bridge_option_no_bridge">Nincs híd</string>
+    <string name="bridge_option_no_bridge_description">Közvetlenül csatlakozik a Tor hálózathoz</string>
+    <string name="error_app_open">Sikertelen az app megnyitása</string>
 </resources>

@@ -206,4 +206,17 @@
     <string name="disable">Çaktivizoji</string>
     <string name="verbose_logs_settings_description">Përfshi hollësi shtesë, për diagnostikim</string>
     <string name="verbose_logs">Regjistra të hollësishëm</string>
+    <string name="bridge_options">Mundësi ure</string>
+    <string name="bridge_option_no_bridge">Pa ura</string>
+    <string name="bridge_option_no_bridge_description">I lidhur drejtpërdrejt me rrjetin Tor</string>
+    <string name="action_clear_all">Spatroji krejt</string>
+    <string name="category_header_results">Përfundime</string>
+    <string name="search_hint">Kërkoni te aplikacione</string>
+    <string name="action_search">Kërko</string>
+    <string name="category_header_recent">Kërkime së fundi</string>
+    <string name="search_error_title">S’ka përfundime përkimi</string>
+    <string name="search_error_message">Provoni një tjetër kërkim</string>
+    <string name="action_clear">Spastroje</string>
+    <string name="error_app_open">S’u hap dot aplikacioni</string>
+    <string name="voice_recognition">Njohje zëri</string>
 </resources>

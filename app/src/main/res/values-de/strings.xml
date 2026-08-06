@@ -170,7 +170,7 @@
     <string name="view_support_docs">Support-Dokumente anzeigen</string>
     <string name="app_name_garden">Garten</string>
     <string name="app_name_weather">Wetter</string>
-    <string name="app_name_pingpong">Tischtennis</string>
+    <string name="app_name_pingpong">Ping Pong</string>
     <string name="about_support_title">Hergestellt von einer gemeinnützigen Organisation</string>
     <string name="about_support_description">Wir sind auf Unterstützer*innen wie dich angewiesen, um Tor stabil und sicher für Millionen von Menschen weltweit zu halten.</string>
     <string name="beta_intro">Willkommen bei der Beta. Bevor du loslegst, solltest du einige Dinge wissen:</string>
@@ -199,4 +199,22 @@
     <string name="duplicate_addresses">Duplizierte Brückenadressen entfernt.</string>
     <string name="enable_verbose_logs">Ausführliche Logs aktivieren?</string>
     <string name="enable">Aktivieren</string>
+    <string name="error_loading_apps_body">Stattdessen werden zwischengespeicherte Ergebnisse angezeigt. Einige Apps fehlen möglicherweise oder sind veraltet.</string>
+    <string name="enable_verbose_logs_description">Ausführliche Protokolle können vertrauliche Informationen enthalten, wie beispielsweise die Adressen von Websites, mit denen du dich verbunden hast. Dies kann bei der Diagnose bestimmter Probleme hilfreich sein.</string>
+    <string name="disable_verbose_logs_description">Durch das Deaktivieren der ausführlichen Protokollierung werden alle bis zu diesem Zeitpunkt erfassten Protokolle endgültig gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
+    <string name="disable_verbose_logs">Ausführliche Protokolle deaktivieren und löschen?</string>
+    <string name="verbose_logs_settings_description">Füge zusätzliche Details zur Fehlerbehebung hinzu</string>
+    <string name="verbose_logs">Ausführliche Protokolle</string>
+    <string name="disable">Deaktivieren</string>
+    <string name="bridge_options">Brückenoptionen</string>
+    <string name="bridge_option_no_bridge">Keine Brücken</string>
+    <string name="bridge_option_no_bridge_description">Stellt eine direkte Verbindung zum Tor-Netzwerk her</string>
+    <string name="error_app_open">App konnte nicht geöffnet werden</string>
+    <string name="action_search">Suchen</string>
+    <string name="search_hint">Apps suchen</string>
+    <string name="action_clear">Leeren</string>
+    <string name="search_error_message">Neue Suche beginnen</string>
+    <string name="category_header_results">Ergebnisse</string>
+    <string name="search_error_title">Keine passenden Ergebnisse</string>
+    <string name="category_header_recent">Letzte Suchanfragen</string>
 </resources>

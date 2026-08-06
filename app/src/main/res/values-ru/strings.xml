@@ -198,4 +198,20 @@
     <string name="bridge_type_added_by_you">%1$s (добавлено вами)</string>
     <string name="multiple_added_by_you">Несколько мостов (добавленных вами)</string>
     <string name="error_no_email_client">Клиент электронной почты не найден.</string>
+    <string name="bridge_options">Варианты мостов</string>
+    <string name="bridge_option_no_bridge">Без мостов</string>
+    <string name="bridge_option_no_bridge_description">Подключается напрямую к сети Tor</string>
+    <string name="error_loading_apps">Не удалось загрузить список приложений</string>
+    <string name="error_loading_apps_body">Вместо этого отображаются результаты из кэша. Некоторые приложения могут отсутствовать или быть устаревшими.</string>
+    <string name="retry">Повторить</string>
+    <string name="duplicate_addresses">Удалены повторяющиеся адреса мостов.</string>
+    <string name="enable_verbose_logs_description">Подробные журналы могут содержать конфиденциальную информацию, такую как адреса сайтов, к которым вы подключались. Эта информация может пригодиться для диагностики конкретных проблем.</string>
+    <string name="enable_verbose_logs">Включить подробные логи?</string>
+    <string name="disable_verbose_logs_description">Отключение подробных журналов приведёт к окончательному удалению всех журналов, записанных до этого момента. Это действие нельзя отменить.</string>
+    <string name="disable_verbose_logs">Отключить и удалить подробные журналы?</string>
+    <string name="verbose_logs_settings_description">Включить дополнительные сведения для устранения неполадок</string>
+    <string name="verbose_logs">Подробные журналы</string>
+    <string name="error_app_open">Не удалось открыть приложение</string>
+    <string name="enable">Включить</string>
+    <string name="disable">Отключить</string>
 </resources>

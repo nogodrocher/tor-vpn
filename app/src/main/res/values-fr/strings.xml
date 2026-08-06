@@ -77,7 +77,7 @@
     <string name="add_new_bridge">Ajouter de nouveaux ponts</string>
     <string name="description_independent_tor_powered_app">Cette appli utilise sa propre connexion à Tor, indépendante du RPV Tor VPN. Affichez et configurez plutôt sa connexion dans %1$s .</string>
     <string name="debugging">Débogage</string>
-    <string name="use_a_bridge">Utiliser un pont</string>
+    <string name="use_a_bridge">Utiliser des ponts</string>
     <string name="label_some_protected">Certaines sont protégées</string>
     <string name="current_bridge">Pont actuel</string>
     <string name="snowflake">Snowflake</string>
@@ -98,9 +98,9 @@
     <string name="obfs4_description">Dissimule votre traffic sous forme de données aléatoires</string>
     <string name="bridge_settings">Paramètres des ponts</string>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s pont a été ajouté</item>
-        <item quantity="many">%1$s ponts ont été ajoutés</item>
-        <item quantity="other">%1$s ponts ont été ajoutés</item>
+        <item quantity="one">%1$s pont</item>
+        <item quantity="many">%1$s ponts</item>
+        <item quantity="other">%1$s ponts</item>
     </plurals>
     <string name="remove_bridge">Supprimer l’adresse du pont</string>
     <string name="bridge_address">Saisir l’adresse du pont</string>
@@ -185,7 +185,19 @@
     <string name="learn_more">En apprendre davantage</string>
     <string name="beta_report_bugs">Signales des bogues</string>
     <string name="beta_report_bugs_description">Vous pouvez nous aider en signalant les bogues que vous trouvez à notre équipe de développement.</string>
-    <string name="bridge_address_description">Ajoutez un ou plusieurs ponts fournis par une personne ou une organisation de confiance. En plus des ponts classiques, Tor VPN prend en charge les transports enfichables suivants :</string>
+    <string name="bridge_address_description">Entrez les adresses de pont que vous connaissez déjà</string>
     <string name="accessibility_back_button">Retour</string>
     <string name="added_by_you">Ajouté par vous</string>
+    <string name="bridge_option_no_bridge">Aucun pont</string>
+    <string name="bridge_option_no_bridge_description">Se connecte directement au réseau Tor</string>
+    <string name="bridge_type_added_by_you">%1$s (ajouté par vous)</string>
+    <string name="error_loading_apps">Impossible de charger la liste d\'applications</string>
+    <string name="retry">Réessayer</string>
+    <string name="enable_verbose_logs">Rendre les rapports d\'événements verbeux</string>
+    <string name="enable">Activer</string>
+    <string name="error_no_email_client">Aucun client de messagerie n\'a été trouvé</string>
+    <string name="disable_verbose_logs">Désactiver et supprimer les journaux verbeux ?</string>
+    <string name="disable">Désactiver</string>
+    <string name="verbose_logs">Journaux verbeux</string>
+    <string name="error_app_open">Impossible d\'ouvrir l\'application</string>
 </resources>

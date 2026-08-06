@@ -204,4 +204,7 @@
     <string name="disable">Tắt</string>
     <string name="verbose_logs_settings_description">Bao gồm thông tin bổ sung cho giải quyết vấn đề</string>
     <string name="verbose_logs">Nhật ký chi tiết</string>
+    <string name="bridge_options">Tùy chọn cầu nối</string>
+    <string name="bridge_option_no_bridge">Không có cầu nối</string>
+    <string name="bridge_option_no_bridge_description">Kết nối trực tiếp tới mạng Tor</string>
 </resources>

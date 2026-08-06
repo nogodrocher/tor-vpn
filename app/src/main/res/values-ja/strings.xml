@@ -204,4 +204,17 @@
     <string name="disable">無効にする</string>
     <string name="verbose_logs_settings_description">トラブルシューティングのために追加の情報を含める</string>
     <string name="verbose_logs">詳細ログ</string>
+    <string name="bridge_options">ブリッジのオプション</string>
+    <string name="bridge_option_no_bridge">ブリッジがありません</string>
+    <string name="bridge_option_no_bridge_description">Tor ネットワークに直接接続します</string>
+    <string name="error_app_open">アプリを開けませんでした</string>
+    <string name="action_search">検索</string>
+    <string name="action_clear">消去</string>
+    <string name="search_hint">アプリを検索</string>
+    <string name="action_clear_all">すべて消去</string>
+    <string name="search_error_title">一致する結果がありません</string>
+    <string name="search_error_message">別の検索を試す</string>
+    <string name="category_header_recent">最近の検索</string>
+    <string name="voice_recognition">音声認識</string>
+    <string name="category_header_results">結果</string>
 </resources>

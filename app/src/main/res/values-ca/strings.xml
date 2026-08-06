@@ -82,9 +82,9 @@
     <string name="connection">Connexió</string>
     <string name="down">Avall</string>
     <string name="debugging">Depuració</string>
-    <string name="use_a_bridge">Utilitza un pont</string>
+    <string name="use_a_bridge">Utilitza ponts</string>
     <string name="current_bridge">Pont actual</string>
-    <string name="snowflake">Snowflake</string>
+    <string name="snowflake">Snowflake (integrat)</string>
     <string name="use_a_bridge_info">Els ponts us ajuden a accedir a la xarxa Tor en llocs on Tor està bloquejat. Depenent d\'on sigueu, un pont pot funcionar millor que un altre.</string>
     <string name="action_open_app">Obrir \"%1$s\"</string>
     <string name="email_providers">Gmail o Riseup</string>
@@ -93,9 +93,9 @@
     <string name="telegram_bot_subtitle">Missatge %s</string>
     <string name="add_new_bridge">Afegir ponts nous</string>
     <plurals name="n_bridges">
-        <item quantity="one">%1$s pont afegit</item>
-        <item quantity="many">%1$s ponts afegits</item>
-        <item quantity="other">%1$s ponts afegits</item>
+        <item quantity="one">%1$s pont</item>
+        <item quantity="many">%1$s ponts</item>
+        <item quantity="other">%1$s ponts</item>
     </plurals>
     <string name="remove_bridge">Elimina l\'adreça del pont</string>
     <string name="bridge_address">Introduïu l\'adreça del pont</string>

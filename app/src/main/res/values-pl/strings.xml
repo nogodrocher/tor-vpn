@@ -210,4 +210,17 @@
     <string name="disable">Wyłącz</string>
     <string name="verbose_logs_settings_description">Dodaj dodatkowe szczegóły dotyczące rozwiązywania problemów</string>
     <string name="verbose_logs">Szczegółowe dzienniki</string>
+    <string name="bridge_options">Opcje mostków</string>
+    <string name="bridge_option_no_bridge">Brak mostków</string>
+    <string name="bridge_option_no_bridge_description">Łączy się bezpośrednio z siecią Tor</string>
+    <string name="error_app_open">Nie można otworzyć aplikacji</string>
+    <string name="action_search">Szukaj</string>
+    <string name="action_clear">Wyczyść</string>
+    <string name="search_hint">Wyszukaj aplikacje</string>
+    <string name="search_error_title">Brak pasujących wyników</string>
+    <string name="search_error_message">Spróbuj innego wyszukiwania</string>
+    <string name="category_header_results">Wyniki</string>
+    <string name="category_header_recent">Ostatnie wyszukiwania</string>
+    <string name="voice_recognition">Rozpoznawanie głosu</string>
+    <string name="action_clear_all">Wyczyść wszystko</string>
 </resources>

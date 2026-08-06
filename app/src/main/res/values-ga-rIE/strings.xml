@@ -212,4 +212,17 @@
     <string name="disable">Díchumasaigh</string>
     <string name="verbose_logs_settings_description">Cuir sonraí breise san áireamh le haghaidh fabhtcheartaithe</string>
     <string name="verbose_logs">Logaí fócasacha</string>
+    <string name="bridge_options">Roghanna droichid</string>
+    <string name="bridge_option_no_bridge">Gan droichid</string>
+    <string name="bridge_option_no_bridge_description">Ceanglaíonn sé go díreach leis an líonra Tor</string>
+    <string name="error_app_open">Níorbh fhéidir an aip a oscailt</string>
+    <string name="action_search">Cuardaigh</string>
+    <string name="action_clear">Glan</string>
+    <string name="search_hint">Cuardaigh aipeanna</string>
+    <string name="search_error_title">Gan aon torthaí comhoiriúnacha</string>
+    <string name="search_error_message">Bain triail as cuardach eile</string>
+    <string name="category_header_results">Torthaí</string>
+    <string name="category_header_recent">Cuardaigh le déanaí</string>
+    <string name="voice_recognition">Aitheantas gutha</string>
+    <string name="action_clear_all">Glan gach rud</string>
 </resources>

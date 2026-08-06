@@ -204,4 +204,17 @@
     <string name="disable">禁用</string>
     <string name="verbose_logs_settings_description">包含用于故障排除的额外详细信息</string>
     <string name="verbose_logs">详细日志</string>
+    <string name="bridge_options">网桥选项</string>
+    <string name="bridge_option_no_bridge">无网桥</string>
+    <string name="bridge_option_no_bridge_description">直接连接到 Tor 网络</string>
+    <string name="error_app_open">无法打开应用</string>
+    <string name="action_search">搜索</string>
+    <string name="action_clear">清除</string>
+    <string name="search_hint">搜索应用</string>
+    <string name="search_error_title">没有匹配结果</string>
+    <string name="search_error_message">尝试其他搜索</string>
+    <string name="category_header_results">结果</string>
+    <string name="category_header_recent">最近搜索</string>
+    <string name="voice_recognition">语音识别</string>
+    <string name="action_clear_all">清除全部</string>
 </resources>

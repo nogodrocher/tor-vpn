@@ -54,7 +54,7 @@
     <string name="kill_switch">Tombol pemutus</string>
     <string name="tor_logs_description">Tinjau dan salin log Tor Anda</string>
     <string name="bridge_addresses">Alamat jembatan</string>
-    <string name="use_a_bridge">Gunakan Jembatan</string>
+    <string name="use_a_bridge">Gunakan bridge</string>
     <string name="add_new_bridge">Tambahkan jembatan baru</string>
     <string name="email_providers">Gmail atau Riseup</string>
     <string name="use_a_bridge_info">Jembatan membantu Anda mengakses Jaringan Tor dengan aman di tempat di mana Tor diblokir. Tergantung di mana Anda berada, satu jembatan mungkin bekerja lebih baik daripada yang lain.</string>
@@ -204,4 +204,7 @@
     <string name="disable">Nonaktifkan</string>
     <string name="verbose_logs_settings_description">Sertakan detail tambahan untuk pemecahan masalah</string>
     <string name="verbose_logs">Log verbose</string>
+    <string name="bridge_options">Opsi bridge</string>
+    <string name="bridge_option_no_bridge">Tanpa bridge</string>
+    <string name="bridge_option_no_bridge_description">Terhubung langsung ke jaringan Tor</string>
 </resources>

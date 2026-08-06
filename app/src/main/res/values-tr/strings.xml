@@ -206,4 +206,8 @@
     <string name="disable">Devre dışı bırak</string>
     <string name="verbose_logs_settings_description">Sorun giderme için ek ayrıntıları dahil et</string>
     <string name="verbose_logs">Ayrıntılı günlük kayıtları</string>
+    <string name="bridge_options">Köprü seçenekleri</string>
+    <string name="bridge_option_no_bridge">Köprü yok</string>
+    <string name="bridge_option_no_bridge_description">Tor ağına doğrudan bağlanır</string>
+    <string name="error_app_open">Uygulama açılamadı</string>
 </resources>

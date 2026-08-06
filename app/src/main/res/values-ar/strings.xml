@@ -214,4 +214,17 @@
     <string name="disable">عطِّل</string>
     <string name="verbose_logs_settings_description">ضمّن تفاصيل إضافية لحل المشكلات</string>
     <string name="verbose_logs">السجلات المطولة</string>
+    <string name="bridge_options">خيارات الجسر</string>
+    <string name="bridge_option_no_bridge">لا جسور</string>
+    <string name="bridge_option_no_bridge_description">يتصل مباشرةً بشبكة تور</string>
+    <string name="error_app_open">تعذّر فتح التطبيق</string>
+    <string name="action_search">ابحث</string>
+    <string name="action_clear">امحُ</string>
+    <string name="search_error_title">لا يوجد نتائج مطابقة</string>
+    <string name="search_error_message">جرّب بحثًا آخر</string>
+    <string name="search_hint">ابحث عن التطبيقات</string>
+    <string name="category_header_results">النتائج</string>
+    <string name="action_clear_all">امحُ الكل</string>
+    <string name="category_header_recent">عمليات البحث الحديثة</string>
+    <string name="voice_recognition">التعرُّف على الصوت</string>
 </resources>
