@@ -72,7 +72,7 @@
                     android:gravity="start"
                     android:paddingHorizontal="16dp"
                     android:paddingBottom="@dimen/compact_padding"
-                    android:text="@string/bridge_address_description"
+                    android:text="@string/bridge_address_dialog_description"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
