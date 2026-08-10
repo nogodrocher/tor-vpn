@@ -27,7 +27,7 @@
     <string name="action_save">Speichern</string>
     <string name="app_routing_browsers">Browser</string>
     <string name="action_refresh_circuits">Kanäle aktualisieren</string>
-    <string name="app_routing_tor_apps">Tor-betriebene Apps</string>
+    <string name="app_routing_tor_apps">Tor-gesteuerte App</string>
     <string name="label_not_protected">Keine geschützt</string>
     <string name="label_some_protected">Einige geschützt</string>
     <string name="always_on_vpn_description">Öffne die Android Systemeinstellungen</string>
@@ -217,4 +217,8 @@
     <string name="category_header_results">Ergebnisse</string>
     <string name="search_error_title">Keine passenden Ergebnisse</string>
     <string name="category_header_recent">Letzte Suchanfragen</string>
+    <string name="voice_recognition">Stimmerkennung</string>
+    <string name="action_clear_all">Alle löschen</string>
+    <string name="action_settings">Einstellungen öffnen</string>
+    <string name="action_learn">Mehr erfahren</string>
 </resources>

@@ -227,4 +227,13 @@
     <string name="action_clear_all">امحُ الكل</string>
     <string name="category_header_recent">عمليات البحث الحديثة</string>
     <string name="voice_recognition">التعرُّف على الصوت</string>
+    <string name="action_settings">افتح الإعدادات</string>
+    <string name="action_learn">تعرّف على المزيد</string>
+    <string name="error_notification_channel_name">خطأ الإشعارات</string>
+    <string name="error_notification_channel_description">يظهر أخطاء تتعلق بـ Tor VPN</string>
+    <string name="error_private_dns_title">غيِّر إعدادات DNS الخاصة بك للاتصال</string>
+    <string name="error_private_dns_message">لا يدعم تور VPN استخدام اسم مضيف محدد لخدمة «DNS خاص». فهذا يؤدي إلى تجاوز شبكة تور وقد يكشف عن المواقع التي تزورها لمزود خدمة DNS الخاص بك.\n\nفي «الإعدادات»، اضبط «DNS خاص» على «تلقائي» أو «معطّل».</string>
+    <string name="error_private_dns_hint">حُدِّث DNS خاص</string>
+    <string name="notification_private_dns_message">لا يدعم تور VPN أسماء مضيفات مزودي خدمة DNS الخاصة.</string>
+    <string name="bridge_address_dialog_description">لا يدعم تور VPN أسماء مضيفات مزودي خدمة DNS الخاصة. أضف جسرًا واحدًا أو أكثر مقدمًا من شخص أو مؤسسة موثوق بها. وبالإضافة إلى الجسور القياسية، يدعم تور VPN النواقل القابلة للوصل التالية:</string>
 </resources>

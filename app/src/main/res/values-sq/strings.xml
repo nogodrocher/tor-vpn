@@ -78,7 +78,7 @@
     <string name="error_detail_message">VPN Tor s’u lidh dot me rrjetin Tor.</string>
     <string name="circuit_app_description">Qark për %1$s</string>
     <string name="guide_bullet_text_1">Mos harroni t’u njoftoni zhvilluesve tanë çfarëdo të mete që gjeni.</string>
-    <string name="app_routing_tor_apps">Aplikacione të tjera të bazuara në Tor</string>
+    <string name="app_routing_tor_apps">Aplikacione të bazuar në Tor</string>
     <string name="action_save">Ruaje</string>
     <string name="new_connection">%1$s-&gt;%2$s: Lidhje e RE me %3$s (aplikacioni %4$d)</string>
     <string name="guide_bullet_head_2">Por mos bëj gjë të rrezikshme</string>
