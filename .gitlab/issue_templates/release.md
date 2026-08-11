@@ -30,6 +30,9 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
   - NOTE: pulling down latest translations from weblate fails (as of December)
     - We're using a report from Weblate to identify which of our translations are good
     - the [work around](https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/scripts/pre_release.sh?ref_type=heads#L25) is to download the json files manually from [weblate](https://hosted.weblate.org/api/components/tor/tor-vpn/translations/) and run `python3 scripts/get-l10n.py deps/translation -f deps/weblate`
+- [ ] Update offline docs
+    - Download `artifacts.zip` from https://gitlab.torproject.org/tpo/web/marble/support/-/artifacts from the latest `build` job
+    - run `scripts/update-offline-help.sh` with the `artifacts.zip` as an argument`
 - [ ] Create merge-request with above changes
 - [ ] Merge
 - [ ] Tag vpn: `git tag -sa 1.X.0Beta -m "1.x.0Beta release"` and `git push origin tag 1.x.0Beta`
