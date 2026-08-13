@@ -9,13 +9,13 @@
 
 ## Environment
 
-|                                                    |                             |
-|----------------------------------------------------|-----------------------------|
-| **Tor VPN version**                                |                             |
-| **Android version**                                |                             |
-| **Device model** (Found in Settings → About phone) |                             |
-| **Installation method**                            | Google Play / F-Droid / APK |
-| **Is Tor blocked in your country or region?**      | Yes / No / Not sure         |
+<table>
+  <tr><th>Tor VPN version</th><td></td></tr>
+  <tr><th>Android version</th><td></td></tr>
+  <tr><th>Device model (Found in Settings → About phone)</th><td></td></tr>
+  <tr><th>Installation method</th><td>Google Play / F-Droid / APK</td></tr>
+  <tr><th>Is Tor blocked in your country or region?</th><td>Yes / No / Not sure</td></tr>
+</table>
 
 ## Steps to reproduce
 
