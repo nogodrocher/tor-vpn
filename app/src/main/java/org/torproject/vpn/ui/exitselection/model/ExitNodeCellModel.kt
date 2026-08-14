@@ -3,7 +3,7 @@ package org.torproject.vpn.ui.exitselection.model
 import java.text.Collator
 import java.util.Locale
 
-data class ExitNodeCellModel (
+data class ExitNodeCellModel(
     val countryCode: String,
     val countryName: String,
     var selected: Boolean
