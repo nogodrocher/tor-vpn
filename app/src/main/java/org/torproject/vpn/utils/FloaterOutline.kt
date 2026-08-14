@@ -19,5 +19,4 @@ class FloaterOutline(
 
         p1?.setRoundRect(rect, cornerRad)
     }
-
 }

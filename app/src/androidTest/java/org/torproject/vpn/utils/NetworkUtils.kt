@@ -12,7 +12,7 @@ object NetworkUtils {
     fun getGeoIPLocale(): String? {
         val responseJson = getJsonFromGeoIPService()
         if (responseJson.has("YourFuckingCountry")) {
-            return  responseJson.getString("YourFuckingCountry") as String
+            return responseJson.getString("YourFuckingCountry") as String
         }
 
         return null
@@ -62,5 +62,4 @@ object NetworkUtils {
         }
         reader.close()
     }
-
 }

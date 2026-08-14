@@ -13,7 +13,6 @@ import androidx.vectordrawable.graphics.drawable.Animatable2Compat
 import androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat
 import org.torproject.vpn.R
 
-
 fun View.getLifeCycleOwner(): LifecycleOwner? {
     var context = this.context
 
@@ -41,12 +40,16 @@ fun TextView.startVectorAnimationWithEndCallback(
     startAnimationDrawableRes: Int,
     onAnimationStart: (() -> Unit)? = null,
     onAnimationEnd: (() -> Unit)? = null
-){
-
+) {
     val lifecycle = this.getLifeCycleOwner()?.lifecycle
-    val textAnimator = getTextColorAnimation(this, startTextColorRes, endTextColorRes, resources.getInteger(
-        R.integer.default_transition_anim_duration))
-
+    val textAnimator = getTextColorAnimation(
+        this,
+        startTextColorRes,
+        endTextColorRes,
+        resources.getInteger(
+            R.integer.default_transition_anim_duration
+        )
+    )
 
     setBackgroundResource(startAnimationDrawableRes)
     val drawable = background
@@ -78,9 +81,10 @@ fun TextView.startVectorAnimationWithEndCallback(
                         Log.w("ANIMATE", "setUI - animationEnd callback not called stopped")
                     }
                 } ?: {
-                   Log.w("ANIMATE", "setUI - animation not started - lifecycle null")
+                    Log.w("ANIMATE", "setUI - animation not started - lifecycle null")
                 }
             }
-        })
+        }
+    )
     (drawable as Animatable).start()
 }

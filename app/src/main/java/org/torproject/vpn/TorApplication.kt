@@ -9,7 +9,7 @@ import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.ui.approuting.data.AppQueryReceiver
 import org.torproject.vpn.utils.PreferenceHelper
 
-class TorApplication: Application() {
+class TorApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         PreferenceHelper(this).runMigrationsIfRequired()

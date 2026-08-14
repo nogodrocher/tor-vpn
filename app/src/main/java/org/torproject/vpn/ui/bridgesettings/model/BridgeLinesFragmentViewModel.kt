@@ -31,7 +31,7 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
             return@map application.resources.getString(R.string.action_paste_bridges)
         }
         val validationResults = bridgeLines.mapIndexed { index, line ->
-            Triple(index + 1, line.isValidBridgeLine(),line.bridgeType())
+            Triple(index + 1, line.isValidBridgeLine(), line.bridgeType())
         }
 
         val validCount = validationResults.count { it.second }
@@ -71,10 +71,10 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
         _bridgeLines.value = list
     }
 
-    fun save() : Boolean {
+    fun save(): Boolean {
         val bridgeLineList = _bridgeLines.value ?: emptyList()
         val bridgeLineValidationResult = bridgeLineList.map { it.isValidBridgeLine() }
-        if (bridgeLineValidationResult.any{!it}) {
+        if (bridgeLineValidationResult.any { !it }) {
             // don't save if there are invalid lines
             return false
         }
@@ -93,5 +93,4 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
             VpnServiceCommand.startVpn(getApplication())
         }
     }
-
 }

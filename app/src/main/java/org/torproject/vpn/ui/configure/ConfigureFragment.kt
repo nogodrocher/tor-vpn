@@ -76,13 +76,16 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
     fun setCheckedChangeListener(binding: FragmentConfigureBinding) {
         binding.verboseLogs.setOnCheckedChangeListener { button, isChecked ->
             if (button.isPressed) {
-                val dialog = BaseDialogFragment.createEnableVerboseLogsDialog(isChecked, object : BaseDialogFragment.OnCancelInterface {
-                    override fun onCancel() {
-                        binding.verboseLogs.setOnCheckedChangeListener(null);
-                        binding.verboseLogs.isChecked = !isChecked
-                        setCheckedChangeListener(binding)
+                val dialog = BaseDialogFragment.createEnableVerboseLogsDialog(
+                    isChecked,
+                    object : BaseDialogFragment.OnCancelInterface {
+                        override fun onCancel() {
+                            binding.verboseLogs.setOnCheckedChangeListener(null)
+                            binding.verboseLogs.isChecked = !isChecked
+                            setCheckedChangeListener(binding)
+                        }
                     }
-                })
+                )
                 dialog.show(parentFragmentManager, "ENABLE_VERBOSE_LOGS_DIALOG")
             }
         }
@@ -131,5 +134,4 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
     override fun onExitLocationClicked(v: View) {
         findNavController().navigateSafe(R.id.action_configureFragment_to_ExitNodeSelection)
     }
-
 }

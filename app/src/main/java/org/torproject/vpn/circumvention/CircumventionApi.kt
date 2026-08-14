@@ -29,14 +29,15 @@ interface CircumventionEndpoints {
 
     @GET("map")
     fun getMap(): Call<Map<String, SettingsResponse>>
-
 }
 
 object ServiceBuilder {
     private val client = OkHttpClient.Builder()
-        .certificatePinner(CertificatePinner.Builder()
-            .add("bridges.torproject.org", "sha256/6cWKjcQb/AUlNln7IHy7ZGGQCRl4cI9gq6FH1o9rhw4=")
-            .build())
+        .certificatePinner(
+            CertificatePinner.Builder()
+                .add("bridges.torproject.org", "sha256/6cWKjcQb/AUlNln7IHy7ZGGQCRl4cI9gq6FH1o9rhw4=")
+                .build()
+        )
         .build()
 
     private val retrofit = Retrofit.Builder()
@@ -47,14 +48,14 @@ object ServiceBuilder {
         .client(client)
         .build()
 
-    fun<T> buildService(service: Class<T>): T = retrofit.create(service)
+    fun <T> buildService(service: Class<T>): T = retrofit.create(service)
 }
 
 class CircumventionApiManager {
     private val retrofit = ServiceBuilder.buildService(CircumventionEndpoints::class.java)
 
     fun getCountries(onResult: (List<String>?) -> Unit, onError: ((Throwable) -> Unit)? = null) {
-        retrofit.getCountries().enqueue(object: Callback<List<String>> {
+        retrofit.getCountries().enqueue(object : Callback<List<String>> {
             override fun onResponse(call: Call<List<String>>, response: Response<List<String>>) {
                 onResult(response.body())
             }
@@ -78,7 +79,7 @@ class CircumventionApiManager {
     }
 
     fun getSettings(request: SettingsRequest, onResult: (SettingsResponse?) -> Unit, onError: ((Throwable) -> Unit)? = null) {
-        retrofit.getSettings(request).enqueue(object: Callback<SettingsResponse> {
+        retrofit.getSettings(request).enqueue(object : Callback<SettingsResponse> {
             override fun onResponse(call: Call<SettingsResponse>, response: Response<SettingsResponse>) {
                 onResult(response.body())
             }
@@ -86,12 +87,11 @@ class CircumventionApiManager {
             override fun onFailure(call: Call<SettingsResponse>, t: Throwable) {
                 onError?.let { it(t) }
             }
-
         })
     }
 
     fun getDefaults(request: SettingsRequest, onResult: (SettingsResponse?) -> Unit, onError: ((Throwable) -> Unit)? = null) {
-        retrofit.getDefaults(request).enqueue(object: Callback<SettingsResponse> {
+        retrofit.getDefaults(request).enqueue(object : Callback<SettingsResponse> {
             override fun onResponse(call: Call<SettingsResponse>, response: Response<SettingsResponse>) {
                 onResult(response.body())
             }
@@ -103,7 +103,7 @@ class CircumventionApiManager {
     }
 
     fun getMap(onResult: (Map<String, SettingsResponse>?) -> Unit, onError: ((Throwable) -> Unit)? = null) {
-        retrofit.getMap().enqueue(object: Callback<Map<String, SettingsResponse>> {
+        retrofit.getMap().enqueue(object : Callback<Map<String, SettingsResponse>> {
             override fun onResponse(call: Call<Map<String, SettingsResponse>>, response: Response<Map<String, SettingsResponse>>) {
                 onResult(response.body())
             }

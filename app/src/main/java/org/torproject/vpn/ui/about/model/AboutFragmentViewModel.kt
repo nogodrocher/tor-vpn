@@ -19,23 +19,22 @@ import kotlinx.coroutines.flow.stateIn
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
 
-
 class AboutFragmentViewModel(application: Application) : AndroidViewModel(application) {
 
     var packageManager: PackageManager = application.packageManager
 
-    private val _applicationInfo = MutableLiveData(packageManager.getApplicationInfo(BuildConfig.APPLICATION_ID, 0))
-    private val _packageInfo = MutableLiveData(packageManager.getPackageInfo(BuildConfig.APPLICATION_ID, 0))
+    private val applicationInfo = MutableLiveData(packageManager.getApplicationInfo(BuildConfig.APPLICATION_ID, 0))
+    private val packageInfo = MutableLiveData(packageManager.getPackageInfo(BuildConfig.APPLICATION_ID, 0))
 
     val version = BuildConfig.VERSION_NAME
     val appId = BuildConfig.APPLICATION_ID
 
-    val appName = _applicationInfo.asFlow().map { info ->
+    val appName = applicationInfo.asFlow().map { info ->
         return@map info.loadLabel(packageManager)
     }.stateIn(viewModelScope, Eagerly, null)
 
-    val update: StateFlow<String> = _packageInfo.asFlow().map { info ->
-        val sdf = SimpleDateFormat("MMM d", Locale.ENGLISH /*, application.resources.getConfiguration().locales.get(0)*/)
+    val update: StateFlow<String> = packageInfo.asFlow().map { info ->
+        val sdf = SimpleDateFormat("MMM d", Locale.ENGLISH)
         return@map sdf.format(Date(info.lastUpdateTime))
     }.stateIn(viewModelScope, Lazily, application.getString(R.string.unknown))
 

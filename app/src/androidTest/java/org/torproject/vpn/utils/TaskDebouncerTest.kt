@@ -29,8 +29,10 @@ class TaskDebouncerTest {
     private val testDispatcher = StandardTestDispatcher()
     private val scope = TestScope(testDispatcher)
 
-    class TestTaskDebouncer( private val dispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1),
-                             private val pollTimeoutMs: Long = 500) : TaskDebouncer(dispatcher, pollTimeoutMs) {
+    class TestTaskDebouncer(
+        private val dispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1),
+        private val pollTimeoutMs: Long = 500
+    ) : TaskDebouncer(dispatcher, pollTimeoutMs) {
         public val enqueued = AtomicInteger(0)
         public val processed = ConcurrentLinkedQueue<QueuedTask>()
 
@@ -57,8 +59,7 @@ class TaskDebouncerTest {
 
     @Test
     fun basic_enqueue_processes_single_item() = runTest(testDispatcher) {
-        val cdl = CountDownLatch(1);
-
+        val cdl = CountDownLatch(1)
 
         debouncer.enqueueTask(1, "A") {
             Log.d("TEST", "cdl.countdown")
@@ -74,10 +75,9 @@ class TaskDebouncerTest {
 
         advanceUntilIdle()
 
-        assertEquals(1,  debouncer.enqueued.get())
+        assertEquals(1, debouncer.enqueued.get())
         assertEquals(1, debouncer.processed.size)
     }
-
 
     @Test
     fun newest_per_type_dedupe() = runTest(testDispatcher) {
@@ -107,8 +107,6 @@ class TaskDebouncerTest {
         debouncer.enqueueTask(4, "quit", Priority.LOW) { cdl.countDown() }
         debouncer.enqueueTask(5, "notExecuted", Priority.LOW) { }
 
-
-
         scope.launch(start = CoroutineStart.UNDISPATCHED) {
             Log.d("TEST", "cdl.await launched")
             val success = cdl.await(5, TimeUnit.SECONDS)
@@ -117,21 +115,18 @@ class TaskDebouncerTest {
 
         advanceUntilIdle()
 
-        assertEquals("expecting 4 tasks enqueued", 5,  debouncer.enqueued.get())
+        assertEquals("expecting 4 tasks enqueued", 5, debouncer.enqueued.get())
         assertEquals("expecting 4 tasks processed", 4, debouncer.processed.size)
         assertEquals("task with priority HIGH expected to be processed first", "high1", debouncer.processed.poll()?.type)
         assertEquals("task with priority MEDIUM expected to be processed second", "med1", debouncer.processed.poll()?.type)
         assertEquals("task with priority LOW expected to be processed third", "low1", debouncer.processed.poll()?.type)
     }
 
-
-
-
     @Test
     fun restart_on_enqueue_after_idle() = runTest(testDispatcher) {
         val cdl = CountDownLatch(1)
 
-        debouncer.enqueueTask(1, "A") {  }
+        debouncer.enqueueTask(1, "A") { }
 
         scope.launch(start = CoroutineStart.UNDISPATCHED) {
             delay(1000)
@@ -149,7 +144,6 @@ class TaskDebouncerTest {
         assertEquals("expected 2 tasks to be enqueued", 2, debouncer.enqueued.get())
         assertEquals("expected 2 tasks to be processed", 2, debouncer.processed.size)
     }
-
 
     @Test
     fun cancel_cancels_quickly_during_long_processing() = runTest(testDispatcher) {
@@ -177,8 +171,8 @@ class TaskDebouncerTest {
         advanceUntilIdle()
 
         assertEquals("expected 2 tasks to be queued", 2, debouncer.enqueued.get())
-        assertEquals("expected task A to be processed", 1, debouncer.processed.takeWhile { task ->  task.type == "A" }.size)
-        assertEquals("expected task B to be dropped", 0, debouncer.processed.takeWhile { task ->  task.type == "B" }.size)
+        assertEquals("expected task A to be processed", 1, debouncer.processed.takeWhile { task -> task.type == "A" }.size)
+        assertEquals("expected task B to be dropped", 0, debouncer.processed.takeWhile { task -> task.type == "B" }.size)
     }
 
     @Test
@@ -191,13 +185,12 @@ class TaskDebouncerTest {
 
         val cdl = CountDownLatch(1)
 
-
         scope.launch(start = CoroutineStart.UNDISPATCHED) {
             repeat(total) {
                 pool.submit {
                     val t = types[it % types.size]
                     val taskId = id.incrementAndGet()
-                    debouncer.enqueueTask(taskId, t) { Log.d("TEST", "running $taskId")}
+                    debouncer.enqueueTask(taskId, t) { Log.d("TEST", "running $taskId") }
                 }
             }
 
@@ -223,6 +216,5 @@ class TaskDebouncerTest {
         assertTrue("expected that C was processed", debouncer.processed.find { task -> task.type == "C" } != null)
         assertTrue("expected that D was processed", debouncer.processed.find { task -> task.type == "D" } != null)
         assertTrue("expected that quit was processed", debouncer.processed.find { task -> task.type == "quit" } != null)
-
     }
 }

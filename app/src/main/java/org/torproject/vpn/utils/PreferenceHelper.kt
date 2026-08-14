@@ -61,6 +61,7 @@ class PreferenceHelper(context: Context) {
 
     var protectedApps: MutableSet<String>
         get() = sharedPreference.getStringSet(PROTECTED_APPS, mutableSetOf<String>()).orEmpty().toMutableSet()
+
         // setter used in tests
         set(value) = sharedPreference.edit(commit = !isRunningOnMainThread()) { putStringSet(PROTECTED_APPS, value) }
 

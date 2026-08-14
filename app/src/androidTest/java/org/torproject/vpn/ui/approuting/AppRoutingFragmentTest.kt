@@ -24,7 +24,6 @@ import org.torproject.vpn.utils.NetworkUtils
 import org.torproject.vpn.vpn.VpnStatusObservable
 import tools.fastlane.screengrab.locale.LocaleTestRule
 
-
 @RunWith(AndroidJUnit4::class)
 @LargeTest
 class AppRoutingFragmentTest {
@@ -54,7 +53,7 @@ class AppRoutingFragmentTest {
         // dialog action click
         onView(withText(R.string.action_refresh)).perform(click())
 
-        val newIP = NetworkUtils.getExitIP();
+        val newIP = NetworkUtils.getExitIP()
 
         assertNotNull(newIP)
         assertNotNull(currentIP)

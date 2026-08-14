@@ -8,14 +8,13 @@ import android.net.Uri
 import java.util.concurrent.TimeUnit
 import leakcanary.AppWatcher
 
-
 class LeakCanaryInstaller : ContentProvider() {
     override fun onCreate(): Boolean {
         if (!isTest) {
             AppWatcher.manualInstall(
                 application = context!!.applicationContext as Application,
                 retainedDelayMillis = TimeUnit.SECONDS.toMillis(60)
-                )
+            )
             return true
         }
         return false

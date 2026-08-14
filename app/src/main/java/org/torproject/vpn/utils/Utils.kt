@@ -83,11 +83,10 @@ fun getTextColorAnimation(
     return animator
 }
 
-
 fun getVerticalBiasChangeAnimator(
     view: View,
     startSize: Float,
-    endSize: Float,
+    endSize: Float
 ): Animator {
     val animationDuration: Long = 250 // Animation duration in ms
 
@@ -182,10 +181,9 @@ fun connectionStateGradientAnimation(
     context: Context,
     @ColorRes sixColors: IntArray
 ) {
-
     val colors = sixColors.map { ContextCompat.getColor(context, it) }
     val duration = context.resources.getInteger(R.integer.default_transition_anim_duration)
-    //val gradient = drawable as GradientDrawable
+    // val gradient = drawable as GradientDrawable
     val gd = GradientDrawable()
     gd.orientation = GradientDrawable.Orientation.TOP_BOTTOM
     val evaluator = ArgbEvaluator()
@@ -200,7 +198,7 @@ fun connectionStateGradientAnimation(
         val newEnd = evaluator.evaluate(fraction, colors[2], colors[5]) as Int
 
         gd.colors = intArrayOf(newStart, newMid, newEnd)
-        //TODO cant use gd here.... :(. custom view required.
+        // TODO cant use gd here.... :(. custom view required.
         drawable.setTint(newMid)
     }
 
@@ -331,7 +329,7 @@ fun applyInsetsToViewPadding(
     defaultLeft: Float = 0.0f,
     defaultTop: Float = 0.0f,
     defaultRight: Float = 0.0f,
-    defaultBottom: Float = 0.0f,
+    defaultBottom: Float = 0.0f
 ) {
     ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
         val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -356,7 +354,7 @@ fun applyInsetsToViewPadding(
                 v.paddingLeft,
                 v.paddingTop,
                 v.paddingRight,
-                insets.bottom + defaultBottom.toInt(),
+                insets.bottom + defaultBottom.toInt()
             )
         }
         if (top) {
@@ -467,7 +465,6 @@ fun setupFragmentContainerInsets(
             windowInsets
         }
     }
-
 }
 
 /**

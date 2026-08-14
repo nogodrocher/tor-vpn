@@ -23,7 +23,6 @@ class BetaInfoFragment : Fragment(R.layout.fragment_beta_info), ClickHandler, Sh
     private var preferenceHelper: PreferenceHelper? = null
     private var onPreferencesChanged: (() -> Unit)? = null
 
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentBetaInfoBinding.bind(view)
@@ -31,17 +30,25 @@ class BetaInfoFragment : Fragment(R.layout.fragment_beta_info), ClickHandler, Sh
         preferenceHelper?.registerListener(this)
         binding.lifecycleOwner = viewLifecycleOwner
 
-        applyInsetsToViewPadding(binding.contentContainer,
-            left = true, top = true, right = true, bottom = false,
-            defaultTop = resources.getDimension(R.dimen.compact_padding))
+        applyInsetsToViewPadding(
+            binding.contentContainer,
+            left = true,
+            top = true,
+            right = true,
+            bottom = false,
+            defaultTop = resources.getDimension(R.dimen.compact_padding)
+        )
         applyInsetsToGuideLineBottom(binding.guidelineButtons)
 
-        activity?.onBackPressedDispatcher?.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                // do nothing. This prevents sneaking out of this info fragment by a back gesture
-                // instead of pressing one of the available action buttons
+        activity?.onBackPressedDispatcher?.addCallback(
+            viewLifecycleOwner,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    // do nothing. This prevents sneaking out of this info fragment by a back gesture
+                    // instead of pressing one of the available action buttons
+                }
             }
-        })
+        )
 
         binding.handler = this
     }
@@ -77,5 +84,4 @@ class BetaInfoFragment : Fragment(R.layout.fragment_beta_info), ClickHandler, Sh
             onPreferencesChanged?.invoke()
         }
     }
-
 }

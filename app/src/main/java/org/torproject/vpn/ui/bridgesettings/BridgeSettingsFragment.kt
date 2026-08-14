@@ -24,7 +24,9 @@ import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.navigateSafe
 import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
-class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), ClickHandler,
+class BridgeSettingsFragment :
+    Fragment(R.layout.fragment_bridgesettings),
+    ClickHandler,
     OnSharedPreferenceChangeListener {
 
     companion object {
@@ -49,11 +51,11 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
         binding.lifecycleOwner = viewLifecycleOwner
         binding.handler = this
         viewModel.preferenceHelper.registerListener(this)
-        
+
         // Set up radio button custom views
         setupRadioButtonViews()
         updateSelectedRadioButton()
-        
+
         binding.toolbar.setNavigationOnClickListener {
             findNavController().popBackStack()
         }
@@ -94,7 +96,6 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
         updateSelectedRadioButton()
     }
 
-
     override fun onDestroyView() {
         super.onDestroyView()
         viewModel.preferenceHelper.unregisterListener(this)
@@ -117,7 +118,7 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
 
     override fun onTelegramBridgeBotClicked(v: View) {
         val intent = viewModel.getTelegramIntent()
-        startActivity(intent);
+        startActivity(intent)
     }
 
     override fun onEmailBridgeBotClicked(v: View) {
@@ -133,7 +134,6 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
     override fun onWebBridgeBotClicked(v: View) {
         val intent = viewModel.getWebBotIntent()
         startActivity(intent)
-
     }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
@@ -190,5 +190,4 @@ class BridgeSettingsFragment : Fragment(R.layout.fragment_bridgesettings), Click
             R.id.radio_manual -> binding.radioManual.isChecked = true
         }
     }
-
 }

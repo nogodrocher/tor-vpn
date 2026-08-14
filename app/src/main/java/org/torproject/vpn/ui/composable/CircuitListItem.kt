@@ -44,7 +44,6 @@ fun CircuitListItem(
     appName: String,
     circuitCountryCodes: CircuitCountryCodes
 ) {
-
     @Composable
     fun HeaderItem(icon: Painter, label: String) {
         Row(

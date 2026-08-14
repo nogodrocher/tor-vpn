@@ -34,14 +34,12 @@ import org.torproject.vpn.vpn.TorVpnService.Companion.ACTION_STOP_VPN
  * was called within the VPNService.
  * VpnServiceLauncher is restricted to sequential job execution.
  */
-class VpnServiceLauncher(val context: Context, params: WorkerParameters): CoroutineWorker(context, params) {
+class VpnServiceLauncher(val context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
     companion object {
         const val COMMAND = "command"
         val TAG = VpnServiceLauncher::class.simpleName
     }
-
-
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO.limitedParallelism(1)) {
         val command = inputData.getString(COMMAND) ?: ""
@@ -85,7 +83,6 @@ class VpnServiceLauncher(val context: Context, params: WorkerParameters): Corout
             } else {
                 Log.w(TAG, "$taskID: Timeout for ForegroundService call reached.")
             }
-
         } catch (e: Exception) {
             LogObservable.getInstance().addLog("Failed to start VPN service: ${e.message}")
             e.printStackTrace()
@@ -96,7 +93,6 @@ class VpnServiceLauncher(val context: Context, params: WorkerParameters): Corout
 
         Result.success()
     }
-
 
     private class TorVpnServiceConnection(context: Context) : Closeable {
         private var context: Context?
@@ -155,4 +151,3 @@ class VpnServiceLauncher(val context: Context, params: WorkerParameters): Corout
         }
     }
 }
-

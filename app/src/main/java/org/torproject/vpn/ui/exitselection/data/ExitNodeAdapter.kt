@@ -11,10 +11,9 @@ import org.torproject.vpn.ui.exitselection.model.ExitNodeCellModel
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.getFlagByCountryCode
 
-class ExitNodeAdapter(liveDataList: LiveData<List<ExitNodeCellModel>>, viewLifecycleOwner: LifecycleOwner): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class ExitNodeAdapter(liveDataList: LiveData<List<ExitNodeCellModel>>, viewLifecycleOwner: LifecycleOwner) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     var items: List<ExitNodeCellModel> = mutableListOf()
     var onExitNodeSelected: ((pos: Int, item: ExitNodeCellModel) -> Unit)? = null
-
 
     private lateinit var preferenceHelper: PreferenceHelper
 

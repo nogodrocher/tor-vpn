@@ -26,7 +26,6 @@ object VpnServiceCommand {
         launchTorVpnServiceWithAction(context, ACTION_START_VPN)
     }
 
-
     fun stopVpn(context: Context?) {
         launchTorVpnServiceWithAction(context, ACTION_STOP_VPN)
     }

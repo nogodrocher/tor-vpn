@@ -92,7 +92,6 @@ class ConnectFragmentTest {
         // before the ConnectFragment has been initialized
         val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
         preferenceHelper.clear()
-
     }
 
     @Test
@@ -103,15 +102,15 @@ class ConnectFragmentTest {
             "PreferenceHelper.shouldShowGuide should be true",
             preferenceHelper.shouldShowGuide
         )
-       // onView(withId(R.id.include_help)).check(matches(isDisplayed()))
-       // Screengrab.screenshot("connect_fragment_experimental_hint")
-       // onView(withId(R.id.bt_got_it)).perform(click())
-       // onView(withId(R.id.tv_connect_action_btn)).check(matches(isCompletelyDisplayed()))
-       // onView(withId(R.id.cl_selection_exit_inner)).check(matches(isCompletelyDisplayed()))
-       // assertFalse(
-       //     "PreferenceHelper.shouldShowGuide should be false",
-       //     preferenceHelper.shouldShowGuide
-       // )
+        // onView(withId(R.id.include_help)).check(matches(isDisplayed()))
+        // Screengrab.screenshot("connect_fragment_experimental_hint")
+        // onView(withId(R.id.bt_got_it)).perform(click())
+        // onView(withId(R.id.tv_connect_action_btn)).check(matches(isCompletelyDisplayed()))
+        // onView(withId(R.id.cl_selection_exit_inner)).check(matches(isCompletelyDisplayed()))
+        // assertFalse(
+        //     "PreferenceHelper.shouldShowGuide should be false",
+        //     preferenceHelper.shouldShowGuide
+        // )
     }
 
     @Test
@@ -131,9 +130,11 @@ class ConnectFragmentTest {
     fun test03ClickAppsCardAndBack() {
         onView(withId(R.id.cl_apps_card)).perform(click())
         onView(isAssignableFrom(CollapsingToolbarLayout::class.java)).check(
-            matches(withCollapsibleToolbarTitle(
-                containsString(getInstrumentation().targetContext.getString(R.string.apps))
-            ))
+            matches(
+                withCollapsibleToolbarTitle(
+                    containsString(getInstrumentation().targetContext.getString(R.string.apps))
+                )
+            )
         )
 
         onView(allOf(instanceOf(AppCompatImageButton::class.java), withParent(withId(R.id.toolbar)))).perform(click())
@@ -144,9 +145,11 @@ class ConnectFragmentTest {
     fun test04ClickConnectionCardAndBack() {
         onView(withId(R.id.cl_connection_card)).perform(click())
         onView(isAssignableFrom(CollapsingToolbarLayout::class.java)).check(
-            matches(withCollapsibleToolbarTitle(
-                containsString(getInstrumentation().targetContext.getString(R.string.connection))
-            ))
+            matches(
+                withCollapsibleToolbarTitle(
+                    containsString(getInstrumentation().targetContext.getString(R.string.connection))
+                )
+            )
         )
 
         onView(allOf(instanceOf(AppCompatImageButton::class.java), withParent(withId(R.id.toolbar)))).perform(click())
@@ -177,7 +180,6 @@ class ConnectFragmentTest {
             val okButton: UiObject = device!!.findObject(UiSelector().text("Allow"))
             okButton.click()
         }
-
 
         if (needsVpnPermission) {
             // handle VPN permission dialog
@@ -266,10 +268,14 @@ class ConnectFragmentTest {
         onView(withId(R.id.rv_exit_nodes)).perform(RecyclerViewActions.actionOnItemAtPosition<RecyclerView.ViewHolder>(0, viewAction))
 
         onView(withId(R.id.rv_exit_nodes)).perform(
-            RecyclerViewActions.actionOnHolderItem(Matchers.allOf(
-                Is(instanceOf(ExitNodeAdapter.ExitNodeCellViewHolder::class.java)),
-                containsCountryName(Locale.US)),
-            click()))
+            RecyclerViewActions.actionOnHolderItem(
+                Matchers.allOf(
+                    Is(instanceOf(ExitNodeAdapter.ExitNodeCellViewHolder::class.java)),
+                    containsCountryName(Locale.US)
+                ),
+                click()
+            )
+        )
 
         Screengrab.screenshot("exit_selection_US_selected")
 
@@ -293,13 +299,13 @@ class ConnectFragmentTest {
             120
         )
 
-        val geoIPLocale =  NetworkUtils.getGeoIPLocale()
+        val geoIPLocale = NetworkUtils.getGeoIPLocale()
         Log.d("TEST", "geoIP locale: $geoIPLocale")
-        assertEquals("expected geoIP location is USA","United States", geoIPLocale)
+        assertEquals("expected geoIP location is USA", "United States", geoIPLocale)
     }
 
     private fun containsCountryName(locale: Locale): Matcher<ExitNodeAdapter.ExitNodeCellViewHolder> {
-        return object: TypeSafeMatcher<ExitNodeAdapter.ExitNodeCellViewHolder>() {
+        return object : TypeSafeMatcher<ExitNodeAdapter.ExitNodeCellViewHolder>() {
             override fun matchesSafely(customHolder: ExitNodeAdapter.ExitNodeCellViewHolder): Boolean {
                 return locale.displayCountry == customHolder.binding.tvTitle.text
             }

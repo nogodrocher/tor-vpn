@@ -26,7 +26,6 @@ class ReportBugBottomSheetFragment : BottomSheetDialogFragment(R.layout.fragment
         }
     }
 
-
     override fun onTorForumClicked(v: View) {
         val webpage: Uri = "https://forum.torproject.org".toUri()
         val intent = Intent(Intent.ACTION_VIEW, webpage)
@@ -46,4 +45,4 @@ class ReportBugBottomSheetFragment : BottomSheetDialogFragment(R.layout.fragment
             }
         }
     }
- }
+}

@@ -36,16 +36,15 @@ import tools.fastlane.screengrab.Screengrab
 import tools.fastlane.screengrab.UiAutomatorScreenshotStrategy
 import tools.fastlane.screengrab.locale.LocaleTestRule
 
-
 @RunWith(AndroidJUnit4::class)
 @LargeTest
 class HelpFragmentTest {
 
     @get:Rule
     val rule = activityScenarioRule<MainActivity>()
+
     @get:Rule
     val intentsRule = IntentsRule()
-
 
     @Rule
     @JvmField
@@ -85,9 +84,12 @@ class HelpFragmentTest {
         openHelpFragment()
         onView(withId(R.id.ll_faq_container)).perform(click())
 
-        intended(allOf(
-            hasAction(Intent.ACTION_VIEW),
-            hasData(Uri.parse("https://support.torproject.org"))));
+        intended(
+            allOf(
+                hasAction(Intent.ACTION_VIEW),
+                hasData(Uri.parse("https://support.torproject.org"))
+            )
+        )
     }
 
     @Test
@@ -105,9 +107,12 @@ class HelpFragmentTest {
         onView(withId(R.id.ll_tor_forum)).perform(click())
 
         val webpage: Uri = Uri.parse("https://forum.torproject.org")
-        intended(allOf(
-            hasAction(Intent.ACTION_VIEW),
-            hasData(webpage)))
+        intended(
+            allOf(
+                hasAction(Intent.ACTION_VIEW),
+                hasData(webpage)
+            )
+        )
     }
 
     @Test
@@ -116,9 +121,12 @@ class HelpFragmentTest {
         onView(withId(R.id.ll_gitlab)).perform(click())
 
         val webpage: Uri = Uri.parse("https://gitlab.torproject.org/tpo/applications/vpn/-/issues")
-        intended(allOf(
-            hasAction(Intent.ACTION_VIEW),
-            hasData(webpage)))
+        intended(
+            allOf(
+                hasAction(Intent.ACTION_VIEW),
+                hasData(webpage)
+            )
+        )
     }
 
     @Test
@@ -131,7 +139,6 @@ class HelpFragmentTest {
     private fun openReportBugBottomSheet() {
         openHelpFragment()
         onView(withId(R.id.ll_reort_bugs_container)).perform(click())
-
 
         onView(
             withId(R.id.cl_report_bug_container)
@@ -152,6 +159,5 @@ class HelpFragmentTest {
                 ViewMatchers.withResourceName("navigation_bar_item_small_label_view")
             )
         ).perform(click())
-
     }
 }

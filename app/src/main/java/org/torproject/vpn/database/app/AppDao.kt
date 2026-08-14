@@ -13,7 +13,8 @@ import kotlinx.coroutines.flow.Flow
 @DaoReturnTypeConverters(PagingSourceDaoReturnTypeConverter::class)
 interface AppDao {
 
-    @Query("""
+    @Query(
+        """
         SELECT * FROM apps 
         WHERE category != 'TOR'
         ORDER BY
@@ -24,14 +25,17 @@ interface AppDao {
                 ELSE 4
             END ASC,
             name ASC
-    """)
+    """
+    )
     fun pagedNonTorApps(): PagingSource<Int, App>
 
-    @Query("""
+    @Query(
+        """
         SELECT * FROM apps
         WHERE category = 'TOR'
         ORDER BY name ASC
-    """)
+    """
+    )
     fun pagedTorApps(): PagingSource<Int, App>
 
     @Query("SELECT * FROM apps WHERE isRoutingEnabled = 1")
@@ -43,7 +47,8 @@ interface AppDao {
     @Query("SELECT * FROM apps WHERE packageName = :packageName")
     fun getApp(packageName: String): Flow<App>
 
-    @Query("""
+    @Query(
+        """
         SELECT * FROM apps
         WHERE LENGTH(TRIM(:query)) > 0 AND INSTR(LOWER(name), LOWER(:query)) > 0
         ORDER BY
@@ -52,17 +57,20 @@ interface AppDao {
                 ELSE 2
             END ASC,
             name ASC
-    """)
+    """
+    )
     fun search(query: String): PagingSource<Int, App>
 
-    @Query("""
+    @Query(
+        """
         INSERT INTO apps (packageName, name, uid, category, isRoutingEnabled)
         VALUES (:packageName, :name, :uid, :category, :isRoutingEnabled)
         ON CONFLICT (packageName) DO UPDATE SET
             name = excluded.name,
             uid = excluded.uid,
             category = excluded.category
-    """)
+    """
+    )
     suspend fun insert(
         packageName: String,
         name: String,
@@ -108,7 +116,8 @@ interface AppDao {
     @Query("UPDATE apps SET isRoutingEnabled = :enabled")
     suspend fun updateGlobalRouting(enabled: Boolean)
 
-    @Query("""
+    @Query(
+        """
         SELECT 
             CASE 
                 WHEN COUNT(*) = 0 OR SUM(isRoutingEnabled) = 0 THEN 'NONE'
@@ -116,11 +125,17 @@ interface AppDao {
                 ELSE 'SOME'
             END
         FROM apps
-    """)
+    """
+    )
     fun globalRouting(): Flow<Routing>
 
     @Query("SELECT category, COUNT(*) AS count FROM apps GROUP BY category")
-    fun categoryCount(): Flow<Map<
-            @MapColumn(columnName = "category") Category,
-            @MapColumn(columnName = "count") Int>>
+    fun categoryCount(): Flow<
+        Map<
+            @MapColumn(columnName = "category")
+            Category,
+            @MapColumn(columnName = "count")
+            Int
+            >
+        >
 }

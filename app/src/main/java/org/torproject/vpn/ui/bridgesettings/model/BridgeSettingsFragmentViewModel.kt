@@ -143,7 +143,7 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
     )
 
     val bridgeWeightSum = bridgeType.map {
-        return@map if (it == BridgeType.Manual  || bridgeLines.value.isNotEmpty()) {
+        return@map if (it == BridgeType.Manual || bridgeLines.value.isNotEmpty()) {
             3f
         } else {
             2f
@@ -186,7 +186,7 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
         }
     }
     fun getSelectedBridgeTypeId(): Int {
-        return when(preferenceHelper.bridgeType) {
+        return when (preferenceHelper.bridgeType) {
             BridgeType.Obfs4 -> R.id.radio_obfs4
             BridgeType.Snowflake -> R.id.radio_snowflake
             BridgeType.Manual -> R.id.radio_manual
@@ -223,7 +223,7 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
     }
 
     private fun getFormattedTelegramText(context: Context): SpannableString {
-        val botString = "@GetBridgesBot";
+        val botString = "@GetBridgesBot"
         val subtitleString = context.getString(R.string.telegram_bot_subtitle, botString)
         val spannable = SpannableString(subtitleString)
         return spannable
@@ -258,5 +258,4 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
             VpnServiceCommand.startVpn(getApplication())
         }
     }
-
 }

@@ -4,4 +4,5 @@ data class LauncherModel(
     val launcherClass: String,
     val drawableResId: Int,
     val appNameResId: Int,
-    var selected: Boolean)
+    var selected: Boolean
+)

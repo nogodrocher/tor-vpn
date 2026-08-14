@@ -41,7 +41,7 @@ import org.torproject.vpn.utils.dpToPx
 import org.torproject.vpn.utils.isValidBridgeLine
 import org.torproject.vpn.utils.onKeyboardVisibilityChanged
 
-class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPreferenceChangeListener {
+class BridgeLinesFragment : Fragment(R.layout.fragment_bridgelines), OnSharedPreferenceChangeListener {
 
     companion object {
         val TAG = BridgeLinesFragment::class.java.simpleName
@@ -68,7 +68,6 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
                         findNavController().popBackStack()
                     }
                     return@setOnMenuItemClickListener savedSuccessfully
-
                 }
                 else -> return@setOnMenuItemClickListener false
             }
@@ -92,7 +91,6 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
                 binding.textinputBridges.setText(bridgeEntries.last())
                 binding.textinputBridges.text?.let { binding.textinputBridges.setSelection(it.length) }
             }
-
         }
 
         viewModel.bridgeLines.value?.let { initialBridgeLines ->
@@ -217,17 +215,19 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
      * (accessibility) settings into consideration.
      */
     private fun calculate(keyboardInsets: Int, systemBarInsets: Int) {
-        val parentContainerPaddingBottom = if (keyboardInsets == 0)  binding.clContent.paddingBottom else 0
+        val parentContainerPaddingBottom = if (keyboardInsets == 0) binding.clContent.paddingBottom else 0
         // the minimal height the input field view should show at least 2 lines, even on a small / low density screen or if font scaling was enabled
         val twoLinesHeight = 2 * (TypedValue.applyDimension(COMPLEX_UNIT_SP, 16f, binding.root.context.resources.displayMetrics)).toInt()
         // in order to dertermine the maximum input container size subtract all UI elements heights that are part of the parent container as well as
         // the keyboard and insets. If accessibility settings are enabled the screen space might be too little
         // to show all information on the screen while providing also sufficient space for the input field. In that case
         // the twoLinesHeight size is applied and top content is pushed outside the screen in favor of the input field
-        val maxHeight = (binding.clContent.height -
+        val maxHeight = (
+            binding.clContent.height -
                 binding.tvDescription.height - binding.chipGroupBridgeType.height - binding.tvHelpline.height -
                 keyboardInsets - systemBarInsets -
-                parentContainerPaddingBottom).coerceAtLeast(twoLinesHeight.dpToPx(binding.root.context))
+                parentContainerPaddingBottom
+            ).coerceAtLeast(twoLinesHeight.dpToPx(binding.root.context))
 
         // default minimal height is 150dp
         val minHeight = 150.dpToPx(binding.root.context).coerceAtMost(maxHeight)
@@ -253,7 +253,6 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
     private fun removeEmptyLines(myString: CharSequence): CharSequence {
         val regex = Regex("\n\\s*\n")
         return myString.replace(regex, "")
-
     }
 
     private fun handleBridgeLine(binding: FragmentBridgelinesBinding, value: String) {
@@ -267,7 +266,6 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
             Snackbar.make(binding.snackbarContainer, getString(R.string.duplicate_addresses), Toast.LENGTH_SHORT).show()
         }
     }
-
 
     private fun handleUnsavedBridges() {
         _binding?.textinputBridges?.text?.let { unSavedBridges ->
@@ -301,9 +299,9 @@ class BridgeLinesFragment: Fragment(R.layout.fragment_bridgelines), OnSharedPref
         }
         context?.let {
             chipBinding.chip.closeIconContentDescription = it.getString(R.string.remove_bridge)
-            if (!value.isValidBridgeLine()){
+            if (!value.isValidBridgeLine()) {
                 chipBinding.chip.closeIcon = ContextCompat.getDrawable(requireContext(), R.drawable.warning_circle_fill)
-                chipBinding.chip.closeIcon?.setTint(ContextCompat.getColor(requireContext(),R.color.error))
+                chipBinding.chip.closeIcon?.setTint(ContextCompat.getColor(requireContext(), R.color.error))
             }
         }
         rootBinding.chipContainer.addView(chipBinding.chip)

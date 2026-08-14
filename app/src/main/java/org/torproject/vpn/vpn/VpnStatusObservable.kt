@@ -12,6 +12,7 @@ import org.torproject.vpn.utils.updateDataUsage
 enum class ConnectionState {
     // shows 'connect
     INIT,
+
     // shows 'cancel'
     CONNECTING,
     CONNECTED,
@@ -29,8 +30,8 @@ object VpnStatusObservable {
     val statusLiveData: StateFlow<ConnectionState> = _statusLiveData
     private val _dataUsage: MutableStateFlow<DataUsage> = MutableStateFlow(DataUsage())
     val dataUsage: StateFlow<DataUsage> = _dataUsage
-    private var _hasInternetConnectivity: MutableStateFlow<Boolean> = MutableStateFlow(true);
-    val hasInternetConnectivity: StateFlow<Boolean> =  _hasInternetConnectivity
+    private var _hasInternetConnectivity: MutableStateFlow<Boolean> = MutableStateFlow(true)
+    val hasInternetConnectivity: StateFlow<Boolean> = _hasInternetConnectivity
 
     private var startTime = 0L
 
@@ -40,7 +41,6 @@ object VpnStatusObservable {
         Log.d(TAG, "status update: $status")
         if (status == ConnectionState.CONNECTED) {
             startTime = SystemClock.elapsedRealtime()
-
         } else if (status == ConnectionState.DISCONNECTED || status == ConnectionState.CONNECTION_ERROR) {
             startTime = 0L
         }
@@ -67,6 +67,4 @@ object VpnStatusObservable {
         val status = _statusLiveData.value
         return status == ConnectionState.CONNECTING || status == ConnectionState.CONNECTED
     }
-
 }
-

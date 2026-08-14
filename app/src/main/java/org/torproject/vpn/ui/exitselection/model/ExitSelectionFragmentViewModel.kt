@@ -20,7 +20,7 @@ class ExitSelectionFragmentViewModel(application: Application) : AndroidViewMode
 
     fun requestExitNodes() {
         val updatedList = getExitNodeList().map {
-            if (automaticExitNodeSelected.value==true) {
+            if (automaticExitNodeSelected.value == true) {
                 it.selected = false
             }
             it

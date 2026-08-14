@@ -96,5 +96,4 @@ class ContactSupportBottomSheetFragment : BottomSheetDialogFragment(R.layout.fra
             Toast.makeText(v.context, R.string.error_no_email_client, Toast.LENGTH_LONG).show()
         }
     }
-
 }

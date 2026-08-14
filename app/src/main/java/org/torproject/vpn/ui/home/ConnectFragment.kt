@@ -52,7 +52,6 @@ import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
 
-
 class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeListener {
     companion object {
         val TAG: String = ConnectFragment::class.java.simpleName
@@ -63,7 +62,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
     private val binding get() = _binding!!
     private val connectFragmentViewModel: ConnectFragmentViewModel by viewModels()
 
-    //this is required to store current state that UI is in so we can decide whether to animate to next state
+    // this is required to store current state that UI is in so we can decide whether to animate to next state
     private lateinit var currentVpnState: ConnectionState
 
     private lateinit var preferenceHelper: PreferenceHelper
@@ -81,7 +80,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
         if (result.resultCode == Activity.RESULT_OK) {
             VpnServiceCommand.startVpn(context)
         } else {
-            //this indicates that the permission request failed almost instantly. One of the reason could be that other VPN has always-on flag started.
+            // this indicates that the permission request failed almost instantly. One of the reason could be that other VPN has always-on flag started.
             if (System.currentTimeMillis() - vpnPermissionDialogStartTime < 200) {
                 LogObservable.getInstance().addLog("VPN permission request failed instantly. Other VPN is likely on ALWAYS-ON mode!")
             }
@@ -101,18 +100,22 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
     }
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
     ): View {
         preferenceHelper = PreferenceHelper(requireContext())
         preferenceHelper.registerListener(this)
         _binding = FragmentConnectBinding.inflate(inflater, container, false)
         val c = binding.root.context
-        applyInsetsToViewPadding(binding.toolbar,
+        applyInsetsToViewPadding(
+            binding.toolbar,
             left = true, top = true, right = true, bottom = false,
             defaultLeft = c.resources.getDimension(R.dimen.connection_status_bar_horizontal_padding),
             defaultTop = c.resources.getDimension(R.dimen.connection_status_bar_vertical_padding),
             defaultRight = c.resources.getDimension(R.dimen.connection_status_bar_horizontal_padding),
-            defaultBottom = c.resources.getDimension(R.dimen.connection_status_bar_vertical_padding))
+            defaultBottom = c.resources.getDimension(R.dimen.connection_status_bar_vertical_padding)
+        )
         applyInsetsToGuideLineBottom(binding.upperGuidelineActionBtns, requireContext().resources.getDimension(R.dimen.connection_button_upper_guideline))
         applyInsetsToGuideLineBottom(binding.lowerGuidelineActionBtns, requireContext().resources.getDimension(R.dimen.connection_button_lower_guideline))
         binding.lifecycleOwner = viewLifecycleOwner
@@ -121,8 +124,8 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
         val isRtl = resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
         val rtlFactor = if (isRtl) 1f else -1f
         initStateFabSpacing = getDpInPx(requireContext(), 0f).toFloat() * rtlFactor
-        connectingStateFabSpacing = getDpInPx(requireContext(), (9f)).toFloat() * rtlFactor //dp padding between connect - connecting
-        connectedStateFabSpacing = getDpInPx(requireContext(), (25f)).toFloat() * rtlFactor //dp padding between connect - stop
+        connectingStateFabSpacing = getDpInPx(requireContext(), (9f)).toFloat() * rtlFactor // dp padding between connect - connecting
+        connectedStateFabSpacing = getDpInPx(requireContext(), (25f)).toFloat() * rtlFactor // dp padding between connect - stop
 
         animationDuration = resources.getInteger(R.integer.default_transition_anim_duration).toLong()
 
@@ -138,7 +141,8 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                     vpnPermissionDialogStartTime = System.currentTimeMillis()
                     startForResult.launch(it)
                 }
-            })
+            }
+        )
 
         connectFragmentViewModel.updateConnectionLabel()
 
@@ -194,8 +198,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                             ACTION_APPS -> {
                                 requireContext().navigateTo(Destination.AppRouting)
                             }
-                            ACTION_CONNECTION ->{
-
+                            ACTION_CONNECTION -> {
                                 val shared = FragmentNavigatorExtras(
                                     binding.includeStats.clConnectionCard to "connection_container_transform"
                                 )
@@ -207,7 +210,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                                 )
                             }
                             else -> {
-                                //other cases of navigation.
+                                // other cases of navigation.
                             }
                         }
                     }
@@ -299,20 +302,20 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
     }
 
     /*
-    * Scene transitions
-    *
-    * ************
+     * Scene transitions
+     *
+     * ************
      */
 
     private fun showConnectingTransition() {
         if (currentVpnState == ConnectionState.INIT ||
             currentVpnState == ConnectionState.DISCONNECTED ||
-            currentVpnState == ConnectionState.CONNECTION_ERROR) {
-
+            currentVpnState == ConnectionState.CONNECTION_ERROR
+        ) {
             binding.clSelectionExitInner.animate().translationX(connectingStateFabSpacing).setDuration(animationDuration)
                 .setInterpolator(DecelerateInterpolator()).start()
 
-            //connect/reconnect to cancel btn animation
+            // connect/reconnect to cancel btn animation
             binding.tvConnectActionBtn.startVectorAnimationWithEndCallback(
                 R.color.inverse_on_surface,
                 R.color.on_surface,
@@ -335,7 +338,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
             binding.clSelectionExitInner.animate().translationX(connectedStateFabSpacing).setDuration(animationDuration)
                 .setInterpolator(DecelerateInterpolator()).start()
 
-            //cancel to stop transition
+            // cancel to stop transition
             binding.tvConnectActionBtn.startVectorAnimationWithEndCallback(
                 R.color.on_surface,
                 R.color.transparent,
@@ -346,13 +349,11 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                     }
                 }
             )
-
         } else {
             binding.clSelectionExitInner.translationX = connectedStateFabSpacing
             binding.tvConnectActionBtn.setBackgroundResource(R.drawable.bg_btn_stop_interactive)
             binding.tvConnectActionBtn.setTextColor(ContextCompat.getColor(requireContext(), R.color.transparent))
         }
-
     }
 
     private fun showErrorTransition() {
@@ -361,7 +362,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
             binding.clSelectionExitInner.animate().translationX(initStateFabSpacing).setDuration(animationDuration)
                 .setInterpolator(DecelerateInterpolator()).start()
 
-            //cancel to connect transition
+            // cancel to connect transition
             binding.tvConnectActionBtn.startVectorAnimationWithEndCallback(
                 R.color.on_surface,
                 R.color.inverse_on_surface,
@@ -440,5 +441,4 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
             }
         }
     }
-
 }

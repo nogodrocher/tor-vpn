@@ -24,7 +24,6 @@ import kotlinx.coroutines.withContext
  */
 enum class Priority { LOW, MEDIUM, HIGH }
 
-
 /**
  * A queued task item.
  *
@@ -39,7 +38,7 @@ data class QueuedTask(
     val type: String,
     val seq: Long,
     val priority: Priority = Priority.MEDIUM,
-    val block: () -> Unit,
+    val block: () -> Unit
 ) : Comparable<QueuedTask> {
     /**
      * Implements the compare function for use in the [PriorityBlockingQueue] the following way:
@@ -58,7 +57,6 @@ data class QueuedTask(
         }
     }
 }
-
 
 /**
  * TaskDebouncer is a single-consumer debouncer that:
@@ -80,10 +78,12 @@ open class TaskDebouncer(
     companion object {
         val TAG = TaskDebouncer::class.simpleName
     }
+
     @Volatile private var consumerJob: Job? = null
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1)
 
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
+
     // Reference of currently running task type (null when no task is running)
     private val runningType = AtomicReference<String?>(null)
 
@@ -103,7 +103,6 @@ open class TaskDebouncer(
         if (consumerJob?.isActive == true) return
         consumerJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
             try {
-
                 // debounce initial event handling of the priority queue by 250 ms
                 delay(250)
 
@@ -115,7 +114,7 @@ open class TaskDebouncer(
                         // poll with timeout on a blocking queue in IO dispatcher
                         val polled = withContext(Dispatchers.IO) {
                             queue.poll(pollTimeoutMs, TimeUnit.MILLISECONDS)
-                        }  ?: run {
+                        } ?: run {
                             // no immediate item -> prepare to exit if still idle
                             hasTask.set(false)
                             // Clear the producer hasWork signal then re-check to avoid a lost-wakeup race:
@@ -155,7 +154,6 @@ open class TaskDebouncer(
                         process(polled)
 
                         delay(50)
-
                     } catch (e: CancellationException) {
                         throw e
                     } catch (t: Throwable) {
@@ -191,6 +189,7 @@ open class TaskDebouncer(
         }
         item.block()
     }
+
     // Enqueue newest-per-type (always keep newest).
     open fun enqueueTask(taskId: Int, type: String, priority: Priority = Priority.MEDIUM, block: () -> Unit) {
         if (isCancelled.get()) {
@@ -204,5 +203,4 @@ open class TaskDebouncer(
         hasTask.set(true)
         start()
     }
-
 }

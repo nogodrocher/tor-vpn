@@ -15,7 +15,6 @@ class IconSettingFragmentViewModel(private val application: Application) : Andro
     private val _launcherList = MutableLiveData<List<LauncherModel>>(mutableListOf())
     val launcherList: LiveData<List<LauncherModel>> = _launcherList
 
-
     init {
         loadLauncherList()
     }
@@ -42,7 +41,9 @@ class IconSettingFragmentViewModel(private val application: Application) : Andro
                         ComponentName(
                             application,
                             appIconModel.launcherClass
-                        ), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP
+                        ),
+                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                        PackageManager.DONT_KILL_APP
                     )
                 } else {
                     appIconModel.selected = false
@@ -51,7 +52,9 @@ class IconSettingFragmentViewModel(private val application: Application) : Andro
                         ComponentName(
                             application,
                             appIconModel.launcherClass
-                        ), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP
+                        ),
+                        PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                        PackageManager.DONT_KILL_APP
                     )
                 }
             }
@@ -59,5 +62,4 @@ class IconSettingFragmentViewModel(private val application: Application) : Andro
             _launcherList.postValue(it)
         }
     }
-
 }

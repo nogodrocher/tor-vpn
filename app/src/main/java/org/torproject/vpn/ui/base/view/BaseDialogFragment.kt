@@ -25,11 +25,14 @@ class BaseDialogFragment : DialogFragment(R.layout.fragment_dialog) {
         fun createEnableVerboseLogsDialog(enabled: Boolean, onCancelListener: OnCancelInterface): BaseDialogFragment {
             val fragment = BaseDialogFragment()
             val args = Bundle()
-            args.putInt(VIEW_TYPE, if (enabled) {
-                TYPE_ENABLE_VERBOSE_LOGS
-            } else {
-                TYPE_DISABLE_VERBOSE_LOGS
-            })
+            args.putInt(
+                VIEW_TYPE,
+                if (enabled) {
+                    TYPE_ENABLE_VERBOSE_LOGS
+                } else {
+                    TYPE_DISABLE_VERBOSE_LOGS
+                }
+            )
             fragment.arguments = args
             fragment.onCancelListener = onCancelListener
             return fragment
@@ -67,7 +70,7 @@ class BaseDialogFragment : DialogFragment(R.layout.fragment_dialog) {
     var onCancelListener: OnCancelInterface? = null
 
     private fun bind(type: Int, binding: FragmentDialogBinding) {
-        binding.tvActionCancel.setOnClickListener{ _ ->
+        binding.tvActionCancel.setOnClickListener { _ ->
             dismiss()
             onCancelListener?.onCancel()
         }
@@ -101,5 +104,4 @@ class BaseDialogFragment : DialogFragment(R.layout.fragment_dialog) {
             else -> {}
         }
     }
-
 }

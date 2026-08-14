@@ -53,7 +53,6 @@ import org.torproject.vpn.utils.TaskDebouncer
 import org.torproject.vpn.utils.VpnNotificationManager
 import org.torproject.vpn.utils.readAsset
 
-
 class TorVpnService : VpnService() {
 
     companion object {
@@ -67,7 +66,7 @@ class TorVpnService : VpnService() {
     private lateinit var logHelper: LogHelper
     private lateinit var appManager: AppManager
     private lateinit var preferenceHelper: PreferenceHelper
-    private lateinit var connectivityHandler : ConnectivityHandler
+    private lateinit var connectivityHandler: ConnectivityHandler
 
     private var logObservable: LogObservable? = null
 
@@ -78,11 +77,10 @@ class TorVpnService : VpnService() {
     private val job = SupervisorJob()
     private var collectionJob: Job? = null
     private val coroutineScope = CoroutineScope(Dispatchers.IO + job)
-    private var startCoroutineScope =  CoroutineScope(Dispatchers.IO.limitedParallelism(1) + job)
+    private var startCoroutineScope = CoroutineScope(Dispatchers.IO.limitedParallelism(1) + job)
     private var actionDebouncer = TaskDebouncer()
     private var observer: Observer<OnionmasqEvent>? = null
-    private var vpnStateFlow = combine(VpnStatusObservable.statusLiveData, VpnStatusObservable.dataUsage, VpnStatusObservable.hasInternetConnectivity) {
-            connectionState, dataUsage, hasInternetConnectivity ->
+    private var vpnStateFlow = combine(VpnStatusObservable.statusLiveData, VpnStatusObservable.dataUsage, VpnStatusObservable.hasInternetConnectivity) { connectionState, dataUsage, hasInternetConnectivity ->
         return@combine Triple(connectionState, dataUsage, hasInternetConnectivity)
     }.stateIn(
         scope = this.coroutineScope,
@@ -152,7 +150,7 @@ class TorVpnService : VpnService() {
 
         val action = if (intent != null) intent.action else ""
         Log.v(TAG, "service ($taskID): enqueue task")
-        val isAlwaysOn =  (intent == null || intent.component == null || intent.component!!.packageName != packageName)
+        val isAlwaysOn = (intent == null || intent.component == null || intent.component!!.packageName != packageName)
         if (isAlwaysOn) {
             actionDebouncer.enqueueTask(taskID, ACTION_START_VPN) {
                 Log.v(TAG, "service ($taskID): enqueued task launched ACTION_START_VPN")
@@ -171,7 +169,7 @@ class TorVpnService : VpnService() {
                 stop(ConnectionState.DISCONNECTING, taskID)
             }
         } else {
-            Log.v(TAG, "service ($taskID): unknown action: $action" )
+            Log.v(TAG, "service ($taskID): unknown action: $action")
         }
         return START_STICKY
     }
@@ -255,7 +253,6 @@ class TorVpnService : VpnService() {
                         )}"
                     }
                     LogObservable.getInstance().addLog(verboseLogContent, true)
-
                 }
                 is FailedConnectionEvent -> {
                     LogObservable.getInstance().addLog(
@@ -283,10 +280,10 @@ class TorVpnService : VpnService() {
                     } ?: run {
                         LogObservable.getInstance().addLog(
                             getString(
-                                    R.string.closed_connection,
-                                    event.proxySrc,
-                                    event.proxyDst
-                                ),
+                                R.string.closed_connection,
+                                event.proxySrc,
+                                event.proxyDst
+                            ),
                             true
                         )
                     }
@@ -348,8 +345,8 @@ class TorVpnService : VpnService() {
         if (connectivityHandler.isPrivateDnsEnforced()) {
             throw SecurityException("Private DNS is enforced on the device with specific hostname")
         } else {
-            builder.addDnsServer("169.254.42.53");
-            builder.addDnsServer("fe80::53");
+            builder.addDnsServer("169.254.42.53")
+            builder.addDnsServer("fe80::53")
         }
         builder.allowFamily(OsConstants.AF_INET)
         builder.allowFamily(OsConstants.AF_INET6)
@@ -372,14 +369,18 @@ class TorVpnService : VpnService() {
                 logHelper.readLog()
                 createObservers()
                 startListeningObservers()
-                timer.schedule(object: TimerTask() {
-                    override fun run() {
-                        VpnStatusObservable.updateDataUsage(
-                            OnionMasq.getBytesReceived(),
-                            OnionMasq.getBytesSent()
-                        )
-                    }
-                }, 1000, 1000)
+                timer.schedule(
+                    object : TimerTask() {
+                        override fun run() {
+                            VpnStatusObservable.updateDataUsage(
+                                OnionMasq.getBytesReceived(),
+                                OnionMasq.getBytesSent()
+                            )
+                        }
+                    },
+                    1000,
+                    1000
+                )
             }
             Log.v(TAG, "service ($taskID): prepare startCoroutineScope")
 
@@ -443,7 +444,6 @@ class TorVpnService : VpnService() {
 
         return bridgeLines
     }
-
 
     /**
      * Adds selected app into 'allowed apps' for current vpn connection. Only selected apps will use VPN.

@@ -40,9 +40,11 @@ class RadioButtonItemView : ConstraintLayout {
     private fun init(attrs: AttributeSet?, defStyle: Int) {
         // Load attributes
         context.withStyledAttributes(
-            attrs, R.styleable.RadioButtonItemView, defStyle, 0
+            attrs,
+            R.styleable.RadioButtonItemView,
+            defStyle,
+            0
         ) {
-
             binding.tvTitle.text = getString(R.styleable.RadioButtonItemView_title)
             binding.tvSubtitle.text = getString(R.styleable.RadioButtonItemView_subtitle)
 
@@ -52,9 +54,8 @@ class RadioButtonItemView : ConstraintLayout {
 
             binding.radioButton.isChecked =
                 getBoolean(R.styleable.RadioButtonItemView_checked, false)
-
         }
-        
+
         // Set click listener for the entire view to toggle radio button
         binding.root.setOnClickListener {
             if (!binding.radioButton.isChecked) {
@@ -62,7 +63,7 @@ class RadioButtonItemView : ConstraintLayout {
                 onRadioButtonClickListener?.invoke()
             }
         }
-        
+
         // Also handle direct radio button clicks
         binding.radioButton.setOnClickListener {
             if (!binding.radioButton.isChecked) {
@@ -70,7 +71,7 @@ class RadioButtonItemView : ConstraintLayout {
             }
             onRadioButtonClickListener?.invoke()
         }
-        
+
         // Prevent radio button from being unchecked when clicked if already checked
         binding.radioButton.setOnCheckedChangeListener { _, isChecked ->
             if (!isChecked && binding.radioButton.isPressed) {

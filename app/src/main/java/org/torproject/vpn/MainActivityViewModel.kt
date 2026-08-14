@@ -18,7 +18,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
     private val _bottomNavBarHeight: MutableLiveData<Int> = MutableLiveData(application.resources.getDimension(R.dimen.design_bottom_navigation_height).toInt())
     val bottomNavBarHeight = _bottomNavBarHeight as LiveData<Int>
 
-    //bottom nav visibility depends on guide screen visibility among other flags
+    // bottom nav visibility depends on guide screen visibility among other flags
     val guideScreenVisibility = callbackFlow {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
             if (PreferenceHelper.SHOULD_SHOW_GUIDE == changedKey) {

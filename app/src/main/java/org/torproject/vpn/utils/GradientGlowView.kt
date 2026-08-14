@@ -30,13 +30,15 @@ import org.torproject.vpn.vpn.ConnectionState
  * State indicator View for Connect fragment.
  */
 class GradientGlowView @JvmOverloads constructor(
-    context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
     private lateinit var bitmap: Bitmap
     private lateinit var bitmapCanvas: Canvas
 
-    //initial state is just transparent
+    // initial state is just transparent
     private var colorConfig: ColorConfig = StaticColorConfig(android.R.color.transparent, null)
 
     private val paintForBitmapShader = Paint().apply {
@@ -53,8 +55,8 @@ class GradientGlowView @JvmOverloads constructor(
     private val blackForGradient = ColorUtils.setAlphaComponent(Color.BLACK, 48)
 
     init {
-        //set current config to animate. This prevents black background for entire view until state is set
-        //TODO test required to see if this is necessary
+        // set current config to animate. This prevents black background for entire view until state is set
+        // TODO test required to see if this is necessary
         colorConfig.animate()
     }
 
@@ -94,10 +96,10 @@ class GradientGlowView @JvmOverloads constructor(
         if (isInEditMode) {
             return
         }
-        //draw opaque 20f thick line
+        // draw opaque 20f thick line
         canvas.drawLine(0f, 0f, width.toFloat(), 0f, paintForBitmapShader)
-        //draw the glow
-        //todo the 'top' padding needs ot be calculated for 20f stroke width, although it kind of works with approximate value
+        // draw the glow
+        // todo the 'top' padding needs ot be calculated for 20f stroke width, although it kind of works with approximate value
         canvas.drawRect(0f, 10f, width.toFloat(), height.toFloat() - 20, paintForTransparentGradient)
     }
 
@@ -125,7 +127,7 @@ class GradientGlowView @JvmOverloads constructor(
             animatorSet.cancel()
             prepareAnimators()
             isAnimationPrepared = true
-            if (waitingForAnimationPrepare) { //assuming we are attached here
+            if (waitingForAnimationPrepare) { // assuming we are attached here
                 animate()
             }
         }
@@ -147,15 +149,23 @@ class GradientGlowView @JvmOverloads constructor(
 
             if (this@GradientGlowView::bitmapCanvas.isInitialized) {
                 paintForBitmapShader.shader = LinearGradient(
-                    0f, 0f, width.toFloat(), 0f,
+                    0f,
+                    0f,
+                    width.toFloat(),
+                    0f,
                     intArrayOf(color1Current, color2Current),
-                    floatArrayOf(0f, 1f), Shader.TileMode.CLAMP
+                    floatArrayOf(0f, 1f),
+                    Shader.TileMode.CLAMP
                 )
 
                 val gradientShader = LinearGradient(
-                    0f, 0f, 0f, height.toFloat(),
+                    0f,
+                    0f,
+                    0f,
+                    height.toFloat(),
                     intArrayOf(blackForGradient, Color.TRANSPARENT),
-                    floatArrayOf(0f, 0.8f), Shader.TileMode.CLAMP
+                    floatArrayOf(0f, 0.8f),
+                    Shader.TileMode.CLAMP
                 )
 
                 bitmapCanvas.drawRect(0f, 0f, width.toFloat(), 1f, paintForBitmapShader)
@@ -173,7 +183,10 @@ class GradientGlowView @JvmOverloads constructor(
                 val matrix = Matrix()
                 matrix.setTranslate(fraction, 0f)
                 val colorShader = LinearGradient(
-                    (-(colors.size - 2) * width).toFloat(), 0f, width.toFloat(), 0f,
+                    (-(colors.size - 2) * width).toFloat(),
+                    0f,
+                    width.toFloat(),
+                    0f,
                     colors,
                     colorsPositions,
                     Shader.TileMode.CLAMP
@@ -182,9 +195,13 @@ class GradientGlowView @JvmOverloads constructor(
                 colorShader.setLocalMatrix(matrix)
 
                 val gradientShader = LinearGradient(
-                    0f, 0f, 0f, height.toFloat(),
+                    0f,
+                    0f,
+                    0f,
+                    height.toFloat(),
                     intArrayOf(blackForGradient, Color.TRANSPARENT),
-                    floatArrayOf(0f, 0.8f), Shader.TileMode.CLAMP
+                    floatArrayOf(0f, 0.8f),
+                    Shader.TileMode.CLAMP
                 )
                 gradientShader.setLocalMatrix(matrix)
 
@@ -195,7 +212,6 @@ class GradientGlowView @JvmOverloads constructor(
                 paintForTransparentGradient.shader = ComposeShader(bitmapShader, gradientShader, PorterDuff.Mode.DST_IN)
 
                 invalidate()
-
             }
         }
     }
@@ -234,7 +250,7 @@ class GradientGlowView @JvmOverloads constructor(
         val start: Int = ContextCompat.getColor(context, R.color.connectingRainbowStart)
         val end: Int = ContextCompat.getColor(context, R.color.connectingRainbowEnd)
 
-        //3 undulations
+        // 3 undulations
         private val colors = intArrayOf(start, end, start, end, start, end)
         private val colorsPositions = floatArrayOf(0.00f, 0.20f, 0.40f, 0.60f, 0.80f, 1.00f)
 
@@ -263,7 +279,6 @@ class GradientGlowView @JvmOverloads constructor(
                 repeatCount = ValueAnimator.INFINITE
                 repeatMode = ValueAnimator.RESTART
                 interpolator = LinearInterpolator()
-
             }
 
             animatorB.addUpdateListener { animation ->

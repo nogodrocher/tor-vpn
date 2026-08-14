@@ -49,7 +49,6 @@ class HelpFragment : Fragment(R.layout.fragment_help), ClickHandler {
             }
         }
 
-
         binding.handler = this
         syncStatusBarWithCollapsingToolbar(binding.appBar)
 

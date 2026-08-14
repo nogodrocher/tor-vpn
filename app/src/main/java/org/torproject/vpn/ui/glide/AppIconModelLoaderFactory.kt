@@ -6,7 +6,6 @@ import com.bumptech.glide.load.model.ModelLoader
 import com.bumptech.glide.load.model.ModelLoaderFactory
 import com.bumptech.glide.load.model.MultiModelLoaderFactory
 
-
 class AppIconModelLoaderFactory internal constructor(context: Context) :
     ModelLoaderFactory<ApplicationInfoModel, Drawable> {
     private val mContext: Context

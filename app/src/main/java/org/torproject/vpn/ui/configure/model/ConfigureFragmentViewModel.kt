@@ -30,7 +30,6 @@ class ConfigureFragmentViewModel(application: Application) : AndroidViewModel(ap
     private val appManager = AppManager(application)
     private val preferenceHelper = PreferenceHelper(application)
 
-
     val startOnBoot: StateFlow<Boolean> = callbackFlow {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
             if (PreferenceHelper.START_ON_BOOT == changedKey) {
@@ -75,25 +74,26 @@ class ConfigureFragmentViewModel(application: Application) : AndroidViewModel(ap
 
     val selectedBridgeType: String
         get() {
-            return when(preferenceHelper.bridgeType) {
-                    BridgeType.None -> application.getString(R.string.no_bridge)
-                    BridgeType.Snowflake -> application.getString(R.string.snowflake_built_in)
-                    BridgeType.Obfs4 -> application.getString(R.string.obfs4_built_in)
-                    BridgeType.Manual -> preferenceHelper.bridgeLines.toList().let { bridgeLines->
-                        val uniqueTypes = bridgeLines.mapNotNull { it.bridgeType() }.toSet()
+            return when (preferenceHelper.bridgeType) {
+                BridgeType.None -> application.getString(R.string.no_bridge)
+                BridgeType.Snowflake -> application.getString(R.string.snowflake_built_in)
+                BridgeType.Obfs4 -> application.getString(R.string.obfs4_built_in)
+                BridgeType.Manual -> preferenceHelper.bridgeLines.toList().let { bridgeLines ->
+                    val uniqueTypes = bridgeLines.mapNotNull { it.bridgeType() }.toSet()
 
-                        if (uniqueTypes.size > 1) {
-                            application.getString(R.string.multiple_added_by_you)
-                        }
-                        var label: String = application.getString(R.string.bridge_type_added_by_you,
-                            getBridgeTypeLabel(application, uniqueTypes.first())).trim()
-                        if (label.startsWith("(") && label.endsWith(")")) {
-                            label = label.substring(1, label.length - 1).capitalizeFirstChar()
-                        }
-                        return label
+                    if (uniqueTypes.size > 1) {
+                        application.getString(R.string.multiple_added_by_you)
                     }
+                    var label: String = application.getString(
+                        R.string.bridge_type_added_by_you,
+                        getBridgeTypeLabel(application, uniqueTypes.first())
+                    ).trim()
+                    if (label.startsWith("(") && label.endsWith(")")) {
+                        label = label.substring(1, label.length - 1).capitalizeFirstChar()
+                    }
+                    return label
                 }
-
+            }
         }
 
     val connectionState = VpnStatusObservable.statusLiveData

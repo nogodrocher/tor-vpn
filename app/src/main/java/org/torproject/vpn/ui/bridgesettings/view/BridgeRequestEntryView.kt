@@ -40,7 +40,10 @@ class BridgeRequestEntryView : ConstraintLayout {
     private fun init(attrs: AttributeSet?, defStyle: Int) {
         // Load attributes
         context.withStyledAttributes(
-            attrs, R.styleable.BridgeRequestEntryView, defStyle, 0
+            attrs,
+            R.styleable.BridgeRequestEntryView,
+            defStyle,
+            0
         ) {
             binding.tvTitle.text = getString(R.styleable.BridgeRequestEntryView_text)
             binding.tvSubtitle.text = getString(R.styleable.BridgeRequestEntryView_secondaryText)

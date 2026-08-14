@@ -44,9 +44,9 @@ class AppQueryReceiverTest {
             data = Uri.parse("package:$packageName")
         }
 
-        val countDownLatch = CountDownLatch(1);
-        var found = false;
-        val listener = OnSharedPreferenceChangeListener{ sharedPreference: SharedPreferences, s: String? ->
+        val countDownLatch = CountDownLatch(1)
+        var found = false
+        val listener = OnSharedPreferenceChangeListener { sharedPreference: SharedPreferences, s: String? ->
             if (s == PROTECTED_APPS) {
                 val protectedApps = sharedPreference.getStringSet(PROTECTED_APPS, mutableSetOf<String>()).orEmpty().toMutableSet()
                 Log.d("TEST", "PROTECTED_APPS changed: $protectedApps")
@@ -81,7 +81,6 @@ class AppQueryReceiverTest {
         assertTrue("expected $packageName in protectedApps", found)
     }
 
-
     @Test
     fun testOnReceive_packageRemoved() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
@@ -92,9 +91,9 @@ class AppQueryReceiverTest {
         // Add the package first to ensure it can be removed.
         preferenceHelper.protectedApps = mutableSetOf(packageName)
         assertTrue("expected $packageName part of protected apps", preferenceHelper.protectedApps.contains(packageName))
-        val countDownLatch = CountDownLatch(1);
-        var removed = false;
-        val listener = OnSharedPreferenceChangeListener{ sharedPreference: SharedPreferences, s: String? ->
+        val countDownLatch = CountDownLatch(1)
+        var removed = false
+        val listener = OnSharedPreferenceChangeListener { sharedPreference: SharedPreferences, s: String? ->
             if (s == PROTECTED_APPS) {
                 val protectedApps = sharedPreference.getStringSet(PROTECTED_APPS, mutableSetOf<String>()).orEmpty().toMutableSet()
                 if (!protectedApps.contains(packageName)) {

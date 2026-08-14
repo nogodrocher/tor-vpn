@@ -1,6 +1,5 @@
 package org.torproject.vpn.ui.quicksettings
 
-
 import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Intent
@@ -32,7 +31,6 @@ import org.torproject.vpn.vpn.ConnectionState.INIT
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
 
-
 class TorVPNTileService : TileService() {
 
     private val observerCoroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
@@ -47,7 +45,6 @@ class TorVPNTileService : TileService() {
         initialValue = Pair(VpnStatusObservable.statusLiveData.value, VpnStatusObservable.hasInternetConnectivity.value)
     )
     private var collectionJob: Job? = null
-
 
     @SuppressLint("Override")
     override fun onClick() {
@@ -65,7 +62,7 @@ class TorVPNTileService : TileService() {
                 VpnServiceCommand.stopVpn(this)
             }
             CONNECTION_ERROR -> {
-               startMainActivity(ACTION_MAIN)
+                startMainActivity(ACTION_MAIN)
             }
             else -> {
                 if (VpnServiceCommand.prepareVpn(this) == null) {
@@ -115,7 +112,7 @@ class TorVPNTileService : TileService() {
                 }
             }
             CONNECTING -> {
-                t.state =  Tile.STATE_ACTIVE
+                t.state = Tile.STATE_ACTIVE
                 t.label = getString(R.string.app_name)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     t.subtitle = getString(if (hasInternet) R.string.state_connecting else R.string.no_internet)

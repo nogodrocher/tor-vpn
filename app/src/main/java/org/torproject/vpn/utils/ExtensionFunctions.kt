@@ -15,7 +15,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavDirections
 
-
 /**
  * calculates center of the view
  */
@@ -81,11 +80,9 @@ fun NavController.navigateSafe(action: NavDirections): Boolean {
     }
 }
 
-
 fun Int.dpToPx(context: Context): Int {
     return (this * context.resources.displayMetrics.density).toInt()
 }
-
 
 /**
  * Creates a OnGlobalLayoutListener in order to get notified when the soft keyboard showed up and to

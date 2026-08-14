@@ -12,17 +12,17 @@ import org.torproject.vpn.R
 import org.torproject.vpn.databinding.LogItemBinding
 import org.torproject.vpn.utils.getFormattedDate
 
-class LoggingListAdapter: RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class LoggingListAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     var items: MutableList<LogItem> = LogObservable.getInstance().logList.toMutableList()
     private var bottomInset = 0
-    private var leftInset = 0;
-    private var rightInset = 0;
+    private var leftInset = 0
+    private var rightInset = 0
     private var compactPadding = 0
     private var defaultPadding = 0
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         compactPadding = parent.context.resources.getDimension(R.dimen.compact_padding).toInt()
-        defaultPadding =  parent.context.resources.getDimension(R.dimen.default_padding).toInt()
+        defaultPadding = parent.context.resources.getDimension(R.dimen.default_padding).toInt()
         val binding = LogItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return LogListItemViewHolder(binding)
     }
@@ -50,7 +50,7 @@ class LoggingListAdapter: RecyclerView.Adapter<RecyclerView.ViewHolder>() {
         notifyDataSetChanged()
     }
 
-   inner class LogListItemViewHolder(val binding: LogItemBinding): RecyclerView.ViewHolder(binding.root) {
+    inner class LogListItemViewHolder(val binding: LogItemBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: LogItem, position: Int) {
             if (position == 0) {
                 binding.container.background = ContextCompat.getDrawable(binding.root.context, R.drawable.log_item_top_background)
@@ -58,7 +58,8 @@ class LoggingListAdapter: RecyclerView.Adapter<RecyclerView.ViewHolder>() {
                     defaultPadding + leftInset,
                     compactPadding,
                     defaultPadding + rightInset,
-                    compactPadding)
+                    compactPadding
+                )
             } else if (position == (items.size - 1)) {
                 binding.container.background = ContextCompat.getDrawable(binding.root.context, R.drawable.log_item_bottom_background)
                 // set extra-padding to the last item
@@ -66,7 +67,8 @@ class LoggingListAdapter: RecyclerView.Adapter<RecyclerView.ViewHolder>() {
                     defaultPadding + leftInset,
                     compactPadding,
                     defaultPadding + rightInset,
-                    compactPadding + bottomInset)
+                    compactPadding + bottomInset
+                )
             } else {
                 binding.container.background = null
                 binding.container.setBackgroundColor(ContextCompat.getColor(binding.root.context, R.color.surface_container_low))
@@ -74,11 +76,11 @@ class LoggingListAdapter: RecyclerView.Adapter<RecyclerView.ViewHolder>() {
                     defaultPadding + leftInset,
                     compactPadding,
                     defaultPadding + rightInset,
-                    compactPadding)
+                    compactPadding
+                )
             }
             binding.tvTimestamp.text = getFormattedDate(item.timestamp, Locale.getDefault())
             binding.tvLog.text = item.content
         }
-   }
-
+    }
 }

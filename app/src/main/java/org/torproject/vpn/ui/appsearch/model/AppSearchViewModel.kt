@@ -23,8 +23,8 @@ class AppSearchViewModel(application: Application) : AndroidViewModel(applicatio
     private val appManager = AppManager(application)
     private val preferenceHelper = PreferenceHelper(application)
 
-    private val _query = MutableStateFlow("")
-    val searchResults = _query.flatMapLatest { query ->
+    private val queryFlow = MutableStateFlow("")
+    val searchResults = queryFlow.flatMapLatest { query ->
         distinctPagedFlow { appManager.search(query) }
     }.cachedIn(viewModelScope)
 
@@ -33,7 +33,7 @@ class AppSearchViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun search(query: String) {
-        _query.value = query
+        queryFlow.value = query
     }
 
     fun updateRouting(packageName: String, enabled: Boolean) {

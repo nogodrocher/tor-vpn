@@ -21,13 +21,12 @@ import org.torproject.vpn.databinding.FragmentOfflineHelpBinding
 import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
-
 class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
     companion object {
         val TAG: String = OfflineHelpFragment::class.java.simpleName
         const val HELP_PAGE_BUG_REPORT = 1
-        const val LICENSES = 2;
-        const val PRIVACY_POLICY = 3;
+        const val LICENSES = 2
+        const val PRIVACY_POLICY = 3
         const val HELP_PAGE_PRIVATE_DNS = 4
     }
 
@@ -50,7 +49,6 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
                 LICENSES -> {
                     fileName = "OPEN_SOURCE_LICENSES.md.html"
                     title = view.context.resources.getString(R.string.open_source_licenses)
-
                 }
                 PRIVACY_POLICY -> {
                     fileName = "PRIVACY_POLICY.md.html"
@@ -94,7 +92,7 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
                 cutoutInsets.left,
                 0,
                 cutoutInsets.right,
-        0
+                0
             )
             return@setOnApplyWindowInsetsListener windowInsets
         }
@@ -102,7 +100,6 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
         applyInsetsToViewPadding(binding.appBar, left = true, top = true, right = true, bottom = false)
         applyInsetsToViewPadding(binding.wvHelpContainer, left = true, top = false, right = true, bottom = false)
     }
-
 
     private inner class LocalContentWebViewClient(
         private val assetLoader: WebViewAssetLoader,
@@ -168,4 +165,3 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
         }
     }
 }
-

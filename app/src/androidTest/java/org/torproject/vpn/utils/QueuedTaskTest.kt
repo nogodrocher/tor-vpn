@@ -5,7 +5,6 @@ import kotlin.test.DefaultAsserter.assertEquals
 import org.junit.After
 import org.junit.Test
 
-
 class QueuedTaskTest {
 
     var priorityQueue: PriorityBlockingQueue<QueuedTask> = PriorityBlockingQueue()
@@ -60,7 +59,6 @@ class QueuedTaskTest {
         assertEquals("expected third task with sequence number 3", 3L, priorityQueue.poll()!!.seq)
     }
 
-
     @Test
     fun compareTo_different_prios_and_types__prioritize_and_keep_order_in_same_priority_level() {
         val task1 = QueuedTask(0, "A", 1L, Priority.LOW) {}
@@ -97,8 +95,6 @@ class QueuedTaskTest {
         assertEquals("expected third task with sequence number 4", 4L, priorityQueue.poll()!!.seq)
     }
 
-
-
     @Test
     fun compareTo_same_prio_different_types__group_by_type_inverted_order_by_seq_number() {
         val task1 = QueuedTask(0, "B", 1L, Priority.MEDIUM) {}
@@ -115,6 +111,5 @@ class QueuedTaskTest {
         assertEquals("expected second task with sequence number 1", 1L, priorityQueue.poll()!!.seq)
         assertEquals("expected third task with sequence number 4", 4L, priorityQueue.poll()!!.seq)
         assertEquals("expected third task with sequence number 2", 2L, priorityQueue.poll()!!.seq)
-
     }
 }

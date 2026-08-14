@@ -6,7 +6,6 @@ import com.google.android.material.appbar.CollapsingToolbarLayout
 import org.hamcrest.Description
 import org.hamcrest.Matcher
 
-
 object CustomMatchers {
 
     fun withCollapsibleToolbarTitle(textMatcher: Matcher<String?>): Matcher<Any?> {
@@ -37,7 +36,6 @@ object CustomMatchers {
 
             override fun describeMismatch(item: Any?, description: Description?) {
                 super.describeMismatch(item, description)
-
             }
         }
     }

@@ -27,5 +27,4 @@ class TorVpnServiceBinder(private val torVpnServiceReference: WeakReference<TorV
 
     val service: TorVpnService?
         get() = torVpnServiceReference.get()
-
 }

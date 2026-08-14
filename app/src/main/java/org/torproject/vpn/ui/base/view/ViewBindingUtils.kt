@@ -16,5 +16,4 @@ object ViewBindingUtils {
     fun setCheckedState(view: IconTextEntryView, flow: StateFlow<Boolean>) {
         view.isChecked = flow.value
     }
-
 }

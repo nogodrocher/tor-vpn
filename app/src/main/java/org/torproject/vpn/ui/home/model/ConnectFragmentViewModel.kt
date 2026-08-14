@@ -78,7 +78,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
 
     // Total data
     val dataUsageDownstream: StateFlow<String> = dataUsage.map { data ->
-	return@map application.getString(R.string.stats_down, data.formattedDownstreamData)
+        return@map application.getString(R.string.stats_down, data.formattedDownstreamData)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
@@ -86,7 +86,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
     )
 
     val dataUsageUpstream: StateFlow<String> = dataUsage.map { data ->
-	application.getString(R.string.stats_up, data.formattedUpstreamData)
+        application.getString(R.string.stats_up, data.formattedUpstreamData)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
@@ -95,7 +95,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
 
     // Rate
     val dataUsageDownstreamRate: StateFlow<String> = dataUsage.map { data ->
-      return@map "+${data.formattedDownstreamDataPerSec}"
+        return@map "+${data.formattedDownstreamDataPerSec}"
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
@@ -103,20 +103,20 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
     )
 
     val dataUsageUpstreamRate: StateFlow<String> = dataUsage.map { data ->
-      return@map "+${data.formattedUpstreamDataPerSec}"
+        return@map "+${data.formattedUpstreamDataPerSec}"
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
         initialValue = ""
     )
 
-   // bit silly, but the views contain these confusing names:
-   val dataUsageDiffUpstream: StateFlow<String>
-       get() = dataUsageUpstreamRate
-   
-   val dataUsageDiffDownstream: StateFlow<String>
-       get() = dataUsageDownstreamRate
-   
+    // bit silly, but the views contain these confusing names:
+    val dataUsageDiffUpstream: StateFlow<String>
+        get() = dataUsageUpstreamRate
+
+    val dataUsageDiffDownstream: StateFlow<String>
+        get() = dataUsageDownstreamRate
+
     val connectionState = VpnStatusObservable.statusLiveData
         .stateIn(
             scope = viewModelScope,
@@ -154,8 +154,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
     val toolBarTitle: StateFlow<String> = combine(
         state,
         internetConnectivity
-    ) {
-        state, inetConnectivity ->
+    ) { state, inetConnectivity ->
         return@combine when (state.current) {
             INIT -> application.getString(R.string.idle_toolbar_title)
             CONNECTING -> if (inetConnectivity) application.getString(R.string.state_connecting) else application.getString(R.string.no_internet)
@@ -218,7 +217,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
     private val _connectionHint: MutableLiveData<String> = MutableLiveData(getConnectionString())
     val connectionHint: LiveData<String> = _connectionHint
 
-    //these are static one-time-fetch values on viewModel init. Don't need to be LiveData or StateFlow.
+    // these are static one-time-fetch values on viewModel init. Don't need to be LiveData or StateFlow.
     val flavor = "Pre-alpha"
     val version = BuildConfig.VERSION_NAME
 
@@ -242,16 +241,18 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
         preferenceHelper.shouldShowGuide
     )
 
-    val appCardVisibility: StateFlow <Boolean> = connectionState.map { connectionState ->
-        connectionState == INIT || connectionState == CONNECTED }
+    val appCardVisibility: StateFlow<Boolean> = connectionState.map { connectionState ->
+        connectionState == INIT || connectionState == CONNECTED
+    }
         .stateIn(
             viewModelScope,
             SharingStarted.Lazily,
             false
         )
 
-    val connectionCardVisibility: StateFlow <Boolean> = connectionState.map { connectionState ->
-        connectionState == INIT }
+    val connectionCardVisibility: StateFlow<Boolean> = connectionState.map { connectionState ->
+        connectionState == INIT
+    }
         .stateIn(
             viewModelScope,
             SharingStarted.Lazily,
@@ -383,7 +384,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
             BridgeType.None -> application.getString(R.string.connect_direct_to_tor)
             BridgeType.Snowflake -> application.getString(R.string.snowflake_built_in)
             BridgeType.Obfs4 -> application.getString(R.string.obfs4_built_in)
-            BridgeType.Manual -> preferenceHelper.bridgeLines.toList().let { bridgeLines->
+            BridgeType.Manual -> preferenceHelper.bridgeLines.toList().let { bridgeLines ->
                 val uniqueTypes = bridgeLines.mapNotNull { it.bridgeType() }.toSet()
 
                 if (uniqueTypes.size > 1) {
@@ -394,7 +395,8 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
                 } else {
                     getBridgeTypeLabel(application, uniqueTypes.first())
                 }
-                application.getString(R.string.bridge_type_added_by_you,
+                application.getString(
+                    R.string.bridge_type_added_by_you,
                     arg
                 ).trim()
             }

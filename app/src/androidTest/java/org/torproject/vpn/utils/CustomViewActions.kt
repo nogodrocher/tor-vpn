@@ -13,7 +13,6 @@ import org.hamcrest.CoreMatchers.allOf
 import org.hamcrest.Matcher
 import org.hamcrest.StringDescription
 
-
 object CustomViewActions {
     fun actionOnItemView(matcher: Matcher<View?>, action: ViewAction): ViewAction {
         return object : ViewAction {
@@ -22,7 +21,8 @@ object CustomViewActions {
                 return format(
                     "performing ViewAction: %s on item matching: %s",
                     action.description,
-                    StringDescription.asString(matcher))
+                    StringDescription.asString(matcher)
+                )
             }
 
             override fun getConstraints(): Matcher<View> {
@@ -53,7 +53,4 @@ object CustomViewActions {
             }
         }
     }
-
-
-
 }

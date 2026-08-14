@@ -11,7 +11,7 @@ import org.torproject.vpn.ui.iconsetting.data.LauncherAdapter
 import org.torproject.vpn.ui.iconsetting.model.IconSettingFragmentViewModel
 import org.torproject.vpn.utils.setupFragmentContainerInsets
 
-class IconSettingFragment: Fragment(R.layout.fragment_iconsetting) {
+class IconSettingFragment : Fragment(R.layout.fragment_iconsetting) {
     private val viewModel: IconSettingFragmentViewModel by viewModels()
     private var _binding: FragmentIconsettingBinding? = null
     private val binding get() = _binding!!
@@ -31,7 +31,6 @@ class IconSettingFragment: Fragment(R.layout.fragment_iconsetting) {
             adapter.update(it)
         }
         setupFragmentContainerInsets(binding.nsContent, binding.appBar)
-
     }
 
     override fun onDestroyView() {

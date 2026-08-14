@@ -166,7 +166,9 @@ fun ScreenContent(
     fun Menu() {
         AppDetailMenu(hasTorSupport = hasTorSupport, isVPNActive = isVPNActive) { menuItem ->
             when (menuItem) {
-                MenuItem.REFRESH_CIRCUIT -> { shouldShowRefreshDialog = true }
+                MenuItem.REFRESH_CIRCUIT -> {
+                    shouldShowRefreshDialog = true
+                }
             }
         }
     }

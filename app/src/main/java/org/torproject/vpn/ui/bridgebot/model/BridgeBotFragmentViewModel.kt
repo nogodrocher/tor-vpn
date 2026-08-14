@@ -28,7 +28,7 @@ class BridgeBotFragmentViewModel(application: Application) : AndroidViewModel(ap
         FETCHING,
         SHOW_RESULT,
         SAVED_BRIDGES,
-        CANCELED_BRIDGES,
+        CANCELED_BRIDGES
     }
 
     private val TAG: String = BridgeBotFragmentViewModel::class.java.simpleName
@@ -154,7 +154,7 @@ class BridgeBotFragmentViewModel(application: Application) : AndroidViewModel(ap
         }, {
             Log.e(BridgeBotFragment.TAG, "Ask Tor was not available... $it")
             _botState.postValue(BotState.INIT)
-            Toast.makeText(getApplication(),"Ask Tor was not available", Toast.LENGTH_LONG).show()
+            Toast.makeText(getApplication(), "Ask Tor was not available", Toast.LENGTH_LONG).show()
         })
     }
 

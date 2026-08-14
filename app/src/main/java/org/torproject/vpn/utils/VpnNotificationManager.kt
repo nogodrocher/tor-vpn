@@ -53,11 +53,12 @@ class VpnNotificationManager(val context: Context) {
         var stateString: String? = null
         var dataUsageString: String? = null
         var showChronometer = false
-        when(state) {
+        when (state) {
             ConnectionState.CONNECTING -> {
                 action = NotificationCompat.Action.Builder(
                     android.R.drawable.ic_menu_close_clear_cancel,
-                    context.getString(R.string.action_cancel), getStopIntent()
+                    context.getString(R.string.action_cancel),
+                    getStopIntent()
                 ).build()
                 stateString = context.getString(if (hasConnectivity) R.string.state_connecting else R.string.no_internet)
                 startTime = 0
@@ -65,7 +66,8 @@ class VpnNotificationManager(val context: Context) {
             ConnectionState.CONNECTED -> {
                 action = NotificationCompat.Action.Builder(
                     android.R.drawable.ic_menu_close_clear_cancel,
-                    context.getString(R.string.action_disconnect), getStopIntent()
+                    context.getString(R.string.action_disconnect),
+                    getStopIntent()
                 ).build()
                 stateString = context.getString(if (hasConnectivity) R.string.state_connected else R.string.no_internet)
                 dataUsageString = getDataUsageText(dataUsage)
@@ -77,7 +79,8 @@ class VpnNotificationManager(val context: Context) {
             ConnectionState.CONNECTION_ERROR -> {
                 action = NotificationCompat.Action.Builder(
                     android.R.drawable.ic_menu_close_clear_cancel,
-                    context.getString(R.string.action_try_again), getStartIntent()
+                    context.getString(R.string.action_try_again),
+                    getStartIntent()
                 ).build()
                 stateString = context.getString(R.string.error_detail_message)
                 startTime = 0
@@ -102,7 +105,7 @@ class VpnNotificationManager(val context: Context) {
             .setSound(null)
             .setOnlyAlertOnce(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
-        notificationManager.notify(NOTIFICATION_ID,  notificationBuilder.build())
+        notificationManager.notify(NOTIFICATION_ID, notificationBuilder.build())
     }
 
     fun notifyPrivateDnsError() {
@@ -139,11 +142,13 @@ class VpnNotificationManager(val context: Context) {
     }
 
     private fun getDataUsageText(dataUsage: DataUsage): String {
-        return String.format("↓%s %s - ↑%s %s",
+        return String.format(
+            "↓%s %s - ↑%s %s",
             dataUsage.formattedDownstreamData,
             dataUsage.formattedDownstreamDataPerSec,
             dataUsage.formattedUpstreamData,
-            dataUsage.formattedUpstreamDataPerSec)
+            dataUsage.formattedUpstreamDataPerSec
+        )
     }
 
     private fun getContentPendingIntent(): PendingIntent? {
@@ -215,7 +220,6 @@ class VpnNotificationManager(val context: Context) {
             .setLocalOnly(true)
         return notificationBuilder
     }
-
 
     fun cancelNotifications() {
         notificationManager.cancel(NOTIFICATION_ID)

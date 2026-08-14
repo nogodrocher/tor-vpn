@@ -7,5 +7,4 @@ interface ContactSupportClickHandler {
     fun onSignalClicked(v: View)
     fun onTelegramClicked(v: View)
     fun onEmailClicked(v: View)
-
 }

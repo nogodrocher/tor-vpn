@@ -66,7 +66,7 @@ fun AppListItem(
                 contentDescription = null
             )
         },
-        trailingContent =  {
+        trailingContent = {
             if (app.category == Category.TOR) {
                 Icon(
                     painter = painterResource(R.drawable.ic_arrow_up_right),

@@ -26,7 +26,7 @@ import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
 class ExitSelectionFragment : Fragment() {
     companion object {
-            val REQUEST_KEY = ExitSelectionFragment::class.java.simpleName
+        val REQUEST_KEY = ExitSelectionFragment::class.java.simpleName
     }
 
     private val viewModel: ExitSelectionFragmentViewModel by viewModels()
@@ -54,7 +54,7 @@ class ExitSelectionFragment : Fragment() {
             findNavController().popBackStack()
         }
 
-        val dividerItemDecoration = DividerItemDecoration (
+        val dividerItemDecoration = DividerItemDecoration(
             binding.rvExitNodes.context,
             LinearLayoutManager.VERTICAL
         )
@@ -64,13 +64,22 @@ class ExitSelectionFragment : Fragment() {
         syncStatusBarWithCollapsingToolbar(binding.appBar)
 
         val c: Context = binding.root.context
-        applyInsetsToViewPadding(view = binding.appBar,
-            left = true, top = true, right = true, bottom = false)
-        applyInsetsToViewPadding(view = binding.llContent,
-            left = true, top = false, right = true, bottom = false,
+        applyInsetsToViewPadding(
+            view = binding.appBar,
+            left = true,
+            top = true,
+            right = true,
+            bottom = false
+        )
+        applyInsetsToViewPadding(
+            view = binding.llContent,
+            left = true,
+            top = false,
+            right = true,
+            bottom = false,
             defaultLeft = c.resources.getDimension(R.dimen.default_padding),
-            defaultRight = c.resources.getDimension(R.dimen.default_padding),
-            )
+            defaultRight = c.resources.getDimension(R.dimen.default_padding)
+        )
 
         viewModel.automaticExitNodeSelected.observe(viewLifecycleOwner) {
             binding.smProtectAllApps.isChecked = it
@@ -101,12 +110,12 @@ class ExitSelectionFragment : Fragment() {
             return@setOnApplyWindowInsetsListener windowInsets
         }
 
-       viewModel.preferenceChanged.observe(
-           viewLifecycleOwner,
-           Observer<Boolean> { changed ->
-               setFragmentResult(REQUEST_KEY, bundleOf(REQUEST_KEY to changed))
-           }
-       )
+        viewModel.preferenceChanged.observe(
+            viewLifecycleOwner,
+            Observer<Boolean> { changed ->
+                setFragmentResult(REQUEST_KEY, bundleOf(REQUEST_KEY to changed))
+            }
+        )
 
         viewModel.requestExitNodes()
         return binding.root
@@ -117,5 +126,4 @@ class ExitSelectionFragment : Fragment() {
         _binding = null
         adapter.onExitNodeSelected = null
     }
-
 }

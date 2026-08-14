@@ -39,7 +39,10 @@ class IconTextEntryView : ConstraintLayout {
     private fun init(attrs: AttributeSet?, defStyle: Int) {
         // Load attributes
         context.withStyledAttributes(
-            attrs, R.styleable.IconTextEntryView, defStyle, 0
+            attrs,
+            R.styleable.IconTextEntryView,
+            defStyle,
+            0
         ) {
             binding.tvTitle.text = getString(R.styleable.IconTextEntryView_text)
             binding.tvSubtitle.text = getString(R.styleable.IconTextEntryView_secondaryText)
@@ -47,7 +50,7 @@ class IconTextEntryView : ConstraintLayout {
             val hideDrawable = getBoolean(R.styleable.IconTextEntryView_hideDrawable, false)
             if (hideDrawable) {
                 binding.ivIcon.visibility = View.GONE
-                val padding = resources.getDimensionPixelOffset(R.dimen.compact_padding);
+                val padding = resources.getDimensionPixelOffset(R.dimen.compact_padding)
                 binding.tvTitle.setPadding(padding, 0, padding, 0)
                 binding.tvSubtitle.setPadding(padding, 0, padding, 0)
             } else {
@@ -57,7 +60,11 @@ class IconTextEntryView : ConstraintLayout {
                     R.styleable.IconTextEntryView_hideSwitch,
                     true
                 )
-            ) View.GONE else View.VISIBLE
+            ) {
+                View.GONE
+            } else {
+                View.VISIBLE
+            }
             binding.smItemSwitch.isChecked =
                 getBoolean(R.styleable.IconTextEntryView_checked, false)
 
@@ -79,7 +86,6 @@ class IconTextEntryView : ConstraintLayout {
     fun setStateFlowForSecondaryText(flow: StateFlow<String>) {
         binding.tvSubtitle.text = flow.value
     }
-
 
     override fun setEnabled(enabled: Boolean) {
         super.setEnabled(enabled)

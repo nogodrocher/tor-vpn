@@ -9,7 +9,6 @@ import com.bumptech.glide.load.DataSource
 import com.bumptech.glide.load.data.DataFetcher
 import org.torproject.vpn.R
 
-
 class AppIconDataFetcher internal constructor(
     context: Context,
     private val mModel: ApplicationInfoModel

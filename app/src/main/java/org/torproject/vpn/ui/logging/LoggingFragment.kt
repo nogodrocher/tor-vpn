@@ -24,7 +24,6 @@ import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
 class LoggingFragment : Fragment(R.layout.fragment_logging) {
 
-
     private var logObservable = LogObservable.getInstance()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -77,8 +76,12 @@ class LoggingFragment : Fragment(R.layout.fragment_logging) {
                 else -> return@setOnMenuItemClickListener false
             }
         }
-        applyInsetsToViewPadding(view = binding.appBar,
-            left = true, top = true, right = true, bottom = false)
-
+        applyInsetsToViewPadding(
+            view = binding.appBar,
+            left = true,
+            top = true,
+            right = true,
+            bottom = false
+        )
     }
 }

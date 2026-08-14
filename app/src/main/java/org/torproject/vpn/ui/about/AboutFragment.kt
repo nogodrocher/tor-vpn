@@ -22,8 +22,7 @@ import org.torproject.vpn.ui.glide.ApplicationInfoModel
 import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
 
-
-class AboutFragment : Fragment(R.layout.fragment_about),ClickHandler {
+class AboutFragment : Fragment(R.layout.fragment_about), ClickHandler {
 
     private val viewModel: AboutFragmentViewModel by viewModels()
 
@@ -33,7 +32,7 @@ class AboutFragment : Fragment(R.layout.fragment_about),ClickHandler {
 
         binding.viewModel = viewModel
         binding.lifecycleOwner = viewLifecycleOwner
-        binding.handler=this
+        binding.handler = this
         binding.toolbar.setNavigationOnClickListener {
             findNavController().popBackStack()
         }
@@ -67,11 +66,16 @@ class AboutFragment : Fragment(R.layout.fragment_about),ClickHandler {
         ).toSpannable()
 
         for (u in s.getSpans(0, s.length, URLSpan::class.java)) {
-            s.setSpan(object : UnderlineSpan() {
-                override fun updateDrawState(tp: TextPaint) {
-                    tp.isUnderlineText = false
-                }
-            }, s.getSpanStart(u), s.getSpanEnd(u), 0)
+            s.setSpan(
+                object : UnderlineSpan() {
+                    override fun updateDrawState(tp: TextPaint) {
+                        tp.isUnderlineText = false
+                    }
+                },
+                s.getSpanStart(u),
+                s.getSpanEnd(u),
+                0
+            )
         }
 
         return SpannableString(s)
