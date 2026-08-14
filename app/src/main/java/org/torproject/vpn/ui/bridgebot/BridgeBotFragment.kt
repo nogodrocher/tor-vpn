@@ -11,7 +11,9 @@ import android.view.View.VISIBLE
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentBridgebotBinding
@@ -19,8 +21,6 @@ import org.torproject.vpn.ui.bridgebot.model.BridgeBotFragmentViewModel
 import org.torproject.vpn.utils.getDpInPx
 import org.torproject.vpn.utils.getVisibilityAnimator
 import org.torproject.vpn.utils.setupFragmentContainerInsets
-import androidx.core.view.isVisible
-import androidx.fragment.app.viewModels
 
 class BridgeBotFragment: Fragment(R.layout.fragment_bridgebot), ClickHandler, OnSharedPreferenceChangeListener {
 

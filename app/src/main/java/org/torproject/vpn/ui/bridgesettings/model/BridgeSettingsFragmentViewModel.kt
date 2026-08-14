@@ -7,10 +7,11 @@ import android.content.SharedPreferences
 import android.content.pm.ActivityInfo
 import android.text.SpannableString
 import android.view.View
-import android.widget.CompoundButton
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.net.toUri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.application
 import androidx.lifecycle.asFlow
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
@@ -22,16 +23,13 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.torproject.vpn.R
-import org.torproject.vpn.TorApplication
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
+import org.torproject.vpn.utils.bridgeType
+import org.torproject.vpn.utils.getBridgeTypeLabel
 import org.torproject.vpn.utils.resolveActivityForUri
 import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
-import androidx.core.net.toUri
-import androidx.lifecycle.application
-import org.torproject.vpn.utils.bridgeType
-import org.torproject.vpn.utils.getBridgeTypeLabel
 
 class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewModel(application) {
 

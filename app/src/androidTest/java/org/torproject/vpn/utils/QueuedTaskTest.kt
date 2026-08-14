@@ -1,9 +1,9 @@
 package org.torproject.vpn.utils
 
-import org.junit.After
-import org.junit.Test
 import java.util.concurrent.PriorityBlockingQueue
 import kotlin.test.DefaultAsserter.assertEquals
+import org.junit.After
+import org.junit.Test
 
 
 class QueuedTaskTest {

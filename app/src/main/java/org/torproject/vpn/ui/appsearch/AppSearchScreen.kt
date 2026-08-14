@@ -59,6 +59,7 @@ import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
+import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import org.torproject.vpn.R
@@ -69,7 +70,6 @@ import org.torproject.vpn.ui.composable.AppListItem
 import org.torproject.vpn.ui.composable.CategoryHeader
 import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
-import kotlin.random.Random
 
 @Composable
 fun AppSearchScreen(

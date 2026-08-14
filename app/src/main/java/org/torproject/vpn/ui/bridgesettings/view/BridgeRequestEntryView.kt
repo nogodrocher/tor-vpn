@@ -6,16 +6,11 @@ import android.text.Spannable
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.withStyledAttributes
 import androidx.core.view.isVisible
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.launch
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.BridgeRequestEntryViewBinding
-import org.torproject.vpn.utils.getLifeCycleOwner
-import androidx.core.content.withStyledAttributes
 
 /**
  * BridgeRequestEntry used in Bridges settings screen

@@ -4,11 +4,11 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import java.util.Locale
 import org.torproject.onionmasq.OnionMasq
 import org.torproject.onionmasq.errors.CountryCodeException
 import org.torproject.onionmasq.errors.ProxyStoppedException
 import org.torproject.vpn.utils.PreferenceHelper
-import java.util.Locale
 
 class ExitSelectionFragmentViewModel(application: Application) : AndroidViewModel(application) {
 

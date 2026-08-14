@@ -3,8 +3,8 @@ package org.torproject.vpn.vpn
 import android.os.Binder
 import android.os.IBinder
 import android.os.Parcel
-import org.torproject.onionmasq.ISocketProtect
 import java.lang.ref.WeakReference
+import org.torproject.onionmasq.ISocketProtect
 
 class TorVpnServiceBinder(private val torVpnServiceReference: WeakReference<TorVpnService>) : Binder(), ISocketProtect {
 

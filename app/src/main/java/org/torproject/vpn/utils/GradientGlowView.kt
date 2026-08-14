@@ -22,9 +22,9 @@ import androidx.annotation.ColorInt
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
+import androidx.core.graphics.createBitmap
 import org.torproject.vpn.R
 import org.torproject.vpn.vpn.ConnectionState
-import androidx.core.graphics.createBitmap
 
 /**
  * State indicator View for Connect fragment.

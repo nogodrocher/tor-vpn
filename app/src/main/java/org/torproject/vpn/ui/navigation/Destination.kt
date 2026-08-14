@@ -1,7 +1,7 @@
 package org.torproject.vpn.ui.navigation
 
-import kotlinx.serialization.Serializable
 import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.Serializable
 
 /**
  * Destinations for navigation in compose

@@ -5,11 +5,11 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import androidx.core.net.toUri
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentReportBugBottomSheetBinding
-import androidx.core.net.toUri
 
 class ReportBugBottomSheetFragment : BottomSheetDialogFragment(R.layout.fragment_report_bug_bottom_sheet), ReportBugClickHandler {
 

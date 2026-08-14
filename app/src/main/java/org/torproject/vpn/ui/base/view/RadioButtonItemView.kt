@@ -5,10 +5,10 @@ import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
 import androidx.constraintlayout.widget.ConstraintLayout
-import org.torproject.vpn.R
-import org.torproject.vpn.databinding.RadioButtonItemViewBinding
 import androidx.core.content.withStyledAttributes
 import androidx.core.view.isVisible
+import org.torproject.vpn.R
+import org.torproject.vpn.databinding.RadioButtonItemViewBinding
 
 /**
  * Custom radio button item view used in BridgeSettingsFragment

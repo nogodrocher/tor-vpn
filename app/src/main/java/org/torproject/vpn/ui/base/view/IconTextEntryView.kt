@@ -6,10 +6,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.CompoundButton.OnCheckedChangeListener
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.withStyledAttributes
 import kotlinx.coroutines.flow.StateFlow
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.IconTextEntryViewBinding
-import androidx.core.content.withStyledAttributes
 
 /**
  * Configuration entry used in ConfigureFragment and ConnectionFragment

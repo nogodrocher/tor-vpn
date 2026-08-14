@@ -15,6 +15,11 @@ import android.system.OsConstants
 import android.util.Log
 import androidx.core.content.IntentCompat
 import androidx.lifecycle.Observer
+import java.lang.ref.WeakReference
+import java.util.Timer
+import java.util.TimerTask
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -47,11 +52,6 @@ import org.torproject.vpn.utils.Priority
 import org.torproject.vpn.utils.TaskDebouncer
 import org.torproject.vpn.utils.VpnNotificationManager
 import org.torproject.vpn.utils.readAsset
-import java.lang.ref.WeakReference
-import java.util.Timer
-import java.util.TimerTask
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 
 
 class TorVpnService : VpnService() {

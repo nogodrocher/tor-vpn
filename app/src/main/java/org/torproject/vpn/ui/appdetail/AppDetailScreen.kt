@@ -52,6 +52,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.launch
 import org.torproject.onionmasq.circuit.CircuitCountryCodes
 import org.torproject.vpn.R
@@ -76,7 +77,6 @@ import org.torproject.vpn.utils.getLaunchIntent
 import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.DataUsage
 import org.torproject.vpn.vpn.VpnStatusObservable
-import kotlin.uuid.Uuid
 
 private const val TAG = "AppDetailScreen"
 

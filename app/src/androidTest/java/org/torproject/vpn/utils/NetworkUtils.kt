@@ -1,10 +1,11 @@
 package org.torproject.vpn.utils
 
-import org.json.JSONObject
-import java.io.*
+import java.io.BufferedInputStream
+import java.io.IOException
+import java.io.InputStreamReader
 import java.net.URL
-import java.util.*
 import javax.net.ssl.HttpsURLConnection
+import org.json.JSONObject
 
 object NetworkUtils {
 

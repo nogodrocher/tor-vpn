@@ -13,11 +13,6 @@ import android.os.Messenger
 import android.util.Log
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import org.torproject.onionmasq.logging.LogObservable
-import org.torproject.vpn.vpn.TorVpnService.Companion.ACTION_START_VPN
-import org.torproject.vpn.vpn.TorVpnService.Companion.ACTION_STOP_VPN
 import java.io.Closeable
 import java.lang.ref.WeakReference
 import java.util.concurrent.BlockingQueue
@@ -26,6 +21,11 @@ import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.Volatile
 import kotlin.random.Random
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.torproject.onionmasq.logging.LogObservable
+import org.torproject.vpn.vpn.TorVpnService.Companion.ACTION_START_VPN
+import org.torproject.vpn.vpn.TorVpnService.Companion.ACTION_STOP_VPN
 
 /**
  * VpnServiceLauncher is a Worker that reduces the risks of running into ForegroundService related exceptions

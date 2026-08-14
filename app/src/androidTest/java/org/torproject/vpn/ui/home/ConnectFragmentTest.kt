@@ -10,10 +10,20 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onView
-import androidx.test.espresso.action.ViewActions.*
+import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.pressBack
+import androidx.test.espresso.action.ViewActions.swipeDown
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.contrib.RecyclerViewActions
-import androidx.test.espresso.matcher.ViewMatchers.*
+import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
+import androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom
+import androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
+import androidx.test.espresso.matcher.ViewMatchers.withId
+import androidx.test.espresso.matcher.ViewMatchers.withParent
+import androidx.test.espresso.matcher.ViewMatchers.withResourceName
+import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.rules.activityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
@@ -22,9 +32,18 @@ import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject
 import androidx.test.uiautomator.UiSelector
 import com.google.android.material.appbar.CollapsingToolbarLayout
-import junit.framework.TestCase.*
-import org.hamcrest.*
-import org.hamcrest.CoreMatchers.*
+import java.util.Locale
+import junit.framework.TestCase.assertEquals
+import junit.framework.TestCase.assertTrue
+import org.hamcrest.CoreMatchers.allOf
+import org.hamcrest.CoreMatchers.containsString
+import org.hamcrest.CoreMatchers.instanceOf
+import org.hamcrest.CoreMatchers.`is` as Is
+import org.hamcrest.CoreMatchers.not
+import org.hamcrest.Description
+import org.hamcrest.Matcher
+import org.hamcrest.Matchers
+import org.hamcrest.TypeSafeMatcher
 import org.junit.Before
 import org.junit.FixMethodOrder
 import org.junit.Rule
@@ -36,7 +55,6 @@ import org.torproject.vpn.R
 import org.torproject.vpn.ui.exitselection.data.ExitNodeAdapter
 import org.torproject.vpn.utils.CustomInteractions.tryResolve
 import org.torproject.vpn.utils.CustomMatchers.withCollapsibleToolbarTitle
-import org.torproject.vpn.utils.CustomMatchers.withToolbarTitle
 import org.torproject.vpn.utils.CustomViewActions
 import org.torproject.vpn.utils.NetworkUtils
 import org.torproject.vpn.utils.PreferenceHelper
@@ -44,9 +62,6 @@ import org.torproject.vpn.vpn.VpnStatusObservable
 import tools.fastlane.screengrab.Screengrab
 import tools.fastlane.screengrab.UiAutomatorScreenshotStrategy
 import tools.fastlane.screengrab.locale.LocaleTestRule
-import java.io.*
-import java.util.*
-import org.hamcrest.CoreMatchers.`is` as Is
 
 // FIXME: This test class needs some attention, the initial onboarding screen changed and broke the tests within this class.
 // See https://gitlab.torproject.org/tpo/applications/vpn/-/issues/423

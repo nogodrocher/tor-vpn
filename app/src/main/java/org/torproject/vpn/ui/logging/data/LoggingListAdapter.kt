@@ -5,12 +5,12 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import java.util.Locale
 import org.torproject.onionmasq.logging.LogItem
 import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.LogItemBinding
 import org.torproject.vpn.utils.getFormattedDate
-import java.util.Locale
 
 class LoggingListAdapter: RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 

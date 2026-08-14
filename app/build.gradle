@@ -1,5 +1,4 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import com.android.build.OutputFile
 
 plugins {
     alias(libs.plugins.android.application)

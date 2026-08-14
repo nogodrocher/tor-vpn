@@ -3,9 +3,7 @@ package org.torproject.vpn.utils
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
-import android.util.Log
 import androidx.core.net.toUri
 
 fun resolveActivityForUri(packageManager: PackageManager, uriString: String): ActivityInfo? {

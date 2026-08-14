@@ -4,7 +4,6 @@ import android.app.Application
 import android.content.ComponentName
 import android.content.pm.PackageManager
 import android.util.Log
-import android.widget.CompoundButton
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData

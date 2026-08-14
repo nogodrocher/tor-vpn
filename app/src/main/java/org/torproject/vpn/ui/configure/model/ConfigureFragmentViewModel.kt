@@ -6,6 +6,7 @@ import android.widget.CompoundButton
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.application
 import androidx.lifecycle.viewModelScope
+import java.util.Locale
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -21,7 +22,6 @@ import org.torproject.vpn.utils.capitalizeFirstChar
 import org.torproject.vpn.utils.getBridgeTypeLabel
 import org.torproject.vpn.vpn.ConnectionState.CONNECTED
 import org.torproject.vpn.vpn.VpnStatusObservable
-import java.util.Locale
 
 class ConfigureFragmentViewModel(application: Application) : AndroidViewModel(application) {
     companion object {

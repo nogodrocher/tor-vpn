@@ -4,8 +4,8 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
 import androidx.annotation.VisibleForTesting
-import org.torproject.vpn.ui.iconsetting.model.LauncherDefault
 import androidx.core.content.edit
+import org.torproject.vpn.ui.iconsetting.model.LauncherDefault
 
 private const val TOR_VPN_SP: String = "tor-vpn"
 

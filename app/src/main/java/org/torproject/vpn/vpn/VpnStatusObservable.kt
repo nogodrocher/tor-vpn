@@ -2,12 +2,12 @@ package org.torproject.vpn.vpn
 
 import android.os.SystemClock
 import android.util.Log
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.utils.updateDataUsage
-import java.util.concurrent.atomic.AtomicBoolean
 
 enum class ConnectionState {
     // shows 'connect

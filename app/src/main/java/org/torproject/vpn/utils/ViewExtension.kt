@@ -1,6 +1,5 @@
 package org.torproject.vpn.utils
 
-import android.animation.ObjectAnimator
 import android.content.ContextWrapper
 import android.graphics.drawable.Animatable
 import android.graphics.drawable.Drawable

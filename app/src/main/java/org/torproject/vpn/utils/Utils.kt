@@ -11,10 +11,10 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Resources
-import android.os.Build
 import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Looper
 import android.util.Log
 import android.view.View
@@ -44,6 +44,9 @@ import androidx.paging.PagingData
 import androidx.paging.PagingSource
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.transition.MaterialContainerTransform
+import java.io.BufferedReader
+import java.text.SimpleDateFormat
+import java.util.Locale
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.serialization.json.Json
@@ -51,9 +54,6 @@ import org.torproject.onionmasq.BridgeLineParser
 import org.torproject.onionmasq.BridgeLineParser.getIPtConfigFrom
 import org.torproject.vpn.R
 import org.torproject.vpn.vpn.DataUsage
-import java.io.BufferedReader
-import java.text.SimpleDateFormat
-import java.util.Locale
 
 private const val TAG = "Utils"
 

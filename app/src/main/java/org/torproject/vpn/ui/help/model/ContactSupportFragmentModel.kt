@@ -4,15 +4,14 @@ import android.app.Application
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.graphics.drawable.Drawable
-import android.net.Uri
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.net.toUri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.torproject.vpn.utils.resolveActivityForUri
-import androidx.core.net.toUri
 
 class ContactSupportFragmentModel(application: Application) : AndroidViewModel(application) {
 

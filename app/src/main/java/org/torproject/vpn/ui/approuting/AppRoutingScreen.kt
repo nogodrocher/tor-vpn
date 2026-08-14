@@ -36,6 +36,7 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
+import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.torproject.vpn.R
 import org.torproject.vpn.database.app.App
@@ -56,7 +57,6 @@ import org.torproject.vpn.ui.theme.heightProtectHeader
 import org.torproject.vpn.ui.theme.spacingSizeVerySmall
 import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.VpnStatusObservable
-import kotlin.random.Random
 
 @Composable
 fun AppRoutingScreen(
