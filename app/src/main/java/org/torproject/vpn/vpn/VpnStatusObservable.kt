@@ -26,7 +26,7 @@ object VpnStatusObservable {
 
     val TAG: String = VpnStatusObservable::class.java.simpleName
 
-    private var _statusLiveData: MutableStateFlow<ConnectionState> = MutableStateFlow(ConnectionState.INIT)
+    private var _statusLiveData = MutableStateFlow(ConnectionState.INIT)
     val statusLiveData: StateFlow<ConnectionState> = _statusLiveData
     private val _dataUsage: MutableStateFlow<DataUsage> = MutableStateFlow(DataUsage())
     val dataUsage: StateFlow<DataUsage> = _dataUsage
@@ -41,7 +41,9 @@ object VpnStatusObservable {
         Log.d(TAG, "status update: $status")
         if (status == ConnectionState.CONNECTED) {
             startTime = SystemClock.elapsedRealtime()
-        } else if (status == ConnectionState.DISCONNECTED || status == ConnectionState.CONNECTION_ERROR) {
+        } else if (status == ConnectionState.DISCONNECTED ||
+            status == ConnectionState.CONNECTION_ERROR
+        ) {
             startTime = 0L
         }
 

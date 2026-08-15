@@ -11,6 +11,11 @@ data class ExitNodeCellModel(
 
     override fun compareTo(other: ExitNodeCellModel): Int {
         val coll = Collator.getInstance(Locale.getDefault())
-        return compareValuesBy(this, other, { !it.selected }, { coll.compare(it.countryName, countryName) })
+        return compareValuesBy(
+            this,
+            other,
+            { !it.selected },
+            { coll.compare(it.countryName, countryName) }
+        )
     }
 }

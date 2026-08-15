@@ -137,7 +137,12 @@ class ConnectFragmentTest {
             )
         )
 
-        onView(allOf(instanceOf(AppCompatImageButton::class.java), withParent(withId(R.id.toolbar)))).perform(click())
+        onView(
+            allOf(
+                instanceOf(AppCompatImageButton::class.java),
+                withParent(withId(R.id.toolbar))
+            )
+        ).perform(click())
         onView(withId(R.id.tv_connect_action_btn)).check(matches(isCompletelyDisplayed()))
     }
 
@@ -147,12 +152,19 @@ class ConnectFragmentTest {
         onView(isAssignableFrom(CollapsingToolbarLayout::class.java)).check(
             matches(
                 withCollapsibleToolbarTitle(
-                    containsString(getInstrumentation().targetContext.getString(R.string.connection))
+                    containsString(
+                        getInstrumentation().targetContext.getString(R.string.connection)
+                    )
                 )
             )
         )
 
-        onView(allOf(instanceOf(AppCompatImageButton::class.java), withParent(withId(R.id.toolbar)))).perform(click())
+        onView(
+            allOf(
+                instanceOf(AppCompatImageButton::class.java),
+                withParent(withId(R.id.toolbar))
+            )
+        ).perform(click())
         onView(withId(R.id.tv_connect_action_btn)).check(matches(isCompletelyDisplayed()))
     }
 
@@ -189,7 +201,9 @@ class ConnectFragmentTest {
             okButton.click()
         }
 
-        onView(withId(R.id.toolbar)).check(matches(hasDescendant(withText(R.string.state_connecting))))
+        onView(
+            withId(R.id.toolbar)
+        ).check(matches(hasDescendant(withText(R.string.state_connecting))))
         onView(withId(R.id.tv_connect_action_btn)).check(matches(withText(R.string.action_cancel)))
         Screengrab.screenshot("connect_fragment_connecting_state")
 
@@ -211,8 +225,18 @@ class ConnectFragmentTest {
                 120
             )
         }
-        onView(allOf(withText(R.string.action_configure), withResourceName("navigation_bar_item_small_label_view"))).perform(click())
-        onView(allOf(withText(R.string.action_connect), withResourceName("navigation_bar_item_small_label_view"))).perform(click())
+        onView(
+            allOf(
+                withText(R.string.action_configure),
+                withResourceName("navigation_bar_item_small_label_view")
+            )
+        ).perform(click())
+        onView(
+            allOf(
+                withText(R.string.action_connect),
+                withResourceName("navigation_bar_item_small_label_view")
+            )
+        ).perform(click())
     }
 
     @Test
@@ -247,8 +271,18 @@ class ConnectFragmentTest {
                 5
             )
         }
-        onView(allOf(withText(R.string.action_configure), withResourceName("navigation_bar_item_small_label_view"))).perform(click())
-        onView(allOf(withText(R.string.action_connect), withResourceName("navigation_bar_item_small_label_view"))).perform(click())
+        onView(
+            allOf(
+                withText(R.string.action_configure),
+                withResourceName("navigation_bar_item_small_label_view")
+            )
+        ).perform(click())
+        onView(
+            allOf(
+                withText(R.string.action_connect),
+                withResourceName("navigation_bar_item_small_label_view")
+            )
+        ).perform(click())
         onView(withId(R.id.cl_apps_card)).check(matches(not(isDisplayed())))
         onView(withId(R.id.cl_connection_card)).check(matches(not(isDisplayed())))
     }
@@ -265,7 +299,11 @@ class ConnectFragmentTest {
         onView(withId(R.id.cl_selection_exit_inner)).perform(click())
 
         val viewAction = CustomViewActions.actionOnItemView(withId(R.id.smProtectAllApps), click())
-        onView(withId(R.id.rv_exit_nodes)).perform(RecyclerViewActions.actionOnItemAtPosition<RecyclerView.ViewHolder>(0, viewAction))
+        onView(
+            withId(R.id.rv_exit_nodes)
+        ).perform(
+            RecyclerViewActions.actionOnItemAtPosition<RecyclerView.ViewHolder>(0, viewAction)
+        )
 
         onView(withId(R.id.rv_exit_nodes)).perform(
             RecyclerViewActions.actionOnHolderItem(
@@ -280,7 +318,11 @@ class ConnectFragmentTest {
         Screengrab.screenshot("exit_selection_US_selected")
 
         onView(withId(R.id.rv_exit_nodes)).perform(pressBack())
-        tryResolve(onView(withId(R.id.cl_selection_exit_inner)), matches(isCompletelyDisplayed()), 3)
+        tryResolve(
+            onView(withId(R.id.cl_selection_exit_inner)),
+            matches(isCompletelyDisplayed()),
+            3
+        )
         onView(withId(R.id.imageView6)).check(matches(isCompletelyDisplayed()))
         onView(withId(R.id.imageView6)).check(matches(withContentDescription("us")))
 
@@ -304,9 +346,13 @@ class ConnectFragmentTest {
         assertEquals("expected geoIP location is USA", "United States", geoIPLocale)
     }
 
-    private fun containsCountryName(locale: Locale): Matcher<ExitNodeAdapter.ExitNodeCellViewHolder> {
+    private fun containsCountryName(
+        locale: Locale
+    ): Matcher<ExitNodeAdapter.ExitNodeCellViewHolder> {
         return object : TypeSafeMatcher<ExitNodeAdapter.ExitNodeCellViewHolder>() {
-            override fun matchesSafely(customHolder: ExitNodeAdapter.ExitNodeCellViewHolder): Boolean {
+            override fun matchesSafely(
+                customHolder: ExitNodeAdapter.ExitNodeCellViewHolder
+            ): Boolean {
                 return locale.displayCountry == customHolder.binding.tvTitle.text
             }
 

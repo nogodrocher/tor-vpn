@@ -29,7 +29,10 @@ class HelpFragment : Fragment(R.layout.fragment_help), ClickHandler {
             (binding.toolbarLayout?.layoutParams as? AppBarLayout.LayoutParams)?.let { params ->
                 if (container.canScrollVertically(1)) {
                     // allow collapsing of the app bar if the content of the scroll container is not completely visible
-                    params.setScrollFlags(AppBarLayout.LayoutParams.SCROLL_FLAG_SCROLL or AppBarLayout.LayoutParams.SCROLL_FLAG_ENTER_ALWAYS)
+                    params.setScrollFlags(
+                        AppBarLayout.LayoutParams.SCROLL_FLAG_SCROLL or
+                            AppBarLayout.LayoutParams.SCROLL_FLAG_ENTER_ALWAYS
+                    )
                 } else {
                     // do not allow collapsing of the app bar in case everything fits on the screen
                     params.setScrollFlags(AppBarLayout.LayoutParams.SCROLL_FLAG_NO_SCROLL)
@@ -84,7 +87,8 @@ class HelpFragment : Fragment(R.layout.fragment_help), ClickHandler {
 
     override fun onContactSupportClicked(v: View) {
         if (isAdded) {
-            ContactSupportBottomSheetFragment().show(parentFragmentManager, "ContactSupportBottomSheet")
+            ContactSupportBottomSheetFragment()
+                .show(parentFragmentManager, "ContactSupportBottomSheet")
         }
     }
 }

@@ -22,7 +22,10 @@ import org.torproject.vpn.utils.getDpInPx
 import org.torproject.vpn.utils.getVisibilityAnimator
 import org.torproject.vpn.utils.setupFragmentContainerInsets
 
-class BridgeBotFragment : Fragment(R.layout.fragment_bridgebot), ClickHandler, OnSharedPreferenceChangeListener {
+class BridgeBotFragment :
+    Fragment(R.layout.fragment_bridgebot),
+    ClickHandler,
+    OnSharedPreferenceChangeListener {
 
     companion object {
         val TAG = BridgeBotFragment::class.java.simpleName
@@ -54,9 +57,11 @@ class BridgeBotFragment : Fragment(R.layout.fragment_bridgebot), ClickHandler, O
                 textView.maxLines = 1
                 textView.text = bridgeLine
                 textView.ellipsize = TextUtils.TruncateAt.END
-                textView.setTextColor(ContextCompat.getColor(binding.root.context, R.color.on_surface_variant))
+                textView.setTextColor(
+                    ContextCompat.getColor(binding.root.context, R.color.on_surface_variant)
+                )
                 val verticalPadding = getDpInPx(binding.root.context, 6f)
-                textView.setPadding(0, verticalPadding, 0, verticalPadding) // left, top, right, bottom
+                textView.setPadding(0, verticalPadding, 0, verticalPadding)
                 binding.llBridgeLineContainer.addView(textView)
             }
         }
@@ -64,7 +69,10 @@ class BridgeBotFragment : Fragment(R.layout.fragment_bridgebot), ClickHandler, O
         viewModel.botState.observe(viewLifecycleOwner) { botState ->
             when (botState) {
                 BridgeBotFragmentViewModel.BotState.SHOW_RESULT -> showBotResults()
-                BridgeBotFragmentViewModel.BotState.CANCELED_BRIDGES -> findNavController().popBackStack()
+                BridgeBotFragmentViewModel.BotState.CANCELED_BRIDGES -> {
+                    findNavController().popBackStack()
+                }
+
                 BridgeBotFragmentViewModel.BotState.SAVED_BRIDGES -> bridgesSaved()
                 else -> {}
             }
@@ -78,9 +86,19 @@ class BridgeBotFragment : Fragment(R.layout.fragment_bridgebot), ClickHandler, O
         }
         val animatorSet = AnimatorSet()
         animatorSet.playTogether(
-            getVisibilityAnimator(binding.tvBotMessage, VISIBLE, GONE, viewLifecycleOwner.lifecycle),
+            getVisibilityAnimator(
+                binding.tvBotMessage,
+                VISIBLE,
+                GONE,
+                viewLifecycleOwner.lifecycle
+            ),
             getVisibilityAnimator(binding.ivBot, VISIBLE, GONE, viewLifecycleOwner.lifecycle),
-            getVisibilityAnimator(binding.llBridgeResultConatiner, GONE, VISIBLE, viewLifecycleOwner.lifecycle)
+            getVisibilityAnimator(
+                binding.llBridgeResultConatiner,
+                GONE,
+                VISIBLE,
+                viewLifecycleOwner.lifecycle
+            )
         )
         animatorSet.start()
     }

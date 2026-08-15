@@ -23,8 +23,12 @@ class AboutFragmentViewModel(application: Application) : AndroidViewModel(applic
 
     var packageManager: PackageManager = application.packageManager
 
-    private val applicationInfo = MutableLiveData(packageManager.getApplicationInfo(BuildConfig.APPLICATION_ID, 0))
-    private val packageInfo = MutableLiveData(packageManager.getPackageInfo(BuildConfig.APPLICATION_ID, 0))
+    private val applicationInfo = MutableLiveData(
+        packageManager.getApplicationInfo(BuildConfig.APPLICATION_ID, 0)
+    )
+    private val packageInfo = MutableLiveData(
+        packageManager.getPackageInfo(BuildConfig.APPLICATION_ID, 0)
+    )
 
     val version = BuildConfig.VERSION_NAME
     val appId = BuildConfig.APPLICATION_ID

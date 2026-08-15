@@ -46,9 +46,11 @@ class AppQueryReceiverTest {
 
         val countDownLatch = CountDownLatch(1)
         var found = false
-        val listener = OnSharedPreferenceChangeListener { sharedPreference: SharedPreferences, s: String? ->
+        val listener = OnSharedPreferenceChangeListener { pref: SharedPreferences, s: String? ->
             if (s == PROTECTED_APPS) {
-                val protectedApps = sharedPreference.getStringSet(PROTECTED_APPS, mutableSetOf<String>()).orEmpty().toMutableSet()
+                val protectedApps = pref.getStringSet(PROTECTED_APPS, mutableSetOf<String>())
+                    .orEmpty()
+                    .toMutableSet()
                 Log.d("TEST", "PROTECTED_APPS changed: $protectedApps")
                 if (protectedApps.contains(packageName)) {
                     found = true
@@ -90,12 +92,17 @@ class AppQueryReceiverTest {
         }
         // Add the package first to ensure it can be removed.
         preferenceHelper.protectedApps = mutableSetOf(packageName)
-        assertTrue("expected $packageName part of protected apps", preferenceHelper.protectedApps.contains(packageName))
+        assertTrue(
+            "expected $packageName part of protected apps",
+            preferenceHelper.protectedApps.contains(packageName)
+        )
         val countDownLatch = CountDownLatch(1)
         var removed = false
-        val listener = OnSharedPreferenceChangeListener { sharedPreference: SharedPreferences, s: String? ->
+        val listener = OnSharedPreferenceChangeListener { pref: SharedPreferences, s: String? ->
             if (s == PROTECTED_APPS) {
-                val protectedApps = sharedPreference.getStringSet(PROTECTED_APPS, mutableSetOf<String>()).orEmpty().toMutableSet()
+                val protectedApps = pref.getStringSet(PROTECTED_APPS, mutableSetOf<String>())
+                    .orEmpty()
+                    .toMutableSet()
                 if (!protectedApps.contains(packageName)) {
                     removed = true
                     countDownLatch.countDown()

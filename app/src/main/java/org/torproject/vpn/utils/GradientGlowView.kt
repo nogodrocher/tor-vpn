@@ -65,13 +65,41 @@ class GradientGlowView @JvmOverloads constructor(
      */
     fun setState(connectionState: ConnectionState, hasConnectivity: Boolean) {
         colorConfig = when (connectionState) {
-            ConnectionState.INIT -> StaticColorConfig(android.R.color.transparent, previousConfig = colorConfig)
-            ConnectionState.CONNECTING -> if (hasConnectivity) AnimatedColorConfig(previousConfig = colorConfig) else StaticColorConfig(R.color.error, previousConfig = colorConfig)
-            ConnectionState.CONNECTED -> if (hasConnectivity) StaticColorConfig(R.color.tertiary, previousConfig = colorConfig) else StaticColorConfig(R.color.error, previousConfig = colorConfig)
-            ConnectionState.DISCONNECTING -> if (hasConnectivity) AnimatedColorConfig(previousConfig = colorConfig) else StaticColorConfig(R.color.error, previousConfig = colorConfig)
+            ConnectionState.INIT -> StaticColorConfig(
+                android.R.color.transparent,
+                previousConfig = colorConfig
+            )
+            ConnectionState.CONNECTING -> if (hasConnectivity) {
+                AnimatedColorConfig(
+                    previousConfig = colorConfig
+                )
+            } else {
+                StaticColorConfig(R.color.error, previousConfig = colorConfig)
+            }
+            ConnectionState.CONNECTED -> if (hasConnectivity) {
+                StaticColorConfig(
+                    R.color.tertiary,
+                    previousConfig = colorConfig
+                )
+            } else {
+                StaticColorConfig(R.color.error, previousConfig = colorConfig)
+            }
+            ConnectionState.DISCONNECTING -> if (hasConnectivity) {
+                AnimatedColorConfig(
+                    previousConfig = colorConfig
+                )
+            } else {
+                StaticColorConfig(R.color.error, previousConfig = colorConfig)
+            }
             ConnectionState.PRIVATE_DNS_ERROR,
-            ConnectionState.DISCONNECTED -> StaticColorConfig(R.color.warning, previousConfig = colorConfig)
-            ConnectionState.CONNECTION_ERROR -> StaticColorConfig(R.color.error, previousConfig = colorConfig)
+            ConnectionState.DISCONNECTED -> StaticColorConfig(
+                R.color.warning,
+                previousConfig = colorConfig
+            )
+            ConnectionState.CONNECTION_ERROR -> StaticColorConfig(
+                R.color.error,
+                previousConfig = colorConfig
+            )
         }
         colorConfig.animate()
     }
@@ -100,7 +128,13 @@ class GradientGlowView @JvmOverloads constructor(
         canvas.drawLine(0f, 0f, width.toFloat(), 0f, paintForBitmapShader)
         // draw the glow
         // todo the 'top' padding needs ot be calculated for 20f stroke width, although it kind of works with approximate value
-        canvas.drawRect(0f, 10f, width.toFloat(), height.toFloat() - 20, paintForTransparentGradient)
+        canvas.drawRect(
+            0f,
+            10f,
+            width.toFloat(),
+            height.toFloat() - 20,
+            paintForTransparentGradient
+        )
     }
 
     /**
@@ -143,7 +177,13 @@ class GradientGlowView @JvmOverloads constructor(
             }
         }
 
-        protected fun calculateColorTransformationShaders(fraction: Float, color1Start: Int, color1End: Int, color2Start: Int, color2End: Int) {
+        protected fun calculateColorTransformationShaders(
+            fraction: Float,
+            color1Start: Int,
+            color1End: Int,
+            color2Start: Int,
+            color2End: Int
+        ) {
             color1Current = evaluator.evaluate(fraction, color1Start, color1End) as Int
             color2Current = evaluator.evaluate(fraction, color2Start, color2End) as Int
 
@@ -170,15 +210,21 @@ class GradientGlowView @JvmOverloads constructor(
 
                 bitmapCanvas.drawRect(0f, 0f, width.toFloat(), 1f, paintForBitmapShader)
 
-                val bitmapShader = BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+                val bitmapShader =
+                    BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
 
-                paintForTransparentGradient.shader = ComposeShader(bitmapShader, gradientShader, PorterDuff.Mode.DST_IN)
+                paintForTransparentGradient.shader =
+                    ComposeShader(bitmapShader, gradientShader, PorterDuff.Mode.DST_IN)
 
                 invalidate()
             }
         }
 
-        protected fun calculateColorTranslationShaders(fraction: Float, colors: IntArray, colorsPositions: FloatArray) {
+        protected fun calculateColorTranslationShaders(
+            fraction: Float,
+            colors: IntArray,
+            colorsPositions: FloatArray
+        ) {
             if (this@GradientGlowView::bitmapCanvas.isInitialized) {
                 val matrix = Matrix()
                 matrix.setTranslate(fraction, 0f)
@@ -207,9 +253,11 @@ class GradientGlowView @JvmOverloads constructor(
 
                 bitmapCanvas.drawRect(0f, 0f, width.toFloat(), 1f, paintForBitmapShader)
 
-                val bitmapShader = BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+                val bitmapShader =
+                    BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
 
-                paintForTransparentGradient.shader = ComposeShader(bitmapShader, gradientShader, PorterDuff.Mode.DST_IN)
+                paintForTransparentGradient.shader =
+                    ComposeShader(bitmapShader, gradientShader, PorterDuff.Mode.DST_IN)
 
                 invalidate()
             }
@@ -219,7 +267,10 @@ class GradientGlowView @JvmOverloads constructor(
     /**
      * Static color configuration for this view. This will animate from current color(s) to the static color passed in the argument.
      */
-    inner class StaticColorConfig(@ColorRes color: Int, val previousConfig: ColorConfig?) : ColorConfig() {
+    inner class StaticColorConfig(
+        @ColorRes color: Int,
+        val previousConfig: ColorConfig?
+    ) : ColorConfig() {
         @ColorInt
         val color1: Int = ContextCompat.getColor(context, color)
         override fun prepareAnimators() {

@@ -165,7 +165,7 @@ class AppManager(private val context: Context) {
             return false
         }
 
-        Log.e(TAG, "The signature for the Tor-powered app $packageName does not match the expected signature!")
+        Log.e(TAG, "The signature for $packageName does not match the expected signature!")
         return false
     }
 

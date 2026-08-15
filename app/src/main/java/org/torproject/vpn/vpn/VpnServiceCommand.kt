@@ -13,7 +13,8 @@ object VpnServiceCommand {
 
     fun prepareVpn(context: Context?): Intent? {
         try {
-            return VpnService.prepare(context?.applicationContext) // stops the VPN connection created by another application.
+            // stops the VPN connection created by another application.
+            return VpnService.prepare(context?.applicationContext)
         } catch (npe: NullPointerException) {
             VpnStatusObservable.update(ConnectionState.CONNECTION_ERROR)
         } catch (ise: IllegalStateException) {

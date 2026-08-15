@@ -89,13 +89,16 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
         get() = getFormattedWebBotSubtitle(getApplication())
 
     val noBridgeAccessibilityDescription: String
-        get() = "${application.getString(R.string.bridge_option_no_bridge)}; ${application.getString(R.string.bridge_option_no_bridge_description)}"
+        get() = application.getString(R.string.bridge_option_no_bridge) + "; " +
+            application.getString(R.string.bridge_option_no_bridge_description)
 
     val snowflakeAccessibilityDescription: String
-        get() = "${application.getString(R.string.snowflake)}; ${application.getString(R.string.snowflake_description)}"
+        get() = application.getString(R.string.snowflake) + "; " +
+            application.getString(R.string.snowflake_description)
 
     val obfs4AccessibilityDescription: String
-        get() = "${application.getString(R.string.obfs4_label)}; ${application.getString(R.string.obfs4_description)}"
+        get() = application.getString(R.string.obfs4_label) + "; " +
+            application.getString(R.string.obfs4_description)
 
     private val bridgeLines = callbackFlow {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
@@ -119,9 +122,17 @@ class BridgeSettingsFragmentViewModel(application: Application) : AndroidViewMod
         val uniqueTypes = bridgeLines.mapNotNull { it.bridgeType() }.toSet()
 
         if (uniqueTypes.size > 1) {
-            return@map application.resources.getQuantityString(R.plurals.n_bridges, bridgeLines.size, bridgeLines.size)
+            return@map application.resources.getQuantityString(
+                R.plurals.n_bridges,
+                bridgeLines.size,
+                bridgeLines.size
+            )
         }
-        return@map application.resources.getQuantityString(R.plurals.n_bridges, bridgeLines.size, "${bridgeLines.size} ${getBridgeTypeLabel(application, uniqueTypes.first())}".trim())
+        return@map application.resources.getQuantityString(
+            R.plurals.n_bridges,
+            bridgeLines.size,
+            "${bridgeLines.size} ${getBridgeTypeLabel(application, uniqueTypes.first())}".trim()
+        )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,

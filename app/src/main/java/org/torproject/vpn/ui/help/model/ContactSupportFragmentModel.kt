@@ -52,7 +52,8 @@ class ContactSupportFragmentModel(application: Application) : AndroidViewModel(a
     }
 
     fun getDrawable(activityInfo: ActivityInfo, default: Int): Drawable? {
-        return activityInfo.applicationInfo?.loadIcon(packageManager) ?: AppCompatResources.getDrawable(context, default)
+        return activityInfo.applicationInfo?.loadIcon(packageManager)
+            ?: AppCompatResources.getDrawable(context, default)
     }
 
     fun setCustomTelegramURLScheme() {

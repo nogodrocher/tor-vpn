@@ -15,7 +15,11 @@ enum class Category(
     TOR(localizedTitle = R.string.app_routing_tor_apps),
     BROWSER(localizedTitle = R.string.app_routing_browsers),
     OTHER(localizedTitle = R.string.app_routing_other_apps),
-    SYSTEM(localizedTitle = R.string.app_routing_system_apps, canExpand = true, isExpandedByDefault = false);
+    SYSTEM(
+        localizedTitle = R.string.app_routing_system_apps,
+        canExpand = true,
+        isExpandedByDefault = false
+    );
 
     override val itemKey: String
         get() = this.name

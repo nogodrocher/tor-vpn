@@ -24,8 +24,8 @@ class VpnNotificationManager(val context: Context) {
     companion object {
         const val NOTIFICATION_ID = 1533082945
         private const val DNS_ERROR_NOTIFICATION_ID = 100
-        private const val NOTIFICATION_CHANNEL_NEWSTATUS_ID = "TORVPN_NOTIFICATION_CHANNEL_NEWSTATUS_ID"
-        private const val NOTIFICATION_CHANNEL_ERROR_ID = "ARTI_NOTIFICATION_CHANNEL_ERROR_ID"
+        private const val CHANNEL_NEWSTATUS_ID = "TORVPN_NOTIFICATION_CHANNEL_NEWSTATUS_ID"
+        private const val CHANNEL_ERROR_ID = "ARTI_NOTIFICATION_CHANNEL_ERROR_ID"
     }
 
     private val notificationManager: NotificationManager
@@ -60,7 +60,11 @@ class VpnNotificationManager(val context: Context) {
                     context.getString(R.string.action_cancel),
                     getStopIntent()
                 ).build()
-                stateString = context.getString(if (hasConnectivity) R.string.state_connecting else R.string.no_internet)
+                stateString = if (hasConnectivity) {
+                    context.getString(R.string.state_connecting)
+                } else {
+                    context.getString(R.string.no_internet)
+                }
                 startTime = 0
             }
             ConnectionState.CONNECTED -> {
@@ -69,7 +73,11 @@ class VpnNotificationManager(val context: Context) {
                     context.getString(R.string.action_disconnect),
                     getStopIntent()
                 ).build()
-                stateString = context.getString(if (hasConnectivity) R.string.state_connected else R.string.no_internet)
+                stateString = if (hasConnectivity) {
+                    context.getString(R.string.state_connected)
+                } else {
+                    context.getString(R.string.no_internet)
+                }
                 dataUsageString = getDataUsageText(dataUsage)
                 if (startTime == 0L) {
                     startTime = System.currentTimeMillis()
@@ -126,7 +134,7 @@ class VpnNotificationManager(val context: Context) {
         ).build()
 
         val title = context.getString(R.string.error_private_dns_title)
-        val notification = NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ERROR_ID)
+        val notification = NotificationCompat.Builder(context, CHANNEL_ERROR_ID)
             .setContentTitle(title)
             .setContentText(context.getString(R.string.notification_private_dns_message))
             .setSmallIcon(R.drawable.notification)
@@ -190,7 +198,7 @@ class VpnNotificationManager(val context: Context) {
         val name: CharSequence = context.getString(R.string.notification_channel_name)
         val description = context.getString(R.string.notification_channel_description)
         val channel = NotificationChannel(
-            NOTIFICATION_CHANNEL_NEWSTATUS_ID,
+            CHANNEL_NEWSTATUS_ID,
             name,
             NotificationManager.IMPORTANCE_LOW
         )
@@ -204,7 +212,7 @@ class VpnNotificationManager(val context: Context) {
     @RequiresApi(Build.VERSION_CODES.O)
     private fun createErrorNotificationChannel(notificationManager: NotificationManager) {
         val channel = NotificationChannel(
-            NOTIFICATION_CHANNEL_ERROR_ID,
+            CHANNEL_ERROR_ID,
             context.getString(R.string.error_notification_channel_name),
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
@@ -214,7 +222,10 @@ class VpnNotificationManager(val context: Context) {
     }
 
     private fun initNotificationBuilderDefaults(): NotificationCompat.Builder {
-        val notificationBuilder = NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_NEWSTATUS_ID)
+        val notificationBuilder = NotificationCompat.Builder(
+            context,
+            CHANNEL_NEWSTATUS_ID
+        )
         notificationBuilder.setAutoCancel(true)
             .setOngoing(true)
             .setLocalOnly(true)

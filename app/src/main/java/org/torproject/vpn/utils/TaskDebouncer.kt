@@ -191,7 +191,12 @@ open class TaskDebouncer(
     }
 
     // Enqueue newest-per-type (always keep newest).
-    open fun enqueueTask(taskId: Int, type: String, priority: Priority = Priority.MEDIUM, block: () -> Unit) {
+    open fun enqueueTask(
+        taskId: Int,
+        type: String,
+        priority: Priority = Priority.MEDIUM,
+        block: () -> Unit
+    ) {
         if (isCancelled.get()) {
             Log.d(TAG, "immediately dropping enqueued task $taskId")
             return

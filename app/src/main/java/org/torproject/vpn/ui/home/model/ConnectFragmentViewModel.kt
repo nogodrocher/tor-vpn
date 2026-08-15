@@ -60,7 +60,9 @@ const val ACTION_EXIT_NODE_SELECTION = 113
 const val ACTION_APPS = 114
 const val ACTION_CONNECTION = 115
 
-class ConnectFragmentViewModel(private val application: Application) : AndroidViewModel(application) {
+class ConnectFragmentViewModel(
+    private val application: Application
+) : AndroidViewModel(application) {
 
     private val _prepareVpn = MutableLiveData<Intent?>()
     private val appManager = AppManager(application)
@@ -157,9 +159,24 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
     ) { state, inetConnectivity ->
         return@combine when (state.current) {
             INIT -> application.getString(R.string.idle_toolbar_title)
-            CONNECTING -> if (inetConnectivity) application.getString(R.string.state_connecting) else application.getString(R.string.no_internet)
-            CONNECTED -> if (inetConnectivity) application.getString(R.string.state_connected) else application.getString(R.string.no_internet)
-            DISCONNECTING -> if (inetConnectivity) application.getString(R.string.state_disconnecting)else application.getString(R.string.no_internet)
+            CONNECTING -> if (inetConnectivity) {
+                application.getString(R.string.state_connecting)
+            } else {
+                application.getString(R.string.no_internet)
+            }
+
+            CONNECTED -> if (inetConnectivity) {
+                application.getString(R.string.state_connected)
+            } else {
+                application.getString(R.string.no_internet)
+            }
+
+            DISCONNECTING -> if (inetConnectivity) {
+                application.getString(R.string.state_disconnecting)
+            } else {
+                application.getString(R.string.no_internet)
+            }
+
             DISCONNECTED -> application.getString(R.string.state_disconnected)
             PRIVATE_DNS_ERROR -> {
                 if (state.previous == INIT) {
@@ -168,6 +185,7 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
                     application.getString(R.string.state_disconnected)
                 }
             }
+
             else -> null
         }
     }.filterNotNull().stateIn(viewModelScope, SharingStarted.Lazily, "")
@@ -192,24 +210,59 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
 
     val connectButtonContentDescription: StateFlow<String> = state.map { state ->
         when (state.current) {
-            INIT -> application.getString(R.string.action_connect) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_disconnected)
-            CONNECTING -> application.getString(R.string.action_cancel) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_connecting)
-            DISCONNECTING -> application.getString(R.string.action_reconnect) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_disconnecting)
-            DISCONNECTED -> application.getString(R.string.action_reconnect) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_disconnected)
-            CONNECTION_ERROR -> application.getString(R.string.action_try_again) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_disconnected)
-            CONNECTED -> application.getString(R.string.action_stop) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_connected)
+            INIT -> application.getString(R.string.action_connect) + ". " +
+                application.getString(R.string.current_state) +
+                " " +
+                application.getString(R.string.state_disconnected)
+
+            CONNECTING -> application.getString(R.string.action_cancel) + ". " +
+                application.getString(R.string.current_state) +
+                " " +
+                application.getString(R.string.state_connecting)
+
+            DISCONNECTING -> application.getString(R.string.action_reconnect) + ". " +
+                application.getString(R.string.current_state) +
+                " " +
+                application.getString(R.string.state_disconnecting)
+
+            DISCONNECTED -> application.getString(R.string.action_reconnect) + ". " +
+                application.getString(R.string.current_state) +
+                " " +
+                application.getString(R.string.state_disconnected)
+
+            CONNECTION_ERROR -> application.getString(R.string.action_try_again) + ". " +
+                application.getString(R.string.current_state) +
+                " " +
+                application.getString(R.string.state_disconnected)
+
+            CONNECTED -> application.getString(R.string.action_stop) + ". " +
+                application.getString(R.string.current_state) +
+                " " +
+                application.getString(R.string.state_connected)
+
             PRIVATE_DNS_ERROR -> {
                 if (state.previous == INIT) {
-                    application.getString(R.string.action_connect) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_disconnected)
+                    application.getString(R.string.action_connect) + ". " +
+                        application.getString(R.string.current_state) +
+                        " " +
+                        application.getString(R.string.state_disconnected)
                 } else {
-                    application.getString(R.string.action_reconnect) + ". " + application.getString(R.string.current_state) + " " + application.getString(R.string.state_disconnected)
+                    application.getString(R.string.action_reconnect) + ". " +
+                        application.getString(R.string.current_state) +
+                        " " +
+                        application.getString(R.string.state_disconnected)
                 }
             }
         }
     }.stateIn(scope = viewModelScope, SharingStarted.WhileSubscribed(), initialValue = "")
 
-    val selectedCountry: MutableLiveData<String> =
-        MutableLiveData(if (preferenceHelper.automaticExitNodeSelection) "" else preferenceHelper.exitNodeCountry)
+    val selectedCountry: MutableLiveData<String> = MutableLiveData(
+        if (preferenceHelper.automaticExitNodeSelection) {
+            ""
+        } else {
+            preferenceHelper.exitNodeCountry
+        }
+    )
     val countryDrawable: StateFlow<Drawable?> = selectedCountry.asFlow().map { countryCode ->
         return@map getFlagByCountryCode(application, countryCode)
     }.stateIn(viewModelScope, SharingStarted.Lazily, null)
@@ -268,9 +321,11 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
     )
     val exitNodeSelectionContentDescription = selectedCountry.asFlow().map { countryCode ->
         if (countryCode.isEmpty()) {
-            application.getString(R.string.exit_location) + ", " + application.getString(R.string.exit_location_automatic)
+            application.getString(R.string.exit_location) + ", " +
+                application.getString(R.string.exit_location_automatic)
         } else {
-            application.getString(R.string.exit_location) + ", " + Locale.Builder().setRegion(countryCode).build().displayCountry
+            application.getString(R.string.exit_location) + ", " +
+                Locale.Builder().setRegion(countryCode).build().displayCountry
         }
     }.stateIn(
         viewModelScope,
@@ -343,7 +398,11 @@ class ConnectFragmentViewModel(private val application: Application) : AndroidVi
             return
         }
 
-        if (ContextCompat.checkSelfPermission(getApplication(), Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+        val hasPermission = ContextCompat.checkSelfPermission(
+            getApplication(),
+            Manifest.permission.POST_NOTIFICATIONS
+        ) == PackageManager.PERMISSION_GRANTED
+        if (hasPermission) {
             VpnStatusObservable.update(CONNECTING)
             prepareToStartVPN()
         } else {

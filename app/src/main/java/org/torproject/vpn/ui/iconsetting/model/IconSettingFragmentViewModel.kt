@@ -9,7 +9,9 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import org.torproject.vpn.utils.PreferenceHelper
 
-class IconSettingFragmentViewModel(private val application: Application) : AndroidViewModel(application) {
+class IconSettingFragmentViewModel(
+    private val application: Application
+) : AndroidViewModel(application) {
     val preferenceHelper = PreferenceHelper(application)
 
     private val _launcherList = MutableLiveData<List<LauncherModel>>(mutableListOf())

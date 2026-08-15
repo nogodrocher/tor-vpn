@@ -49,7 +49,9 @@ class BridgeRequestEntryView : ConstraintLayout {
             binding.tvSubtitle.text = getString(R.styleable.BridgeRequestEntryView_secondaryText)
             binding.ivArrow.isVisible =
                 getBoolean(R.styleable.BridgeRequestEntryView_external, true)
-            binding.ivIcon.setImageDrawable(getDrawable(R.styleable.BridgeRequestEntryView_drawable))
+            binding.ivIcon.setImageDrawable(
+                getDrawable(R.styleable.BridgeRequestEntryView_drawable)
+            )
         }
     }
 

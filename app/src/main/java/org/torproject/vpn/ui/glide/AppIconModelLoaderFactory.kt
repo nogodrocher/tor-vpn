@@ -14,7 +14,9 @@ class AppIconModelLoaderFactory internal constructor(context: Context) :
         mContext = context
     }
 
-    override fun build(multiFactory: MultiModelLoaderFactory): ModelLoader<ApplicationInfoModel, Drawable> {
+    override fun build(
+        multiFactory: MultiModelLoaderFactory
+    ): ModelLoader<ApplicationInfoModel, Drawable> {
         return AppIconModelLoader(mContext)
     }
 

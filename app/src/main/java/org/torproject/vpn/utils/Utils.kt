@@ -83,11 +83,7 @@ fun getTextColorAnimation(
     return animator
 }
 
-fun getVerticalBiasChangeAnimator(
-    view: View,
-    startSize: Float,
-    endSize: Float
-): Animator {
+fun getVerticalBiasChangeAnimator(view: View, startSize: Float, endSize: Float): Animator {
     val animationDuration: Long = 250 // Animation duration in ms
 
     val animator = ValueAnimator.ofFloat(startSize, endSize)
@@ -111,10 +107,20 @@ fun getVisibilityAnimator(
         return null
     }
 
-    if ((startVisibility != View.VISIBLE && startVisibility != View.INVISIBLE && startVisibility != View.GONE) ||
-        (endVisibility != View.VISIBLE && endVisibility != View.INVISIBLE && endVisibility != View.GONE)
+    if ((
+            startVisibility != View.VISIBLE &&
+                startVisibility != View.INVISIBLE &&
+                startVisibility != View.GONE
+            ) ||
+        (
+            endVisibility != View.VISIBLE &&
+                endVisibility != View.INVISIBLE &&
+                endVisibility != View.GONE
+            )
     ) {
-        throw IllegalArgumentException("animated start or end visibility is neither VISIBLE, INVISIBLE or GONE")
+        throw IllegalArgumentException(
+            "animated start or end visibility is neither VISIBLE, INVISIBLE or GONE"
+        )
     }
 
     var animator: ValueAnimator? = null
@@ -279,7 +285,8 @@ fun getFlagResByCountryCode(context: Context, countryCode: String?): Int? {
 
     val drawableName = "flag_${firstLetter.toString(16)}_${secondLetter.toString(16)}"
 
-    @SuppressLint("DiscouragedApi") // TODO: "Maintain pair of available flags and country codes in a file to avoid this"
+    // TODO: "Maintain pair of available flags and country codes in a file to avoid this"
+    @SuppressLint("DiscouragedApi")
     return context.resources.getIdentifier(drawableName, "drawable", context.packageName)
 }
 
@@ -307,10 +314,7 @@ fun readAsset(context: Context, fileName: String): String {
         .use(BufferedReader::readText)
 }
 
-fun applyInsetsToGuideLineBottom(
-    view: Guideline,
-    defaultBottomPixels: Float = 0.0f
-) {
+fun applyInsetsToGuideLineBottom(view: Guideline, defaultBottomPixels: Float = 0.0f) {
     ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
         val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
         val params = v.layoutParams as ConstraintLayout.LayoutParams
@@ -395,7 +399,9 @@ fun String.bridgeType(): String? {
 }
 
 fun String.capitalizeFirstChar(): String {
-    return this.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
+    return this.replaceFirstChar {
+        if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString()
+    }
 }
 
 fun getBridgeTypeLabel(c: Context, type: String?): String {

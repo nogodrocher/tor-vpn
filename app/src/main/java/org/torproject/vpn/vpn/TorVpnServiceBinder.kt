@@ -6,7 +6,9 @@ import android.os.Parcel
 import java.lang.ref.WeakReference
 import org.torproject.onionmasq.ISocketProtect
 
-class TorVpnServiceBinder(private val torVpnServiceReference: WeakReference<TorVpnService>) : Binder(), ISocketProtect {
+class TorVpnServiceBinder(
+    private val torVpnServiceReference: WeakReference<TorVpnService>
+) : Binder(), ISocketProtect {
 
     override fun protect(socket: Int): Boolean {
         torVpnServiceReference.get()?.let {

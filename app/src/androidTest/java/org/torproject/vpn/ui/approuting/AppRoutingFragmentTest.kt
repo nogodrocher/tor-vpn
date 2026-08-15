@@ -57,7 +57,10 @@ class AppRoutingFragmentTest {
 
         assertNotNull(newIP)
         assertNotNull(currentIP)
-        assertFalse("IP changed after global IP switch (currentIP $currentIP - new IP $newIP)", newIP == currentIP)
+        assertFalse(
+            "IP changed after global IP switch (currentIP $currentIP - new IP $newIP)",
+            newIP == currentIP
+        )
     }
 
     private fun openAppFragment() {

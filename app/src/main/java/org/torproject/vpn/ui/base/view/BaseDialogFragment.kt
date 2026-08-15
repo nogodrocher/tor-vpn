@@ -22,7 +22,10 @@ class BaseDialogFragment : DialogFragment(R.layout.fragment_dialog) {
         const val TYPE_ENABLE_VERBOSE_LOGS = 2
         const val TYPE_DISABLE_VERBOSE_LOGS = 3
 
-        fun createEnableVerboseLogsDialog(enabled: Boolean, onCancelListener: OnCancelInterface): BaseDialogFragment {
+        fun createEnableVerboseLogsDialog(
+            enabled: Boolean,
+            onCancelListener: OnCancelInterface
+        ): BaseDialogFragment {
             val fragment = BaseDialogFragment()
             val args = Bundle()
             args.putInt(

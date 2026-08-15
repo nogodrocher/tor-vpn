@@ -48,7 +48,11 @@ class ExitSelectionFragmentViewModel(application: Application) : AndroidViewMode
         return modelList
     }
 
-    private fun addExitNodeCountryToMap(map: HashMap<String, ExitNodeCellModel>, locale: Locale, selectedExitNodeCountry: String?) {
+    private fun addExitNodeCountryToMap(
+        map: HashMap<String, ExitNodeCellModel>,
+        locale: Locale,
+        selectedExitNodeCountry: String?
+    ) {
         if (locale.country.isNullOrEmpty() || locale.country.length != 2) {
             return
         }

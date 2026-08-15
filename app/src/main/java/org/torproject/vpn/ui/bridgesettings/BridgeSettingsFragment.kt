@@ -87,8 +87,20 @@ class BridgeSettingsFragment :
             return@setOnApplyWindowInsetsListener windowInsets
         }
 
-        applyInsetsToViewPadding(binding.appBar, left = true, top = true, right = true, bottom = false)
-        applyInsetsToViewPadding(binding.nsContent, left = true, top = false, right = true, bottom = false)
+        applyInsetsToViewPadding(
+            binding.appBar,
+            left = true,
+            top = true,
+            right = true,
+            bottom = false
+        )
+        applyInsetsToViewPadding(
+            binding.nsContent,
+            left = true,
+            top = false,
+            right = true,
+            bottom = false
+        )
     }
 
     override fun onResume() {

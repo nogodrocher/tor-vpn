@@ -11,7 +11,10 @@ import org.torproject.vpn.ui.exitselection.model.ExitNodeCellModel
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.getFlagByCountryCode
 
-class ExitNodeAdapter(liveDataList: LiveData<List<ExitNodeCellModel>>, viewLifecycleOwner: LifecycleOwner) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class ExitNodeAdapter(
+    liveDataList: LiveData<List<ExitNodeCellModel>>,
+    viewLifecycleOwner: LifecycleOwner
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     var items: List<ExitNodeCellModel> = mutableListOf()
     var onExitNodeSelected: ((pos: Int, item: ExitNodeCellModel) -> Unit)? = null
 
@@ -26,7 +29,10 @@ class ExitNodeAdapter(liveDataList: LiveData<List<ExitNodeCellModel>>, viewLifec
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        val viewHolder: RecyclerView.ViewHolder = ExitNodeCellViewHolder(ExitnodeItemViewBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+        val viewHolder: RecyclerView.ViewHolder =
+            ExitNodeCellViewHolder(
+                ExitnodeItemViewBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+            )
         preferenceHelper = PreferenceHelper(parent.context.applicationContext)
         return viewHolder
     }
@@ -43,7 +49,9 @@ class ExitNodeAdapter(liveDataList: LiveData<List<ExitNodeCellModel>>, viewLifec
         RecyclerView.ViewHolder(binding.root) {
         fun bind(item: ExitNodeCellModel, pos: Int) {
             binding.tvTitle.text = item.countryName
-            binding.ivCountryFlag.setImageDrawable(getFlagByCountryCode(binding.root.context, item.countryCode))
+            binding.ivCountryFlag.setImageDrawable(
+                getFlagByCountryCode(binding.root.context, item.countryCode)
+            )
             binding.rbSelected.isChecked = item.selected
             binding.rbSelected.contentDescription = item.countryName
             binding.itemContainer.setOnClickListener {

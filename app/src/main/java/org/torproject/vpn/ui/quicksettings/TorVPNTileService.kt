@@ -42,7 +42,10 @@ class TorVPNTileService : TileService() {
     }.stateIn(
         scope = observerCoroutineScope,
         started = SharingStarted.Eagerly,
-        initialValue = Pair(VpnStatusObservable.statusLiveData.value, VpnStatusObservable.hasInternetConnectivity.value)
+        initialValue = Pair(
+            VpnStatusObservable.statusLiveData.value,
+            VpnStatusObservable.hasInternetConnectivity.value
+        )
     )
     private var collectionJob: Job? = null
 
@@ -115,7 +118,11 @@ class TorVPNTileService : TileService() {
                 t.state = Tile.STATE_ACTIVE
                 t.label = getString(R.string.app_name)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    t.subtitle = getString(if (hasInternet) R.string.state_connecting else R.string.no_internet)
+                    t.subtitle = if (hasInternet) {
+                        getString(R.string.state_connecting)
+                    } else {
+                        getString(R.string.no_internet)
+                    }
                 }
             }
             DISCONNECTING,
@@ -123,7 +130,11 @@ class TorVPNTileService : TileService() {
                 t.state = Tile.STATE_ACTIVE
                 t.label = getString(R.string.app_name)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    t.subtitle = getString(if (hasInternet) R.string.state_connected else R.string.no_internet)
+                    t.subtitle = if (hasInternet) {
+                        getString(R.string.state_connected)
+                    } else {
+                        getString(R.string.no_internet)
+                    }
                 }
             }
             CONNECTION_ERROR -> {
@@ -155,7 +166,10 @@ class TorVPNTileService : TileService() {
                 onStatusChanged(it.first, it.second)
             }
         }
-        onStatusChanged(VpnStatusObservable.statusLiveData.value, VpnStatusObservable.hasInternetConnectivity.value)
+        onStatusChanged(
+            VpnStatusObservable.statusLiveData.value,
+            VpnStatusObservable.hasInternetConnectivity.value
+        )
     }
 
     override fun onStopListening() {

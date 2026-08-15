@@ -36,7 +36,11 @@ class LauncherAdapter(
         RecyclerView.ViewHolder(binding.root) {
         fun bind(launcherModel: LauncherModel) {
             binding.ivAppImage.setImageResource(launcherModel.drawableResId)
-            val backgroundResource = if (launcherModel.selected) R.drawable.app_item_background_selected else R.drawable.app_item_background
+            val backgroundResource = if (launcherModel.selected) {
+                R.drawable.app_item_background_selected
+            } else {
+                R.drawable.app_item_background
+            }
             binding.ivAppImageBackground.setBackgroundResource(backgroundResource)
             binding.root.setOnClickListener {
                 onAppIconSelected?.invoke(launcherModel)

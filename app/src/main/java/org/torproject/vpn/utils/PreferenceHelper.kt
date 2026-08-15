@@ -60,10 +60,14 @@ class PreferenceHelper(context: Context) {
         set(value) = sharedPreference.edit { putBoolean(PROTECT_ALL_APPS, value) }
 
     var protectedApps: MutableSet<String>
-        get() = sharedPreference.getStringSet(PROTECTED_APPS, mutableSetOf<String>()).orEmpty().toMutableSet()
+        get() = sharedPreference.getStringSet(PROTECTED_APPS, mutableSetOf<String>())
+            .orEmpty()
+            .toMutableSet()
 
         // setter used in tests
-        set(value) = sharedPreference.edit(commit = !isRunningOnMainThread()) { putStringSet(PROTECTED_APPS, value) }
+        set(value) = sharedPreference.edit(commit = !isRunningOnMainThread()) {
+            putStringSet(PROTECTED_APPS, value)
+        }
 
     var startOnBoot
         get() = sharedPreference.getBoolean(START_ON_BOOT, false)
@@ -88,7 +92,8 @@ class PreferenceHelper(context: Context) {
                 return Json.decodeFromString<List<String>>(json)
             } catch (_: ClassCastException) {
                 // Legacy StringSet stored under this key — migrate to JSON list
-                val legacySet = sharedPreference.getStringSet(BRIDGE_LINES, null) ?: return emptyList()
+                val legacySet =
+                    sharedPreference.getStringSet(BRIDGE_LINES, null) ?: return emptyList()
                 val list = legacySet.toList()
                 sharedPreference.edit { remove(BRIDGE_LINES) }
                 sharedPreference.edit { putString(BRIDGE_LINES, Json.encodeToString(list)) }
@@ -98,7 +103,7 @@ class PreferenceHelper(context: Context) {
         set(value) = sharedPreference.edit { putString(BRIDGE_LINES, Json.encodeToString(value)) }
 
     var relayCountries
-        get() = sharedPreference.getStringSet(EXIT_NODE_COUNTRIES, mutableSetOf<String>()) as Set<String>
+        get() = sharedPreference.getStringSet(EXIT_NODE_COUNTRIES, emptySet()) as Set<String>
         set(value) = sharedPreference.edit { putStringSet(EXIT_NODE_COUNTRIES, value) }
 
     var verboseLogging

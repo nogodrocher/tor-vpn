@@ -2,11 +2,11 @@ package org.torproject.vpn.ui.logging
 
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.Context.CLIPBOARD_SERVICE
 import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.core.content.getSystemService
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
@@ -64,12 +64,16 @@ class LoggingFragment : Fragment(R.layout.fragment_logging) {
             when (item.itemId) {
                 R.id.copy -> {
                     val logs = logObservable.getLogStrings(true)
-                    (requireActivity().getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).apply {
+                    requireActivity().getSystemService<ClipboardManager>()?.apply {
                         setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), logs))
                     }
                     // Android 13+ has its own Toasts to confirm copy to clipboard
                     if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
-                        Snackbar.make(binding.root, getString(R.string.copied_clipboard), Toast.LENGTH_SHORT).show()
+                        Snackbar.make(
+                            binding.root,
+                            getString(R.string.copied_clipboard),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
                     return@setOnMenuItemClickListener true
                 }

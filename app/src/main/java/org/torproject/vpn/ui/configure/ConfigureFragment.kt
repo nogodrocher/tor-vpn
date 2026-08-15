@@ -37,7 +37,9 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
         syncStatusBarWithCollapsingToolbar(binding.appBar)
 
         binding.quickstart.isChecked = configureFragmentViewModel.startOnBoot.value
-        binding.quickstart.setOnCheckedChangeListener(configureFragmentViewModel::onStartOnBootChanged)
+        binding.quickstart.setOnCheckedChangeListener(
+            configureFragmentViewModel::onStartOnBootChanged
+        )
         binding.verboseLogs.isChecked = configureFragmentViewModel.verboseLogs.value
         setCheckedChangeListener(binding)
 

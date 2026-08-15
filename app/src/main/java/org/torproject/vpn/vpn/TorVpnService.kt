@@ -80,12 +80,20 @@ class TorVpnService : VpnService() {
     private var startCoroutineScope = CoroutineScope(Dispatchers.IO.limitedParallelism(1) + job)
     private var actionDebouncer = TaskDebouncer()
     private var observer: Observer<OnionmasqEvent>? = null
-    private var vpnStateFlow = combine(VpnStatusObservable.statusLiveData, VpnStatusObservable.dataUsage, VpnStatusObservable.hasInternetConnectivity) { connectionState, dataUsage, hasInternetConnectivity ->
+    private var vpnStateFlow = combine(
+        VpnStatusObservable.statusLiveData,
+        VpnStatusObservable.dataUsage,
+        VpnStatusObservable.hasInternetConnectivity
+    ) { connectionState, dataUsage, hasInternetConnectivity ->
         return@combine Triple(connectionState, dataUsage, hasInternetConnectivity)
     }.stateIn(
         scope = this.coroutineScope,
         started = SharingStarted.Eagerly,
-        initialValue = Triple(VpnStatusObservable.statusLiveData.value, VpnStatusObservable.dataUsage.value, VpnStatusObservable.hasInternetConnectivity.value)
+        initialValue = Triple(
+            VpnStatusObservable.statusLiveData.value,
+            VpnStatusObservable.dataUsage.value,
+            VpnStatusObservable.hasInternetConnectivity.value
+        )
     )
     private val mainHandler: Handler by lazy {
         Handler(mainLooper)
@@ -123,7 +131,11 @@ class TorVpnService : VpnService() {
         val notification: Notification = notificationManager.buildForegroundServiceNotification()
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                startForeground(VpnNotificationManager.NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED)
+                startForeground(
+                    VpnNotificationManager.NOTIFICATION_ID,
+                    notification,
+                    FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
+                )
             } else {
                 startForeground(VpnNotificationManager.NOTIFICATION_ID, notification)
             }
@@ -145,13 +157,16 @@ class TorVpnService : VpnService() {
         try {
             handler?.send(message)
         } catch (e: DeadObjectException) {
-            Log.e(TAG, "service ($taskID): launcher handler doesn't exist anymore. Timeout reached?\n${e.printStackTrace()}")
+            Log.e(
+                TAG,
+                "service ($taskID): launcher handler doesn't exist anymore. Timeout reached?",
+                e
+            )
         }
 
         val action = if (intent != null) intent.action else ""
         Log.v(TAG, "service ($taskID): enqueue task")
-        val isAlwaysOn = (intent == null || intent.component == null || intent.component!!.packageName != packageName)
-        if (isAlwaysOn) {
+        if (intent?.component == null || intent.component!!.packageName != packageName) {
             actionDebouncer.enqueueTask(taskID, ACTION_START_VPN) {
                 Log.v(TAG, "service ($taskID): enqueued task launched ACTION_START_VPN")
                 VpnStatusObservable.isAlwaysOnBooting.set(true)
@@ -322,7 +337,11 @@ class TorVpnService : VpnService() {
 
         collectionJob = this.coroutineScope.launch {
             vpnStateFlow.collect { triple ->
-                notificationManager.updateNotification(state = triple.first, dataUsage = triple.second, hasConnectivity = triple.third)
+                notificationManager.updateNotification(
+                    state = triple.first,
+                    dataUsage = triple.second,
+                    hasConnectivity = triple.third
+                )
             }
         }
     }
@@ -400,7 +419,11 @@ class TorVpnService : VpnService() {
             }
             Log.v(TAG, "service ($taskID): await startCoroutineScope")
             val success = waitCoroutineStarted.await(15, TimeUnit.SECONDS)
-            Log.v(TAG, "service ($taskID): ${if (success) "coroutine started in time" else "timeout reached"}")
+            if (success) {
+                Log.v(TAG, "service ($taskID): coroutine started in time")
+            } else {
+                Log.v(TAG, "service ($taskID): timeout reached")
+            }
             if (!success) {
                 // throw an error and stop the VPN
                 throw IllegalStateException("startCoroutine exceeded timeout to launch")
@@ -481,7 +504,9 @@ class TorVpnService : VpnService() {
         } else {
             // no app selected and protect all apps disabled: disallow all installed apps
             // in combination with Androids lockdown mode this blocks all apps internet connectivity
-            val installedPackages = packageManager.getInstalledApplications(PackageManager.GET_META_DATA)
+            val installedPackages = packageManager.getInstalledApplications(
+                PackageManager.GET_META_DATA
+            )
             for (appPackage in installedPackages) {
                 try {
                     builder.addDisallowedApplication(appPackage.packageName)

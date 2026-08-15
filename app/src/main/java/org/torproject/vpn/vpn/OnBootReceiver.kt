@@ -10,11 +10,15 @@ class OnBootReceiver : BroadcastReceiver() {
 
     val TAG = OnBootReceiver::class.java.simpleName
     override fun onReceive(context: Context?, intent: Intent?) {
-        if (intent?.action != Intent.ACTION_BOOT_COMPLETED && intent?.action != "android.intent.action.QUICKBOOT_POWERON") {
+        if (intent?.action != Intent.ACTION_BOOT_COMPLETED &&
+            intent?.action != "android.intent.action.QUICKBOOT_POWERON"
+        ) {
             return
         }
         context?.let {
-            if (PreferenceHelper(context).startOnBoot && !VpnStatusObservable.isAlwaysOnBooting.get()) {
+            if (PreferenceHelper(context).startOnBoot &&
+                !VpnStatusObservable.isAlwaysOnBooting.get()
+            ) {
                 if (VpnServiceCommand.prepareVpn(context) == null) {
                     VpnServiceCommand.startVpn(context)
                 } else {

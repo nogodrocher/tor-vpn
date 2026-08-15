@@ -55,7 +55,8 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
                     title = view.context.resources.getString(R.string.privacy_policy)
                 }
                 HELP_PAGE_PRIVATE_DNS -> {
-                    fileName = "offline/tor-vpn/encountering-issues/troubleshooting/index.html#tor-vpn-private-dns"
+                    fileName =
+                        "offline/tor-vpn/encountering-issues/troubleshooting/index.html#tor-vpn-private-dns"
                 }
                 else -> {
                     // defaults are already set
@@ -80,7 +81,9 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
 
         binding.wvHelp.webViewClient = LocalContentWebViewClient(assetLoader, backCallback)
         binding.wvHelp.loadUrl("file:///android_asset/help/$fileName")
-        binding.wvHelp.setBackgroundColor(ResourcesCompat.getColor(view.resources, R.color.surface, null))
+        binding.wvHelp.setBackgroundColor(
+            ResourcesCompat.getColor(view.resources, R.color.surface, null)
+        )
 
         ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
             val systemBarInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -97,8 +100,20 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
             return@setOnApplyWindowInsetsListener windowInsets
         }
         syncStatusBarWithCollapsingToolbar(binding.appBar)
-        applyInsetsToViewPadding(binding.appBar, left = true, top = true, right = true, bottom = false)
-        applyInsetsToViewPadding(binding.wvHelpContainer, left = true, top = false, right = true, bottom = false)
+        applyInsetsToViewPadding(
+            binding.appBar,
+            left = true,
+            top = true,
+            right = true,
+            bottom = false
+        )
+        applyInsetsToViewPadding(
+            binding.wvHelpContainer,
+            left = true,
+            top = false,
+            right = true,
+            bottom = false
+        )
     }
 
     private inner class LocalContentWebViewClient(

@@ -46,10 +46,30 @@ class AboutFragment : Fragment(R.layout.fragment_about), ClickHandler {
         binding.tvAboutDescription.text = getSpannableTextDescription()
 
         binding.tvAboutDescription.movementMethod = LinkMovementMethod.getInstance()
-        binding.tvAboutDescription.setLinkTextColor(ContextCompat.getColor(binding.root.context, R.color.tertiary))
-        applyInsetsToViewPadding(view = binding.appBar, left = true, top = true, right = true, bottom = false)
-        applyInsetsToViewPadding(binding.llContent, left = true, top = false, right = true, bottom = false)
-        applyInsetsToViewPadding(binding.nsContent, left = false, top = false, right = false, bottom = true)
+        binding.tvAboutDescription.setLinkTextColor(
+            ContextCompat.getColor(binding.root.context, R.color.tertiary)
+        )
+        applyInsetsToViewPadding(
+            view = binding.appBar,
+            left = true,
+            top = true,
+            right = true,
+            bottom = false
+        )
+        applyInsetsToViewPadding(
+            binding.llContent,
+            left = true,
+            top = false,
+            right = true,
+            bottom = false
+        )
+        applyInsetsToViewPadding(
+            binding.nsContent,
+            left = false,
+            top = false,
+            right = false,
+            bottom = true
+        )
     }
 
     private fun getSpannableTextDescription(): SpannableString {

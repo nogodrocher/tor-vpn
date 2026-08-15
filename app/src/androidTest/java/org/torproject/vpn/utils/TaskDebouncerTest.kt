@@ -94,7 +94,11 @@ class TaskDebouncerTest {
         assertEquals("expected 2 enqueued tasks", 2, debouncer.enqueued.get())
         assertEquals("expected 1 processed tasks", 1, debouncer.processed.size)
         assertEquals("expected processed task has id 2", 2, debouncer.processed.first().id)
-        assertEquals("expected processed task has sequence number 2L", 2L, debouncer.processed.first().seq)
+        assertEquals(
+            "expected processed task has sequence number 2L",
+            2L,
+            debouncer.processed.first().seq
+        )
     }
 
     @Test
@@ -117,9 +121,21 @@ class TaskDebouncerTest {
 
         assertEquals("expecting 4 tasks enqueued", 5, debouncer.enqueued.get())
         assertEquals("expecting 4 tasks processed", 4, debouncer.processed.size)
-        assertEquals("task with priority HIGH expected to be processed first", "high1", debouncer.processed.poll()?.type)
-        assertEquals("task with priority MEDIUM expected to be processed second", "med1", debouncer.processed.poll()?.type)
-        assertEquals("task with priority LOW expected to be processed third", "low1", debouncer.processed.poll()?.type)
+        assertEquals(
+            "task with priority HIGH expected to be processed first",
+            "high1",
+            debouncer.processed.poll()?.type
+        )
+        assertEquals(
+            "task with priority MEDIUM expected to be processed second",
+            "med1",
+            debouncer.processed.poll()?.type
+        )
+        assertEquals(
+            "task with priority LOW expected to be processed third",
+            "low1",
+            debouncer.processed.poll()?.type
+        )
     }
 
     @Test
@@ -171,8 +187,16 @@ class TaskDebouncerTest {
         advanceUntilIdle()
 
         assertEquals("expected 2 tasks to be queued", 2, debouncer.enqueued.get())
-        assertEquals("expected task A to be processed", 1, debouncer.processed.takeWhile { task -> task.type == "A" }.size)
-        assertEquals("expected task B to be dropped", 0, debouncer.processed.takeWhile { task -> task.type == "B" }.size)
+        assertEquals(
+            "expected task A to be processed",
+            1,
+            debouncer.processed.takeWhile { task -> task.type == "A" }.size
+        )
+        assertEquals(
+            "expected task B to be dropped",
+            0,
+            debouncer.processed.takeWhile { task -> task.type == "B" }.size
+        )
     }
 
     @Test
@@ -211,10 +235,25 @@ class TaskDebouncerTest {
         assertEquals("expected that 200 tasks have been enqueued", 200, debouncer.enqueued.get())
         Log.d("TEST", "processed: ${debouncer.processed}")
         assertEquals("expected that 5 tasks were processed", 5, debouncer.processed.size)
-        assertTrue("expected that A was processed", debouncer.processed.find { task -> task.type == "A" } != null)
-        assertTrue("expected that B was processed", debouncer.processed.find { task -> task.type == "B" } != null)
-        assertTrue("expected that C was processed", debouncer.processed.find { task -> task.type == "C" } != null)
-        assertTrue("expected that D was processed", debouncer.processed.find { task -> task.type == "D" } != null)
-        assertTrue("expected that quit was processed", debouncer.processed.find { task -> task.type == "quit" } != null)
+        assertTrue(
+            "expected that A was processed",
+            debouncer.processed.find { task -> task.type == "A" } != null
+        )
+        assertTrue(
+            "expected that B was processed",
+            debouncer.processed.find { task -> task.type == "B" } != null
+        )
+        assertTrue(
+            "expected that C was processed",
+            debouncer.processed.find { task -> task.type == "C" } != null
+        )
+        assertTrue(
+            "expected that D was processed",
+            debouncer.processed.find { task -> task.type == "D" } != null
+        )
+        assertTrue(
+            "expected that quit was processed",
+            debouncer.processed.find { task -> task.type == "quit" } != null
+        )
     }
 }

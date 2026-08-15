@@ -28,7 +28,10 @@ class LoggingListAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    fun setInsets(cutoutInsets: androidx.core.graphics.Insets, systemBarInsets: androidx.core.graphics.Insets) {
+    fun setInsets(
+        cutoutInsets: androidx.core.graphics.Insets,
+        systemBarInsets: androidx.core.graphics.Insets
+    ) {
         bottomInset = systemBarInsets.bottom
         leftInset = cutoutInsets.left + systemBarInsets.left
         rightInset = cutoutInsets.right + systemBarInsets.right
@@ -50,10 +53,16 @@ class LoggingListAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
         notifyDataSetChanged()
     }
 
-    inner class LogListItemViewHolder(val binding: LogItemBinding) : RecyclerView.ViewHolder(binding.root) {
+    inner class LogListItemViewHolder(
+        val binding: LogItemBinding
+    ) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: LogItem, position: Int) {
             if (position == 0) {
-                binding.container.background = ContextCompat.getDrawable(binding.root.context, R.drawable.log_item_top_background)
+                binding.container.background =
+                    ContextCompat.getDrawable(
+                        binding.root.context,
+                        R.drawable.log_item_top_background
+                    )
                 binding.container.setPadding(
                     defaultPadding + leftInset,
                     compactPadding,
@@ -61,7 +70,11 @@ class LoggingListAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
                     compactPadding
                 )
             } else if (position == (items.size - 1)) {
-                binding.container.background = ContextCompat.getDrawable(binding.root.context, R.drawable.log_item_bottom_background)
+                binding.container.background =
+                    ContextCompat.getDrawable(
+                        binding.root.context,
+                        R.drawable.log_item_bottom_background
+                    )
                 // set extra-padding to the last item
                 binding.container.setPadding(
                     defaultPadding + leftInset,
@@ -71,7 +84,9 @@ class LoggingListAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
                 )
             } else {
                 binding.container.background = null
-                binding.container.setBackgroundColor(ContextCompat.getColor(binding.root.context, R.color.surface_container_low))
+                binding.container.setBackgroundColor(
+                    ContextCompat.getColor(binding.root.context, R.color.surface_container_low)
+                )
                 binding.container.setPadding(
                     defaultPadding + leftInset,
                     compactPadding,

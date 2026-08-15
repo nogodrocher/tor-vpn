@@ -24,7 +24,8 @@ class MainActivity : AppCompatActivity() {
     lateinit var navController: NavController
     companion object {
         const val KEY_ACTION = "ACTION"
-        val ACTION_REQUEST_VPN_PERMISSON = MainActivity::class.java.simpleName + ".ACTION_REQUEST_VPN_PERMISSON"
+        val ACTION_REQUEST_VPN_PERMISSON =
+            MainActivity::class.java.simpleName + ".ACTION_REQUEST_VPN_PERMISSON"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,22 +35,24 @@ class MainActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         val navView: BottomNavigationView = binding.navView
-        val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment_activity_main) as NavHostFragment
+        val navHostFragment = supportFragmentManager.findFragmentById(
+            R.id.nav_host_fragment_activity_main
+        ) as NavHostFragment
         navController = navHostFragment.navController
 
         applyInsetsToViewPadding(navView, true, false, true, true)
 
         navView.setupWithNavController(navController)
 
-        val appBarConfiguration = AppBarConfiguration(
+        val appBarConfig = AppBarConfiguration(
             setOf(
                 R.id.navigation_connect,
                 R.id.navigation_help,
                 R.id.configure_fragment
             )
         )
-        navController.addOnDestinationChangedListener { _: NavController, destination: NavDestination, _: Bundle? ->
-            if (appBarConfiguration.topLevelDestinations.contains(destination.id)) {
+        navController.addOnDestinationChangedListener { _, destination: NavDestination, _ ->
+            if (appBarConfig.topLevelDestinations.contains(destination.id)) {
                 showBottomNavigationView(navView)
             } else {
                 hideBottomNavigationView(navView)
@@ -58,10 +61,11 @@ class MainActivity : AppCompatActivity() {
 
         handleIntentAction()
 
-        binding.navView.addOnLayoutChangeListener { view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
+        binding.navView.addOnLayoutChangeListener { view, _, top, _, bottom, _, _, _, _ ->
             viewModel.setNavigationBarHeight(bottom - top)
-            // in case the bottom navigation bar should be hidden, make sure that the bottom navigation bar is always moved completely out of the screen after rotation
-            if (!appBarConfiguration.topLevelDestinations.contains(navController.currentDestination?.id)) {
+            // in case the bottom navigation bar should be hidden, make sure that the
+            // bottom navigation bar is always moved completely out of the screen after rotation
+            if (!appBarConfig.topLevelDestinations.contains(navController.currentDestination?.id)) {
                 hideBottomNavigationView(view as BottomNavigationView, false)
             }
         }

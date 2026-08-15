@@ -14,7 +14,10 @@ import org.torproject.vpn.utils.applyInsetsToGuideLineBottom
 import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.navigateSafe
 
-class BetaInfoFragment : Fragment(R.layout.fragment_beta_info), ClickHandler, SharedPreferences.OnSharedPreferenceChangeListener {
+class BetaInfoFragment :
+    Fragment(R.layout.fragment_beta_info),
+    ClickHandler,
+    SharedPreferences.OnSharedPreferenceChangeListener {
 
     companion object {
         val TAG: String = BetaInfoFragment::class.java.simpleName
@@ -63,7 +66,10 @@ class BetaInfoFragment : Fragment(R.layout.fragment_beta_info), ClickHandler, Sh
     override fun onReportBugsClicked() {
         val bundle = Bundle()
         bundle.putInt("argHelpPageID", OfflineHelpFragment.HELP_PAGE_BUG_REPORT)
-        findNavController().navigateSafe(R.id.action_navigation_betaInfo_to_OfflineHelpFragment, bundle)
+        findNavController().navigateSafe(
+            R.id.action_navigation_betaInfo_to_OfflineHelpFragment,
+            bundle
+        )
     }
 
     override fun onLearnMoreClicked(v: View) {

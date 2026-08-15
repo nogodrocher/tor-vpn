@@ -11,11 +11,15 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentReportBugBottomSheetBinding
 
-class ReportBugBottomSheetFragment : BottomSheetDialogFragment(R.layout.fragment_report_bug_bottom_sheet), ReportBugClickHandler {
+class ReportBugBottomSheetFragment :
+    BottomSheetDialogFragment(R.layout.fragment_report_bug_bottom_sheet),
+    ReportBugClickHandler {
 
     override fun getTheme(): Int = R.style.bottom_sheet_dialog
 
-    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog = BottomSheetDialog(requireContext(), theme)
+    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+        return BottomSheetDialog(requireContext(), theme)
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

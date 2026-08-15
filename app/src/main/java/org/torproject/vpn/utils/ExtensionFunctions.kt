@@ -93,7 +93,9 @@ fun Int.dpToPx(context: Context): Int {
     message = "This method should only be called on devices with Android API levels below R (30)",
     level = DeprecationLevel.WARNING
 )
-fun View.onKeyboardVisibilityChanged(callback: (Boolean, Int) -> Unit): ViewTreeObserver.OnGlobalLayoutListener {
+fun View.onKeyboardVisibilityChanged(
+    callback: (Boolean, Int) -> Unit
+): ViewTreeObserver.OnGlobalLayoutListener {
     val initialHeight = this.rootView.height
     var previousKeyboardState = false
 

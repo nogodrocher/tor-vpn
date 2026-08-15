@@ -22,12 +22,7 @@ import org.torproject.vpn.ui.preview.ThemePreviewProvider
  * Composable to display data usage for an app
  */
 @Composable
-fun DataUsage(
-    modifier: Modifier = Modifier,
-    title: String,
-    dataUsage: String,
-    icon: Painter
-) {
+fun DataUsage(modifier: Modifier = Modifier, title: String, dataUsage: String, icon: Painter) {
     ListItem(
         modifier = modifier.width(IntrinsicSize.Max),
         colors = ListItemDefaults.colors(

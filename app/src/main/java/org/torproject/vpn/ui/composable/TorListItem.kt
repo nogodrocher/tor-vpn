@@ -37,11 +37,7 @@ import org.torproject.vpn.utils.getIconForPackage
  * @see AppListItem
  */
 @Composable
-fun TorListItem(
-    modifier: Modifier = Modifier,
-    app: App,
-    onClick: () -> Unit = {}
-) {
+fun TorListItem(modifier: Modifier = Modifier, app: App, onClick: () -> Unit = {}) {
     Column(
         modifier = modifier
             .width(appIconContainerSize)

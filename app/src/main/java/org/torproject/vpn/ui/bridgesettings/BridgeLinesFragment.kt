@@ -1,7 +1,6 @@
 package org.torproject.vpn.ui.bridgesettings
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.content.SharedPreferences
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.os.Build
@@ -17,6 +16,7 @@ import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.constraintlayout.widget.Guideline
 import androidx.core.content.ContextCompat
+import androidx.core.content.getSystemService
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
@@ -41,7 +41,9 @@ import org.torproject.vpn.utils.dpToPx
 import org.torproject.vpn.utils.isValidBridgeLine
 import org.torproject.vpn.utils.onKeyboardVisibilityChanged
 
-class BridgeLinesFragment : Fragment(R.layout.fragment_bridgelines), OnSharedPreferenceChangeListener {
+class BridgeLinesFragment :
+    Fragment(R.layout.fragment_bridgelines),
+    OnSharedPreferenceChangeListener {
 
     companion object {
         val TAG = BridgeLinesFragment::class.java.simpleName
@@ -80,7 +82,11 @@ class BridgeLinesFragment : Fragment(R.layout.fragment_bridgelines), OnSharedPre
             val lastLineEndsWithNewLine = text.endsWith("\n")
             val bridgeEntries = trimmed.split("\n")
 
-            val entriesToProcess = if (lastLineEndsWithNewLine) bridgeEntries else bridgeEntries.dropLast(1)
+            val entriesToProcess = if (lastLineEndsWithNewLine) {
+                bridgeEntries
+            } else {
+                bridgeEntries.dropLast(1)
+            }
             for (element in entriesToProcess) {
                 handleBridgeLine(binding, element)
             }
@@ -89,7 +95,9 @@ class BridgeLinesFragment : Fragment(R.layout.fragment_bridgelines), OnSharedPre
                 binding.textinputBridges.text = null
             } else {
                 binding.textinputBridges.setText(bridgeEntries.last())
-                binding.textinputBridges.text?.let { binding.textinputBridges.setSelection(it.length) }
+                binding.textinputBridges.text?.let {
+                    binding.textinputBridges.setSelection(it.length)
+                }
             }
         }
 
@@ -105,8 +113,8 @@ class BridgeLinesFragment : Fragment(R.layout.fragment_bridgelines), OnSharedPre
         }
 
         binding.textinputBridges.requestFocus()
-        val imm = binding.root.context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.showSoftInput(binding.textinputBridges, 0)
+        val imm = binding.root.context.getSystemService<InputMethodManager>()
+        imm?.showSoftInput(binding.textinputBridges, 0)
 
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -145,17 +153,17 @@ class BridgeLinesFragment : Fragment(R.layout.fragment_bridgelines), OnSharedPre
             }
             binding.root.requestLayout()
         } else {
-            ViewCompat.setOnApplyWindowInsetsListener(binding.scrollViewContainer) { view, windowInsets ->
-                val keyboardInsets = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
-                val systemBarInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+            ViewCompat.setOnApplyWindowInsetsListener(binding.scrollViewContainer) { view, insets ->
+                val keyboardInsets = insets.getInsets(WindowInsetsCompat.Type.ime())
+                val systemBarInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars())
                 calculateScrollViewHeightConstraints(keyboardInsets.bottom, systemBarInsets.bottom)
-                ViewCompat.onApplyWindowInsets(view, windowInsets)
+                ViewCompat.onApplyWindowInsets(view, insets)
             }
 
-            ViewCompat.setOnApplyWindowInsetsListener(binding.bottomGuideline) { view, windowInsets ->
-                val keyboardInsets = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
-                val systemBarInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-                val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
+            ViewCompat.setOnApplyWindowInsetsListener(binding.bottomGuideline) { view, insets ->
+                val keyboardInsets = insets.getInsets(WindowInsetsCompat.Type.ime())
+                val systemBarInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+                val cutoutInsets = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
 
                 val bottomGuideLineEnd = if (keyboardInsets.bottom == 0) {
                     // keyboard is not visible: set bottomGuideline above system navigation bar
@@ -168,7 +176,7 @@ class BridgeLinesFragment : Fragment(R.layout.fragment_bridgelines), OnSharedPre
                 }
 
                 (view as Guideline).setGuidelineEnd(bottomGuideLineEnd)
-                ViewCompat.onApplyWindowInsets(view, windowInsets)
+                ViewCompat.onApplyWindowInsets(view, insets)
             }
         }
 
@@ -186,7 +194,13 @@ class BridgeLinesFragment : Fragment(R.layout.fragment_bridgelines), OnSharedPre
         }
 
         // set app bar padding
-        applyInsetsToViewPadding(binding.appBar, left = true, top = true, right = true, bottom = false)
+        applyInsetsToViewPadding(
+            view = binding.appBar,
+            left = true,
+            top = true,
+            right = true,
+            bottom = false
+        )
     }
 
     override fun onDestroyView() {
@@ -215,16 +229,30 @@ class BridgeLinesFragment : Fragment(R.layout.fragment_bridgelines), OnSharedPre
      * (accessibility) settings into consideration.
      */
     private fun calculate(keyboardInsets: Int, systemBarInsets: Int) {
-        val parentContainerPaddingBottom = if (keyboardInsets == 0) binding.clContent.paddingBottom else 0
-        // the minimal height the input field view should show at least 2 lines, even on a small / low density screen or if font scaling was enabled
-        val twoLinesHeight = 2 * (TypedValue.applyDimension(COMPLEX_UNIT_SP, 16f, binding.root.context.resources.displayMetrics)).toInt()
-        // in order to dertermine the maximum input container size subtract all UI elements heights that are part of the parent container as well as
-        // the keyboard and insets. If accessibility settings are enabled the screen space might be too little
-        // to show all information on the screen while providing also sufficient space for the input field. In that case
-        // the twoLinesHeight size is applied and top content is pushed outside the screen in favor of the input field
+        val parentContainerPaddingBottom = if (keyboardInsets == 0) {
+            binding.clContent.paddingBottom
+        } else {
+            0
+        }
+        // the minimal height the input field view should show at least 2 lines,
+        // even on a small / low density screen or if font scaling was enabled
+        val twoLinesHeight = 2 * (
+            TypedValue.applyDimension(
+                COMPLEX_UNIT_SP,
+                16f,
+                binding.root.context.resources.displayMetrics
+            )
+            ).toInt()
+        // in order to determine the maximum input container size subtract all UI elements
+        // heights that are part of the parent container as well as the keyboard and insets.
+        // If accessibility settings are enabled the screen space might be too little to show all
+        // information on the screen while providing also sufficient space for the input field.
+        // In that case the twoLinesHeight size is applied and top content is pushed outside the
+        // screen in favor of the input field
         val maxHeight = (
             binding.clContent.height -
-                binding.tvDescription.height - binding.chipGroupBridgeType.height - binding.tvHelpline.height -
+                binding.tvDescription.height - binding.chipGroupBridgeType.height -
+                binding.tvHelpline.height -
                 keyboardInsets - systemBarInsets -
                 parentContainerPaddingBottom
             ).coerceAtLeast(twoLinesHeight.dpToPx(binding.root.context))
@@ -232,7 +260,9 @@ class BridgeLinesFragment : Fragment(R.layout.fragment_bridgelines), OnSharedPre
         // default minimal height is 150dp
         val minHeight = 150.dpToPx(binding.root.context).coerceAtMost(maxHeight)
 
-        binding.llScrollViewChild.minimumHeight = minHeight - binding.scrollViewContainer.marginTop - binding.scrollViewContainer.marginBottom
+        binding.llScrollViewChild.minimumHeight =
+            minHeight - binding.scrollViewContainer.marginTop -
+            binding.scrollViewContainer.marginBottom
         val constraintSet = ConstraintSet()
         constraintSet.clone(binding.clEditText)
         constraintSet.constrainMinHeight(binding.scrollViewContainer.id, minHeight)
@@ -263,7 +293,11 @@ class BridgeLinesFragment : Fragment(R.layout.fragment_bridgelines), OnSharedPre
         if (viewModel.addBridgeLine(trimmedLine)) {
             addChipView(binding, trimmedLine)
         } else {
-            Snackbar.make(binding.snackbarContainer, getString(R.string.duplicate_addresses), Toast.LENGTH_SHORT).show()
+            Snackbar.make(
+                binding.snackbarContainer,
+                getString(R.string.duplicate_addresses),
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
@@ -294,14 +328,19 @@ class BridgeLinesFragment : Fragment(R.layout.fragment_bridgelines), OnSharedPre
             viewModel.removeBridgeLine(newText)
             rootBinding.chipContainer.removeView(chipBinding.chip)
             textInput.requestFocus()
-            val imm = rootBinding.root.context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+            val imm = rootBinding.root.context.getSystemService<InputMethodManager>()
             imm?.showSoftInput(textInput, 0)
         }
         context?.let {
             chipBinding.chip.closeIconContentDescription = it.getString(R.string.remove_bridge)
             if (!value.isValidBridgeLine()) {
-                chipBinding.chip.closeIcon = ContextCompat.getDrawable(requireContext(), R.drawable.warning_circle_fill)
-                chipBinding.chip.closeIcon?.setTint(ContextCompat.getColor(requireContext(), R.color.error))
+                chipBinding.chip.closeIcon = ContextCompat.getDrawable(
+                    requireContext(),
+                    R.drawable.warning_circle_fill
+                )
+                chipBinding.chip.closeIcon?.setTint(
+                    ContextCompat.getColor(requireContext(), R.color.error)
+                )
             }
         }
         rootBinding.chipContainer.addView(chipBinding.chip)
@@ -311,7 +350,11 @@ class BridgeLinesFragment : Fragment(R.layout.fragment_bridgelines), OnSharedPre
     private fun updateBridgeState(isError: Boolean) {
         // Disable menu if there are errors
         binding.toolbar.menu.findItem(R.id.save)?.isEnabled = !isError
-        val containerBackground = if (isError) R.drawable.round_material_edittext_outline_error else R.drawable.round_material_edittext_outline
+        val containerBackground = if (isError) {
+            R.drawable.round_material_edittext_outline_error
+        } else {
+            R.drawable.round_material_edittext_outline
+        }
         val textColor = if (isError) R.color.error else R.color.primary
 
         binding.scrollViewContainer.setBackgroundResource(containerBackground)

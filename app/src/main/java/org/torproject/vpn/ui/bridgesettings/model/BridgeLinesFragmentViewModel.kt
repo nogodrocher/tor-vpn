@@ -23,7 +23,7 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
 
     val preferenceHelper = PreferenceHelper(application)
 
-    private val _bridgeLines: MutableLiveData<List<String>> = MutableLiveData(preferenceHelper.bridgeLines.distinct())
+    private val _bridgeLines = MutableLiveData(preferenceHelper.bridgeLines.distinct())
     val bridgeLines: LiveData<List<String>> get() = _bridgeLines
 
     val helperText: StateFlow<String> = bridgeLines.asFlow().map { bridgeLines ->
@@ -48,9 +48,17 @@ class BridgeLinesFragmentViewModel(application: Application) : AndroidViewModel(
         // count unique types
         val uniqueTypes = validationResults.map { it.third }.toSet()
         if (uniqueTypes.size > 1) {
-            return@map application.resources.getQuantityString(R.plurals.n_bridges, validCount, validCount)
+            return@map application.resources.getQuantityString(
+                R.plurals.n_bridges,
+                validCount,
+                validCount
+            )
         }
-        return@map application.resources.getQuantityString(R.plurals.n_bridges, validCount, "$validCount ${getBridgeTypeLabel(application, uniqueTypes.first())}".trim())
+        return@map application.resources.getQuantityString(
+            R.plurals.n_bridges,
+            validCount,
+            "$validCount ${getBridgeTypeLabel(application, uniqueTypes.first())}".trim()
+        )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Lazily,
