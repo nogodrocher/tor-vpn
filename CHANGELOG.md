@@ -4,6 +4,28 @@
 
 <!-- Key: New; Fixed; Improved; Deprecated; Removed; Security; Other -->
 
+## Beta 9 (1.9.0Beta)
+
+![A screenshot of VPN Beta 9](img/vpn-beta-9.png){width=512px}
+
+Beta 9 (1.9.0Beta) migrates the Apps screen to Jetpack Compose, which now includes the option to search your apps. This release also detects and displays a warning when a Private DNS provider hostname has been configured, which is not compatible with Tor.
+
+### New
+
+* The list of apps installed on your device is now searchable, making it significantly easier to find a specific app.
+* Tor VPN does not support setting a Private DNS provider hostname manually, as this bypasses Tor and reveals the sites you visit to your DNS provider. Now, Tor VPN will warn you and disconnect the VPN when a private DNS provider hostname has been configured.
+
+### Fixed
+
+* Restored some instructions that went missing from the top of the Add bridges dialog in Beta 5.
+* Addressed many small inconsistencies with Tor VPN's user interface while refactoring the Apps screen (more on that below).
+
+### Improved
+
+* Migrated the Apps screen (and its sub-screens) to [Jetpack Compose](https://developer.android.com/compose), Android's modern UI framework. This is phase one of a longer-term project to convert Tor VPN to Jetpack Compose and reduce our reliance on Android's legacy UI framework, [Views](https://developer.android.com/studio/views/layout-editor).
+
+---
+
 ## Beta 8 (1.8.0Beta)
 
 ![A screenshot of VPN Beta 8](img/vpn-beta-8.png){width=512px}
