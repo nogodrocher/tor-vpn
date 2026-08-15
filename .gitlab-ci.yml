@@ -96,7 +96,7 @@ lintDebug:
   interruptible: true
   stage: test
   script:
-    - ./gradlew -Pci --console=plain :app:lintUniversalDebug -PbuildDir=lint
+    - ./gradlew -Pci --console=plain :app:ktlintCheck :app:lintUniversalDebug -PbuildDir=lint
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
