@@ -223,17 +223,19 @@ class AppManager(private val context: Context) {
 
     private fun getMappedCategory(packageInfo: PackageInfo): Category {
         if (isValidTorPoweredApp(packageInfo.packageName)) return Category.TOR
-        return if (isOAndAbove) {
-            when (val category = packageInfo.applicationInfo?.category) {
-                ApplicationInfo.CATEGORY_UNDEFINED -> Category.OTHER
-                else -> systemToCategory.getOrDefault(category, Category.OTHER)
-            }
-        } else {
-            when {
+
+        fun customCategory(): Category {
+            return when {
                 browserPackages.contains(packageInfo.packageName) -> Category.BROWSER
                 isSystemApp(packageInfo) -> Category.SYSTEM
                 else -> Category.OTHER
             }
+        }
+
+        if (!isOAndAbove) return customCategory()
+        return when (val category = packageInfo.applicationInfo!!.category) {
+            ApplicationInfo.CATEGORY_UNDEFINED -> customCategory()
+            else -> systemToCategory.getOrElse(category, ::customCategory)
         }
     }
 
