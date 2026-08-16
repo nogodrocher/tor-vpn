@@ -10,8 +10,11 @@ import android.content.pm.ResolveInfo
 import android.content.pm.Signature
 import android.os.Build
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.core.net.toUri
 import androidx.paging.PagingSource
+import kotlin.collections.component1
+import kotlin.collections.component2
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -20,6 +23,7 @@ import org.torproject.onionmasq.OnionMasq
 import org.torproject.vpn.database.AppDatabase
 import org.torproject.vpn.database.app.App
 import org.torproject.vpn.database.app.Category
+import org.torproject.vpn.extensions.isOAndAbove
 import org.torproject.vpn.utils.PreferenceHelper
 
 class AppManager(private val context: Context) {
@@ -33,6 +37,11 @@ class AppManager(private val context: Context) {
 
     val protectedApps get() = appDao.protectedApps()
     val globalRouting get() = appDao.globalRouting()
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    val systemToCategory = Category.systemCategories.entries
+        .mapNotNull { (key, value) -> value?.let { it to key } }
+        .toMap()
 
     private val browserPackages = getInstalledBrowserPackages()
     private val appDao = AppDatabase
@@ -207,14 +216,25 @@ class AppManager(private val context: Context) {
             packageName = packageInfo.packageName,
             name = applicationInfo.loadLabel(packageManager).toString(),
             uid = applicationInfo.uid,
-            category = when {
-                isValidTorPoweredApp(packageInfo.packageName) -> Category.TOR
+            category = getMappedCategory(packageInfo),
+            isRoutingEnabled = true
+        )
+    }
+
+    private fun getMappedCategory(packageInfo: PackageInfo): Category {
+        if (isValidTorPoweredApp(packageInfo.packageName)) return Category.TOR
+        return if (isOAndAbove) {
+            when (val category = packageInfo.applicationInfo?.category) {
+                ApplicationInfo.CATEGORY_UNDEFINED -> Category.OTHER
+                else -> systemToCategory.getOrDefault(category, Category.OTHER)
+            }
+        } else {
+            when {
                 browserPackages.contains(packageInfo.packageName) -> Category.BROWSER
                 isSystemApp(packageInfo) -> Category.SYSTEM
                 else -> Category.OTHER
-            },
-            isRoutingEnabled = true
-        )
+            }
+        }
     }
 
     private suspend fun migrateProtectedAppsToDatabase() {

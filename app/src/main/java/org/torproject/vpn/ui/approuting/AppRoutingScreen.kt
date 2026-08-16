@@ -245,7 +245,7 @@ fun ScreenContent(
                             when (pagingItem) {
                                 is Category -> {
                                     CategoryHeader(
-                                        category = stringResource(pagingItem.localizedTitle),
+                                        category = pagingItem.localizedTitle(),
                                         canExpand = pagingItem.canExpand,
                                         isExpanded = isCategoryExpanded(pagingItem),
                                         listSize = categoryCount.getOrElse(pagingItem) { 0 },
