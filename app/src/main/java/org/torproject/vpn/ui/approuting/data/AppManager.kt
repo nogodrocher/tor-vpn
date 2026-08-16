@@ -15,6 +15,7 @@ import androidx.paging.PagingSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.torproject.onionmasq.OnionMasq
 import org.torproject.vpn.database.AppDatabase
@@ -89,7 +90,10 @@ class AppManager(private val context: Context) {
                 } else {
                     packageManager.getPackageInfo(packageName, flags)
                 }
-                mapToApp(packageInfo)?.let { app -> appDao.insert(listOf(app)) }
+                mapToApp(
+                    packageInfo = packageInfo,
+                    isRoutingEnabled = shouldProtectApp()
+                )?.let { app -> appDao.insert(listOf(app)) }
             } else {
                 appDao.delete(packageName)
             }
@@ -100,6 +104,7 @@ class AppManager(private val context: Context) {
      * Updates the internal database with the installed applications
      */
     suspend fun updateAppDatabase() {
+        val isGlobalRoutingEnabled = shouldProtectApp()
         val flags = PackageManager.GET_PERMISSIONS
         val packages = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             packageManager.getInstalledPackages(
@@ -109,7 +114,9 @@ class AppManager(private val context: Context) {
             packageManager.getInstalledPackages(flags)
         }
 
-        val apps = packages.mapNotNull { packageInfo -> mapToApp(packageInfo) }
+        val apps = packages.mapNotNull { packageInfo ->
+            mapToApp(packageInfo = packageInfo, isRoutingEnabled = isGlobalRoutingEnabled)
+        }
         val existingPackages = appDao.packages().toSet()
         val packagesToDelete = existingPackages - apps.map { it.packageName }.toSet()
 
@@ -119,6 +126,14 @@ class AppManager(private val context: Context) {
         if (preferenceHelper.shouldMigrateProtectedApps) {
             migrateProtectedAppsToDatabase()
             preferenceHelper.shouldMigrateProtectedApps = false
+        }
+    }
+
+    suspend fun shouldProtectApp(): Boolean {
+        return when {
+            // If there are no packages in database, protect everything as this may be first run
+            appDao.packages().isEmpty() -> true
+            else -> globalRouting.first().isProtectingAllApps
         }
     }
 
@@ -196,7 +211,7 @@ class AppManager(private val context: Context) {
         return browserPackageNames
     }
 
-    private fun mapToApp(packageInfo: PackageInfo): App? {
+    private fun mapToApp(packageInfo: PackageInfo, isRoutingEnabled: Boolean): App? {
         if (packageInfo.requestedPermissions?.contains(INTERNET) != true) return null
         val applicationInfo = packageInfo.applicationInfo ?: return null
         return App(
@@ -209,7 +224,7 @@ class AppManager(private val context: Context) {
                 isSystemApp(packageInfo) -> Category.SYSTEM
                 else -> Category.OTHER
             },
-            isRoutingEnabled = true
+            isRoutingEnabled = isRoutingEnabled
         )
     }
 
