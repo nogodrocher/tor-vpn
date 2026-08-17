@@ -359,9 +359,9 @@ private fun AppDetailScreenPreviewWithTor(@PreviewParameter(AppPreviewProvider::
 @Composable
 private fun AppDetailScreenPreviewNoTor(@PreviewParameter(AppPreviewProvider::class) app: App) {
     ScreenContent(
-        app = app,
+        app = app.copy(isRoutingEnabled = true),
         hasTorSupport = false,
         isVPNActive = true,
-        circuits = listOf(CircuitCountryCodes(arrayListOf("US", "JP", "BR", "ZA", "DE")))
+        circuits = listOf(CircuitCountryCodes(arrayListOf("US", "JP", "DE")))
     )
 }
