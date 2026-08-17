@@ -67,7 +67,7 @@ class BridgeSettingsFragment :
             viewLifecycleOwner
         ) { requestKey, bundle ->
             if (bundle.getBoolean(BridgeBotFragment.BUNDLE_KEY_SAVE_SUCCESSFUL)) {
-                Snackbar.make(requireView(), R.string.bridges, Snackbar.LENGTH_LONG)
+                Snackbar.make(requireView(), R.string.bridges_added, Snackbar.LENGTH_LONG)
                     .setAction(R.string.action_connect) {
                         startVPN()
                     }

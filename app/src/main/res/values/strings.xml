@@ -128,6 +128,7 @@
     <string name="bridge_option_obfs4_built">obfs4 (built-in)</string>
     <!-- content description for bridge settings image button in connection screen -->
     <string name="bridge_settings">Bridge settings</string>
+    <string name="bridges_added">Bridges added</string>
     <string name="bridges">Bridges</string>
     <string name="built_in_bridges">Your bridges</string>
     <string name="snowflake">Snowflake (built-in)</string>
