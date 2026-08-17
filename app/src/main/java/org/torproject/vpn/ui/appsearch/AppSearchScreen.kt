@@ -45,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -64,6 +65,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import org.torproject.vpn.R
 import org.torproject.vpn.database.app.App
+import org.torproject.vpn.database.app.Category
 import org.torproject.vpn.extensions.emptyPagingItems
 import org.torproject.vpn.ui.appsearch.model.AppSearchViewModel
 import org.torproject.vpn.ui.composable.AppListItem
@@ -101,15 +103,21 @@ fun AppSearchScreen(
 @Composable
 fun ScreenContent(
     onNavigateUp: () -> Unit = {},
+    initialQuery: String = "",
     searchResults: LazyPagingItems<App> = emptyPagingItems(),
     searchQueries: List<String> = emptyList(),
     onSearch: (String) -> Unit = {},
     onNavigateToAppDetail: (packageName: String) -> Unit = {},
     onUpdateRoutingStatus: (packageName: String, enabled: Boolean) -> Unit = { _, _ -> },
     onSaveSearchQuery: (query: String) -> Unit = {},
-    onClearSearchQueries: () -> Unit = {}
+    onClearSearchQueries: () -> Unit = {},
+    isPreview: Boolean = LocalInspectionMode.current,
+    isSpeechRecognitionAvailable: Boolean = when {
+        isPreview -> true
+        else -> SpeechRecognizer.isRecognitionAvailable(LocalContext.current)
+    }
 ) {
-    val textFieldState = rememberTextFieldState()
+    val textFieldState = rememberTextFieldState(initialText = initialQuery)
     val searchBarState = rememberContainedSearchBarState(
         initialValue = SearchBarValue.Expanded,
         animationSpecForCollapse = snap()
@@ -186,7 +194,7 @@ fun ScreenContent(
                         )
                     }
                 } else {
-                    if (SpeechRecognizer.isRecognitionAvailable(LocalContext.current)) {
+                    if (isSpeechRecognitionAvailable) {
                         IconButton(onClick = ::onRequestVoiceSearch) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_mic),
@@ -314,20 +322,49 @@ fun ScreenContent(
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
+private fun AppSearchScreenDefaultPreview() {
+    Column(modifier = Modifier.fillMaxSize()) {
+        ScreenContent()
+    }
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@Preview
+@Composable
 private fun AppSearchScreenResultsPreview(@PreviewParameter(AppPreviewProvider::class) app: App) {
-    val apps = List(15) { app.copy(packageName = Random.nextInt().toString()) }
+    val apps = List(5) {
+        app.copy(
+            packageName = Random.nextInt().toString(),
+            category = Category.entries.random()
+        )
+    }
     val results = MutableStateFlow(PagingData.from(apps)).collectAsLazyPagingItems()
-    ScreenContent(
-        searchResults = results
-    )
+    Column(modifier = Modifier.fillMaxSize()) {
+        ScreenContent(
+            searchResults = results,
+            initialQuery = "Tor VPN"
+        )
+    }
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
 private fun AppSearchScreenNoResultsPreview() {
-    val results = MutableStateFlow(PagingData.from(emptyList<App>())).collectAsLazyPagingItems()
-    ScreenContent(
-        searchResults = results
-    )
+    Column(modifier = Modifier.fillMaxSize()) {
+        ScreenContent(
+            initialQuery = "Tor VPN"
+        )
+    }
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@Preview
+@Composable
+private fun AppSearchScreenSavedQueriesPreview() {
+    Column(modifier = Modifier.fillMaxSize()) {
+        ScreenContent(
+            searchQueries = listOf("Tor VPN", "Tor Browser")
+        )
+    }
 }
