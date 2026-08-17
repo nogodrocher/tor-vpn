@@ -269,20 +269,28 @@ fun ScreenContent(
 @Preview
 @Composable
 private fun AppRoutingScreenPreview(@PreviewParameter(AppPreviewProvider::class) app: App) {
-    val apps = List(15) {
-        val int = Random.nextInt()
-        app.copy(
-            packageName = "$int",
-            name = "Test app $int",
-            isRoutingEnabled = true,
-            category = Category.entries.random()
-        )
-    }
-    val torApps = apps.filter { it.category == Category.TOR }
-    val nonTorApps = apps.filter { it.category != Category.TOR }.map { it as PagingItem }
+    val torAppsList = List(2) { app.copy(packageName = Random.nextInt().toString()) }
+    val torAppsFlow = MutableStateFlow(PagingData.from(torAppsList))
+
+    val nonTorAppsList = Category.entries
+        .filter { it != Category.TOR }
+        .flatMap { category ->
+            val header = listOf(category as PagingItem)
+            val apps = List(4) {
+                app.copy(
+                    packageName = Random.nextInt().toString(),
+                    isRoutingEnabled = true,
+                    category = category
+                )
+            }
+            header + apps
+        }
+
+    val nonTorAppsFlow = MutableStateFlow(PagingData.from(nonTorAppsList))
     ScreenContent(
-        torApps = MutableStateFlow(PagingData.from(torApps)).collectAsLazyPagingItems(),
-        nonTorApps = MutableStateFlow(PagingData.from(nonTorApps)).collectAsLazyPagingItems(),
-        isProtectAllAppsEnabled = true
+        torApps = torAppsFlow.collectAsLazyPagingItems(),
+        nonTorApps = nonTorAppsFlow.collectAsLazyPagingItems(),
+        isProtectAllAppsEnabled = true,
+        isVPNActive = true
     )
 }
