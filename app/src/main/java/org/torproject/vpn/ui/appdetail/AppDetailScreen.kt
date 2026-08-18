@@ -275,7 +275,10 @@ fun ScreenContent(
 
         if (circuits.isNotEmpty()) {
             Text(
-                text = stringResource(R.string.circuits),
+                text = when {
+                    circuits.size == 1 -> stringResource(R.string.circuit)
+                    else -> stringResource(R.string.circuits)
+                },
                 style = MaterialTheme.typography.titleSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

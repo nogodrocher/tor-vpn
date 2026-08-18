@@ -117,6 +117,7 @@
     <string name="connect_direct_to_tor">Connect directly to Tor</string>
 
     <string name="idle_toolbar_title">Tor VPN</string>
+    <string name="circuit">Circuit</string>
     <string name="circuits">Circuits</string>
     <string name="debugging">Debugging</string>
     <string name="use_a_bridge">Use bridges</string>
