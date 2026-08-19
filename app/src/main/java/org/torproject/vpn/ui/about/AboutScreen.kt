@@ -196,7 +196,7 @@ fun ScreenContent(
                         url = Constants.URL_WEBSITE,
                         styles = TextLinkStyles(
                             style = SpanStyle(
-                                color = MaterialTheme.colorScheme.primary,
+                                color = MaterialTheme.colorScheme.tertiary,
                                 textDecoration = TextDecoration.None
                             )
                         ),
