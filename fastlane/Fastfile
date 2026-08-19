@@ -1,0 +1,16 @@
+default_platform(:android)
+
+platform :android do
+  desc "Build debug and test APKs for screenshot testing"
+  lane :build do
+    gradle(
+      tasks: ["assembleArm64v8aDebug", "assembleArm64v8aDebugAndroidTest"]
+    )
+  end
+
+  desc "Build APKs and capture localized screenshots with Screengrab"
+  lane :screenshots do |options|
+    build
+    screengrab(options)
+  end
+end

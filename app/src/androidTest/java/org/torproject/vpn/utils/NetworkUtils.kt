@@ -22,8 +22,7 @@ object NetworkUtils {
             }
             maxTries++
         }
-
-        return null
+        return getJsonFromIpWhoIs().optString("country").ifBlank { null }
     }
 
     /**
@@ -39,7 +38,7 @@ object NetworkUtils {
             }
             maxTries++
         }
-        return null
+        return getJsonFromIpify().optString("ip").ifBlank { null }
     }
 
     /**
@@ -47,12 +46,30 @@ object NetworkUtils {
      */
     private fun getJsonFromGeoIPService(): JSONObject {
         val url = URL("https://wtfismyip.com/json")
+        return getJson(url)
+    }
+
+    private fun getJsonFromIpify(): JSONObject {
+        val url = URL("https://api.ipify.org?format=json")
+        return getJson(url)
+    }
+
+    private fun getJsonFromIpWhoIs(): JSONObject {
+        val url = URL("https://ipwho.is/")
+        return getJson(url)
+    }
+
+    private fun getJson(url: URL): JSONObject {
         val connection = url.openConnection() as HttpsURLConnection
+        connection.connectTimeout = 10_000
+        connection.readTimeout = 10_000
         val response = StringBuilder()
 
         try {
             val streamReader = InputStreamReader(BufferedInputStream(connection.inputStream))
             readResponse(streamReader, response)
+        } catch (exception: IOException) {
+            exception.printStackTrace()
         } catch (exception: RuntimeException) {
             exception.printStackTrace()
         } finally {
