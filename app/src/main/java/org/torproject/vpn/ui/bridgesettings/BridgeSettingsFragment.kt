@@ -117,7 +117,7 @@ class BridgeSettingsFragment :
     fun startVPN() {
         // Navigate to ConnectFragment and trigger connect action
         parentFragmentManager.setFragmentResult(TRIGGER_ACTION_CONNECT, Bundle())
-        findNavController().navigate(R.id.navigation_connect)
+        findNavController().popBackStack()
     }
 
     override fun onManualBridgeSelectionClicked(v: View) {
