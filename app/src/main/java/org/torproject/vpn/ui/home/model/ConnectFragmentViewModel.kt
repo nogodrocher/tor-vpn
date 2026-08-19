@@ -135,9 +135,11 @@ class ConnectFragmentViewModel(
         if (connectivityHandler.isPrivateDnsEnforced) {
             VpnStatusObservable.update(PRIVATE_DNS_ERROR)
         } else {
-            when (state.value.previous) {
-                INIT -> VpnStatusObservable.update(INIT)
-                else -> VpnStatusObservable.update(DISCONNECTED)
+            if (state.value.current == PRIVATE_DNS_ERROR) {
+                when (state.value.previous) {
+                    INIT -> VpnStatusObservable.update(INIT)
+                    else -> VpnStatusObservable.update(DISCONNECTED)
+                }
             }
         }
     }
