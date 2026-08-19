@@ -98,7 +98,7 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
     }
 
     override fun onAppIconClicked(v: View) {
-        findNavController().navigateSafe(R.id.action_configureFragment_to_appearanceFragment)
+        requireContext().navigateTo(Destination.IconSetting)
     }
 
     override fun onAboutClicked(v: View) {

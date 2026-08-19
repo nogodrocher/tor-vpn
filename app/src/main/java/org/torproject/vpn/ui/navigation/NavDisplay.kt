@@ -10,6 +10,7 @@ import org.torproject.vpn.ui.about.AboutScreen
 import org.torproject.vpn.ui.appdetail.AppDetailScreen
 import org.torproject.vpn.ui.approuting.AppRoutingScreen
 import org.torproject.vpn.ui.appsearch.AppSearchScreen
+import org.torproject.vpn.ui.iconsetting.IconSettingScreen
 
 /**
  * Navigation display for compose screens
@@ -58,6 +59,10 @@ fun NavDisplay(startDestination: Destination, onCloseRequest: () -> Unit) {
 
             entry<Destination.About> {
                 AboutScreen(onNavigateUp = ::onNavigateUp)
+            }
+
+            entry<Destination.IconSetting> {
+                IconSettingScreen(onNavigateUp = ::onNavigateUp)
             }
         }
     )

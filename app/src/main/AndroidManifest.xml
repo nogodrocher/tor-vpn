@@ -51,7 +51,7 @@
             android:launchMode="singleInstance">
         </activity>
         <activity-alias
-            android:name="org.torproject.vpn.ui.iconsetting.model.LauncherDefault"
+            android:name="org.torproject.vpn.ui.iconsetting.model.Launcher$Default"
             android:enabled="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
@@ -65,7 +65,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.torproject.vpn.ui.iconsetting.model.LauncherGarden"
+            android:name="org.torproject.vpn.ui.iconsetting.model.Launcher$Garden"
             android:enabled="false"
             android:icon="@mipmap/ic_launcher_garden"
             android:roundIcon="@mipmap/ic_launcher_garden_round"
@@ -79,7 +79,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.torproject.vpn.ui.iconsetting.model.LauncherWeather"
+            android:name="org.torproject.vpn.ui.iconsetting.model.Launcher$Weather"
             android:enabled="false"
             android:icon="@mipmap/ic_launcher_weather"
             android:roundIcon="@mipmap/ic_launcher_weather_round"
@@ -93,7 +93,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.torproject.vpn.ui.iconsetting.model.LauncherPingPong"
+            android:name="org.torproject.vpn.ui.iconsetting.model.Launcher$PingPong"
             android:enabled="false"
             android:icon="@mipmap/ic_launcher_pingpong"
             android:roundIcon="@mipmap/ic_launcher_pingpong_round"
