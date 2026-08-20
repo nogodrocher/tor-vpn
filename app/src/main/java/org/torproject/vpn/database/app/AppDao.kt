@@ -19,7 +19,23 @@ interface AppDao {
         """
         SELECT * FROM apps 
         WHERE category != 'TOR'
-        ORDER BY category ASC, name ASC
+        ORDER BY
+            CASE category
+                WHEN 'BROWSER' THEN 1
+                WHEN 'SOCIAL' THEN 2
+                WHEN 'PRODUCTIVITY' THEN 3
+                WHEN 'ACCESSIBILITY' THEN 4
+                WHEN 'AUDIO' THEN 5
+                WHEN 'GAME' THEN 6
+                WHEN 'IMAGE' THEN 7
+                WHEN 'MAPS' THEN 8
+                WHEN 'NEWS' THEN 9
+                WHEN 'VIDEO' THEN 10
+                WHEN 'OTHER' THEN 11
+                WHEN 'SYSTEM' THEN 12
+                ELSE 13
+            END ASC,
+            name ASC
     """
     )
     fun pagedNonTorApps(): PagingSource<Int, App>

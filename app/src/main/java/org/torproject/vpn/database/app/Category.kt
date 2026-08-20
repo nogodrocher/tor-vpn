@@ -18,19 +18,22 @@ enum class Category(
     val canExpand: Boolean = false,
     val isExpandedByDefault: Boolean = true
 ) : PagingItem {
+    // Custom
     TOR,
     BROWSER,
-    GAME,
-    AUDIO,
-    VIDEO,
-    IMAGE,
-    SOCIAL,
-    NEWS,
-    MAPS,
-    PRODUCTIVITY,
-    ACCESSIBILITY,
     OTHER,
-    SYSTEM(canExpand = true, isExpandedByDefault = false);
+    SYSTEM(canExpand = true, isExpandedByDefault = false),
+
+    // System
+    ACCESSIBILITY,
+    AUDIO,
+    GAME,
+    IMAGE,
+    MAPS,
+    NEWS,
+    PRODUCTIVITY,
+    SOCIAL,
+    VIDEO;
 
     override val itemKey: String
         get() = this.name
