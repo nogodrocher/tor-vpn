@@ -3,7 +3,9 @@ package org.torproject.vpn.database.app
 import androidx.paging.PagingSource
 import androidx.room3.Dao
 import androidx.room3.DaoReturnTypeConverters
+import androidx.room3.Insert
 import androidx.room3.MapColumn
+import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import androidx.room3.Transaction
 import androidx.room3.paging.PagingSourceDaoReturnTypeConverter
@@ -61,34 +63,32 @@ interface AppDao {
     )
     fun search(query: String): PagingSource<Int, App>
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(app: App): Long
+
     @Query(
         """
-        INSERT INTO apps (packageName, name, uid, category, isRoutingEnabled)
-        VALUES (:packageName, :name, :uid, :category, :isRoutingEnabled)
-        ON CONFLICT (packageName) DO UPDATE SET
-            name = excluded.name,
-            uid = excluded.uid,
-            category = excluded.category
+        UPDATE apps 
+        SET name = :name, uid = :uid, category = :category 
+        WHERE packageName = :packageName
     """
     )
-    suspend fun insert(
-        packageName: String,
-        name: String,
-        uid: Int,
-        category: String,
-        isRoutingEnabled: Boolean
-    )
+    suspend fun update(packageName: String, name: String, uid: Int, category: String)
 
     @Transaction
     suspend fun insert(apps: List<App>) {
         apps.forEach { app ->
-            insert(
-                packageName = app.packageName,
-                name = app.name,
-                uid = app.uid,
-                category = app.category.name,
-                isRoutingEnabled = app.isRoutingEnabled
-            )
+            val id = insert(app)
+
+            // App already exists, update the data instead
+            if (id == -1L) {
+                update(
+                    packageName = app.packageName,
+                    name = app.name,
+                    uid = app.uid,
+                    category = app.category.name
+                )
+            }
         }
     }
 
