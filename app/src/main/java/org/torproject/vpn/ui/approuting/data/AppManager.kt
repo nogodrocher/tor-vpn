@@ -81,15 +81,19 @@ class AppManager(private val context: Context) {
 
             if (isInstalled) {
                 val flags = PackageManager.GET_PERMISSIONS
-                val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    packageManager.getPackageInfo(
-                        packageName,
-                        PackageManager.PackageInfoFlags.of(flags.toLong())
-                    )
-                } else {
-                    packageManager.getPackageInfo(packageName, flags)
+                try {
+                    val packageInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        packageManager.getPackageInfo(
+                            packageName,
+                            PackageManager.PackageInfoFlags.of(flags.toLong())
+                        )
+                    } else {
+                        packageManager.getPackageInfo(packageName, flags)
+                    }
+                    mapToApp(packageInfo)?.let { app -> appDao.insert(listOf(app)) }
+                } catch (e: PackageManager.NameNotFoundException) {
+                    Log.w(TAG, "Package not found: $packageName", e)
                 }
-                mapToApp(packageInfo)?.let { app -> appDao.insert(listOf(app)) }
             } else {
                 appDao.delete(packageName)
             }
