@@ -1,7 +1,6 @@
 package org.torproject.vpn.ui.about
 
 import android.content.Intent
-import android.text.format.DateUtils
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,6 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -46,6 +46,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.core.net.toUri
+import java.text.SimpleDateFormat
+import java.util.Date
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.Constants
 import org.torproject.vpn.R
@@ -64,16 +66,13 @@ import org.torproject.vpn.utils.getIconForPackage
 fun AboutScreen(onNavigateUp: () -> Unit) {
     val context = LocalContext.current
     val versionNameRegex = Regex("""\d+\.\d+\.\d+""")
+    val simpleDateFormat = SimpleDateFormat("yyyy/MM/dd", LocalLocale.current.platformLocale)
     val packageInfo = context.packageManager.getPackageInfo(BuildConfig.APPLICATION_ID, 0)
 
     ScreenContent(
         onNavigateUp = onNavigateUp,
         versionName = versionNameRegex.find(BuildConfig.VERSION_NAME)!!.value,
-        lastUpdated = DateUtils.formatDateTime(
-            context,
-            packageInfo.lastUpdateTime,
-            DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR or DateUtils.FORMAT_ABBREV_ALL
-        ),
+        lastUpdated = simpleDateFormat.format(Date(packageInfo.lastUpdateTime)),
         onOpenUrl = { url ->
             Intent(Intent.ACTION_VIEW).also { intent ->
                 intent.data = url.toUri()
