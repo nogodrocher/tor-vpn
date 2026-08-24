@@ -22,7 +22,7 @@ import org.torproject.vpn.ui.exitselection.data.ExitNodeAdapter
 import org.torproject.vpn.ui.exitselection.model.ExitSelectionFragmentViewModel
 import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
 import org.torproject.vpn.utils.applyInsetsToViewPadding
-import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
+import org.torproject.vpn.utils.setStatusBarColor
 
 class ExitSelectionFragment : Fragment() {
     companion object {
@@ -61,7 +61,7 @@ class ExitSelectionFragment : Fragment() {
         ContextCompat.getDrawable(binding.root.context, R.drawable.divider)?.let {
             dividerItemDecoration.setDrawable(it)
         }
-        syncStatusBarWithCollapsingToolbar(binding.appBar)
+        setStatusBarColor(binding.appBar)
 
         val c: Context = binding.root.context
         applyInsetsToViewPadding(

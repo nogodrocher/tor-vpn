@@ -19,7 +19,7 @@ import androidx.webkit.WebViewClientCompat
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentOfflineHelpBinding
 import org.torproject.vpn.utils.applyInsetsToViewPadding
-import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
+import org.torproject.vpn.utils.setStatusBarColor
 
 class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
     companion object {
@@ -99,7 +99,7 @@ class OfflineHelpFragment : Fragment(R.layout.fragment_offline_help) {
             )
             return@setOnApplyWindowInsetsListener windowInsets
         }
-        syncStatusBarWithCollapsingToolbar(binding.appBar)
+        setStatusBarColor(binding.appBar)
         applyInsetsToViewPadding(
             binding.appBar,
             left = true,

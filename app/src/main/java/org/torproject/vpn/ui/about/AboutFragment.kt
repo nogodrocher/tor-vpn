@@ -20,7 +20,7 @@ import org.torproject.vpn.databinding.FragmentAboutBinding
 import org.torproject.vpn.ui.about.model.AboutFragmentViewModel
 import org.torproject.vpn.ui.glide.ApplicationInfoModel
 import org.torproject.vpn.utils.applyInsetsToViewPadding
-import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
+import org.torproject.vpn.utils.setStatusBarColor
 
 class AboutFragment : Fragment(R.layout.fragment_about), ClickHandler {
 
@@ -36,7 +36,7 @@ class AboutFragment : Fragment(R.layout.fragment_about), ClickHandler {
         binding.toolbar.setNavigationOnClickListener {
             findNavController().popBackStack()
         }
-        syncStatusBarWithCollapsingToolbar(binding.appBar)
+        setStatusBarColor(binding.appBar)
 
         Glide.with(binding.root.context)
             .load(ApplicationInfoModel(viewModel.appId))

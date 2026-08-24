@@ -420,13 +420,19 @@ fun getBridgeTypeLabel(c: Context, type: String?): String {
 }
 
 @Suppress("DEPRECATION")
-fun Fragment.syncStatusBarWithCollapsingToolbar(appBarLayout: AppBarLayout) {
+fun Fragment.setStatusBarColor(
+    appBarLayout: AppBarLayout? = null,
+    @ColorRes colorRes: Int? = null
+) {
     // statusBarColor is deprecated and a no-op on API 35+ with edge-to-edge
     // https://developer.android.com/about/versions/16/behavior-changes-16#edge-to-edge
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) return
-    appBarLayout.addOnOffsetChangedListener { layout, verticalOffset ->
-        val window = requireActivity().window
-        window.statusBarColor = appBarLayout.solidColor
+    if (appBarLayout != null) {
+        appBarLayout.addOnOffsetChangedListener { _, _ ->
+            requireActivity().window.statusBarColor = appBarLayout.solidColor
+        }
+    } else if (colorRes != null) {
+        requireActivity().window.statusBarColor = ContextCompat.getColor(requireContext(), colorRes)
     }
 }
 

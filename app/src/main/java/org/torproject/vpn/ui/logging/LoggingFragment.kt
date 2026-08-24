@@ -20,7 +20,7 @@ import org.torproject.vpn.databinding.FragmentLoggingBinding
 import org.torproject.vpn.ui.logging.data.LoggingListAdapter
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyInsetsToViewPadding
-import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
+import org.torproject.vpn.utils.setStatusBarColor
 
 class LoggingFragment : Fragment(R.layout.fragment_logging) {
 
@@ -59,7 +59,7 @@ class LoggingFragment : Fragment(R.layout.fragment_logging) {
         binding.toolbar.setNavigationOnClickListener {
             findNavController().popBackStack()
         }
-        syncStatusBarWithCollapsingToolbar(binding.appBar)
+        setStatusBarColor(binding.appBar)
         binding.toolbar.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 R.id.copy -> {

@@ -50,6 +50,7 @@ import org.torproject.vpn.utils.applyInsetsToGuideLineBottom
 import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.getDpInPx
 import org.torproject.vpn.utils.navigateSafe
+import org.torproject.vpn.utils.setStatusBarColor
 import org.torproject.vpn.utils.startVectorAnimationWithEndCallback
 import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.VpnServiceCommand
@@ -136,6 +137,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
             binding.lowerGuidelineActionBtns,
             requireContext().resources.getDimension(R.dimen.connection_button_lower_guideline)
         )
+        setStatusBarColor(colorRes = R.color.surface)
         binding.lifecycleOwner = viewLifecycleOwner
         binding.viewModel = connectFragmentViewModel
 

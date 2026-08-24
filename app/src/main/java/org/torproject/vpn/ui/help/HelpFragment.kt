@@ -13,7 +13,7 @@ import org.torproject.vpn.MainActivityViewModel
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentHelpBinding
 import org.torproject.vpn.utils.navigateSafe
-import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
+import org.torproject.vpn.utils.setStatusBarColor
 
 class HelpFragment : Fragment(R.layout.fragment_help), ClickHandler {
 
@@ -53,7 +53,7 @@ class HelpFragment : Fragment(R.layout.fragment_help), ClickHandler {
         }
 
         binding.handler = this
-        syncStatusBarWithCollapsingToolbar(binding.appBar)
+        setStatusBarColor(binding.appBar)
 
         ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
             val systemBarInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())

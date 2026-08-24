@@ -22,7 +22,7 @@ import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
 import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.navigateSafe
-import org.torproject.vpn.utils.syncStatusBarWithCollapsingToolbar
+import org.torproject.vpn.utils.setStatusBarColor
 
 class BridgeSettingsFragment :
     Fragment(R.layout.fragment_bridgesettings),
@@ -60,7 +60,7 @@ class BridgeSettingsFragment :
             findNavController().popBackStack()
         }
 
-        syncStatusBarWithCollapsingToolbar(binding.appBar)
+        setStatusBarColor(binding.appBar)
 
         parentFragmentManager.setFragmentResultListener(
             BridgeBotFragment.REQUEST_KEY_BRIDGE_SAVE_RESULT,

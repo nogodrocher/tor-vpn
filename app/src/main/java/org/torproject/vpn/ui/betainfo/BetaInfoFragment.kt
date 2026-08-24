@@ -13,6 +13,7 @@ import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyInsetsToGuideLineBottom
 import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.navigateSafe
+import org.torproject.vpn.utils.setStatusBarColor
 
 class BetaInfoFragment :
     Fragment(R.layout.fragment_beta_info),
@@ -42,6 +43,7 @@ class BetaInfoFragment :
             defaultTop = resources.getDimension(R.dimen.compact_padding)
         )
         applyInsetsToGuideLineBottom(binding.guidelineButtons)
+        setStatusBarColor(colorRes = R.color.surface)
 
         activity?.onBackPressedDispatcher?.addCallback(
             viewLifecycleOwner,
