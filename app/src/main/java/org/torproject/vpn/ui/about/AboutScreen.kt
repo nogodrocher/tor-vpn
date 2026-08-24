@@ -196,8 +196,8 @@ fun ScreenContent(
                         url = Constants.URL_WEBSITE,
                         styles = TextLinkStyles(
                             style = SpanStyle(
-                                color = MaterialTheme.colorScheme.tertiary,
-                                textDecoration = TextDecoration.None
+                                color = MaterialTheme.colorScheme.primary,
+                                textDecoration = TextDecoration.Underline
                             )
                         ),
                         linkInteractionListener = { onOpenUrl(Constants.URL_WEBSITE) }
