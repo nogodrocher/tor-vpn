@@ -113,6 +113,12 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
         preferenceHelper = PreferenceHelper(requireContext())
         preferenceHelper.registerListener(this)
         _binding = FragmentConnectBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
         val c = binding.root.context
         applyInsetsToViewPadding(
             binding.toolbar,
@@ -246,19 +252,19 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                         }
                     }
                 }
-            }
-        }
 
-        viewLifecycleOwner.lifecycleScope.launch {
-            connectFragmentViewModel.state.collect { state ->
-                if (state.previous == ConnectionState.PRIVATE_DNS_ERROR) {
-                    Snackbar.make(
-                        binding.root,
-                        R.string.error_private_dns_hint,
-                        Snackbar.LENGTH_SHORT
-                    ).apply {
-                        anchorView = binding.tvConnectActionBtn
-                        show()
+                launch {
+                    connectFragmentViewModel.state.collect { state ->
+                        if (state.previous == ConnectionState.PRIVATE_DNS_ERROR) {
+                            Snackbar.make(
+                                binding.root,
+                                R.string.error_private_dns_hint,
+                                Snackbar.LENGTH_SHORT
+                            ).apply {
+                                anchorView = binding.tvConnectActionBtn
+                                show()
+                            }
+                        }
                     }
                 }
             }
@@ -285,8 +291,6 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                 )
             )
         }
-
-        return binding.root
     }
 
     override fun onResume() {
