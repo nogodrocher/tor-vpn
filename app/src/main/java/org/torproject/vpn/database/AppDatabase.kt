@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room3.Database
 import androidx.room3.Room
 import androidx.room3.RoomDatabase
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import org.torproject.vpn.database.app.App
 import org.torproject.vpn.database.app.AppDao
 
@@ -29,7 +30,7 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     DATABASE_APP
-                ).build()
+                ).setDriver(BundledSQLiteDriver()).build()
 
                 INSTANCE = instance
                 instance

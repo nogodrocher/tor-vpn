@@ -19,6 +19,7 @@ navigationSafeArgsGradlePlugin = "2.9.8"
 retrofit = "3.0.0"
 room = "3.0.1"
 serialization = "1.11.0"
+sqlite = "2.7.0"
 workRuntimeKtx = "2.11.2"
 
 [plugins]
@@ -105,6 +106,7 @@ androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx"
 androidx-room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room" }
 androidx-room3-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room" }
 androidx-room3-paging = { module = "androidx.room3:room3-paging", version.ref = "room" }
+androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
 
 # Paging
 androidx-paging-compose = { module = "androidx.paging:paging-compose", version.ref = "paging" }
@@ -196,7 +198,8 @@ navigation3 = [
 
 room3 = [
     'androidx-room3-runtime',
-    'androidx-room3-paging'
+    'androidx-room3-paging',
+    'androidx-sqlite-bundled'
 ]
 
 paging3 = [
