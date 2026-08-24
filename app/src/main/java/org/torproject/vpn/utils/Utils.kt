@@ -419,6 +419,31 @@ fun getBridgeTypeLabel(c: Context, type: String?): String {
     return ""
 }
 
+fun PreferenceHelper.Companion.BridgeType.getDisplayLabel(
+    context: Context,
+    bridgeLines: List<String>
+): String {
+    return when (this) {
+        PreferenceHelper.Companion.BridgeType.None -> context.getString(
+            R.string.connect_direct_to_tor
+        )
+        PreferenceHelper.Companion.BridgeType.Snowflake -> context.getString(
+            R.string.snowflake_built_in
+        )
+        PreferenceHelper.Companion.BridgeType.Obfs4 -> context.getString(R.string.obfs4_built_in)
+        PreferenceHelper.Companion.BridgeType.Manual -> {
+            val uniqueTypes = bridgeLines.mapNotNull { it.bridgeType() }.toSet()
+            if (uniqueTypes.size > 1) {
+                return context.getString(R.string.multiple_added_by_you)
+            }
+            val firstType = uniqueTypes.firstOrNull() ?: BridgeLineParser.VANILLA
+            val typeLabel = getBridgeTypeLabel(context, firstType)
+            val arg = typeLabel.ifEmpty { context.getString(R.string.bridges) }
+            context.getString(R.string.bridge_type_added_by_you, arg).trim()
+        }
+    }
+}
+
 @Suppress("DEPRECATION")
 fun Fragment.setStatusBarColor(
     appBarLayout: AppBarLayout? = null,

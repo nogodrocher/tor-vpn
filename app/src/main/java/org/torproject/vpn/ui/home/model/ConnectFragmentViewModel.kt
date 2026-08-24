@@ -29,16 +29,13 @@ import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import org.torproject.onionmasq.BridgeLineParser
 import org.torproject.onionmasq.ConnectivityHandler
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.PreferenceHelper
-import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.PreferenceHelper.Companion.SHOULD_SHOW_GUIDE
-import org.torproject.vpn.utils.bridgeType
-import org.torproject.vpn.utils.getBridgeTypeLabel
+import org.torproject.vpn.utils.getDisplayLabel
 import org.torproject.vpn.utils.getFlagByCountryCode
 import org.torproject.vpn.vpn.ConnectionState.CONNECTED
 import org.torproject.vpn.vpn.ConnectionState.CONNECTING
@@ -441,27 +438,10 @@ class ConnectFragmentViewModel(
     }
 
     private fun getConnectionString(): String {
-        return when (preferenceHelper.bridgeType) {
-            BridgeType.None -> application.getString(R.string.connect_direct_to_tor)
-            BridgeType.Snowflake -> application.getString(R.string.snowflake_built_in)
-            BridgeType.Obfs4 -> application.getString(R.string.obfs4_built_in)
-            BridgeType.Manual -> preferenceHelper.bridgeLines.toList().let { bridgeLines ->
-                val uniqueTypes = bridgeLines.mapNotNull { it.bridgeType() }.toSet()
-
-                if (uniqueTypes.size > 1) {
-                    application.getString(R.string.multiple_added_by_you)
-                }
-                val arg = if (uniqueTypes.first() == BridgeLineParser.VANILLA) {
-                    application.getString(R.string.bridges)
-                } else {
-                    getBridgeTypeLabel(application, uniqueTypes.first())
-                }
-                application.getString(
-                    R.string.bridge_type_added_by_you,
-                    arg
-                ).trim()
-            }
-        }
+        return preferenceHelper.bridgeType.getDisplayLabel(
+            application,
+            preferenceHelper.bridgeLines
+        )
     }
 
     fun onVpnPrepared() {
