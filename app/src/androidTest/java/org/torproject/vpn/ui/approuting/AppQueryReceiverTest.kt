@@ -17,6 +17,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.torproject.vpn.ui.approuting.data.AppManager
+import org.torproject.vpn.ui.approuting.data.AppQueryReceiver
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.PROTECTED_APPS
 
