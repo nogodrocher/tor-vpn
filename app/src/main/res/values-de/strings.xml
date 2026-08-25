@@ -27,7 +27,7 @@
     <string name="action_save">Speichern</string>
     <string name="app_routing_browsers">Browser</string>
     <string name="action_refresh_circuits">Kanäle aktualisieren</string>
-    <string name="app_routing_tor_apps">Tor-gesteuerte App</string>
+    <string name="app_routing_tor_apps">Tor-gestützte App</string>
     <string name="label_not_protected">Keine geschützt</string>
     <string name="label_some_protected">Einige geschützt</string>
     <string name="always_on_vpn_description">Öffne die Android Systemeinstellungen</string>
@@ -221,4 +221,12 @@
     <string name="action_clear_all">Alle löschen</string>
     <string name="action_settings">Einstellungen öffnen</string>
     <string name="action_learn">Mehr erfahren</string>
+    <string name="error_notification_channel_name">Fehlerbenachrichtigungen</string>
+    <string name="error_notification_channel_description">Zeigt Fehler zu Tor VPN an</string>
+    <string name="error_private_dns_hint">Privater DNS aktualisiert</string>
+    <string name="error_private_dns_title">Ändern Sie Ihre privaten DNS-Einstellungen, um eine Verbindung herzustellen</string>
+    <string name="error_private_dns_message">Tor VPN unterstützt die Verwendung eines bestimmten Hostnamens für „Private DNS“ nicht. Dies umgeht Tor und kann dazu führen, dass die von Ihnen besuchten Websites Ihrem DNS-Anbieter offengelegt werden.\n\nBitte in den Einstellungen „Private DNS“ auf „Automatisch“ oder „Aus“ einstellen.</string>
+    <string name="notification_private_dns_message">Tor VPN unterstützt keine Hostnamen von privaten DNS-Anbietern.</string>
+    <string name="bridge_address_dialog_description">Füge eine oder mehrere Brücken hinzu, die von einer vertrauenswürdigen Person oder Organisation bereitgestellt werden. Neben den Standard-Brücken unterstützt Tor VPN die folgenden austauschbaren Übertragungsarten:</string>
+    <string name="bridges_added">Brücken hinzugefügt</string>
 </resources>

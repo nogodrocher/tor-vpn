@@ -35,7 +35,7 @@
     <string name="always_on_vpn_description">بازکردن تنظیمات سیستم اندروید</string>
     <string name="notification_channel_name">اعلان‌های Tor VPN</string>
     <string name="quickstart">اتصال خودکار</string>
-    <string name="app_routing_tor_apps">برنامه‌های قدرت‌گرفته از Tor</string>
+    <string name="app_routing_tor_apps">کاره‌های نیرو گرفته از تور</string>
     <string name="guide_bullet_head_2">اما از انجام کار پرخطر خودداری کنید</string>
     <string name="action_protect_this_app">محافظت از این برنامه</string>
     <string name="guide_bullet_head_1">گزارش اشکالات</string>
@@ -207,4 +207,10 @@
     <string name="beta_report_bugs">گزارش مشکل</string>
     <string name="retry">تلاش دوباره</string>
     <string name="search_hint">جست‌وجوی کاره‌ها</string>
+    <string name="action_settings">گشودن تنظیمات</string>
+    <string name="action_learn">آموختن بیش‌تر</string>
+    <string name="error_notification_channel_name">آگاهی‌های خطا</string>
+    <string name="error_notification_channel_description">نمایش خطاهای وی‌پی‌ان تور</string>
+    <string name="error_private_dns_title">تغییر تنظیمات ساناد خصوصی برای وصل شدن</string>
+    <string name="error_private_dns_hint">ساناد خصوصی به‌روز شد</string>
 </resources>

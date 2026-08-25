@@ -32,7 +32,7 @@
     <string name="use_a_bridge_info">Urat ju ndihmojnë të hyni në mënyrë të siguruar në rrjetin Tor në vende ku Tor-i është i bllokuar. Në varësi të vendit ku gjendeni, një urë mund të punojë më mirë se një tjetër.</string>
     <string name="bridge_option_obfs4_built">obfs4 (e brendshme)</string>
     <string name="snowflake_built_in">Snowflake (e brendshme)</string>
-    <string name="idle_toolbar_title">VPN Tor-i</string>
+    <string name="idle_toolbar_title">VPN Tor</string>
     <string name="circuits">Qarqe</string>
     <string name="error_view_logs">Shihni regjistra Tor-i</string>
     <string name="connection_description">Formësoni se si lidhet me Tor-in</string>
@@ -75,7 +75,7 @@
     <string name="snowflake">Snowflake (e brendshme)</string>
     <string name="quickstart_description">Lidhu vetvetiu me Rrjetin Tor, kur bëhet nisja</string>
     <string name="bridge_addresses">Adresa urash</string>
-    <string name="error_detail_message">VPN Tor s’u lidh dot me rrjetin Tor.</string>
+    <string name="error_detail_message">Tor VPN s’u lidh dot me rrjetin Tor.</string>
     <string name="circuit_app_description">Qark për %1$s</string>
     <string name="guide_bullet_text_1">Mos harroni t’u njoftoni zhvilluesve tanë çfarëdo të mete që gjeni.</string>
     <string name="app_routing_tor_apps">Aplikacione të bazuar në Tor</string>
@@ -91,7 +91,7 @@
     <string name="title_guide">Ky aplikacion është\ntejet eksperimental</string>
     <string name="notification_channel_description">Shfaq përditësime rreth Tor VPN-së.</string>
     <string name="always_on_vpn">VPN “Përherë në punë”</string>
-    <string name="app_name">VPN Tor-i</string>
+    <string name="app_name">Tor VPN</string>
     <string name="state_disconnecting">Po shkëputet</string>
     <string name="built_in_bridges">Urat tuaja</string>
     <string name="guide_bullet_text_2">Ky është një version paraprak i aplikacionit dhe jo i sigurt për t’u përdorur për veprimtari me spec.</string>
@@ -114,7 +114,7 @@
     <string name="general">Të përgjithshme</string>
     <string name="appearance">Dukje</string>
     <string name="name_and_icon">Emër dhe ikonë</string>
-    <string name="launcher_hint">Zgjidhni një ikonë dhe emër për skenën tuaj të kreut dhe sirtarin e aplikacioneve. Ikona dhe emri parazgjedhje për VPN-në Tor do të përdoren te njoftimet.</string>
+    <string name="launcher_hint">Zgjidhni një ikonë dhe emër për skenën tuaj të kreut dhe sirtarin e aplikacioneve. Ikona dhe emri parazgjedhje për Tor VPN do të përdoren te njoftimet.</string>
     <string name="new_circuits_warnings">Sinjalizime qarqesh të rinj</string>
     <string name="warnings">Sinjalizime</string>
     <string name="new_circuits_warnings_description">Sinjalizo, para se të ringarkosh qarqe.</string>
@@ -160,7 +160,7 @@
     <string name="open_source_licenses">Licenca me burim të hapët</string>
     <string name="advanced">Të mëtejshme</string>
     <string name="the_internet">Interneti</string>
-    <string name="about_tor_vpn">Mbi VPN-në Tor</string>
+    <string name="about_tor_vpn">Mbi Tor VPN</string>
     <string name="default_icon_and_name">Ikonë dhe emër parazgjedhje</string>
     <string name="no_bridge">Pa përdorim urash</string>
     <string name="connect_automatically">Lidhu vetvetiu</string>
@@ -219,4 +219,9 @@
     <string name="action_clear">Spastroje</string>
     <string name="error_app_open">S’u hap dot aplikacioni</string>
     <string name="voice_recognition">Njohje zëri</string>
+    <string name="action_settings">Hap Rregullime</string>
+    <string name="action_learn">Mësoni më tepër</string>
+    <string name="error_notification_channel_name">Njoftime gabimesh</string>
+    <string name="error_notification_channel_description">Bën shfaqje gabimesh rreth VPN-je Tor</string>
+    <string name="error_private_dns_title">Që të lidheni, ndryshoni rregullimet tuaja për DNS Private</string>
 </resources>

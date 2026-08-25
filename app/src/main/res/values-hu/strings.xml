@@ -85,7 +85,7 @@
     <string name="action_start">VPN indítása</string>
     <string name="action_stop">VPN leállítása</string>
     <string name="action_refresh_circuits">Áramkörök frissítése</string>
-    <string name="app_routing_tor_apps">Tor-ral hajtott appok</string>
+    <string name="app_routing_tor_apps">Tor-motoros appok</string>
     <string name="app_routing_system_apps">Rendszer appok</string>
     <string name="notification_channel_name">Tor VPN értesítések</string>
     <string name="apps_description_all_protected">Minden app védett</string>
@@ -210,4 +210,22 @@
     <string name="bridge_option_no_bridge">Nincs híd</string>
     <string name="bridge_option_no_bridge_description">Közvetlenül csatlakozik a Tor hálózathoz</string>
     <string name="error_app_open">Sikertelen az app megnyitása</string>
+    <string name="bridge_address_dialog_description">Adj meg egy vagy több híd címet, amit megbízható személytől vagy szervezettől kaptál. A hagyományos hidak mellett a Tor VPN támogatja a következő cserélhető átviteleket:</string>
+    <string name="action_settings">Beállítások megnyitása</string>
+    <string name="action_learn">Tudjon meg többet</string>
+    <string name="action_search">Keresés</string>
+    <string name="action_clear">Töröl</string>
+    <string name="search_hint">Alkalmazások keresése</string>
+    <string name="search_error_message">Próbálj meg egy másik keresést</string>
+    <string name="error_notification_channel_name">Hiba értesítés</string>
+    <string name="category_header_results">Eredmények</string>
+    <string name="action_clear_all">Összes törlése</string>
+    <string name="category_header_recent">Legutóbbi keresések</string>
+    <string name="voice_recognition">Hangfelismerés</string>
+    <string name="error_notification_channel_description">Mutasd a Tor VPN hibákat</string>
+    <string name="error_private_dns_title">Módosítsd a privát DNS beállításokat a a csatlakozáshoz</string>
+    <string name="error_private_dns_message">A Tor VPN nem támogatja egy specifikus hostname használatát privát DNS-hez. Ez megkerüli a Tor-t és feltárhatja a DNS szolgáltatód számár, hogy mely oldalakat látogattad.\n\nA beállításokban állítsd a Privát DNS-t Automatikus-ra or Ki-re.</string>
+    <string name="error_private_dns_hint">A privát DNS frissítésre került</string>
+    <string name="notification_private_dns_message">A Tor VPN nem támogatja a privád DNS szolgáltató hostneveket.</string>
+    <string name="search_error_title">Nincs találat</string>
 </resources>

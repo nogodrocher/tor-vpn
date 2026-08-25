@@ -93,7 +93,7 @@
     <string name="guide_bullet_text_2">Esta é uma versão de pré-lançamento do app e não é segura para uso em atividades confidenciais.</string>
     <string name="quickstart_description">Conecte-se à rede Tor automaticamente quando iniciado</string>
     <string name="exit_location_description">Ao usar o Tor, os sites e apps pensarão que você está se conectando do mesmo país que o seu relé de saída, que é o salto final em cada um dos seus circuitos Tor.</string>
-    <string name="description_independent_tor_powered_app">Este app usa sua própria conexão Tor, independente da VPN Tor. Visualize e configure sua conexão em %1$s.</string>
+    <string name="description_independent_tor_powered_app">Este app usa sua própria conexão Tor, independente da Tor VPN. Visualize e configure sua conexão em %1$s.</string>
     <string name="new_connection">%1$s-&gt;%2$s: NOVA conexão com %3$s (app %4$d)</string>
     <string name="failed_connection">%1$s-&gt;%2$s: FALHA na conexão com %3$s: %4$s (app %5$d)</string>
     <string name="reload_all_circuits_description">Novos circuitos serão estabelecidos para todos os seus apps. Como resultado, alguns apps e sites podem não reconhecê-lo e desconectá-lo de seus serviços.</string>

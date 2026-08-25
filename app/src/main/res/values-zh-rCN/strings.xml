@@ -217,4 +217,14 @@
     <string name="category_header_recent">最近搜索</string>
     <string name="voice_recognition">语音识别</string>
     <string name="action_clear_all">清除全部</string>
+    <string name="action_settings">打开设置</string>
+    <string name="action_learn">了解更多</string>
+    <string name="error_notification_channel_name">错误通知</string>
+    <string name="error_notification_channel_description">显示关于 Tor VPN 的错误</string>
+    <string name="error_private_dns_title">更改您的私人 DNS 设置以进行连接</string>
+    <string name="error_private_dns_message">Tor VPN 不支持为私人 DNS 使用特定主机名。这会绕过 Tor，并向您的 DNS 提供商泄露您访问的网站。\n\n在设置中，将私人 DNS 设置为自动或关闭。</string>
+    <string name="error_private_dns_hint">私人 DNS 已更新</string>
+    <string name="notification_private_dns_message">Tor VPN 不支持私人 DNS 提供商主机名。</string>
+    <string name="bridge_address_dialog_description">添加由可信人员或组织提供的一个或多个网桥。除了普通网桥外，Tor VPN 还支持以下可插拔传输：</string>
+    <string name="bridges_added">网桥已添加</string>
 </resources>

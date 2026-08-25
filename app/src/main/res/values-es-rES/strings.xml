@@ -210,4 +210,15 @@
     <string name="category_header_recent">Búsquedas recientes</string>
     <string name="voice_recognition">Reconocimiento de voz</string>
     <string name="action_clear_all">Borrar todo</string>
+    <string name="action_settings">Abrir configuración</string>
+    <string name="action_learn">Más información</string>
+    <string name="error_notification_channel_name">Notificaciones de error</string>
+    <string name="error_notification_channel_description">Mostrar errores de Tor VPN</string>
+    <string name="error_private_dns_title">Cambia tu configuración de Private DNS para conectar</string>
+    <string name="error_private_dns_message">Tor VPN no usa hostnames específicos para Private DNS. Hacerlo se saltaría la red Tor y revelaría los sitios que visitas a tu proveedor de DNS.\n\nMarca Private DNS como Automático o Desactivado en la configuración.</string>
+    <string name="error_private_dns_hint">Private DNS actualizado</string>
+    <string name="notification_private_dns_message">Tor VPN no usa nombres de dominio de Private DNS.</string>
+    <string name="bridges_added">Puentes añadidos</string>
+    <string name="search_hint">Busca apps</string>
+    <string name="search_error_title">Ningún resultado</string>
 </resources>

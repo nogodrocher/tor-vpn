@@ -217,4 +217,13 @@
     <string name="category_header_recent">最近の検索</string>
     <string name="voice_recognition">音声認識</string>
     <string name="category_header_results">結果</string>
+    <string name="action_settings">設定を開く</string>
+    <string name="action_learn">詳細情報</string>
+    <string name="error_notification_channel_description">Tor VPN のエラーを表示する</string>
+    <string name="error_private_dns_title">接続するにはプライベート DNS の設定を変更してください</string>
+    <string name="error_private_dns_message">Tor VPN では、プライベート DNS に特定のホスト名を指定することはサポートされていません。これにより Tor がバイパスされ、アクセスしたサイトが DNS プロバイダーに漏洩する可能性があります。\n\n設定でプライベート DNS を「自動」または「OFF」に設定してください。</string>
+    <string name="error_private_dns_hint">プライベート DNS が更新されました</string>
+    <string name="notification_private_dns_message">Tor VPN はプライベート DNS プロバイダーのホスト名をサポートしていません。</string>
+    <string name="bridge_address_dialog_description">信頼できる個人または組織から提供されたブリッジを 1 つ以上追加します。バニラブリッジに加え、Tor VPN では以下の Pluggable Transport をサポートしています:</string>
+    <string name="error_notification_channel_name">エラーの通知</string>
 </resources>
