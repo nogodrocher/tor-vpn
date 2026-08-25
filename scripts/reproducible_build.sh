@@ -85,8 +85,10 @@ ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleArmeabiv7aRelease
 cp app/build/outputs/apk/armeabiv7a/release/app-armeabiv7a-release-unsigned.apk build
 ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleArm64v8aRelease
 cp app/build/outputs/apk/arm64v8a/release/app-arm64v8a-release-unsigned.apk build
-ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleX86Release
-cp app/build/outputs/apk/x86/release/app-x86-release-unsigned.apk build
+# We temporarily removed the support for x86 builds, it might be added again once
+# https://gitlab.torproject.org/tpo/core/onionmasq/-/work_items/191 is fixed.
+# ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleX86Release
+# cp app/build/outputs/apk/x86/release/app-x86-release-unsigned.apk build
 ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleX86_64Release
 cp app/build/outputs/apk/x86_64/release/app-x86_64-release-unsigned.apk build
 ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleUniversalRelease

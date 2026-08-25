@@ -87,6 +87,10 @@ android {
             ndk.abiFilters 'arm64-v8a'
             versionCode = (android.defaultConfig.versionCode * 10) + 2
         }
+/*
+We temporarily removed the support for x86 builds until
+https://gitlab.torproject.org/tpo/core/onionmasq/-/work_items/191 gets fixed
+
         x86 {
             dimension = "arch"
             versionNameSuffix = "-x86"
@@ -94,6 +98,7 @@ android {
             ndk.abiFilters 'x86'
             versionCode = (android.defaultConfig.versionCode * 10) + 3
         }
+ */
         x86_64 {
             dimension = "arch"
             versionNameSuffix = "-x86_64"
