@@ -41,7 +41,9 @@
   <link rel="alternate" hreflang="hu" href="https://support.torproject.org/hu/tor-vpn/encountering-issues/troubleshooting/">
   <link rel="alternate" hreflang="id" href="https://support.torproject.org/id/tor-vpn/encountering-issues/troubleshooting/">
   <link rel="alternate" hreflang="ja" href="https://support.torproject.org/ja/tor-vpn/encountering-issues/troubleshooting/">
+  <link rel="alternate" hreflang="pl" href="https://support.torproject.org/pl/tor-vpn/encountering-issues/troubleshooting/">
   <link rel="alternate" hreflang="ru" href="https://support.torproject.org/ru/tor-vpn/encountering-issues/troubleshooting/">
+  <link rel="alternate" hreflang="sv" href="https://support.torproject.org/sv/tor-vpn/encountering-issues/troubleshooting/">
   <link rel="alternate" hreflang="tr" href="https://support.torproject.org/tr/tor-vpn/encountering-issues/troubleshooting/">
   <link rel="alternate" hreflang="uk" href="https://support.torproject.org/uk/tor-vpn/encountering-issues/troubleshooting/">
   <link rel="alternate" hreflang="zh-CN" href="https://support.torproject.org/zh-CN/tor-vpn/encountering-issues/troubleshooting/">
@@ -110,7 +112,13 @@
                     <a class="dropdown-item px-4 py-1" href="../../../../ja/tor-vpn/encountering-issues/troubleshooting/" lang="ja" dir="ltr">日本語 (ja)</a>
                   </li>
                   <li>
+                    <a class="dropdown-item px-4 py-1" href="../../../../pl/tor-vpn/encountering-issues/troubleshooting/" lang="pl" dir="ltr">polski (pl)</a>
+                  </li>
+                  <li>
                     <a class="dropdown-item px-4 py-1" href="../../../../ru/tor-vpn/encountering-issues/troubleshooting/" lang="ru" dir="ltr">Русский (ru)</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item px-4 py-1" href="../../../../sv/tor-vpn/encountering-issues/troubleshooting/" lang="sv" dir="ltr">Svenska (sv)</a>
                   </li>
                   <li>
                     <a class="dropdown-item px-4 py-1" href="../../../../tr/tor-vpn/encountering-issues/troubleshooting/" lang="tr" dir="ltr">Turkish (tr)</a>
@@ -267,11 +275,11 @@
           <div data-controller="tabs" data-tabs-add-class="text-primary border-primary" data-tabs-remove-class="border-border-light">
             <div class="my-40">
               <noscript>
-              <div id="b3c8a56f82574bcbabdd14fcd04a92d6" class="h2">
+              <div id="cd0f66c647a54a20b885086a1588272a" class="h2">
                 Tawaran solusi
               </div></noscript>
               <div>
-                <input type="radio" class="toggler d-none" aria-hidden="true" tabindex="-1" autocomplete="off" checked data-controller="toggler" data-action='tabs#toggle' id="b3c8a56f82574bcbabdd14fcd04a92d6" name="8e433dd5b9d3471fa8af170517887ba3" aria-labelledby="b3c8a56f82574bcbabdd14fcd04a92d6-label">
+                <input type="radio" class="toggler d-none" aria-hidden="true" tabindex="-1" autocomplete="off" checked data-controller="toggler" data-action='tabs#toggle' id="cd0f66c647a54a20b885086a1588272a" name="597f25f744c64bdb8399d79def5cdbed" aria-labelledby="cd0f66c647a54a20b885086a1588272a-label">
                 <div class="toggled toggle-d-block">
                   <div class="my-3 content-link">
                     <p>Jika Tor VPN tidak dapat terkoneksi, Anda mungkin akan melihat pesan kesalahan:</p>
@@ -282,12 +290,22 @@
                   </div>
                   <div class="my-3 content-link">
                     <p>Untuk memecahkan masalah, cobalah masing-masing hal berikut ini:</p>
-                    <h4>Periksa pengaturan Android</h4>
+                    <h3>Periksa pengaturan Android</h3>
                     <ul>
                       <li>Pastikan Anda tidak menjalankan aplikasi VPN lain. Android tidak mengizinkan penggunaan beberapa aplikasi VPN secara bersamaan.</li>
                       <li>Pastikan aplikasi firewall jaringan tidak sedang berjalan. Aplikasi firewall biasanya menggunakan koneksi VPN dan jika berjalan, akan melarang Tor VPN untuk membuat koneksi apa pun.</li>
                     </ul>
-                    <h4>Periksa aplikasi Tor VPN</h4>
+                    <p></p>
+                    <div class="heading-anchor" id="tor-vpn-private-dns"></div>
+                    <p></p>
+                    <h4>Change Private DNS settings</h4>
+                    <p>Tor VPN does not support setting the DNS provider hostname manually, as doing so bypasses Tor and reveals the sites you visit to the DNS provider. When using Tor VPN, DNS resolution is done by the Tor exit relay in your Tor circuit. If you have configured a DNS hostname on your Android's Network settings, you can change them following this steps:</p>
+                    <ul>
+                      <li>Navigate to your Android device's Network and Internet settings.</li>
+                      <li>Tap on 'Private DNS'.</li>
+                      <li>Set it to either 'Off' or 'Automatic'.</li>
+                    </ul>
+                    <h3>Periksa aplikasi Tor VPN</h3>
                     <p>Melihat pada log Tor VPN bisa sangat membantu dalam mendiagnosis masalah ini. Untuk mengambil log Tor VPN:</p>
                     <ul>
                       <li>Ketuk "Lihat Log Tor" dari pesan kesalahan atau dari layar "Connect".</li>
@@ -295,11 +313,11 @@
                       <li>Geser ke bagian "Lanjutan" pada pengaturan Tor VPN.</li>
                       <li>Ketuk "Catatan Tor".</li>
                     </ul>
-                    <h3>Kesalahan #1: Periksa Koneksi Internet</h3>
+                    <h4>Kesalahan #1: Periksa Koneksi Internet</h4>
                     <pre><code>00:00:00:00 W/onionmasq: onion_tunnel::runtime: Arti failed to connect to [2a00:ccc1:1:2c::1]:9000: Network is unreachable (os error 101)
 00:00:00:00 W/onionmasq: tor_chanmgr::transport::default: Connection to [scrubbed] failed: error: Network is unreachable (os error 101)
 </code></pre>
-                    <h3>Kesalahan #2: Periksa apakah Tor diblokir di jaringan Anda.</h3>
+                    <h4>Kesalahan #2: Periksa apakah Tor diblokir di jaringan Anda.</h4>
                     <pre><code>00:00:00:000 E/onionmasq: onionmasq_mobile::ffi: runProxy() returned error: couldn't start onionmasq proxy
 00:00:00:000 CONNECTION_ERROR
 00:00:00:000 D/onionmasq: onionmasq_mobile: closing proxy...

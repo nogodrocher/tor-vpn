@@ -16,7 +16,7 @@
   </script>
   <script src="../../../../js/pack.js"></script>
   <meta name="monetization" content="$ilp.uphold.com/pYfXb92JBQN4">
-  <title>Hibaelhárítás - Encountering Issues - Tor VPN Beta — Tor</title>
+  <title>Hibaelhárítás - Encountering Issues - Tor VPN Béta — Tor</title>
   <meta name="generator" content="Lektor">
   <meta property="og:title" content="Hibaelhárítás">
   <meta property="twitter:title" content="Hibaelhárítás">
@@ -41,7 +41,9 @@
   <link rel="alternate" hreflang="hu" href="https://support.torproject.org/hu/tor-vpn/encountering-issues/troubleshooting/">
   <link rel="alternate" hreflang="id" href="https://support.torproject.org/id/tor-vpn/encountering-issues/troubleshooting/">
   <link rel="alternate" hreflang="ja" href="https://support.torproject.org/ja/tor-vpn/encountering-issues/troubleshooting/">
+  <link rel="alternate" hreflang="pl" href="https://support.torproject.org/pl/tor-vpn/encountering-issues/troubleshooting/">
   <link rel="alternate" hreflang="ru" href="https://support.torproject.org/ru/tor-vpn/encountering-issues/troubleshooting/">
+  <link rel="alternate" hreflang="sv" href="https://support.torproject.org/sv/tor-vpn/encountering-issues/troubleshooting/">
   <link rel="alternate" hreflang="tr" href="https://support.torproject.org/tr/tor-vpn/encountering-issues/troubleshooting/">
   <link rel="alternate" hreflang="uk" href="https://support.torproject.org/uk/tor-vpn/encountering-issues/troubleshooting/">
   <link rel="alternate" hreflang="zh-CN" href="https://support.torproject.org/zh-CN/tor-vpn/encountering-issues/troubleshooting/">
@@ -110,7 +112,13 @@
                     <a class="dropdown-item px-4 py-1" href="../../../../ja/tor-vpn/encountering-issues/troubleshooting/" lang="ja" dir="ltr">日本語 (ja)</a>
                   </li>
                   <li>
+                    <a class="dropdown-item px-4 py-1" href="../../../../pl/tor-vpn/encountering-issues/troubleshooting/" lang="pl" dir="ltr">polski (pl)</a>
+                  </li>
+                  <li>
                     <a class="dropdown-item px-4 py-1" href="../../../../ru/tor-vpn/encountering-issues/troubleshooting/" lang="ru" dir="ltr">Русский (ru)</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item px-4 py-1" href="../../../../sv/tor-vpn/encountering-issues/troubleshooting/" lang="sv" dir="ltr">Svenska (sv)</a>
                   </li>
                   <li>
                     <a class="dropdown-item px-4 py-1" href="../../../../tr/tor-vpn/encountering-issues/troubleshooting/" lang="tr" dir="ltr">Turkish (tr)</a>
@@ -173,7 +181,7 @@
               <a href="../../../" class="fw-medium py-4 d-inline-block h-100 text-decoration-none text-nav-gray border-bottom-hover border-3-hover border-nav-gray-hover border-border-light">Támogatás</a>
             </li>
             <li class="breadcrumb-item mb-nborder-3">
-              <a href="../../" class="fw-medium py-4 d-inline-block h-100 text-decoration-none text-nav-gray border-bottom-hover border-3-hover border-nav-gray-hover border-border-light">Tor VPN Beta</a>
+              <a href="../../" class="fw-medium py-4 d-inline-block h-100 text-decoration-none text-nav-gray border-bottom-hover border-3-hover border-nav-gray-hover border-border-light">Tor VPN Béta</a>
             </li>
             <li class="breadcrumb-item mb-nborder-3">
               <a href="../" class="fw-medium py-4 d-inline-block h-100 text-decoration-none text-nav-gray border-bottom-hover border-3-hover border-nav-gray-hover border-border-light">Encountering Issues</a>
@@ -267,11 +275,11 @@
           <div data-controller="tabs" data-tabs-add-class="text-primary border-primary" data-tabs-remove-class="border-border-light">
             <div class="my-40">
               <noscript>
-              <div id="47cf9102b2bf4bb98081834a8105402c" class="h2">
+              <div id="457c40d9296c4da998f1a3633fb47698" class="h2">
                 Hibaelhárítás
               </div></noscript>
               <div>
-                <input type="radio" class="toggler d-none" aria-hidden="true" tabindex="-1" autocomplete="off" checked data-controller="toggler" data-action='tabs#toggle' id="47cf9102b2bf4bb98081834a8105402c" name="0c59fe9f0d22489fbead53304fc29fb9" aria-labelledby="47cf9102b2bf4bb98081834a8105402c-label">
+                <input type="radio" class="toggler d-none" aria-hidden="true" tabindex="-1" autocomplete="off" checked data-controller="toggler" data-action='tabs#toggle' id="457c40d9296c4da998f1a3633fb47698" name="1de4061cb5e3401d9b8d8786f15adfdb" aria-labelledby="457c40d9296c4da998f1a3633fb47698-label">
                 <div class="toggled toggle-d-block">
                   <div class="my-3 content-link">
                     <p>If Tor VPN is unable to connect, you might see a error message:</p>
@@ -282,12 +290,22 @@
                   </div>
                   <div class="my-3 content-link">
                     <p>To troubleshoot, try each of the following:</p>
-                    <h4>Nyisd meg az Android beállításait</h4>
+                    <h3>Nyisd meg az Android beállításait</h3>
                     <ul>
                       <li>Ensure you do not have another VPN app running. Android does not permit the use of multiple VPN applications at the same time.</li>
                       <li>Please ensure a network firewall application is not running. Firewall application usually use a VPN connection and if running, will prohibit Tor VPN from making any connections.</li>
                     </ul>
-                    <h4>Próbáld ki a Tor VPN appot</h4>
+                    <p></p>
+                    <div class="heading-anchor" id="tor-vpn-private-dns"></div>
+                    <p></p>
+                    <h4>Change Private DNS settings</h4>
+                    <p>Tor VPN does not support setting the DNS provider hostname manually, as doing so bypasses Tor and reveals the sites you visit to the DNS provider. When using Tor VPN, DNS resolution is done by the Tor exit relay in your Tor circuit. If you have configured a DNS hostname on your Android's Network settings, you can change them following this steps:</p>
+                    <ul>
+                      <li>Navigate to your Android device's Network and Internet settings.</li>
+                      <li>Tap on 'Private DNS'.</li>
+                      <li>Set it to either 'Off' or 'Automatic'.</li>
+                    </ul>
+                    <h3>Próbáld ki a Tor VPN appot</h3>
                     <p>Taking a look at the Tor VPN logs can be helpful in diagnosing the issue. To fetch the Tor VPN logs:</p>
                     <ul>
                       <li>Tap on "View Tor logs" from the error message or from the "Connect" screen.</li>
@@ -295,11 +313,11 @@
                       <li>Scroll to the "Advanced" section of the Tor VPN settings.</li>
                       <li>Tap on "Tor logs".</li>
                     </ul>
-                    <h3>Error #1: Check Internet Connectivity</h3>
+                    <h4>Error #1: Check Internet Connectivity</h4>
                     <pre><code>00:00:00:00 W/onionmasq: onion_tunnel::runtime: Arti failed to connect to [2a00:ccc1:1:2c::1]:9000: Network is unreachable (os error 101)
 00:00:00:00 W/onionmasq: tor_chanmgr::transport::default: Connection to [scrubbed] failed: error: Network is unreachable (os error 101)
 </code></pre>
-                    <h3>Error #2: Check if Tor is censored in your network.</h3>
+                    <h4>Error #2: Check if Tor is censored in your network.</h4>
                     <pre><code>00:00:00:000 E/onionmasq: onionmasq_mobile::ffi: runProxy() returned error: couldn't start onionmasq proxy
 00:00:00:000 CONNECTION_ERROR
 00:00:00:000 D/onionmasq: onionmasq_mobile: closing proxy...
@@ -342,7 +360,7 @@
       <div class="col-12 col-lg-6 order-0 order-lg-0 justify-content-start px-0">
         <ul class="nav flex-column flex-sm-row justify-content-center justify-content-lg-start text-white pt-32 pt-lg-0 px-0">
           <li class="nav-item">
-            <a class="nav-link text-center text-white fs-medium py-2 px-12 text-decoration-underline text-decoration-none-hover" href="https://www.torproject.org/hu/about/jobs/" aria-label="Munkalehetőségek">Munkalehetőségek</a>
+            <a class="nav-link text-center text-white fs-medium py-2 px-12 text-decoration-underline text-decoration-none-hover" href="https://www.torproject.org/hu/about/jobs/" aria-label="Állások">Állások</a>
           </li>
           <li class="nav-item">
             <a class="nav-link text-center text-white fs-medium py-2 px-12 text-decoration-underline text-decoration-none-hover" href="https://www.torproject.org/hu/press/" aria-label="Sajtó">Sajtó</a>
