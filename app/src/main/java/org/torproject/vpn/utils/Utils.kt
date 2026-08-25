@@ -404,43 +404,51 @@ fun String.capitalizeFirstChar(): String {
     }
 }
 
+fun getBridgeTypeLabelRes(type: String?): Int? {
+    return when (type) {
+        BridgeLineParser.WEBTUNNEL -> R.string.webtunnel_label
+        BridgeLineParser.OBFS4 -> R.string.obfs4_label
+        BridgeLineParser.SNOWFLAKE -> R.string.snowflake_label
+        else -> null
+    }
+}
+
 fun getBridgeTypeLabel(c: Context, type: String?): String {
-    type?.let { t ->
-        return when (t) {
-            BridgeLineParser.VANILLA -> ""
-            BridgeLineParser.WEBTUNNEL -> c.getString(R.string.webtunnel_label)
-            BridgeLineParser.OBFS4 -> c.getString(R.string.obfs4_label)
-            BridgeLineParser.SNOWFLAKE -> c.getString(R.string.snowflake_label)
-            else -> {
-                ""
+    return getBridgeTypeLabelRes(type)?.let { c.getString(it) } ?: ""
+}
+
+fun PreferenceHelper.Companion.BridgeType.getDisplayLabelRes(
+    bridgeLines: List<String>
+): Pair<Int, Int?> {
+    return when (this) {
+        PreferenceHelper.Companion.BridgeType.None -> R.string.connect_direct_to_tor to null
+        PreferenceHelper.Companion.BridgeType.Snowflake -> R.string.snowflake_built_in to null
+        PreferenceHelper.Companion.BridgeType.Obfs4 -> R.string.obfs4_built_in to null
+        PreferenceHelper.Companion.BridgeType.Manual -> {
+            val uniqueTypes = bridgeLines.mapNotNull { it.bridgeType() }.toSet()
+            if (uniqueTypes.size > 1) {
+                return R.string.multiple_added_by_you to null
+            }
+            val firstType = uniqueTypes.firstOrNull() ?: BridgeLineParser.VANILLA
+            val typeLabelRes = getBridgeTypeLabelRes(firstType)
+            if (typeLabelRes == null) {
+                R.string.bridge_type_added_by_you to R.string.bridges
+            } else {
+                R.string.bridge_type_added_by_you to typeLabelRes
             }
         }
     }
-    return ""
 }
 
 fun PreferenceHelper.Companion.BridgeType.getDisplayLabel(
     context: Context,
     bridgeLines: List<String>
 ): String {
-    return when (this) {
-        PreferenceHelper.Companion.BridgeType.None -> context.getString(
-            R.string.connect_direct_to_tor
-        )
-        PreferenceHelper.Companion.BridgeType.Snowflake -> context.getString(
-            R.string.snowflake_built_in
-        )
-        PreferenceHelper.Companion.BridgeType.Obfs4 -> context.getString(R.string.obfs4_built_in)
-        PreferenceHelper.Companion.BridgeType.Manual -> {
-            val uniqueTypes = bridgeLines.mapNotNull { it.bridgeType() }.toSet()
-            if (uniqueTypes.size > 1) {
-                return context.getString(R.string.multiple_added_by_you)
-            }
-            val firstType = uniqueTypes.firstOrNull() ?: BridgeLineParser.VANILLA
-            val typeLabel = getBridgeTypeLabel(context, firstType)
-            val arg = typeLabel.ifEmpty { context.getString(R.string.bridges) }
-            context.getString(R.string.bridge_type_added_by_you, arg).trim()
-        }
+    val (resId, argResId) = getDisplayLabelRes(bridgeLines)
+    return if (argResId != null) {
+        context.getString(resId, context.getString(argResId)).trim()
+    } else {
+        context.getString(resId)
     }
 }
 

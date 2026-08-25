@@ -148,6 +148,11 @@ debugTests:
   stage: test
   script:
     - ./gradlew -Pci --console=plain :app:testDebug
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - "app/build/test-results/**/*.xml"
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never

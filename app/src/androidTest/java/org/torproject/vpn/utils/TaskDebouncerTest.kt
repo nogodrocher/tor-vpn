@@ -7,7 +7,9 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -28,8 +30,9 @@ class TaskDebouncerTest {
     private val scope = TestScope(testDispatcher)
 
     class TestTaskDebouncer(
+        private val dispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1),
         private val pollTimeoutMs: Long = 500
-    ) : TaskDebouncer(pollTimeoutMs) {
+    ) : TaskDebouncer(dispatcher, pollTimeoutMs) {
         public val enqueued = AtomicInteger(0)
         public val processed = ConcurrentLinkedQueue<QueuedTask>()
 
