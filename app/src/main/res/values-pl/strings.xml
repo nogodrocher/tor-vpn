@@ -232,4 +232,5 @@
     <string name="error_private_dns_hint">Zaktualizowano prywatny DNS</string>
     <string name="notification_private_dns_message">Tor VPN nie obsługuje nazw hostów dostawców prywatnego DNS.</string>
     <string name="bridge_address_dialog_description">Dodaj jeden lub więcej mostków dostarczonych przez zaufaną osobę lub organizację. Oprócz standardowych mostków Tor VPN obsługuje następujące transporty wtykowe:</string>
+    <string name="bridges_added">Dodano mostki</string>
 </resources>

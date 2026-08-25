@@ -225,4 +225,13 @@
     <string name="category_header_recent">Cuardaigh le déanaí</string>
     <string name="voice_recognition">Aitheantas gutha</string>
     <string name="action_clear_all">Glan gach rud</string>
+    <string name="action_settings">Oscail Socruithe</string>
+    <string name="action_learn">Foghlaim níos mó</string>
+    <string name="error_notification_channel_name">Fógraí earráide</string>
+    <string name="error_notification_channel_description">Taispeánann sé earráidí faoi VPN Tor</string>
+    <string name="error_private_dns_title">Athraigh do shocruithe DNS Príobháideacha chun ceangal</string>
+    <string name="error_private_dns_message">Ní thacaíonn VPN Tor le húsáid ainm óstach ar leith le haghaidh DNS Príobháideach. Seachnaíonn sé seo Tor agus féadann sé na suíomhanna a dtugann tú cuairt orthu a nochtadh chun do sholáthraí DNS.\n\nI Socruithe, socraigh DNS Príobháideach go hUathoibríoch nó As.</string>
+    <string name="error_private_dns_hint">DNS Príobháideach nuashonraithe</string>
+    <string name="notification_private_dns_message">Ní thacaíonn Tor VPN le hainmneacha óstach soláthraithe DNS príobháideacha.</string>
+    <string name="bridge_address_dialog_description">Cuir droichead amháin nó níos mó leis arna sholáthar ag duine nó eagraíocht iontaofa. Chomh maith le droichid vanilla, tacaíonn Tor VPN leis na hiompróirí inphlugála seo a leanas:</string>
 </resources>
