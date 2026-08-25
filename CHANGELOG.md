@@ -18,8 +18,8 @@ Beta 9.1 (1.9.1Beta) fixes several crashes and bugs reported since Beta 9, inclu
 
 ### Improved
 
+* Migrated the About Tor VPN screen to [Jetpack Compose](https://developer.android.com/compose), Android's modern UI framework, and fixed a bug with the top app bar in the process.
 * A confirmation snackbar now appears after saving bridges in the Add bridges dialog, which also provides a shortcut to connect.
-* About screen app bar layout improved during the migration to Jetpack Compose.
 
 ### Removed
 
