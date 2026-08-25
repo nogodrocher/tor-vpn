@@ -4,6 +4,29 @@
 
 <!-- Key: New; Fixed; Improved; Deprecated; Removed; Security; Other -->
 
+## Beta 9.1 (1.9.1Beta)
+
+Beta 9.1 (1.9.1Beta) fixes several crashes and bugs reported since Beta 9, including crashes affecting Android 8, 9, and 10.
+
+### Fixed
+
+* Fixed a crash that could occur on Android 8, 9, and 10, caused by an incompatibility between Tor VPN's database driver and the SQL statements used on those versions of Android.
+* Tor VPN no longer crashes when launched without an internet connection (for example, when Airplane mode is enabled).
+* The Connect and Bridges screens now display the correct hint when multiple different bridge types (i.e. Pluggable Transports) have been configured.
+* The system status bar is now styled correctly on older versions of Android.
+* Offline support docs (which can be found in `Help > View support docs`) have been updated, including a fix for a broken link.
+
+### Improved
+
+* A confirmation snackbar now appears after saving bridges in the Add bridges dialog, which also provides a shortcut to connect.
+* About screen app bar layout improved during the migration to Jetpack Compose.
+
+### Removed
+
+* Support for the 32-bit x86 architecture has been temporarily removed while we investigate crashes in onionmasq. This primarily affects users who run Tor VPN on an older emulator image. We plan to restore support in a future release.
+
+---
+
 ## Beta 9 (1.9.0Beta)
 
 ![A screenshot of VPN Beta 9](img/vpn-beta-9.png){width=512px}
