@@ -169,7 +169,7 @@
     <!-- appearance screen -->
     <string name="appearance">Appearance</string>
     <string name="name_and_icon">Name and icon</string>
-    <string name="launcher_hint">Choose an icon and name to be displayed on your home screen, app drawer and notifications.</string>
+    <string name="launcher_hint">Choose an icon and name to be displayed on your home screen and app drawer. Notifications will continue to use the default icon and name.</string>
 
 
     <string name="app_name_garden">Garden</string>
