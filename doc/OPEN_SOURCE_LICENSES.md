@@ -119,7 +119,6 @@ To apply the Apache License to your work, attach the following boilerplate notic
 
 ## [BSD 3-Clause "New" or "Revised" License](https://opensource.org/licenses/BSD-3-Clause)
 
-- `com.github.bumptech.glide/*` — Copyright © Google Inc. (project: Glide). [(github.com/bumptech/glide)](https://github.com/bumptech/glide)
 - `org.torproject/onionmasq` — Copyright © The Tor Project, Inc. [(torproject.org)](https://www.torproject.org/)
 
 > Note: `org.torproject/onionmasq` is dual-licensed under Apache 2.0 and MIT. It is used here under the MIT license, which is fully compatible with Tor VPN's BSD 3-Clause license.
