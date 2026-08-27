@@ -22,6 +22,7 @@ import org.torproject.vpn.ui.composable.LauncherListItem
 import org.torproject.vpn.ui.composable.TopAppBar
 import org.torproject.vpn.ui.iconsetting.model.IconSettingViewModel
 import org.torproject.vpn.ui.iconsetting.model.Launcher
+import org.torproject.vpn.ui.iconsetting.model.LauncherDefault
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.spacingSizeNormal
 import org.torproject.vpn.ui.theme.spacingSizeVerySmall
@@ -39,7 +40,7 @@ fun IconSettingScreen(onNavigateUp: () -> Unit, viewModel: IconSettingViewModel 
 
 @Composable
 fun ScreenContent(
-    currentLauncher: Launcher = Launcher.Default,
+    currentLauncher: Launcher = LauncherDefault,
     launchers: List<Launcher> = Launcher.entries,
     onNavigateUp: () -> Unit = {},
     onSetLauncherIcon: (id: String) -> Unit = {}

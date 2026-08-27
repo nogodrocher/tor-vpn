@@ -4,43 +4,48 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import org.torproject.vpn.R
 
-sealed class Launcher(
-    val id: String,
-    @DrawableRes val drawableForeground: Int,
-    @DrawableRes val drawableBackground: Int,
-    @StringRes val label: Int
-) {
+sealed interface Launcher {
+    val id: String
 
-    data object Default : Launcher(
-        id = "Default",
-        drawableForeground = R.drawable.ic_launcher_foreground,
-        drawableBackground = R.drawable.ic_launcher_background,
-        label = R.string.app_name
-    )
+    @get:DrawableRes
+    val drawableForeground: Int
 
-    data object Garden : Launcher(
-        id = "Garden",
-        drawableForeground = R.drawable.ic_launcher_garden_foreground,
-        drawableBackground = R.drawable.ic_launcher_garden_background,
-        label = R.string.app_name_garden
-    )
+    @get:DrawableRes
+    val drawableBackground: Int
 
-    data object Weather : Launcher(
-        id = "Weather",
-        drawableForeground = R.drawable.ic_launcher_weather_foreground,
-        drawableBackground = R.drawable.ic_launcher_weather_background,
-        label = R.string.app_name_weather
-    )
-
-    data object PingPong : Launcher(
-        id = "PingPong",
-        drawableForeground = R.drawable.ic_launcher_pingpong_foreground,
-        drawableBackground = R.drawable.ic_launcher_pingpong_background,
-        label = R.string.app_name_pingpong
-    )
+    @get:StringRes
+    val label: Int
 
     companion object {
         val entries: List<Launcher>
-            get() = listOf(Default, Weather, Garden, PingPong)
+            get() = listOf(LauncherDefault, LauncherWeather, LauncherGarden, LauncherPingPong)
     }
+}
+
+data object LauncherDefault : Launcher {
+    override val id: String = "Default"
+    override val drawableForeground: Int = R.drawable.ic_launcher_foreground
+    override val drawableBackground: Int = R.drawable.ic_launcher_background
+    override val label: Int = R.string.app_name
+}
+
+data object LauncherGarden : Launcher {
+    override val id: String = "Garden"
+    override val drawableForeground: Int = R.drawable.ic_launcher_garden_foreground
+    override val drawableBackground: Int = R.drawable.ic_launcher_garden_background
+    override val label: Int = R.string.app_name_garden
+}
+
+data object LauncherWeather : Launcher {
+    override val id: String = "Weather"
+    override val drawableForeground: Int = R.drawable.ic_launcher_weather_foreground
+    override val drawableBackground: Int = R.drawable.ic_launcher_weather_background
+    override val label: Int = R.string.app_name_weather
+}
+
+data object LauncherPingPong : Launcher {
+    override val id: String = "PingPong"
+    override val drawableForeground: Int = R.drawable.ic_launcher_pingpong_foreground
+    override val drawableBackground: Int = R.drawable.ic_launcher_pingpong_background
+    override val label: Int = R.string.app_name_pingpong
 }

@@ -5,7 +5,7 @@ import android.content.SharedPreferences
 import android.util.Log
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.edit
-import org.torproject.vpn.ui.iconsetting.model.Launcher
+import org.torproject.vpn.ui.iconsetting.model.LauncherDefault
 
 private const val TOR_VPN_SP: String = "tor-vpn"
 
@@ -52,7 +52,7 @@ class PreferenceHelper(context: Context) {
         set(value) = sharedPreference.edit { putBoolean(SHOULD_SHOW_GUIDE, value) }
 
     var launcherClass: String
-        get() = sharedPreference.getString(LAUNCHER_CLASS, Launcher.Default.id)!!
+        get() = sharedPreference.getString(LAUNCHER_CLASS, LauncherDefault.id)!!
         set(value) = sharedPreference.edit { putString(LAUNCHER_CLASS, value) }
 
     var protectAllApps

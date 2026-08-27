@@ -29,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.iconsetting.model.Launcher
+import org.torproject.vpn.ui.iconsetting.model.LauncherDefault
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.appIconContainerSize
 import org.torproject.vpn.ui.theme.appIconSizeMDPI
@@ -102,12 +103,12 @@ fun LauncherListItem(
 @Preview
 @Composable
 private fun LauncherListItemSelectedPreview() {
-    LauncherListItem(launcher = Launcher.Default, isSelected = true)
+    LauncherListItem(launcher = LauncherDefault, isSelected = true)
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
 private fun LauncherListItemUnselectedPreview() {
-    LauncherListItem(launcher = Launcher.Default)
+    LauncherListItem(launcher = LauncherDefault)
 }

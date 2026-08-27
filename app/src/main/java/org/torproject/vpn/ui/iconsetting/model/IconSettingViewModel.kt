@@ -14,7 +14,9 @@ class IconSettingViewModel(private val application: Application) : AndroidViewMo
     val preferenceHelper = PreferenceHelper(application)
     val currentLauncher = preferenceHelper.observe(LAUNCHER_CLASS, viewModelScope) {
         val selected = preferenceHelper.launcherClass
-        Launcher.entries.find { launcher -> selected == launcher.id }!!
+        Launcher.entries.find { launcher ->
+            selected == launcher.id || selected == launcher::class.java.name
+        }!!
     }
 
     fun setLauncherIcon(id: String) {
