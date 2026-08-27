@@ -36,6 +36,9 @@ import org.torproject.vpn.ui.theme.appIconSizeMDPI
 import org.torproject.vpn.ui.theme.paddingLauncherIcon
 import org.torproject.vpn.ui.theme.widthLauncherBorder
 
+/**
+ * Composable to display launcher icons in a list
+ */
 @Composable
 fun LauncherListItem(
     modifier: Modifier = Modifier,
