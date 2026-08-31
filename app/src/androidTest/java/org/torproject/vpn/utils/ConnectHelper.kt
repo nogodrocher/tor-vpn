@@ -52,17 +52,22 @@ class ConnectHelper {
                 okButton.click()
             }
 
-
             if (needsVpnPermission) {
                 // handle VPN permission dialog
                 val okButton = device!!.findObject(
-                    UiSelector().packageName("com.android.vpndialogs").resourceId("android:id/button1")
+                    UiSelector().packageName(
+                        "com.android.vpndialogs"
+                    ).resourceId("android:id/button1")
                 )
                 okButton.click()
             }
 
-            onView(withId(R.id.toolbar)).check(matches(hasDescendant(withText(R.string.state_connecting))))
-            onView(withId(R.id.tv_connect_action_btn)).check(matches(withText(R.string.action_cancel)))
+            onView(
+                withId(R.id.toolbar)
+            ).check(matches(hasDescendant(withText(R.string.state_connecting))))
+            onView(
+                withId(R.id.tv_connect_action_btn)
+            ).check(matches(withText(R.string.action_cancel)))
             if (takeScreenshots) {
                 Screengrab.screenshot("connect_fragment_connecting_state")
             }

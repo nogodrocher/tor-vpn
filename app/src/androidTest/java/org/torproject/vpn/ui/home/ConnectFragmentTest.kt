@@ -276,7 +276,11 @@ class ConnectFragmentTest {
         Screengrab.screenshot("exit_selection_US_selected")
 
         pressBack()
-        tryResolve(onView(withId(R.id.cl_selection_exit_inner)), matches(isCompletelyDisplayed()), 3)
+        tryResolve(
+            onView(withId(R.id.cl_selection_exit_inner)),
+            matches(isCompletelyDisplayed()),
+            3
+        )
         // FIXME: currently there might be a bug during that the app occasionally doesn't update the flag icon
         // I've only seen this before under conditions of the instrumentation test not in real life
         // onView(withId(R.id.imageView6)).check(matches(isCompletelyDisplayed()))

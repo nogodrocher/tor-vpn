@@ -10,10 +10,10 @@ import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.util.*
 import javax.net.ssl.HttpsURLConnection
-import org.json.JSONObject
 import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLSocketFactory
 import javax.net.ssl.TrustManagerFactory
+import org.json.JSONObject
 
 object NetworkUtils {
 
@@ -50,7 +50,7 @@ object NetworkUtils {
         return null
     }
 
-   /**
+    /**
      * Calls wtfismyip as geoip service.
      * For some reason there are no public sslCertificates assigned the the default SSL socket factory
      * in the instrumentation test. As a work-around we've pinned the corresponding X509 certs.
@@ -81,7 +81,9 @@ object NetworkUtils {
     /**
      * Creates a SSLSocketFactory with pinned certificates
      */
-    private fun createSslSocketFactoryWithCertificateChain(vararg certificateNames: String): SSLSocketFactory {
+    private fun createSslSocketFactoryWithCertificateChain(
+        vararg certificateNames: String
+    ): SSLSocketFactory {
         val keyStore = KeyStore.getInstance(KeyStore.getDefaultType())
         // Initialize an empty KeyStore
         keyStore.load(null, null)

@@ -13,7 +13,6 @@ import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import androidx.test.uiautomator.UiDevice
 import junit.framework.TestCase.assertFalse
 import junit.framework.TestCase.assertNotNull
-import junit.framework.TestCase.assertTrue
 import org.hamcrest.CoreMatchers
 import org.junit.Before
 import org.junit.Rule
@@ -65,7 +64,10 @@ class AppRoutingFragmentTest {
 
         assertNotNull("new IP is not null: $newIP", newIP)
         assertNotNull("previous IP was not null: $currentIP", currentIP)
-        assertFalse("IP changed after global IP switch (currentIP $currentIP - new IP $newIP)", newIP == currentIP)
+        assertFalse(
+            "IP changed after global IP switch (currentIP $currentIP - new IP $newIP)",
+            newIP == currentIP
+        )
     }
 
     private fun openAppFragment() {
