@@ -6,7 +6,6 @@ import android.animation.ArgbEvaluator
 import android.animation.ObjectAnimator
 import android.animation.TimeAnimator
 import android.animation.ValueAnimator
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -266,32 +265,22 @@ fun getDpInPx(context: Context, dp: Float): Int {
 }
 
 @DrawableRes
-fun getFlagResByCountryCode(context: Context, countryCode: String?): Int? {
-    if (countryCode.isNullOrEmpty()) {
-        return null
-    }
-    if (countryCode.length != 2) {
-        Log.w("FLAG UTIL", "$countryCode is an invalid country code")
+fun getFlagResByCountryCode(countryCode: String?): Int? {
+    if (countryCode.isNullOrEmpty() || countryCode.length != 2) {
+        Log.e(TAG, "$countryCode is an invalid country code")
         return null
     }
 
     val countryCodeCaps = countryCode.uppercase()
-    val firstLetter = Character.codePointAt(countryCodeCaps, 0) - 0x41 + 0x1F1E6
-    val secondLetter = Character.codePointAt(countryCodeCaps, 1) - 0x41 + 0x1F1E6
-
     if (!countryCodeCaps[0].isLetter() || !countryCodeCaps[1].isLetter()) {
         return null
     }
 
-    val drawableName = "flag_${firstLetter.toString(16)}_${secondLetter.toString(16)}"
-
-    // TODO: "Maintain pair of available flags and country codes in a file to avoid this"
-    @SuppressLint("DiscouragedApi")
-    return context.resources.getIdentifier(drawableName, "drawable", context.packageName)
+    return getFlagDrawableRes(countryCodeCaps)
 }
 
 fun getFlagByCountryCode(context: Context, countryCode: String?): Drawable? {
-    val resID: Int = getFlagResByCountryCode(context, countryCode) ?: return null
+    val resID: Int = getFlagResByCountryCode(countryCode) ?: return null
     return try {
         ContextCompat.getDrawable(context, resID)
     } catch (e: Resources.NotFoundException) {
@@ -578,4 +567,267 @@ fun <T : Any> distinctPagedFlow(
  */
 private fun isTv(context: Context): Boolean {
     return context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+}
+
+/**
+ * Returns drawable representing country's flag
+ */
+@DrawableRes
+private fun getFlagDrawableRes(countryCode: String): Int? {
+    return when (countryCode) {
+        "AC" -> R.drawable.flag_1f1e6_1f1e8
+        "AD" -> R.drawable.flag_1f1e6_1f1e9
+        "AE" -> R.drawable.flag_1f1e6_1f1ea
+        "AF" -> R.drawable.flag_1f1e6_1f1eb
+        "AG" -> R.drawable.flag_1f1e6_1f1ec
+        "AI" -> R.drawable.flag_1f1e6_1f1ee
+        "AL" -> R.drawable.flag_1f1e6_1f1f1
+        "AM" -> R.drawable.flag_1f1e6_1f1f2
+        "AO" -> R.drawable.flag_1f1e6_1f1f4
+        "AQ" -> R.drawable.flag_1f1e6_1f1f6
+        "AR" -> R.drawable.flag_1f1e6_1f1f7
+        "AS" -> R.drawable.flag_1f1e6_1f1f8
+        "AT" -> R.drawable.flag_1f1e6_1f1f9
+        "AU" -> R.drawable.flag_1f1e6_1f1fa
+        "AW" -> R.drawable.flag_1f1e6_1f1fc
+        "AX" -> R.drawable.flag_1f1e6_1f1fd
+        "AZ" -> R.drawable.flag_1f1e6_1f1ff
+        "BA" -> R.drawable.flag_1f1e7_1f1e6
+        "BB" -> R.drawable.flag_1f1e7_1f1e7
+        "BD" -> R.drawable.flag_1f1e7_1f1e9
+        "BE" -> R.drawable.flag_1f1e7_1f1ea
+        "BF" -> R.drawable.flag_1f1e7_1f1eb
+        "BG" -> R.drawable.flag_1f1e7_1f1ec
+        "BH" -> R.drawable.flag_1f1e7_1f1ed
+        "BI" -> R.drawable.flag_1f1e7_1f1ee
+        "BJ" -> R.drawable.flag_1f1e7_1f1ef
+        "BL" -> R.drawable.flag_1f1e7_1f1f1
+        "BM" -> R.drawable.flag_1f1e7_1f1f2
+        "BN" -> R.drawable.flag_1f1e7_1f1f3
+        "BO" -> R.drawable.flag_1f1e7_1f1f4
+        "BQ" -> R.drawable.flag_1f1e7_1f1f6
+        "BR" -> R.drawable.flag_1f1e7_1f1f7
+        "BS" -> R.drawable.flag_1f1e7_1f1f8
+        "BT" -> R.drawable.flag_1f1e7_1f1f9
+        "BV" -> R.drawable.flag_1f1e7_1f1fb
+        "BW" -> R.drawable.flag_1f1e7_1f1fc
+        "BY" -> R.drawable.flag_1f1e7_1f1fe
+        "BZ" -> R.drawable.flag_1f1e7_1f1ff
+        "CA" -> R.drawable.flag_1f1e8_1f1e6
+        "CC" -> R.drawable.flag_1f1e8_1f1e8
+        "CD" -> R.drawable.flag_1f1e8_1f1e9
+        "CF" -> R.drawable.flag_1f1e8_1f1eb
+        "CG" -> R.drawable.flag_1f1e8_1f1ec
+        "CH" -> R.drawable.flag_1f1e8_1f1ed
+        "CI" -> R.drawable.flag_1f1e8_1f1ee
+        "CK" -> R.drawable.flag_1f1e8_1f1f0
+        "CL" -> R.drawable.flag_1f1e8_1f1f1
+        "CM" -> R.drawable.flag_1f1e8_1f1f2
+        "CN" -> R.drawable.flag_1f1e8_1f1f3
+        "CO" -> R.drawable.flag_1f1e8_1f1f4
+        "CR" -> R.drawable.flag_1f1e8_1f1f7
+        "CU" -> R.drawable.flag_1f1e8_1f1fa
+        "CV" -> R.drawable.flag_1f1e8_1f1fb
+        "CW" -> R.drawable.flag_1f1e8_1f1fc
+        "CX" -> R.drawable.flag_1f1e8_1f1fd
+        "CY" -> R.drawable.flag_1f1e8_1f1fe
+        "CZ" -> R.drawable.flag_1f1e8_1f1ff
+        "DE" -> R.drawable.flag_1f1e9_1f1ea
+        "DG" -> R.drawable.flag_1f1e9_1f1ec
+        "DJ" -> R.drawable.flag_1f1e9_1f1ef
+        "DK" -> R.drawable.flag_1f1e9_1f1f0
+        "DM" -> R.drawable.flag_1f1e9_1f1f2
+        "DO" -> R.drawable.flag_1f1e9_1f1f4
+        "DZ" -> R.drawable.flag_1f1e9_1f1ff
+        "EA" -> R.drawable.flag_1f1ea_1f1e8
+        "EC" -> R.drawable.flag_1f1ea_1f1ea
+        "EG" -> R.drawable.flag_1f1ea_1f1ec
+        "EH" -> R.drawable.flag_1f1ea_1f1ed
+        "ER" -> R.drawable.flag_1f1ea_1f1f7
+        "ES" -> R.drawable.flag_1f1ea_1f1f8
+        "ET" -> R.drawable.flag_1f1ea_1f1f9
+        "EU" -> R.drawable.flag_1f1ea_1f1fa
+        "FI" -> R.drawable.flag_1f1eb_1f1ee
+        "FJ" -> R.drawable.flag_1f1eb_1f1ef
+        "FK" -> R.drawable.flag_1f1eb_1f1f0
+        "FM" -> R.drawable.flag_1f1eb_1f1f2
+        "FO" -> R.drawable.flag_1f1eb_1f1f4
+        "FR" -> R.drawable.flag_1f1eb_1f1f7
+        "GA" -> R.drawable.flag_1f1ec_1f1e6
+        "GB" -> R.drawable.flag_1f1ec_1f1e7
+        "GD" -> R.drawable.flag_1f1ec_1f1e9
+        "GE" -> R.drawable.flag_1f1ec_1f1ea
+        "GF" -> R.drawable.flag_1f1ec_1f1eb
+        "GG" -> R.drawable.flag_1f1ec_1f1ec
+        "GH" -> R.drawable.flag_1f1ec_1f1ed
+        "GI" -> R.drawable.flag_1f1ec_1f1ee
+        "GL" -> R.drawable.flag_1f1ec_1f1f1
+        "GM" -> R.drawable.flag_1f1ec_1f1f2
+        "GN" -> R.drawable.flag_1f1ec_1f1f3
+        "GP" -> R.drawable.flag_1f1ec_1f1f5
+        "GQ" -> R.drawable.flag_1f1ec_1f1f6
+        "GR" -> R.drawable.flag_1f1ec_1f1f7
+        "GS" -> R.drawable.flag_1f1ec_1f1f8
+        "GT" -> R.drawable.flag_1f1ec_1f1f9
+        "GU" -> R.drawable.flag_1f1ec_1f1fa
+        "GW" -> R.drawable.flag_1f1ec_1f1fc
+        "GY" -> R.drawable.flag_1f1ec_1f1fe
+        "HK" -> R.drawable.flag_1f1ed_1f1f0
+        "HM" -> R.drawable.flag_1f1ed_1f1f2
+        "HN" -> R.drawable.flag_1f1ed_1f1f3
+        "HR" -> R.drawable.flag_1f1ed_1f1f7
+        "HT" -> R.drawable.flag_1f1ed_1f1f9
+        "HU" -> R.drawable.flag_1f1ed_1f1fa
+        "ID" -> R.drawable.flag_1f1ee_1f1e9
+        "IE" -> R.drawable.flag_1f1ee_1f1ea
+        "IL" -> R.drawable.flag_1f1ee_1f1f1
+        "IM" -> R.drawable.flag_1f1ee_1f1f2
+        "IN" -> R.drawable.flag_1f1ee_1f1f3
+        "IO" -> R.drawable.flag_1f1ee_1f1f4
+        "IQ" -> R.drawable.flag_1f1ee_1f1f6
+        "IR" -> R.drawable.flag_1f1ee_1f1f7
+        "IS" -> R.drawable.flag_1f1ee_1f1f8
+        "IT" -> R.drawable.flag_1f1ee_1f1f9
+        "JE" -> R.drawable.flag_1f1ef_1f1ea
+        "JM" -> R.drawable.flag_1f1ef_1f1f2
+        "JO" -> R.drawable.flag_1f1ef_1f1f4
+        "JP" -> R.drawable.flag_1f1ef_1f1f5
+        "KE" -> R.drawable.flag_1f1f0_1f1ea
+        "KG" -> R.drawable.flag_1f1f0_1f1ec
+        "KH" -> R.drawable.flag_1f1f0_1f1ed
+        "KI" -> R.drawable.flag_1f1f0_1f1ee
+        "KM" -> R.drawable.flag_1f1f0_1f1f2
+        "KN" -> R.drawable.flag_1f1f0_1f1f3
+        "KP" -> R.drawable.flag_1f1f0_1f1f5
+        "KR" -> R.drawable.flag_1f1f0_1f1f7
+        "KW" -> R.drawable.flag_1f1f0_1f1fc
+        "KY" -> R.drawable.flag_1f1f0_1f1fe
+        "KZ" -> R.drawable.flag_1f1f0_1f1ff
+        "LA" -> R.drawable.flag_1f1f1_1f1e6
+        "LB" -> R.drawable.flag_1f1f1_1f1e7
+        "LC" -> R.drawable.flag_1f1f1_1f1e8
+        "LI" -> R.drawable.flag_1f1f1_1f1ee
+        "LK" -> R.drawable.flag_1f1f1_1f1f0
+        "LR" -> R.drawable.flag_1f1f1_1f1f7
+        "LS" -> R.drawable.flag_1f1f1_1f1f8
+        "LT" -> R.drawable.flag_1f1f1_1f1f9
+        "LU" -> R.drawable.flag_1f1f1_1f1fa
+        "LV" -> R.drawable.flag_1f1f1_1f1fb
+        "LY" -> R.drawable.flag_1f1f1_1f1fe
+        "MA" -> R.drawable.flag_1f1f2_1f1e6
+        "MC" -> R.drawable.flag_1f1f2_1f1e8
+        "MD" -> R.drawable.flag_1f1f2_1f1e9
+        "ME" -> R.drawable.flag_1f1f2_1f1ea
+        "MF" -> R.drawable.flag_1f1f2_1f1eb
+        "MG" -> R.drawable.flag_1f1f2_1f1ec
+        "MH" -> R.drawable.flag_1f1f2_1f1ed
+        "MK" -> R.drawable.flag_1f1f2_1f1f0
+        "ML" -> R.drawable.flag_1f1f2_1f1f1
+        "MM" -> R.drawable.flag_1f1f2_1f1f2
+        "MN" -> R.drawable.flag_1f1f2_1f1f3
+        "MO" -> R.drawable.flag_1f1f2_1f1f4
+        "MP" -> R.drawable.flag_1f1f2_1f1f5
+        "MQ" -> R.drawable.flag_1f1f2_1f1f6
+        "MR" -> R.drawable.flag_1f1f2_1f1f7
+        "MS" -> R.drawable.flag_1f1f2_1f1f8
+        "MT" -> R.drawable.flag_1f1f2_1f1f9
+        "MU" -> R.drawable.flag_1f1f2_1f1fa
+        "MV" -> R.drawable.flag_1f1f2_1f1fb
+        "MW" -> R.drawable.flag_1f1f2_1f1fc
+        "MX" -> R.drawable.flag_1f1f2_1f1fd
+        "MY" -> R.drawable.flag_1f1f2_1f1fe
+        "MZ" -> R.drawable.flag_1f1f2_1f1ff
+        "NA" -> R.drawable.flag_1f1f3_1f1e6
+        "NC" -> R.drawable.flag_1f1f3_1f1e8
+        "NE" -> R.drawable.flag_1f1f3_1f1ea
+        "NF" -> R.drawable.flag_1f1f3_1f1eb
+        "NG" -> R.drawable.flag_1f1f3_1f1ec
+        "NI" -> R.drawable.flag_1f1f3_1f1ee
+        "NL" -> R.drawable.flag_1f1f3_1f1f1
+        "NO" -> R.drawable.flag_1f1f3_1f1f4
+        "NP" -> R.drawable.flag_1f1f3_1f1f5
+        "NR" -> R.drawable.flag_1f1f3_1f1f7
+        "NU" -> R.drawable.flag_1f1f3_1f1fa
+        "NZ" -> R.drawable.flag_1f1f3_1f1ff
+        "OM" -> R.drawable.flag_1f1f4_1f1f2
+        "PA" -> R.drawable.flag_1f1f5_1f1e6
+        "PE" -> R.drawable.flag_1f1f5_1f1ea
+        "PF" -> R.drawable.flag_1f1f5_1f1eb
+        "PG" -> R.drawable.flag_1f1f5_1f1ec
+        "PH" -> R.drawable.flag_1f1f5_1f1ed
+        "PK" -> R.drawable.flag_1f1f5_1f1f0
+        "PL" -> R.drawable.flag_1f1f5_1f1f1
+        "PM" -> R.drawable.flag_1f1f5_1f1f2
+        "PN" -> R.drawable.flag_1f1f5_1f1f3
+        "PR" -> R.drawable.flag_1f1f5_1f1f7
+        "PS" -> R.drawable.flag_1f1f5_1f1f8
+        "PT" -> R.drawable.flag_1f1f5_1f1f9
+        "PW" -> R.drawable.flag_1f1f5_1f1fc
+        "PY" -> R.drawable.flag_1f1f5_1f1fe
+        "QA" -> R.drawable.flag_1f1f6_1f1e6
+        "RE" -> R.drawable.flag_1f1f7_1f1ea
+        "RO" -> R.drawable.flag_1f1f7_1f1f4
+        "RS" -> R.drawable.flag_1f1f7_1f1f8
+        "RU" -> R.drawable.flag_1f1f7_1f1fa
+        "RW" -> R.drawable.flag_1f1f7_1f1fc
+        "SA" -> R.drawable.flag_1f1f8_1f1e6
+        "SB" -> R.drawable.flag_1f1f8_1f1e7
+        "SC" -> R.drawable.flag_1f1f8_1f1e8
+        "SD" -> R.drawable.flag_1f1f8_1f1e9
+        "SE" -> R.drawable.flag_1f1f8_1f1ea
+        "SG" -> R.drawable.flag_1f1f8_1f1ec
+        "SH" -> R.drawable.flag_1f1f8_1f1ed
+        "SI" -> R.drawable.flag_1f1f8_1f1ee
+        "SJ" -> R.drawable.flag_1f1f8_1f1ef
+        "SK" -> R.drawable.flag_1f1f8_1f1f0
+        "SL" -> R.drawable.flag_1f1f8_1f1f1
+        "SM" -> R.drawable.flag_1f1f8_1f1f2
+        "SN" -> R.drawable.flag_1f1f8_1f1f3
+        "SO" -> R.drawable.flag_1f1f8_1f1f4
+        "SR" -> R.drawable.flag_1f1f8_1f1f7
+        "SS" -> R.drawable.flag_1f1f8_1f1f8
+        "ST" -> R.drawable.flag_1f1f8_1f1f9
+        "SV" -> R.drawable.flag_1f1f8_1f1fb
+        "SX" -> R.drawable.flag_1f1f8_1f1fd
+        "SY" -> R.drawable.flag_1f1f8_1f1fe
+        "SZ" -> R.drawable.flag_1f1f8_1f1ff
+        "TC" -> R.drawable.flag_1f1f9_1f1e8
+        "TD" -> R.drawable.flag_1f1f9_1f1e9
+        "TF" -> R.drawable.flag_1f1f9_1f1eb
+        "TG" -> R.drawable.flag_1f1f9_1f1ec
+        "TH" -> R.drawable.flag_1f1f9_1f1ed
+        "TJ" -> R.drawable.flag_1f1f9_1f1ef
+        "TK" -> R.drawable.flag_1f1f9_1f1f0
+        "TL" -> R.drawable.flag_1f1f9_1f1f1
+        "TM" -> R.drawable.flag_1f1f9_1f1f2
+        "TN" -> R.drawable.flag_1f1f9_1f1f3
+        "TO" -> R.drawable.flag_1f1f9_1f1f4
+        "TR" -> R.drawable.flag_1f1f9_1f1f7
+        "TT" -> R.drawable.flag_1f1f9_1f1f9
+        "TV" -> R.drawable.flag_1f1f9_1f1fb
+        "TW" -> R.drawable.flag_1f1f9_1f1fc
+        "TZ" -> R.drawable.flag_1f1f9_1f1ff
+        "UA" -> R.drawable.flag_1f1fa_1f1e6
+        "UG" -> R.drawable.flag_1f1fa_1f1ec
+        "UM" -> R.drawable.flag_1f1fa_1f1f2
+        "UN" -> R.drawable.flag_1f1fa_1f1f3
+        "US" -> R.drawable.flag_1f1fa_1f1f8
+        "UY" -> R.drawable.flag_1f1fa_1f1fe
+        "UZ" -> R.drawable.flag_1f1fa_1f1ff
+        "VA" -> R.drawable.flag_1f1fb_1f1e6
+        "VC" -> R.drawable.flag_1f1fb_1f1e8
+        "VE" -> R.drawable.flag_1f1fb_1f1ea
+        "VG" -> R.drawable.flag_1f1fb_1f1ec
+        "VI" -> R.drawable.flag_1f1fb_1f1ee
+        "VN" -> R.drawable.flag_1f1fb_1f1f3
+        "VU" -> R.drawable.flag_1f1fb_1f1fa
+        "WF" -> R.drawable.flag_1f1fc_1f1eb
+        "WS" -> R.drawable.flag_1f1fc_1f1f8
+        "YE" -> R.drawable.flag_1f1fe_1f1ea
+        "YT" -> R.drawable.flag_1f1fe_1f1f9
+        "ZA" -> R.drawable.flag_1f1ff_1f1e6
+        "ZM" -> R.drawable.flag_1f1ff_1f1f2
+        "ZW" -> R.drawable.flag_1f1ff_1f1fc
+        else -> null
+    }
 }

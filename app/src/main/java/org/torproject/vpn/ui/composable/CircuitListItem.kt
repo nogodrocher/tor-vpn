@@ -80,7 +80,7 @@ fun CircuitListItem(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(spacingSizeVerySmall)
             ) {
-                getFlagResByCountryCode(LocalContext.current, code)?.let { flagDrawable ->
+                getFlagResByCountryCode(code)?.let { flagDrawable ->
                     Image(
                         modifier = Modifier.requiredSize(iconSizeDefault),
                         painter = painterResource(flagDrawable),
