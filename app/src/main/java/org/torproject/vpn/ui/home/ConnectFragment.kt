@@ -16,7 +16,6 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
@@ -33,7 +32,6 @@ import org.torproject.vpn.MainActivity.Companion.KEY_ACTION
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentConnectBinding
 import org.torproject.vpn.extensions.navigateTo
-import org.torproject.vpn.ui.exitselection.ExitSelectionFragment
 import org.torproject.vpn.ui.help.OfflineHelpFragment
 import org.torproject.vpn.ui.home.model.ACTION_APPS
 import org.torproject.vpn.ui.home.model.ACTION_CONNECTION
@@ -43,9 +41,7 @@ import org.torproject.vpn.ui.home.model.ACTION_REQUEST_NOTIFICATION_PERMISSION
 import org.torproject.vpn.ui.home.model.ConnectFragmentViewModel
 import org.torproject.vpn.ui.navigation.Destination
 import org.torproject.vpn.utils.PreferenceHelper
-import org.torproject.vpn.utils.PreferenceHelper.Companion.AUTOMATIC_EXIT_NODE_SELECTION
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BRIDGE_TYPE
-import org.torproject.vpn.utils.PreferenceHelper.Companion.EXIT_NODE_COUNTRY
 import org.torproject.vpn.utils.applyInsetsToGuideLineBottom
 import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.getDpInPx
@@ -220,16 +216,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                                 }
                             }
                             ACTION_EXIT_NODE_SELECTION -> {
-                                val shared = FragmentNavigatorExtras(
-                                    binding.clSelectionExitInner to
-                                        "exit_node_selection_container_transform"
-                                )
-                                findNavController().navigate(
-                                    R.id.action_navigation_appRouting_to_ExitNodeSelection,
-                                    null,
-                                    null,
-                                    shared
-                                )
+                                requireContext().navigateTo(Destination.ExitSelection)
                             }
                             ACTION_APPS -> {
                                 requireContext().navigateTo(Destination.AppRouting)
@@ -267,13 +254,6 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                         }
                     }
                 }
-            }
-        }
-
-        setFragmentResultListener(ExitSelectionFragment.REQUEST_KEY) { key, bundle ->
-            val preferenceChanged = bundle.getBoolean(ExitSelectionFragment.REQUEST_KEY)
-            if (preferenceChanged) {
-                connectFragmentViewModel.updateExitNodeButton()
             }
         }
 
@@ -507,8 +487,6 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
         key?.let {
             when (it) {
-                EXIT_NODE_COUNTRY -> connectFragmentViewModel.updateExitNodeButton()
-                AUTOMATIC_EXIT_NODE_SELECTION -> connectFragmentViewModel.updateExitNodeButton()
                 BRIDGE_TYPE -> connectFragmentViewModel.updateConnectionLabel()
             }
         }

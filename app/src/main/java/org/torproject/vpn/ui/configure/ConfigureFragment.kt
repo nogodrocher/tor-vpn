@@ -134,6 +134,6 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
     }
 
     override fun onExitLocationClicked(v: View) {
-        findNavController().navigateSafe(R.id.action_configureFragment_to_ExitNodeSelection)
+        requireContext().navigateTo(Destination.ExitSelection)
     }
 }

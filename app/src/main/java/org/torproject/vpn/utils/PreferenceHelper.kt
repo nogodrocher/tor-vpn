@@ -17,7 +17,6 @@ class PreferenceHelper(context: Context) {
         const val SHOULD_SHOW_GUIDE: String = "should_show_guide"
         const val START_ON_BOOT: String = "start_on_boot"
         const val EXIT_NODE_COUNTRY: String = "exit_node_country"
-        const val AUTOMATIC_EXIT_NODE_SELECTION: String = "automatic_exit_node_selection"
         const val BRIDGE_TYPE = "bridge_type"
         const val BRIDGE_LINES = "bridge_lines"
         const val LAUNCHER_CLASS = "launcher_class"
@@ -74,12 +73,10 @@ class PreferenceHelper(context: Context) {
         set(value) = sharedPreference.edit { putBoolean(START_ON_BOOT, value) }
 
     var exitNodeCountry
-        get() = sharedPreference.getString(EXIT_NODE_COUNTRY, null)
-        set(value) = sharedPreference.edit { putString(EXIT_NODE_COUNTRY, value) }
-
-    var automaticExitNodeSelection
-        get() = sharedPreference.getBoolean(AUTOMATIC_EXIT_NODE_SELECTION, true)
-        set(value) = sharedPreference.edit { putBoolean(AUTOMATIC_EXIT_NODE_SELECTION, value) }
+        get() = Country.fromCode(
+            sharedPreference.getString(EXIT_NODE_COUNTRY, Country.RANDOM.code)
+        ) ?: Country.RANDOM
+        set(value) = sharedPreference.edit { putString(EXIT_NODE_COUNTRY, value.code) }
 
     var bridgeType: BridgeType
         get() = BridgeType.valueOf(sharedPreference.getString(BRIDGE_TYPE, BridgeType.None.name)!!)

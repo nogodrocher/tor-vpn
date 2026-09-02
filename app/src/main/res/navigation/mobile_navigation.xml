@@ -27,14 +27,6 @@
             app:popExitAnim="@anim/slide_out_right"
             />
         <action
-            android:id="@+id/action_configureFragment_to_ExitNodeSelection"
-            app:destination="@id/exitNodeFragment"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right"
-            />
-        <action
             android:id="@+id/action_configureFragment_to_Licenses"
             app:destination="@id/offlineHelpFragment"
             app:enterAnim="@anim/slide_in_right"
@@ -88,14 +80,6 @@
             app:destination="@id/bridgeSettingsFragment"
             />
         <action
-            android:id="@+id/action_navigation_appRouting_to_ExitNodeSelection"
-            app:destination="@id/exitNodeFragment"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right"
-            />
-        <action
             android:id="@+id/action_navigation_connect_to_offlineHelpFragment"
             app:destination="@id/offlineHelpFragment" />
     </fragment>
@@ -115,11 +99,6 @@
             />
 
     </fragment>
-    <fragment
-        android:id="@+id/exitNodeFragment"
-        android:name="org.torproject.vpn.ui.exitselection.ExitSelectionFragment"
-        android:label="ExitSelectionFragment"
-        tools:layout="@layout/fragment_exit_selection" />
     <fragment
         android:id="@+id/loggingFragment"
         android:name="org.torproject.vpn.ui.logging.LoggingFragment"

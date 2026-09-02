@@ -10,6 +10,7 @@ import org.torproject.vpn.ui.about.AboutScreen
 import org.torproject.vpn.ui.appdetail.AppDetailScreen
 import org.torproject.vpn.ui.approuting.AppRoutingScreen
 import org.torproject.vpn.ui.appsearch.AppSearchScreen
+import org.torproject.vpn.ui.exitselection.ExitSelectionScreen
 import org.torproject.vpn.ui.iconsetting.IconSettingScreen
 
 /**
@@ -63,6 +64,10 @@ fun NavDisplay(startDestination: Destination, onCloseRequest: () -> Unit) {
 
             entry<Destination.IconSetting> {
                 IconSettingScreen(onNavigateUp = ::onNavigateUp)
+            }
+
+            entry<Destination.ExitSelection> {
+                ExitSelectionScreen(onNavigateUp = ::onNavigateUp)
             }
         }
     )

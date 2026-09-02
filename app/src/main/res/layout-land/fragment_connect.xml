@@ -175,7 +175,7 @@
                     android:scaleType="fitXY"
                     android:layout_marginStart="16dp"
                     android:adjustViewBounds="true"
-                    android:contentDescription="@{viewModel.selectedCountry}"
+                    android:contentDescription="@{viewModel.countryLabel}"
                     android:src="@{viewModel.countryDrawable}"
                     android:visibility="@{viewModel.countryDrawable != null ? View.VISIBLE : View.GONE}"
                     app:layout_constraintBottom_toBottomOf="parent"

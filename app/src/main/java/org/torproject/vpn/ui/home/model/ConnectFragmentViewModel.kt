@@ -5,7 +5,6 @@ import android.app.Application
 import android.content.Intent
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.content.pm.PackageManager
-import android.graphics.drawable.Drawable
 import android.os.Build
 import android.provider.Settings
 import android.view.View
@@ -13,9 +12,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.asFlow
 import androidx.lifecycle.viewModelScope
-import java.util.Locale
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -32,11 +29,13 @@ import kotlinx.coroutines.launch
 import org.torproject.onionmasq.ConnectivityHandler
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
+import org.torproject.vpn.extensions.observe
 import org.torproject.vpn.ui.approuting.data.AppManager
+import org.torproject.vpn.utils.Country
 import org.torproject.vpn.utils.PreferenceHelper
+import org.torproject.vpn.utils.PreferenceHelper.Companion.EXIT_NODE_COUNTRY
 import org.torproject.vpn.utils.PreferenceHelper.Companion.SHOULD_SHOW_GUIDE
 import org.torproject.vpn.utils.getDisplayLabel
-import org.torproject.vpn.utils.getFlagByCountryCode
 import org.torproject.vpn.vpn.ConnectionState.CONNECTED
 import org.torproject.vpn.vpn.ConnectionState.CONNECTING
 import org.torproject.vpn.vpn.ConnectionState.CONNECTION_ERROR
@@ -255,15 +254,19 @@ class ConnectFragmentViewModel(
         }
     }.stateIn(scope = viewModelScope, SharingStarted.WhileSubscribed(), initialValue = "")
 
-    val selectedCountry: MutableLiveData<String> = MutableLiveData(
-        if (preferenceHelper.automaticExitNodeSelection) {
-            ""
-        } else {
-            preferenceHelper.exitNodeCountry
+    private val selectedCountry = preferenceHelper.observe(EXIT_NODE_COUNTRY, viewModelScope) {
+        preferenceHelper.exitNodeCountry
+    }
+
+    val countryLabel = selectedCountry.map { country ->
+        return@map country.locale()?.displayCountry
+    }.stateIn(viewModelScope, SharingStarted.Lazily, null)
+
+    val countryDrawable = selectedCountry.map { country ->
+        return@map when (country) {
+            Country.RANDOM -> null
+            else -> ContextCompat.getDrawable(application, country.flag)
         }
-    )
-    val countryDrawable: StateFlow<Drawable?> = selectedCountry.asFlow().map { countryCode ->
-        return@map getFlagByCountryCode(application, countryCode)
     }.stateIn(viewModelScope, SharingStarted.Lazily, null)
 
     private val _connectionHint: MutableLiveData<String> = MutableLiveData(getConnectionString())
@@ -318,13 +321,13 @@ class ConnectFragmentViewModel(
         SharingStarted.Lazily,
         View.GONE
     )
-    val exitNodeSelectionContentDescription = selectedCountry.asFlow().map { countryCode ->
-        if (countryCode.isEmpty()) {
+    val exitNodeSelectionContentDescription = selectedCountry.map { country ->
+        if (country == Country.RANDOM) {
             application.getString(R.string.exit_location) + ", " +
                 application.getString(R.string.exit_location_automatic)
         } else {
             application.getString(R.string.exit_location) + ", " +
-                Locale.Builder().setRegion(countryCode).build().displayCountry
+                country.locale()!!.displayCountry
         }
     }.stateIn(
         viewModelScope,
@@ -422,14 +425,6 @@ class ConnectFragmentViewModel(
             _prepareVpn.postValue(vpnIntent)
         } else {
             VpnServiceCommand.startVpn(getApplication())
-        }
-    }
-
-    fun updateExitNodeButton() {
-        if (preferenceHelper.automaticExitNodeSelection) {
-            selectedCountry.postValue("")
-        } else {
-            selectedCountry.postValue(preferenceHelper.exitNodeCountry)
         }
     }
 

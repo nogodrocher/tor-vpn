@@ -6,7 +6,6 @@ import android.widget.CompoundButton
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.application
 import androidx.lifecycle.viewModelScope
-import java.util.Locale
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -58,16 +57,8 @@ class ConfigureFragmentViewModel(application: Application) : AndroidViewModel(ap
     )
 
     val exitNodeCountry: String
-        get() {
-            val app = getApplication<Application>()
-            val automaticExitNode = app.getString(R.string.exit_location_automatic)
-            if (preferenceHelper.automaticExitNodeSelection) {
-                return automaticExitNode
-            }
-            return preferenceHelper.exitNodeCountry?.let { countryCode ->
-                Locale.Builder().setRegion(countryCode).build().displayCountry
-            } ?: automaticExitNode
-        }
+        get() = preferenceHelper.exitNodeCountry.locale()?.displayCountry
+            ?: application.getString(R.string.exit_location_automatic)
 
     val selectedBridgeType: String
         get() = preferenceHelper.bridgeType.getDisplayLabel(

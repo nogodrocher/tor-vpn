@@ -16,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -32,8 +31,7 @@ import org.torproject.vpn.ui.theme.iconSizeDefault
 import org.torproject.vpn.ui.theme.spacingSizeSmall
 import org.torproject.vpn.ui.theme.spacingSizeVerySmall
 import org.torproject.vpn.ui.theme.widthDivider
-import org.torproject.vpn.utils.getCountryByCode
-import org.torproject.vpn.utils.getFlagResByCountryCode
+import org.torproject.vpn.utils.Country
 
 /**
  * Composable to display circuits for an app
@@ -66,6 +64,7 @@ fun CircuitListItem(
 
     @Composable
     fun CountryItem(code: String?) {
+        val country = Country.fromCode(code)
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -80,15 +79,15 @@ fun CircuitListItem(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(spacingSizeVerySmall)
             ) {
-                getFlagResByCountryCode(code)?.let { flagDrawable ->
+                country?.let { country ->
                     Image(
                         modifier = Modifier.requiredSize(iconSizeDefault),
-                        painter = painterResource(flagDrawable),
+                        painter = painterResource(country.flag),
                         contentDescription = null
                     )
                 }
                 Text(
-                    text = getCountryByCode(LocalContext.current, code),
+                    text = country?.locale()?.displayCountry ?: stringResource(R.string.unknown),
                     style = MaterialTheme.typography.bodyLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis

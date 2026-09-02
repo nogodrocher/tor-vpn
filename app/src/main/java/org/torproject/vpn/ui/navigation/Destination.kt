@@ -23,4 +23,7 @@ sealed interface Destination : NavKey {
 
     @Serializable
     data object IconSetting : Destination
+
+    @Serializable
+    data object ExitSelection : Destination
 }
