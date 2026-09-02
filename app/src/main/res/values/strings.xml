@@ -201,7 +201,7 @@
     <string name="about_description">Find out more about Tor VPN</string>
     <string name="version">Version</string>
     <string name="last_updated">Updated</string>
-    <string name="about_description_long">Tor VPN is a new app made by %1$s, developers of Tor, Tor Browser and Tails - the world’s strongest tools for privacy and freedom online.</string>
+    <string name="about_description_long">Tor VPN is a new app made by %1$s, developers of Tor, Tor Browser and Tails — the world’s strongest tools for privacy and freedom online.</string>
     <string name="about_support_title">Made by a nonprofit</string>
     <string name="about_support_description">We rely on supporters like you to help us keep Tor robust and secure for millions of people worldwide.</string>
     <string name="about_support_action">Donate now</string>
