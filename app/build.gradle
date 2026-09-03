@@ -56,54 +56,14 @@ android {
         }
     }
 
-    // Gradle builds do one build. Splits create multiple outputs from that. BuildConfig is only generated
-    // once per gradle build command, which means the VersionConfig in it is set only once and then output
-    // into the 4 split outputs
-    // We need 4 apks with unique version codes. One way to do this was to use sed to change the splits'
-    // abiFilter and do 4 builds, each with a single patch arch.
-    // productFactors allow us to define 4 build targets, each locked to one abi, all in gradle
-    // We still have to run 4 builds, but at least we aren't using external tools to live patch build.gradle
-    // There does not seem to be a way to get a splits build that ALSO uses BuildConfig to have the
-    // correct versionCode in each separate splits' build BuildConfig, the do not appear to play nice together.
-    flavorDimensions "arch"
-    productFlavors {
-        universal{
-            getIsDefault().set(true)
-            dimension = "arch"
-            versionNameSuffix = "-universal"
-            versionCode = (android.defaultConfig.versionCode * 10)
-        }
-        armeabiv7a {
-            dimension = "arch"
-            versionNameSuffix = "-armeabi-v7a"
-            //noinspection ChromeOsAbiSupport
-            ndk.abiFilters 'armeabi-v7a'
-            versionCode = (android.defaultConfig.versionCode * 10) + 1
-        }
-        arm64v8a {
-            dimension = "arch"
-            versionNameSuffix = "-arm64-v8a"
-            //noinspection ChromeOsAbiSupport
-            ndk.abiFilters 'arm64-v8a'
-            versionCode = (android.defaultConfig.versionCode * 10) + 2
-        }
-/*
-We temporarily removed the support for x86 builds until
-https://gitlab.torproject.org/tpo/core/onionmasq/-/work_items/191 gets fixed
-
-        x86 {
-            dimension = "arch"
-            versionNameSuffix = "-x86"
-            //noinspection ChromeOsAbiSupport
-            ndk.abiFilters 'x86'
-            versionCode = (android.defaultConfig.versionCode * 10) + 3
-        }
- */
-        x86_64 {
-            dimension = "arch"
-            versionNameSuffix = "-x86_64"
-            ndk.abiFilters 'x86_64'
-            versionCode = (android.defaultConfig.versionCode * 10) + 4
+    // We temporarily removed the support for x86 builds until
+    // https://gitlab.torproject.org/tpo/core/onionmasq/-/work_items/191 gets fixed
+    splits {
+        abi {
+            enable true
+            reset()
+            include "armeabi-v7a", "arm64-v8a", "x86_64"
+            universalApk true
         }
     }
 
@@ -139,6 +99,18 @@ https://gitlab.torproject.org/tpo/core/onionmasq/-/work_items/191 gets fixed
         warningsAsErrors true
         disable.addAll("AndroidGradlePluginVersion", "DiscouragedApi", "Typos") // because ci is not respecting baseline for some reason
     }
+}
+
+// https://developer.android.com/build/configure-apk-splits#configure-APK-versions
+androidComponents {
+    onVariants(selector().all(), { variant ->
+        def abiCodes = ['armeabi-v7a': 1, 'arm64-v8a': 2, 'x86': 3, 'x86_64': 4]
+        variant.outputs.each { output ->
+            def abi = output.filters.find { it.filterType == 'ABI' }?.identifier
+            def baseAbiCode = abiCodes[abi] ?: 0
+            output.versionCode.set((android.defaultConfig.versionCode ?: 0) * 10 + baseAbiCode)
+        }
+    })
 }
 
 dependencies {

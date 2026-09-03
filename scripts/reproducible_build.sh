@@ -81,20 +81,10 @@ sed -i -e "s/gitlab.torproject.org.*'/maven.google.com'/" build.gradle
 
 # ensure we're using the local maven repository to fetch the onionmasq artifacts while compiling tor-vpn
 # clean deletes build dir so we don't issue it between steps
-ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleArmeabiv7aRelease
-cp app/build/outputs/apk/armeabiv7a/release/app-armeabiv7a-release-unsigned.apk build
-ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleArm64v8aRelease
-cp app/build/outputs/apk/arm64v8a/release/app-arm64v8a-release-unsigned.apk build
-# We temporarily removed the support for x86 builds, it might be added again once
-# https://gitlab.torproject.org/tpo/core/onionmasq/-/work_items/191 is fixed.
-# ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleX86Release
-# cp app/build/outputs/apk/x86/release/app-x86-release-unsigned.apk build
-ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleX86_64Release
-cp app/build/outputs/apk/x86_64/release/app-x86_64-release-unsigned.apk build
-ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleUniversalRelease
-cp app/build/outputs/apk/universal/release/app-universal-release-unsigned.apk build
-ENFORCE_LOCAL_MAVEN=1 ./gradlew bundleUniversalRelease
-cp app/build/outputs/bundle/universalRelease/app-universal-release.aab build
+ENFORCE_LOCAL_MAVEN=1 ./gradlew assembleRelease
+cp app/build/outputs/apk/release/app-*-release-unsigned.apk build
+ENFORCE_LOCAL_MAVEN=1 ./gradlew bundleRelease
+cp app/build/outputs/bundle/release/app-release.aab build
 
 # restore local.properties if moved
 if [ -f local.properties.reproducible.pause ]; then

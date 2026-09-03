@@ -96,7 +96,7 @@ lintDebug:
   interruptible: true
   stage: test
   script:
-    - ./gradlew -Pci --console=plain :app:ktlintCheck :app:lintUniversalDebug -PbuildDir=lint
+    - ./gradlew -Pci --console=plain :app:ktlintCheck :app:lintDebug -PbuildDir=lint
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
@@ -109,7 +109,7 @@ assembleStaging:
   stage: build
   script:
     - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | bash
-    - ./gradlew clean assembleUniversalStaging --stacktrace
+    - ./gradlew clean assembleStaging --stacktrace
   artifacts:
     paths:
       - app/build/outputs/
@@ -139,7 +139,7 @@ publish:
     - assembleStaging
   script:
     - 'echo "Pushing apk with tag: ${TAG} to gitlab package area"'
-    - 'curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file app/build/outputs/apk/universal/staging/app-universal-staging.apk "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/org.torproject.vpn.testing/${TAG}/tor-vpn-staging.apk"'
+    - 'curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file app/build/outputs/apk/staging/app-universal-staging.apk "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/org.torproject.vpn.testing/${TAG}/tor-vpn-staging.apk"'
 
 # Run all tests, if any fails, interrupt the pipeline(fail it)
 debugTests:
