@@ -15,6 +15,7 @@ class IconSettingViewModel(private val application: Application) : AndroidViewMo
     val currentLauncher = preferenceHelper.observe(LAUNCHER_CLASS, viewModelScope) {
         val selected = preferenceHelper.launcherClass
         Launcher.entries.find { launcher ->
+            // Preserve compatibility with old logic that saved class reference path instead of id
             selected == launcher.id || selected == launcher::class.java.name
         }!!
     }
