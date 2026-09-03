@@ -3,7 +3,7 @@ package org.torproject.vpn.ui.iconsetting
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -55,12 +55,9 @@ fun ScreenContent(
     ) { paddingValues ->
         Column(
             modifier = Modifier
-                .navigationBarsPadding()
-                .padding(
-                    top = paddingValues.calculateTopPadding(),
-                    start = spacingSizeNormal,
-                    end = spacingSizeNormal
-                ),
+                .padding(paddingValues)
+                .fillMaxSize()
+                .padding(horizontal = spacingSizeNormal),
             verticalArrangement = Arrangement.spacedBy(spacingSizeVerySmall)
         ) {
             Text(
