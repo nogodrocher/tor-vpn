@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -33,7 +32,6 @@ import org.torproject.vpn.ui.iconsetting.model.LauncherDefault
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.appIconContainerSize
 import org.torproject.vpn.ui.theme.appIconSizeMDPI
-import org.torproject.vpn.ui.theme.paddingLauncherIcon
 import org.torproject.vpn.ui.theme.widthLauncherBorder
 
 /**
@@ -80,7 +78,6 @@ fun LauncherListItem(
                     contentDescription = null
                 )
                 Image(
-                    modifier = Modifier.padding(paddingLauncherIcon),
                     painter = painterResource(launcher.drawableForeground),
                     contentDescription = null
                 )

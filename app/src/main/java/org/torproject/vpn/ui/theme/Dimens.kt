@@ -8,8 +8,6 @@ val appIconSizeLDPIPlus = 40.dp
 
 val iconSizeDefault = 24.dp
 
-val paddingLauncherIcon = 9.33.dp
-
 val spacingSizeUltraSmall = 4.dp
 val spacingSizeVerySmall = 8.dp
 val spacingSizeSmall = 12.dp
