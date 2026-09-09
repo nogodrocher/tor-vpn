@@ -1,13 +1,11 @@
 package org.torproject.vpn.ui.configure
 
-import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.pressBack
 import androidx.test.espresso.action.ViewActions.scrollTo
 import androidx.test.espresso.assertion.ViewAssertions.matches
-import androidx.test.espresso.contrib.RecyclerViewActions
 import androidx.test.espresso.matcher.ViewMatchers.isChecked
 import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
@@ -27,6 +25,8 @@ import org.junit.runner.RunWith
 import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.R
 import org.torproject.vpn.database.AppDatabase
+import org.torproject.vpn.database.app.App
+import org.torproject.vpn.database.app.Category
 import org.torproject.vpn.utils.CustomInteractions.tryResolve
 import org.torproject.vpn.utils.PreferenceHelper
 import tools.fastlane.screengrab.Screengrab
@@ -40,9 +40,9 @@ class ConfigureScreenshotsTest : ConfigureScreenshotTest() {
         Screengrab.screenshot("03-settings")
 
         onView(withId(R.id.app_icon)).perform(click())
-        onView(withText(R.string.launcher_hint)).check(matches(isDisplayed()))
+        composeText(R.string.launcher_hint)
         Screengrab.screenshot("08-app-icon")
-        onView(withId(R.id.toolbar)).perform(pressBack())
+        navigateUpFromCompose()
 
         onView(withText(R.string.tor_logs)).perform(scrollTo(), click())
         onView(withId(R.id.toolbar)).perform(pressBack())
@@ -52,9 +52,10 @@ class ConfigureScreenshotsTest : ConfigureScreenshotTest() {
         Screengrab.screenshot("09-tor-logs-empty")
         onView(withId(R.id.toolbar)).perform(pressBack())
 
-        navigateFromConfigure(R.id.action_configureFragment_to_aboutFragment)
-        tryResolve(onView(withText(R.string.about_support_title)), matches(isDisplayed()), 15)
+        onView(withText(R.string.about_tor_vpn)).perform(scrollTo(), click())
+        device.waitForIdle()
         Screengrab.screenshot("10-about")
+        navigateUpFromCompose()
     }
 
     @Test
@@ -104,18 +105,22 @@ class ConfigureScreenshotsTest : ConfigureScreenshotTest() {
             runBlocking {
                 AppDatabase.getDatabase(context).appDao().apply {
                     insert(
-                        "org.torproject.vpn.screenshot.protected",
-                        "Screenshot protected app",
-                        20_001,
-                        "OTHER",
-                        true
+                        App(
+                            packageName = "org.torproject.vpn.screenshot.protected",
+                            name = "Screenshot protected app",
+                            uid = 20_001,
+                            category = Category.OTHER,
+                            isRoutingEnabled = true
+                        )
                     )
                     insert(
-                        "org.torproject.vpn.screenshot.unprotected",
-                        "Screenshot unprotected app",
-                        20_002,
-                        "OTHER",
-                        false
+                        App(
+                            packageName = "org.torproject.vpn.screenshot.unprotected",
+                            name = "Screenshot unprotected app",
+                            uid = 20_002,
+                            category = Category.OTHER,
+                            isRoutingEnabled = false
+                        )
                     )
                 }
             }
@@ -137,10 +142,8 @@ class ConfigureScreenshotsTest : ConfigureScreenshotTest() {
     fun captureAlternateIconAndPopulatedLogs() {
         openConfigure()
         onView(withId(R.id.app_icon)).perform(click())
-        onView(withId(R.id.layout_app_icons)).perform(
-            RecyclerViewActions.actionOnItemAtPosition<RecyclerView.ViewHolder>(1, click())
-        )
-        onView(withId(R.id.toolbar)).perform(pressBack())
+        composeText(R.string.app_name_weather).click()
+        navigateUpFromCompose()
 
         LogObservable.getInstance().addLog("Screenshot test: Tor connection established")
         onView(withText(R.string.tor_logs)).perform(scrollTo(), click())

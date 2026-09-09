@@ -2,8 +2,8 @@ app_package_name("org.torproject.vpn")
 tests_package_name("org.torproject.vpn.test")
 test_instrumentation_runner("androidx.test.runner.AndroidJUnitRunner")
 
-app_apk_path("app/build/outputs/apk/universal/debug/app-universal-debug.apk")
-tests_apk_path("app/build/outputs/apk/androidTest/universal/debug/app-universal-debug-androidTest.apk")
+app_apk_path("app/build/outputs/apk/debug/app-universal-debug.apk")
+tests_apk_path("app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk")
 
 locales(["en-US"])
 use_tests_in_classes([

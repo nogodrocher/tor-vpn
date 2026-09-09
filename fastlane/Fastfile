@@ -4,7 +4,7 @@ platform :android do
   desc "Build debug and test APKs for screenshot testing"
   lane :build do
     gradle(
-      tasks: ["assembleUniversalDebug", "assembleUniversalDebugAndroidTest"]
+      tasks: ["assembleDebug", "assembleDebugAndroidTest"]
     )
   end
 

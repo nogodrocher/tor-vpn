@@ -27,3 +27,6 @@ local.properties
 /bin/
 /deps/
 secrets.properties
+
+artifacts/
+fastlane/report.xml

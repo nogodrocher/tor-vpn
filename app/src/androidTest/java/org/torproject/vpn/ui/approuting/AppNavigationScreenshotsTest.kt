@@ -18,6 +18,8 @@ import org.junit.runner.RunWith
 import org.torproject.vpn.MainActivity
 import org.torproject.vpn.R
 import org.torproject.vpn.database.AppDatabase
+import org.torproject.vpn.database.app.App
+import org.torproject.vpn.database.app.Category
 import org.torproject.vpn.extensions.navigateTo
 import org.torproject.vpn.ui.navigation.Destination
 import org.torproject.vpn.utils.PreferenceHelper
@@ -180,11 +182,15 @@ class AppNavigationScreenshotsTest {
         val uid = context.packageManager.getApplicationInfo(packageName, 0).uid
         runBlocking {
             AppDatabase.getDatabase(context).appDao().insert(
-                packageName = packageName,
-                name = TOR_APP_NAME,
-                uid = uid,
-                category = "TOR",
-                isRoutingEnabled = false
+                listOf(
+                    App(
+                        packageName = packageName,
+                        name = TOR_APP_NAME,
+                        uid = uid,
+                        category = Category.TOR,
+                        isRoutingEnabled = false
+                    )
+                )
             )
         }
         try {
@@ -201,7 +207,9 @@ class AppNavigationScreenshotsTest {
         } finally {
             // leave the detail screen before deleting the row: AppDetailViewModel
             // collects AppDao.getApp(), which crashes on an empty result
-            device.pressBack()
+            device.findObject(
+                UiSelector().description(context.getString(R.string.accessibility_back_button))
+            ).click()
             findByDescription(R.string.action_search)
             runBlocking {
                 AppDatabase.getDatabase(context).appDao().delete(packageName)
