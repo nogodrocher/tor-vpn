@@ -13,7 +13,10 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
 
 ### Onionmasq
 
-- [ ] Tag `onionmasq`
+- [ ] Update version and version code in `android/OnionmasqAndroid/build.gradle`
+  - bump `VERSION_CODE` by 1
+  - update `VERSION_NAME` by whatever rules we have here?
+- [ ] Tag with a matching `vpn-1.x.0Beta`
 
 ### Vpn
 
@@ -45,6 +48,32 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
   - Note: One of these should be run on a tb-build-0x machine and have the results published for the signing step
 - [ ] Ensure matching hashes on reproducible builds from >= 2 builders
 
+### Testing
+
+*Currently this will be manual per release so trying to keep it light but capture obvious dire failures, while capturing some nice to haves that would be more feasible as release blockers if we have automation to test them*
+
+- Android
+    - Ideally a new version (17 as of 2026.09)  and a version that is closer to the oldest we support(7 (minsdk with api level 24) as of 2026.09).
+    - Testers should list their version in the work_item on gitlab to track what coverage was had
+    - Testers should list and perform as many of the following as they can
+
+#### Required Base functionality
+
+- [ ] Tor VPN launches successfully
+- [ ] Connects to Tor Network
+- [ ] Apps list 
+    - [ ] is populated 
+    - [ ] lists some exempt "Tor-powered apps" (any of tor browser, briar, cwtch)
+    - [ ] toggle turns off all apps and allows manual selection
+- [ ] Tor exit test using a not tor-browser browser under tor-vpn coverage (firefox, chrome, etc), https://check.torproject.org reports "Congratulations. This browser is configured to use Tor"
+- Tor VPN will start when phone is in airplane mode (requires a restart of the app)
+
+#### Bridge functionality (not required for manual test approval)
+
+- [ ] Can connect using a built in bridge (obfs4 or snowflake, please report)
+- [ ] Can connect with a custom bridge line (one is required to be sourced)
+- [ ] Use bridge bot to get a custom bridge, test it connects
+
 ### Code Signing
 - [ ] Sign
   - [ ] hand off to signer
@@ -61,7 +90,7 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
 - [ ] Update F-Droid
   - Once new tag and build is published, FDroid `check updates` step may pick it up and apply it automatically 
     - *note: will only be possible once signed build is published at https://dist.torproject.org/torvpn*
-    - check: https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/org.torproject.vpn.yml
+    - check if there is a new MR at: https://gitlab.com/search?search=bot%3A+Update+Tor+VPN+to&nav_source=navbar&project_id=36528&group_id=28397&scope=merge_requests&sort=created_desc 
   - if not and need manual update:
     - clone https://gitlab.com/fdroid/fdroiddata/
     - [ ] edit metadata/org.torproject.vpn.yml
