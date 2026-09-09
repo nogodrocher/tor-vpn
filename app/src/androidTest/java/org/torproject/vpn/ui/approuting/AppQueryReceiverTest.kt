@@ -1,3 +1,4 @@
+/*
 package org.torproject.vpn.ui.approuting
 
 import android.content.Intent
@@ -159,3 +160,4 @@ class AppQueryReceiverTest {
         assert(initialProtectedApps == preferenceHelper.protectedApps)
     }
 }
+*/

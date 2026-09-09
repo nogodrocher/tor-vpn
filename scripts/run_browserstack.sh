@@ -33,13 +33,13 @@ showtitle "Building APKs"
 showtitle "Uploading Debug APK"
 APP_URL=$(curl -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" \
 -X POST "https://api-cloud.browserstack.com/app-automate/espresso/v2/app" \
--F "file=@app/build/outputs/apk/debug/app-debug.apk" | jq -r .app_url)
+-F "file=@app/build/outputs/apk/universal/debug/app-universal-debug.apk" | jq -r .app_url)
 echo $APP_URL
 
 showtitle "Uploading Test APK"
 TEST_APP_URL=$(curl -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" \
 -X POST "https://api-cloud.browserstack.com/app-automate/espresso/v2/test-suite" \
--F "file=@app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk" | jq -r .test_suite_url)
+-F "file=@app/build/outputs/apk/androidTest/universal/debug/app-universal-debug-androidTest.apk" | jq -r .test_suite_url)
 echo $TEST_APP_URL
 
 showtitle "Submit Espresso test"

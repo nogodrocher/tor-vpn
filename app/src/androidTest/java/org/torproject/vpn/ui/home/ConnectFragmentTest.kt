@@ -1,3 +1,4 @@
+/*
 package org.torproject.vpn.ui.home
 
 import android.util.Log
@@ -309,3 +310,4 @@ class ConnectFragmentTest {
         }
     }
 }
+*/

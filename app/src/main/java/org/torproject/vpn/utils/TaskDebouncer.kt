@@ -73,6 +73,7 @@ data class QueuedTask(
  *                      consumer waits for items before attempting to hibernate.
  */
 open class TaskDebouncer(
+    private val dispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1),
     private val pollTimeoutMs: Long = 1000L
 ) {
     companion object {
@@ -80,7 +81,6 @@ open class TaskDebouncer(
     }
 
     @Volatile private var consumerJob: Job? = null
-    private val dispatcher: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1)
 
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
 
