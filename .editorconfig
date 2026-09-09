@@ -8,10 +8,3 @@ ktlint_standard_function-expression-body = disabled
 ktlint_standard_mixed-condition-operators = disabled
 ktlint_standard_package-name = disabled
 ktlint_standard_property-naming = disabled
-
-[**/AppQueryReceiverTest.kt]
-ktlint_standard_no-empty-file = disabled
-
-[**/ConnectFragmentTest.kt]
-ktlint_standard_no-empty-file = disabled
-

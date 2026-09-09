@@ -17,6 +17,52 @@ function showtitle {
     echo -e "\n${BOLD}$1 ${NC}"
 }
 
+function save_report {
+    local session_id="$1"
+    local response="$2"
+    local dev_name
+    dev_name=$(echo "$response" | jq -r '.device // "Device"')
+    local report_file="reports/${BUILD_ID}-${session_id}.xml"
+
+    echo "Fetching report for session $session_id ($dev_name) and saving to $report_file"
+    curl -s -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" -X GET "https://api-cloud.browserstack.com/app-automate/espresso/v2/builds/$BUILD_ID/sessions/$session_id/report" > "$report_file"
+
+    if [[ -s "$report_file" ]]; then
+        python3 - "$report_file" "$dev_name" << 'EOF'
+import sys
+import xml.etree.ElementTree as ET
+
+file_path = sys.argv[1]
+device_name = sys.argv[2]
+
+try:
+    tree = ET.parse(file_path)
+    root = tree.getroot()
+
+    if root.tag == 'testsuite':
+        suites = [root]
+    elif root.tag == 'testsuites':
+        suites = root.findall('testsuite')
+    else:
+        suites = root.findall('.//testsuite')
+
+    for suite in suites:
+        if 'name' in suite.attrib and not suite.attrib['name'].startswith(f"[{device_name}]"):
+            suite.attrib['name'] = f"[{device_name}] {suite.attrib['name']}"
+
+    for tc in root.findall('.//testcase'):
+        if 'classname' in tc.attrib and not tc.attrib['classname'].startswith(f"[{device_name}]"):
+            tc.attrib['classname'] = f"[{device_name}] {tc.attrib['classname']}"
+        elif 'classname' not in tc.attrib:
+            tc.attrib['classname'] = f"[{device_name}]"
+
+    tree.write(file_path, encoding='utf-8', xml_declaration=True)
+except Exception as e:
+    print(f"Warning: Failed to tag XML with device name: {e}", file=sys.stderr)
+EOF
+    fi
+}
+
 
 mkdir -p "reports"
 
@@ -151,8 +197,7 @@ for (( attempt=1; attempt<=180; attempt++ )); do
                         "[\($dev // "Device")] All tests completed successfully."
                       end
                     ' 2>/dev/null
-                    echo "Fetching report and saving to reports/${BUILD_ID}-${SESSION_ID}.xml"
-                    curl -s -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" -X GET "https://api-cloud.browserstack.com/app-automate/espresso/v2/builds/$BUILD_ID/sessions/$SESSION_ID/report" > "reports/${BUILD_ID}-${SESSION_ID}.xml"
+                    save_report "$SESSION_ID" "$response"
                     ;;
                 failed)
                     echo -e "${RED}FAILED${NC}"
@@ -166,14 +211,12 @@ for (( attempt=1; attempt<=180; attempt++ )); do
                       end
                     ' 2>/dev/null
                     ((TEST_FAILED++))
-                    echo "Fetching report and saving to reports/${BUILD_ID}-${SESSION_ID}.xml"
-                    curl -s -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" -X GET "https://api-cloud.browserstack.com/app-automate/espresso/v2/builds/$BUILD_ID/sessions/$SESSION_ID/report" > "reports/${BUILD_ID}-${SESSION_ID}.xml"
+                    save_report "$SESSION_ID" "$response"
                     ;;
                 *)
                     echo "DONE ($STATUS)"
                     echo "Result: $response"
-                    echo "Fetching report and saving to reports/${BUILD_ID}-${SESSION_ID}.xml"
-                    curl -s -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" -X GET "https://api-cloud.browserstack.com/app-automate/espresso/v2/builds/$BUILD_ID/sessions/$SESSION_ID/report" > "reports/${BUILD_ID}-${SESSION_ID}.xml"
+                    save_report "$SESSION_ID" "$response"
                     ;;
             esac
         else
