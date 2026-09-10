@@ -15,8 +15,8 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
 
 - [ ] Update version and version code in `android/OnionmasqAndroid/build.gradle`
   - bump `VERSION_CODE` by 1
-  - update `VERSION_NAME` by whatever rules we have here?
-- [ ] Tag with a matching `vpn-1.x.0Beta`
+  - update `VERSION_NAME` according to the `tor-vpn` release, e.g. `1.9.1Beta`
+- [ ] Tag with a matching `vpn-<$VERSION_NAME>`
 
 ### Vpn
 
@@ -38,15 +38,6 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
     - run `scripts/update-offline-help.sh` with the `artifacts.zip` as an argument`
 - [ ] Create merge-request with above changes
 - [ ] Merge
-- [ ] Tag vpn: `git tag -sa 1.X.0Beta -m "1.x.0Beta release"` and `git push origin tag 1.x.0Beta`
-
-### Building
-
-- [ ] Checkout latest `vpn` tag (`1.X.0Beta`)
-- [ ] Build VPN on two build machines:
-  - Run `scripts/reproducible_build.sh`
-  - Note: One of these should be run on a tb-build-0x machine and have the results published for the signing step
-- [ ] Ensure matching hashes on reproducible builds from >= 2 builders
 
 ### Testing
 
@@ -54,7 +45,7 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
 
 - Android
     - Ideally a new version (17 as of 2026.09)  and a version that is closer to the oldest we support(7 (minsdk with api level 24) as of 2026.09).
-    - Testers should list their version in the work_item on gitlab to track what coverage was had
+    - Testers should list their version in the work_item on gitlab to track the coverage
     - Testers should list and perform as many of the following as they can
 
 #### Required Base functionality
@@ -66,13 +57,22 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
     - [ ] lists some exempt "Tor-powered apps" (any of tor browser, briar, cwtch)
     - [ ] toggle turns off all apps and allows manual selection
 - [ ] Tor exit test using a not tor-browser browser under tor-vpn coverage (firefox, chrome, etc), https://check.torproject.org reports "Congratulations. This browser is configured to use Tor"
-- Tor VPN will start when phone is in airplane mode (requires a restart of the app)
+- [ ] Tor VPN does not crash when started while the phone is in airplane mode (requires a restart of the app, to make sure it doesn't crash on app start when internet is inaccessible)
 
 #### Bridge functionality (not required for manual test approval)
 
 - [ ] Can connect using a built in bridge (obfs4 or snowflake, please report)
 - [ ] Can connect with a custom bridge line (one is required to be sourced)
 - [ ] Use bridge bot to get a custom bridge, test it connects
+
+### Building
+
+- [ ] Tag vpn: `git tag -sa 1.X.0Beta -m "1.x.0Beta release"` and `git push origin tag 1.x.0Beta`
+- [ ] Checkout latest `vpn` tag (`1.X.0Beta`)
+- [ ] Build VPN on two build machines:
+  - Run `scripts/reproducible_build.sh`
+  - Note: One of these should be run on a tb-build-0x machine and have the results published for the signing step
+- [ ] Ensure matching hashes on reproducible builds from >= 2 builders
 
 ### Code Signing
 - [ ] Sign
