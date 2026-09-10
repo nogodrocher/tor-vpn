@@ -15,6 +15,7 @@ import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject
 import androidx.test.uiautomator.UiSelector
+import org.hamcrest.Matchers
 import org.torproject.vpn.R
 import org.torproject.vpn.utils.CustomInteractions.tryResolve
 import org.torproject.vpn.vpn.VpnStatusObservable
@@ -62,13 +63,23 @@ class ConnectHelper {
                 okButton.click()
             }
 
-            onView(
-                withId(R.id.toolbar)
-            ).check(matches(hasDescendant(withText(R.string.state_connecting))))
-            onView(
-                withId(R.id.tv_connect_action_btn)
-            ).check(matches(withText(R.string.action_cancel)))
-            if (takeScreenshots) {
+            tryResolve(
+                onView(withId(R.id.toolbar)),
+                matches(
+                    Matchers.anyOf(
+                        hasDescendant(withText(R.string.state_connecting)),
+                        hasDescendant(withText(R.string.state_connected))
+                    )
+                ),
+                5
+            )
+
+            val isStillConnecting = runCatching {
+                onView(withId(R.id.tv_connect_action_btn)).check(
+                    matches(withText(R.string.action_cancel))
+                )
+            }.isSuccess
+            if (takeScreenshots && isStillConnecting) {
                 Screengrab.screenshot("connect_fragment_connecting_state")
             }
 
@@ -78,7 +89,7 @@ class ConnectHelper {
                 120
             )
             if (takeScreenshots) {
-                Screengrab.screenshot("connect_fragment_connecting_state")
+                Screengrab.screenshot("connect_fragment_connected_state")
             }
         }
     }

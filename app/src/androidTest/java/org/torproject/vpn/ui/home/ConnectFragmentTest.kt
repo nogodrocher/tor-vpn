@@ -1,34 +1,36 @@
 package org.torproject.vpn.ui.home
 
-import android.util.Log
+import android.app.Activity
+import android.app.Instrumentation
+import android.content.ComponentName
 import androidx.appcompat.widget.AppCompatImageButton
-import androidx.recyclerview.widget.RecyclerView
+import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.action.ViewActions.click
-import androidx.test.espresso.action.ViewActions.swipeDown
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.contrib.RecyclerViewActions
+import androidx.test.espresso.intent.Intents
+import androidx.test.espresso.intent.Intents.intended
+import androidx.test.espresso.intent.Intents.intending
+import androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent
+import androidx.test.espresso.intent.matcher.IntentMatchers.hasExtra
 import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
-import androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom
 import androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withParent
 import androidx.test.espresso.matcher.ViewMatchers.withResourceName
 import androidx.test.espresso.matcher.ViewMatchers.withText
-import androidx.test.ext.junit.rules.activityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import androidx.test.uiautomator.UiDevice
-import com.google.android.material.appbar.CollapsingToolbarLayout
 import java.util.Locale
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue
-import org.hamcrest.CoreMatchers.allOf
-import org.hamcrest.CoreMatchers.containsString
 import org.hamcrest.CoreMatchers.instanceOf
 import org.hamcrest.CoreMatchers.`is` as Is
 import org.hamcrest.CoreMatchers.not
@@ -36,22 +38,21 @@ import org.hamcrest.Description
 import org.hamcrest.Matcher
 import org.hamcrest.Matchers
 import org.hamcrest.TypeSafeMatcher
+import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Before
-import org.junit.FixMethodOrder
-import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.junit.runners.MethodSorters
+import org.torproject.vpn.ComposeActivity
+import org.torproject.vpn.Constants
 import org.torproject.vpn.MainActivity
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.exitselection.data.ExitNodeAdapter
+import org.torproject.vpn.ui.navigation.Destination
 import org.torproject.vpn.utils.ConnectHelper
 import org.torproject.vpn.utils.CustomInteractions.tryResolve
-import org.torproject.vpn.utils.CustomMatchers.withCollapsibleToolbarTitle
-import org.torproject.vpn.utils.CustomViewActions
-import org.torproject.vpn.utils.NetworkUtils
+import org.torproject.vpn.utils.Json
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.VpnStatusObservable
@@ -59,22 +60,15 @@ import tools.fastlane.screengrab.Screengrab
 import tools.fastlane.screengrab.UiAutomatorScreenshotStrategy
 import tools.fastlane.screengrab.locale.LocaleTestRule
 
-// FIXME: This test class needs some attention, the initial onboarding screen changed and broke the tests within this class.
-// See https://gitlab.torproject.org/tpo/applications/vpn/-/issues/423
-// TODO: Revert ignoring test once fixed
-@Ignore("Disabled due to failure in BrowserStack run")
 @RunWith(AndroidJUnit4::class)
 @LargeTest
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
 class ConnectFragmentTest {
-    @get:Rule
-    val rule = activityScenarioRule<MainActivity>()
-
     @Rule
     @JvmField
     val localeTestRule = LocaleTestRule()
 
     private var device: UiDevice? = null
+    private lateinit var scenario: ActivityScenario<MainActivity>
 
     @Before
     fun setup() {
@@ -83,25 +77,34 @@ class ConnectFragmentTest {
         device = UiDevice.getInstance(instrumentation)
     }
 
-    @Test
-    fun test00PrepareTestsClearPreferences() {
-        // This is a work-around to ensure the shared preferences have been cleared in the following test
-        // before the ConnectFragment has been initialized
+    @After
+    fun tearDown() {
+        if (::scenario.isInitialized) {
+            scenario.close()
+        }
+    }
+
+    private fun arrangeMainActivity(showGuide: Boolean = false) {
         val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
         preferenceHelper.clear()
+        preferenceHelper.shouldShowGuide = showGuide
+        VpnStatusObservable.update(ConnectionState.INIT)
+        scenario = ActivityScenario.launch(MainActivity::class.java)
     }
 
     @Test
     fun test01ExperimentalDialog() {
+        arrangeMainActivity(showGuide = true)
         val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
-        preferenceHelper.clear()
         assertTrue(
             "PreferenceHelper.shouldShowGuide should be true",
             preferenceHelper.shouldShowGuide
         )
-        // tryResolve(onView(withId(R.id.include_help)), matches(isDisplayed()))
+
+        tryResolve(onView(withId(R.id.content_container)), matches(isDisplayed()))
         Screengrab.screenshot("connect_fragment_experimental_hint")
-        // onView(withId(R.id.bt_got_it)).perform(click())
+        onView(withId(R.id.btn_start_testing)).perform(click())
+
         tryResolve(onView(withId(R.id.tv_connect_action_btn)), matches(isCompletelyDisplayed()))
         assertFalse(
             "PreferenceHelper.shouldShowGuide should be false",
@@ -111,8 +114,8 @@ class ConnectFragmentTest {
 
     @Test
     fun test02InitialState() {
-        val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
-        preferenceHelper.shouldShowGuide = false
+        arrangeMainActivity()
+
         onView(withId(R.id.tv_connect_action_btn)).check(matches(isCompletelyDisplayed()))
         onView(withId(R.id.toolbar)).check(matches(isCompletelyDisplayed()))
 
@@ -125,91 +128,112 @@ class ConnectFragmentTest {
 
     @Test
     fun test03ClickAppsCardAndBack() {
-        val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
-        preferenceHelper.shouldShowGuide = false
-        onView(withId(R.id.cl_apps_card)).perform(click())
-        onView(isAssignableFrom(CollapsingToolbarLayout::class.java)).check(
-            matches(
-                withCollapsibleToolbarTitle(
-                    containsString(getInstrumentation().targetContext.getString(R.string.apps))
-                )
+        arrangeMainActivity()
+        val composeActivity = ComponentName(
+            getInstrumentation().targetContext,
+            ComposeActivity::class.java
+        )
+        val appRoutingIntent = Matchers.allOf(
+            hasComponent(composeActivity),
+            hasExtra(
+                Constants.INTENT_SCREEN_KEY,
+                Json.encodeToString<Destination>(Destination.AppRouting)
             )
         )
 
-        onView(
-            allOf(
-                instanceOf(AppCompatImageButton::class.java),
-                withParent(withId(R.id.toolbar))
+        Intents.init()
+        try {
+            intending(appRoutingIntent).respondWith(
+                Instrumentation.ActivityResult(
+                    Activity.RESULT_OK,
+                    null
+                )
             )
-        ).perform(click())
-        onView(withId(R.id.tv_connect_action_btn)).check(matches(isCompletelyDisplayed()))
+            onView(withId(R.id.cl_apps_card)).perform(click())
+            intended(appRoutingIntent)
+        } finally {
+            Intents.release()
+        }
+
+        tryResolve(
+            onView(withId(R.id.tv_connect_action_btn)),
+            matches(isCompletelyDisplayed()),
+            5
+        )
     }
 
     @Test
     fun test04ClickConnectionCardAndBack() {
-        val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
-        preferenceHelper.shouldShowGuide = false
-        VpnStatusObservable.update(ConnectionState.INIT)
+        arrangeMainActivity()
+
         onView(withId(R.id.cl_connection_card)).perform(click())
-        onView(isAssignableFrom(CollapsingToolbarLayout::class.java)).check(
+
+        onView(withId(R.id.toolbar)).check(
             matches(
-                withCollapsibleToolbarTitle(
-                    containsString(
-                        getInstrumentation().targetContext.getString(R.string.connection)
-                    )
+                Matchers.allOf(
+                    isDisplayed(),
+                    hasDescendant(withText(R.string.bridges))
                 )
             )
         )
+        Screengrab.screenshot("connection_settings")
 
         onView(
-            allOf(
+            Matchers.allOf(
                 instanceOf(AppCompatImageButton::class.java),
                 withParent(withId(R.id.toolbar))
             )
         ).perform(click())
+
         onView(withId(R.id.tv_connect_action_btn)).check(matches(isCompletelyDisplayed()))
+        onView(withId(R.id.tv_connect_action_btn)).check(matches(withText(R.string.action_connect)))
     }
 
     @Test
     fun test05Connect() {
+        arrangeMainActivity()
+
         ConnectHelper.connect(device, true)
     }
 
     @Test
     fun test06ReinitializeConnectedUIState() {
-        val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
-        preferenceHelper.shouldShowGuide = false
-        if (!VpnStatusObservable.isVPNActive()) {
-            ConnectHelper.connect(device, false)
-        }
+        arrangeMainActivity()
+        ConnectHelper.connect(device, false)
+
         onView(
-            allOf(
+            Matchers.allOf(
                 withText(R.string.action_configure),
                 withResourceName("navigation_bar_item_small_label_view")
             )
         ).perform(click())
+
         onView(
-            allOf(
+            Matchers.allOf(
                 withText(R.string.action_connect),
                 withResourceName("navigation_bar_item_small_label_view")
             )
         ).perform(click())
+
+        onView(
+            withId(R.id.toolbar)
+        ).check(matches(hasDescendant(withText(R.string.state_connected))))
+        Screengrab.screenshot("connect_fragment_reinitialized_connected_state")
     }
 
     @Test
     fun test07Disconnect() {
-        val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
-        preferenceHelper.shouldShowGuide = false
-        if (!VpnStatusObservable.isVPNActive()) {
-            ConnectHelper.connect(device, false)
-        }
+        arrangeMainActivity()
+        ConnectHelper.connect(device, false)
+
         onView(withId(R.id.tv_connect_action_btn)).perform(click())
+
         tryResolve(
             onView(withId(R.id.toolbar)),
             matches(hasDescendant(withText(R.string.state_disconnected))),
             5
         )
-        // in disconnected state the apps and connection card are hidden
+        assertFalse("VPN should be inactive after disconnect", VpnStatusObservable.isVPNActive())
         onView(withId(R.id.cl_apps_card)).check(matches(not(isDisplayed())))
         onView(withId(R.id.cl_connection_card)).check(matches(not(isDisplayed())))
         Screengrab.screenshot("connect_fragment_disconnected_state")
@@ -217,54 +241,47 @@ class ConnectFragmentTest {
 
     @Test
     fun test08ReinitializeDisconnectedState() {
-        val preferenceHelper = PreferenceHelper(ApplicationProvider.getApplicationContext())
-        preferenceHelper.shouldShowGuide = false
-        // initialize disconnected state by first connecting, then disconnecting (in contrast to initial state)
-        if (!VpnStatusObservable.isVPNActive()) {
-            ConnectHelper.connect(device, false)
-        }
-        if (VpnStatusObservable.isVPNActive()) {
-            onView(withId(R.id.tv_connect_action_btn)).perform(click())
-            tryResolve(
-                onView(withId(R.id.toolbar)),
-                matches(hasDescendant(withText(R.string.state_disconnected))),
-                5
-            )
-        }
+        arrangeMainActivity()
+
+        ConnectHelper.connect(device, false)
+        onView(withId(R.id.tv_connect_action_btn)).perform(click())
+        tryResolve(
+            onView(withId(R.id.toolbar)),
+            matches(hasDescendant(withText(R.string.state_disconnected))),
+            5
+        )
+
         onView(
-            allOf(
+            Matchers.allOf(
                 withText(R.string.action_configure),
                 withResourceName("navigation_bar_item_small_label_view")
             )
         ).perform(click())
         onView(
-            allOf(
+            Matchers.allOf(
                 withText(R.string.action_connect),
                 withResourceName("navigation_bar_item_small_label_view")
             )
         ).perform(click())
+
+        onView(
+            withId(R.id.toolbar)
+        ).check(matches(hasDescendant(withText(R.string.state_disconnected))))
         onView(withId(R.id.cl_apps_card)).check(matches(not(isDisplayed())))
         onView(withId(R.id.cl_connection_card)).check(matches(not(isDisplayed())))
+        Screengrab.screenshot("connect_fragment_reinitialized_disconnected_state")
     }
 
     @Test
     fun test09CountrySelection() {
+        arrangeMainActivity()
         ConnectHelper.connect(device, false)
+
         onView(withId(R.id.cl_selection_exit_inner)).perform(click())
         onView(withId(R.id.rv_exit_nodes)).check(matches(isDisplayed()))
         Screengrab.screenshot("exit_selection_all_apps_selected")
 
-        onView(withId(R.id.rv_exit_nodes)).perform(swipeDown())
-        tryResolve(onView(withId(R.id.tv_connect_action_btn)), matches(isCompletelyDisplayed()), 3)
-
-        onView(withId(R.id.cl_selection_exit_inner)).perform(click())
-
-        val viewAction = CustomViewActions.actionOnItemView(withId(R.id.smProtectAllApps), click())
-        onView(
-            withId(R.id.rv_exit_nodes)
-        ).perform(
-            RecyclerViewActions.actionOnItemAtPosition<RecyclerView.ViewHolder>(0, viewAction)
-        )
+        onView(withId(R.id.automatic_container)).perform(click())
 
         onView(withId(R.id.rv_exit_nodes)).perform(
             RecyclerViewActions.actionOnHolderItem(
@@ -277,23 +294,31 @@ class ConnectFragmentTest {
         )
 
         Screengrab.screenshot("exit_selection_US_selected")
-
         pressBack()
+
         tryResolve(
             onView(withId(R.id.cl_selection_exit_inner)),
             matches(isCompletelyDisplayed()),
             3
         )
-        // FIXME: currently there might be a bug during that the app occasionally doesn't update the flag icon
-        // I've only seen this before under conditions of the instrumentation test not in real life
-        // onView(withId(R.id.imageView6)).check(matches(isCompletelyDisplayed()))
-        // onView(withId(R.id.imageView6)).check(matches(withContentDescription("us")))
+        tryResolve(
+            onView(withId(R.id.imageView6)),
+            matches(
+                Matchers.allOf(
+                    isCompletelyDisplayed(),
+                    withContentDescription("us")
+                )
+            ),
+            3
+        )
 
         Screengrab.screenshot("connect_fragment_US_selected")
 
-        val geoIPLocale = NetworkUtils.getGeoIPLocale()
-        Log.d("TEST", "geoIP locale: $geoIPLocale")
-        assertEquals("expected geoIP location is USA", "United States", geoIPLocale)
+        assertEquals(
+            "selected exit country should be the United States",
+            "us",
+            PreferenceHelper(ApplicationProvider.getApplicationContext()).exitNodeCountry
+        )
     }
 
     private fun containsCountryName(
