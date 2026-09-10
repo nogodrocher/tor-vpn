@@ -134,28 +134,35 @@ for (( attempt=1; attempt<=180; attempt++ )); do
             echo "Error fetching build result for session $SESSION_ID: $response"
             continue
         elif echo "$response" | jq -e '.status' > /dev/null 2>&1; then
-            # Print newly completed test cases
+            # Stream completed test cases and print status updates
             while IFS="$TAB" read -r test_id status dev class log_url name; do
                 [[ -z "$test_id" ]] && continue
+
+                # Log each completed test case only once
                 if [[ " $SEEN_TESTS " != *" $test_id "* ]]; then
                     SEEN_TESTS="$SEEN_TESTS $test_id"
                     STATUS_UPPER=$(echo "$status" | tr '[:lower:]' '[:upper:]')
+
+                    # Append log URL if available for failed/errored tests
+                    log_suffix=""
+                    if [[ -n "$log_url" && "$log_url" != "null" ]]; then
+                        log_suffix=" (Log: ${log_url})"
+                    fi
+
+                    # Print formatted status line with color indicators
                     case "$status" in
                         passed)
                             echo -e "  ${GREEN}✓ [${STATUS_UPPER}]${NC} [${dev}] ${class} > ${name}"
                             ;;
                         failed|error|timedout)
-                            if [[ -n "$log_url" && "$log_url" != "null" ]]; then
-                                echo -e "  ${RED}✗ [${STATUS_UPPER}]${NC} [${dev}] ${class} > ${name} (Log: ${log_url})"
-                            else
-                                echo -e "  ${RED}✗ [${STATUS_UPPER}]${NC} [${dev}] ${class} > ${name}"
-                            fi
+                            echo -e "  ${RED}✗ [${STATUS_UPPER}]${NC} [${dev}] ${class} > ${name}${log_suffix}"
                             ;;
                         *)
                             echo -e "  ${YELLOW}- [${STATUS_UPPER}]${NC} [${dev}] ${class} > ${name}"
                             ;;
                     esac
                 fi
+            # Parse completed test cases from BrowserStack JSON as tab-separated values (TSV)
             done < <(echo "$response" | jq -r '
                 .device as $dev | .testcases.data[]? | .class as $class | .testcases[]? |
                 select(.status == "passed" or .status == "failed" or .status == "error" or .status == "timedout" or .status == "skipped") |
