@@ -102,16 +102,25 @@ if [[ -z $BUILD_ID ]]; then
     quit "Failed to fetch build ID"
 fi
 
-showtitle "Waiting 30s before getting SESSION_ID"
-sleep 30
-
 showtitle "Get SESSION_ID"
-SESSION_IDS=$(curl -s -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" \
-  -X GET "https://api-cloud.browserstack.com/app-automate/espresso/v2/builds/$BUILD_ID" | jq -r '.devices[].sessions[].id')
-echo "SESSION_ID: $SESSION_IDS"
+SESSION_IDS=""
+for (( session_attempt=1; session_attempt<=10; session_attempt++ )); do
+    SESSION_IDS=$(curl -s -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" \
+      -X GET "https://api-cloud.browserstack.com/app-automate/espresso/v2/builds/$BUILD_ID" | jq -r '.devices[].sessions[].id')
+    echo "SESSION_ID (attempt $session_attempt/10): $SESSION_IDS"
+
+    if [[ -n $SESSION_IDS ]]; then
+        break
+    fi
+
+    if (( session_attempt < 10 )); then
+        echo "No session IDs yet; retrying in 10s..."
+        sleep 10
+    fi
+done
 
 if [[ -z $SESSION_IDS ]]; then
-    quit "Failed to fetch session IDs"
+    quit "Failed to fetch session IDs after 10 attempts"
 fi
 
 showtitle "Wait until Espresso tests finish"
