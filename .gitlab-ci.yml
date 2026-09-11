@@ -109,7 +109,7 @@ assembleStaging:
   stage: build
   script:
     - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | bash
-    - ./gradlew clean assembleStaging --stacktrace
+    - ./gradlew clean assembleStaging assembleAndroidTest --stacktrace
   artifacts:
     paths:
       - app/build/outputs/
@@ -171,5 +171,6 @@ debugIntegrationTests:
     reports:
       junit: reports/*.xml
   rules:
-    - if: $CI_PIPELINE_SOURCE == "web"
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: always
+    - when: never
