@@ -134,6 +134,29 @@ To update the bundled offline help pages, download the `artifacts.zip` from the 
 
 The script extracts the help content, copies it to `app/src/main/assets/help/offline/`, and rewrites asset paths for Android WebView compatibility.
 
+# Upgrading Android SDK
+
+When updating the Android SDK/Build-Tools versions, ensure that the following locations are updated.
+
+1. Tor VPN:
+   * `app/build.gradle`: `compileSdk` (and `targetSdk` if upgrading the target version).
+
+2. Container Build Environment:
+   * `Containerfile`:
+     - `ANDROID_COMPILE_SDK`: SDK platform version for `tor-vpn`.
+     - `ANDROID_BUILD_TOOLS`: Build-tools version for `tor-vpn`.
+     - `ONIONMASQ_ANDROID_COMPILE_SDK`: SDK platform version for `onionmasq`.
+     - `ONIONMASQ_ANDROID_BUILD_TOOLS`: Build-tools version for `onionmasq`.
+
+3. Reproducible Build Script:
+   * `scripts/reproducible_fetch_deps.sh`:
+     - `./sdkmanager --install "platforms;android-<version>"` for both `tor-vpn` and `onionmasq` platform versions.
+     - `./sdkmanager --install "build-tools;<version>"` for required build-tools versions.
+
+4. Onionmasq Repository (if upgrading `onionmasq` SDK):
+   * `onionmasq/android/OnionmasqAndroid/build.gradle`: `TARGET_SDK_VERSION` / `COMPILE_SDK_VERSION`.
+   * `onionmasq/Containerfile`: `ANDROID_COMPILE_SDK` and `ANDROID_BUILD_TOOLS`.
+
 # Before releasing
 
 For devs: before publishing a new version, run `./scripts/pre_release.sh` to update the translations and the default bridges which tor-vpn pre-ships.

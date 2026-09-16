@@ -134,10 +134,10 @@ if [ ! -d bin/Android/Sdk ]; then
   mv cmdline-tools latest
   cd latest/bin
   yes | ./sdkmanager --licenses
-  ./sdkmanager --install "platforms;android-34"
   ./sdkmanager --install "platforms;android-36"
-  ./sdkmanager --install "build-tools;34.0.0"
+  ./sdkmanager --install "platforms;android-37.0"
   ./sdkmanager --install "build-tools;36.0.0"
+  ./sdkmanager --install "build-tools;37.0.0"
   popd
 fi
 
