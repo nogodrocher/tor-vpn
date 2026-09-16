@@ -1,123 +1,115 @@
 package org.torproject.vpn.ui.approuting
 
 import android.content.Intent
-import android.content.SharedPreferences
-import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.net.Uri
-import android.util.Log
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 import junit.framework.TestCase.assertTrue
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
 import org.junit.Before
-import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.torproject.vpn.database.AppDatabase
+import org.torproject.vpn.database.app.App
+import org.torproject.vpn.database.app.Category
 import org.torproject.vpn.ui.approuting.data.AppManager
+import org.torproject.vpn.ui.approuting.data.AppQueryReceiver
 import org.torproject.vpn.utils.PreferenceHelper
-import org.torproject.vpn.utils.PreferenceHelper.Companion.PROTECTED_APPS
 
-// TODO: Revert ignoring test once fixed
-@Ignore("Disabled due to failure in BrowserStack run")
 @RunWith(AndroidJUnit4::class)
 class AppQueryReceiverTest {
 
-    // private lateinit var receiver: AppQueryReceiver
+    private lateinit var receiver: AppQueryReceiver
     private lateinit var appManager: AppManager
     private lateinit var preferenceHelper: PreferenceHelper
 
     @Before
     fun setup() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        // receiver = AppQueryReceiver()
+        receiver = AppQueryReceiver()
         appManager = AppManager(context)
         preferenceHelper = PreferenceHelper(context)
         preferenceHelper.clear()
+        runBlocking {
+            AppDatabase.getDatabase(context).appDao().delete(appDaoPackages().toSet())
+        }
+    }
+
+    private fun appDaoPackages(): List<String> {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        return AppDatabase.getDatabase(context).appDao().packages()
     }
 
     @Test
     fun testOnReceive_packageAdded() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        val packageName = "com.example.testapp"
+        val packageName = context.packageName // Use a real package name that exists on the device
         val intent = Intent(Intent.ACTION_PACKAGE_ADDED).apply {
             data = Uri.parse("package:$packageName")
         }
 
-        val countDownLatch = CountDownLatch(1)
+        receiver.onReceive(context, intent)
+
+        // Poll for database update as it happens in a coroutine
         var found = false
-        val listener = OnSharedPreferenceChangeListener { pref: SharedPreferences, s: String? ->
-            if (s == PROTECTED_APPS) {
-                val protectedApps = pref.getStringSet(PROTECTED_APPS, mutableSetOf<String>())
-                    .orEmpty()
-                    .toMutableSet()
-                Log.d("TEST", "PROTECTED_APPS changed: $protectedApps")
-                if (protectedApps.contains(packageName)) {
+        runBlocking {
+            for (i in 1..20) {
+                val protectedApps = AppDatabase.getDatabase(context).appDao().protectedApps()
+                if (protectedApps.any { it.packageName == packageName }) {
                     found = true
-                    countDownLatch.countDown()
+                    break
                 }
+                delay(100.milliseconds)
             }
         }
-        preferenceHelper.registerListener(listener)
-        CoroutineScope(Dispatchers.IO).launch(Dispatchers.Default) {
-            // There's a race condition between the TorApplication instance, which queries all installed apps
-            // and the app query call triggered by the broadcast receiver under test (AppManager.queryInstalledApps(protectedApps: MutableSet<String>))
-            // In real world scenario this won't be an issue, because
-            // 1. normally the TorApplication instance is already running when the broadcast receiver receives any events
-            // 2. for the very rare race condition that at the exact same moment tor-vpn was started, while
-            // the just registered broadcast receiver receives an ACTION_PACKAGE_ADDED intent, any of both triggered queries
-            // will add the new package name to the protectedApps shared preferences. While querying apps
-            // any newly installed apps will be added per default to the protected apps.
-            //
-            // So what's the problem with this test?
-            // We're faking in this test that the broadcast receiver was triggered for an ACTION_PACKAGE_ADDED intent,
-            // but there's actually no com.example.testapp installed on the device.
-            // Whenever TorApplication's app query looses the race, it overwrites our mocked shared preferences and the protectedApps entry contains
-            // whatever is actually installed on the device or emulator (and as said, com.example.testapp doesn't belong to it).
-            // As a fix, we just sleep a little bit after starting the test, so that TorApplication's app query always wins the race.
-            Thread.sleep(1000)
-            // receiver.onReceive(context, intent)
-        }
-        countDownLatch.await(2, TimeUnit.SECONDS)
-        preferenceHelper.unregisterListener(listener)
         assertTrue("expected $packageName in protectedApps", found)
     }
 
     @Test
     fun testOnReceive_packageRemoved() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        val packageName = "com.example.testapp"
+        val packageName = context.packageName
         val intent = Intent(Intent.ACTION_PACKAGE_REMOVED).apply {
             data = Uri.parse("package:$packageName")
         }
+
         // Add the package first to ensure it can be removed.
-        preferenceHelper.protectedApps = mutableSetOf(packageName)
+        runBlocking {
+            AppDatabase.getDatabase(context).appDao().insert(
+                App(
+                    packageName = packageName,
+                    name = "Test App",
+                    uid = 1000,
+                    category = Category.OTHER,
+                    isRoutingEnabled = true
+                )
+            )
+        }
+
         assertTrue(
             "expected $packageName part of protected apps",
-            preferenceHelper.protectedApps.contains(packageName)
+            AppDatabase.getDatabase(context).appDao().protectedApps().any {
+                it.packageName ==
+                    packageName
+            }
         )
-        val countDownLatch = CountDownLatch(1)
+
+        receiver.onReceive(context, intent)
+
+        // Poll for database update
         var removed = false
-        val listener = OnSharedPreferenceChangeListener { pref: SharedPreferences, s: String? ->
-            if (s == PROTECTED_APPS) {
-                val protectedApps = pref.getStringSet(PROTECTED_APPS, mutableSetOf<String>())
-                    .orEmpty()
-                    .toMutableSet()
-                if (!protectedApps.contains(packageName)) {
+        runBlocking {
+            for (i in 1..20) {
+                val protectedApps = AppDatabase.getDatabase(context).appDao().protectedApps()
+                if (protectedApps.none { it.packageName == packageName }) {
                     removed = true
-                    countDownLatch.countDown()
+                    break
                 }
+                delay(100.milliseconds)
             }
         }
-        preferenceHelper.registerListener(listener)
-        CoroutineScope(Dispatchers.IO).launch(Dispatchers.Default) {
-            // receiver.onReceive(context, intent)
-        }
-        countDownLatch.await(1, TimeUnit.SECONDS)
-        preferenceHelper.unregisterListener(listener)
 
         assertTrue("expected $packageName not in protectedApps", removed)
     }
@@ -130,7 +122,7 @@ class AppQueryReceiverTest {
             data = Uri.parse("package:$packageName")
         }
         val initialProtectedApps = preferenceHelper.protectedApps
-        // receiver.onReceive(context, intent)
+        receiver.onReceive(context, intent)
         assert(initialProtectedApps == preferenceHelper.protectedApps)
     }
 
@@ -141,7 +133,7 @@ class AppQueryReceiverTest {
             data = Uri.parse("package:$packageName")
         }
         val initialProtectedApps = preferenceHelper.protectedApps
-        // receiver.onReceive(null, intent)
+        receiver.onReceive(null, intent)
         assert(initialProtectedApps == preferenceHelper.protectedApps)
     }
 
@@ -149,7 +141,7 @@ class AppQueryReceiverTest {
     fun testOnReceive_nullIntent_doesNothing() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val initialProtectedApps = preferenceHelper.protectedApps
-        // receiver.onReceive(context, null)
+        receiver.onReceive(context, null)
         assert(initialProtectedApps == preferenceHelper.protectedApps)
     }
 
@@ -158,7 +150,7 @@ class AppQueryReceiverTest {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val intent = Intent(Intent.ACTION_PACKAGE_ADDED)
         val initialProtectedApps = preferenceHelper.protectedApps
-        // receiver.onReceive(context, intent)
+        receiver.onReceive(context, intent)
         assert(initialProtectedApps == preferenceHelper.protectedApps)
     }
 }
