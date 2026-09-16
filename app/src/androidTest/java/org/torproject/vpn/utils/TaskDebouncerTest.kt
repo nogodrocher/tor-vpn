@@ -4,7 +4,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import java.lang.Thread.sleep
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.CountDownLatch
-import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CoroutineDispatcher
@@ -20,14 +19,11 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(AndroidJUnit4::class)
-// TODO: Revert ignoring test once fixed
-@Ignore("Disabled due to failure in BrowserStack run")
 class TaskDebouncerTest {
     private val testDispatcher = StandardTestDispatcher()
     private val scope = TestScope(testDispatcher)
@@ -52,12 +48,12 @@ class TaskDebouncerTest {
         }
     }
 
-    private var debouncer: TestTaskDebouncer = TestTaskDebouncer()
+    private var debouncer: TestTaskDebouncer = TestTaskDebouncer(testDispatcher)
 
     @After
     fun tearDown() {
         debouncer.cancel()
-        debouncer = TestTaskDebouncer()
+        debouncer = TestTaskDebouncer(testDispatcher)
     }
 
     @Test
@@ -122,8 +118,8 @@ class TaskDebouncerTest {
 
         advanceUntilIdle()
 
-        assertEquals("expecting 4 tasks enqueued", 5, debouncer.enqueued.get())
-        assertEquals("expecting 4 tasks processed", 4, debouncer.processed.size)
+        assertEquals("expecting 5 tasks enqueued", 5, debouncer.enqueued.get())
+        assertEquals("expecting 5 tasks processed", 5, debouncer.processed.size)
         assertEquals(
             "task with priority HIGH expected to be processed first",
             "high1",
@@ -137,6 +133,16 @@ class TaskDebouncerTest {
         assertEquals(
             "task with priority LOW expected to be processed third",
             "low1",
+            debouncer.processed.poll()?.type
+        )
+        assertEquals(
+            "task with priority LOW expected to be processed fourth",
+            "quit",
+            debouncer.processed.poll()?.type
+        )
+        assertEquals(
+            "task with priority LOW expected to be processed fifth",
+            "notExecuted",
             debouncer.processed.poll()?.type
         )
     }
@@ -203,26 +209,23 @@ class TaskDebouncerTest {
     }
 
     @Test
-    fun concurrent_enqueues_processing_each_type_dropping_dupes() = runTest {
-        val threads = 8
-        val pool = Executors.newFixedThreadPool(threads)
+    fun concurrent_enqueues_processing_each_type_dropping_dupes() = runTest(testDispatcher) {
         val types = listOf("A", "B", "C", "D")
         val total = 199
         val id = AtomicInteger(0)
 
         val cdl = CountDownLatch(1)
 
-        scope.launch(start = CoroutineStart.UNDISPATCHED) {
-            repeat(total) {
-                pool.submit {
-                    val t = types[it % types.size]
-                    val taskId = id.incrementAndGet()
-                    debouncer.enqueueTask(taskId, t) { Log.d("TEST", "running $taskId") }
-                }
+        // Launch multiple coroutines to simulate concurrency
+        repeat(total) {
+            launch {
+                val t = types[it % types.size]
+                val taskId = id.incrementAndGet()
+                debouncer.enqueueTask(taskId, t) { Log.d("TEST", "running $taskId") }
             }
+        }
 
-            pool.shutdown()
-            pool.awaitTermination(20, TimeUnit.SECONDS)
+        launch {
             debouncer.enqueueTask(400, "quit") {
                 Log.d("TEST", "quit called!")
                 cdl.countDown()

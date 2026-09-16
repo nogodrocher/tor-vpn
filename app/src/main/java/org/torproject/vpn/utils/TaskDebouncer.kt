@@ -112,7 +112,7 @@ open class TaskDebouncer(
                         ensureActive()
 
                         // poll with timeout on a blocking queue in IO dispatcher
-                        val polled = withContext(Dispatchers.IO) {
+                        val polled = withContext(dispatcher) {
                             queue.poll(pollTimeoutMs, TimeUnit.MILLISECONDS)
                         } ?: run {
                             // no immediate item -> prepare to exit if still idle
