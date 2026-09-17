@@ -121,6 +121,7 @@ dependencies {
     implementation libs.androidx.work.runtime.ktx
 
     // Testing
+    androidTestImplementation platform(libs.androidx.compose.bom)
     androidTestImplementation libs.bundles.commonTest
     androidTestImplementation libs.bundles.androidTest
     androidTestImplementation libs.bundles.kotlin
