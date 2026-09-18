@@ -33,6 +33,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.torproject.onionmasq.ConnectivityHandler
 import org.torproject.onionmasq.OnionMasq
+import org.torproject.onionmasq.errors.CountryCodeException
 import org.torproject.onionmasq.events.BootstrapEvent
 import org.torproject.onionmasq.events.ClosedConnectionEvent
 import org.torproject.onionmasq.events.ConnectivityEvent
@@ -46,6 +47,7 @@ import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.approuting.data.AppManager
+import org.torproject.vpn.utils.Country
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.Priority
@@ -123,6 +125,15 @@ class TorVpnService : VpnService() {
         connectivityHandler = ConnectivityHandler(this)
         connectivityHandler.register()
         OnionMasq.bindVPNService(TorVpnService::class.java)
+        try {
+            when (val country = preferenceHelper.exitNodeCountry) {
+                Country.RANDOM -> OnionMasq.setCountryCode(null)
+                else -> OnionMasq.setCountryCode(country.code)
+            }
+        } catch (exception: CountryCodeException) {
+            Log.e(TAG, "Failed to use last saved exit node", exception)
+            throw RuntimeException(exception)
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
