@@ -26,7 +26,7 @@ interface AppDao {
                 WHEN 'SYSTEM' THEN 3
                 ELSE 4
             END ASC,
-            name ASC
+            name COLLATE NOCASE ASC
     """
     )
     fun pagedNonTorApps(): PagingSource<Int, App>
@@ -35,7 +35,7 @@ interface AppDao {
         """
         SELECT * FROM apps
         WHERE category = 'TOR'
-        ORDER BY name ASC
+        ORDER BY name COLLATE NOCASE ASC
     """
     )
     fun pagedTorApps(): PagingSource<Int, App>
