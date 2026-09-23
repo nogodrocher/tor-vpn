@@ -16,6 +16,7 @@ import org.torproject.vpn.ui.about.AboutScreen
 import org.torproject.vpn.ui.appdetail.AppDetailScreen
 import org.torproject.vpn.ui.approuting.AppRoutingScreen
 import org.torproject.vpn.ui.appsearch.AppSearchScreen
+import org.torproject.vpn.ui.bridgebot.BridgeBotScreen
 import org.torproject.vpn.ui.exitselection.ExitSelectionScreen
 import org.torproject.vpn.ui.iconsetting.IconSettingScreen
 
@@ -42,6 +43,10 @@ fun NavDisplay(
             rememberViewModelStoreNavEntryDecorator()
         ),
         entryProvider = entryProvider {
+            entry<Destination.BridgeBot> {
+                BridgeBotScreen(onNavigateUp = ::onNavigateUp)
+            }
+
             entry<Destination.AppDetail> { destination ->
                 val viewModel = viewModel(key = destination.packageName) {
                     appContainer.appDetailViewModel(destination.packageName)

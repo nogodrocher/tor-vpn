@@ -149,8 +149,8 @@
     <string name="added_by_you">Added by you</string>
     <string name="get_new_bridges">Find more bridges</string>
     <string name="new_bridges">Give me new bridges</string>
-    <string name="fetching_bridges">Fetching your new bridges…</string>
-    <string name="new_bridges_result">Here are your new bridges:</string>
+    <string name="fetching_bridges">Fetching your bridges…</string>
+    <string name="new_bridges_result">Here are your bridges</string>
     <string name="get_new_bridges_description">Since bridge addresses aren\'t public, you\'ll need to request one from the Tor Project.</string>
     <string name="ask_bridge_bot">Request bridges</string>
     <string name="telegram">Telegram</string>

@@ -35,8 +35,6 @@ import kotlinx.coroutines.launch
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.ChipItemBinding
 import org.torproject.vpn.databinding.FragmentBridgelinesBinding
-import org.torproject.vpn.ui.bridgebot.BridgeBotFragment.Companion.BUNDLE_KEY_SAVE_SUCCESSFUL
-import org.torproject.vpn.ui.bridgebot.BridgeBotFragment.Companion.REQUEST_KEY_BRIDGE_SAVE_RESULT
 import org.torproject.vpn.ui.bridgesettings.model.BridgeLinesFragmentViewModel
 import org.torproject.vpn.utils.applyInsetsToViewPadding
 import org.torproject.vpn.utils.dpToPx
@@ -69,14 +67,6 @@ class BridgeLinesFragment :
                     handleUnsavedBridges()
                     val savedSuccessfully = viewModel.save()
                     if (savedSuccessfully) {
-                        if (viewModel.bridgeLines.value?.isNotEmpty() == true) {
-                            parentFragmentManager.setFragmentResult(
-                                REQUEST_KEY_BRIDGE_SAVE_RESULT,
-                                Bundle().apply {
-                                    putBoolean(BUNDLE_KEY_SAVE_SUCCESSFUL, true)
-                                }
-                            )
-                        }
                         findNavController().popBackStack()
                     }
                     return@setOnMenuItemClickListener savedSuccessfully

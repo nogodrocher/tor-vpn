@@ -119,14 +119,6 @@
         android:label="BridgeSettingsFragment"
         tools:layout="@layout/fragment_bridgesettings">
         <action
-            android:id="@+id/action_navigation_bridgeSettings_to_bridgeBot"
-            app:destination="@+id/bridgeBotFragment"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right"
-            />
-        <action
             android:id="@+id/action_navigation_bridgeSettings_to_bridgeLines"
             app:destination="@+id/bridgelinesFragment"
             app:enterAnim="@anim/fade_in"
@@ -135,13 +127,6 @@
             app:popExitAnim="@anim/fade_out"
             />
     </fragment>
-
-    <fragment
-        android:id="@+id/bridgeBotFragment"
-        android:name="org.torproject.vpn.ui.bridgebot.BridgeBotFragment"
-        android:label="BridgeBotFragment"
-        tools:layout="@layout/fragment_bridgebot"
-        />
 
     <fragment
         android:id="@+id/offlineHelpFragment"

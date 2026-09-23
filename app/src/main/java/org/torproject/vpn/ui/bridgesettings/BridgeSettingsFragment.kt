@@ -11,13 +11,13 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.snackbar.Snackbar
 import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentBridgesettingsBinding
-import org.torproject.vpn.ui.bridgebot.BridgeBotFragment
+import org.torproject.vpn.extensions.navigateTo
 import org.torproject.vpn.ui.bridgesettings.model.BridgeSettingsFragmentViewModel
 import org.torproject.vpn.ui.home.ConnectFragment.Companion.TRIGGER_ACTION_CONNECT
+import org.torproject.vpn.ui.navigation.Destination
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
 import org.torproject.vpn.utils.applyInsetsToViewPadding
@@ -61,19 +61,6 @@ class BridgeSettingsFragment :
         }
 
         setStatusBarColor(binding.appBar)
-
-        parentFragmentManager.setFragmentResultListener(
-            BridgeBotFragment.REQUEST_KEY_BRIDGE_SAVE_RESULT,
-            viewLifecycleOwner
-        ) { requestKey, bundle ->
-            if (bundle.getBoolean(BridgeBotFragment.BUNDLE_KEY_SAVE_SUCCESSFUL)) {
-                Snackbar.make(requireView(), R.string.bridges_added, Snackbar.LENGTH_LONG)
-                    .setAction(R.string.action_connect) {
-                        startVPN()
-                    }
-                    .show()
-            }
-        }
 
         ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
             val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
@@ -125,7 +112,7 @@ class BridgeSettingsFragment :
     }
 
     override fun onTorBridgeBotClicked(v: View) {
-        findNavController().navigateSafe(R.id.action_navigation_bridgeSettings_to_bridgeBot)
+        requireContext().navigateTo(Destination.BridgeBot)
     }
 
     override fun onTelegramBridgeBotClicked(v: View) {

@@ -10,6 +10,9 @@ import kotlinx.serialization.Serializable
 sealed interface Destination : NavKey {
 
     @Serializable
+    data object BridgeBot : Destination
+
+    @Serializable
     data object AppRouting : Destination
 
     @Serializable
