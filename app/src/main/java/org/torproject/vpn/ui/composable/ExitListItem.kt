@@ -43,7 +43,7 @@ fun ExitListItem(
         onClick = onClick,
         leadingContent = {
             Image(
-                modifier = modifier.requiredSize(iconSizeBig),
+                modifier = Modifier.requiredSize(iconSizeBig),
                 painter = painterResource(country.flag),
                 contentDescription = null
             )
