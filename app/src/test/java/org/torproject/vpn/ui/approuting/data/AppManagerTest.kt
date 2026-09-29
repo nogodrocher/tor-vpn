@@ -1,6 +1,10 @@
 package org.torproject.vpn.ui.approuting.data
 
+import android.Manifest.permission.INTERNET
 import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
+import androidx.room3.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.runBlocking
@@ -12,6 +16,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.torproject.vpn.database.AppDatabase
 import org.torproject.vpn.database.app.AppDao
 import org.torproject.vpn.utils.PreferenceHelper
@@ -20,6 +25,7 @@ import org.torproject.vpn.utils.PreferenceHelper
 class AppManagerTest {
 
     private lateinit var context: Context
+    private lateinit var database: AppDatabase
     private lateinit var appDao: AppDao
     private lateinit var preferenceHelper: PreferenceHelper
     private lateinit var appManager: AppManager
@@ -32,9 +38,20 @@ class AppManagerTest {
     @Before
     fun setUp() = runBlocking {
         context = InstrumentationRegistry.getInstrumentation().targetContext
-        appDao = AppDatabase.getDatabase(context).appDao()
+        database = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
+        appDao = database.appDao()
         preferenceHelper = PreferenceHelper(context)
-        appManager = AppManager(context)
+
+        shadowOf(context.packageManager).installPackage(
+            PackageInfo().apply {
+                packageName = context.packageName
+                requestedPermissions = arrayOf(INTERNET)
+                applicationInfo = ApplicationInfo().apply { packageName = context.packageName }
+            }
+        )
+        appManager = AppManager(context.packageManager, preferenceHelper, appDao)
 
         originalShouldMigrate = preferenceHelper.shouldMigrateProtectedApps
         originalProtectAllApps = preferenceHelper.protectAllApps
@@ -54,6 +71,7 @@ class AppManagerTest {
         preferenceHelper.protectedApps = originalProtectedApps
         appDao.updateGlobalRouting(true)
         appDao.updateRouting(originalUnprotectedPackages, false)
+        database.close()
     }
 
     @Test

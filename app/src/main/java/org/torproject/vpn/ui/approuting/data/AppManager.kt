@@ -19,13 +19,21 @@ import kotlinx.coroutines.launch
 import org.torproject.onionmasq.OnionMasq
 import org.torproject.vpn.database.AppDatabase
 import org.torproject.vpn.database.app.App
+import org.torproject.vpn.database.app.AppDao
 import org.torproject.vpn.database.app.Category
 import org.torproject.vpn.utils.PreferenceHelper
 
-class AppManager(private val context: Context) {
+class AppManager(
+    val packageManager: PackageManager,
+    val preferenceHelper: PreferenceHelper,
+    private val appDao: AppDao
+) {
 
-    val preferenceHelper: PreferenceHelper = PreferenceHelper(context)
-    val packageManager: PackageManager = context.packageManager
+    constructor(context: Context) : this(
+        packageManager = context.packageManager,
+        preferenceHelper = PreferenceHelper(context),
+        appDao = AppDatabase.getDatabase(context).appDao()
+    )
 
     val pagedTorApps get() = appDao.pagedTorApps()
     val pagedNonTorApps get() = appDao.pagedNonTorApps()
@@ -35,9 +43,6 @@ class AppManager(private val context: Context) {
     val globalRouting get() = appDao.globalRouting()
 
     private val browserPackages = getInstalledBrowserPackages()
-    private val appDao = AppDatabase
-        .getDatabase(context)
-        .appDao()
 
     private val TAG = AppManager::class.java.simpleName
 
