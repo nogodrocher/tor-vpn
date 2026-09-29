@@ -4,13 +4,19 @@ import android.app.Activity
 import android.app.Instrumentation
 import android.content.ComponentName
 import androidx.appcompat.widget.AppCompatImageButton
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.v2.runEmptyComposeUiTest
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.assertion.ViewAssertions.matches
-import androidx.test.espresso.contrib.RecyclerViewActions
 import androidx.test.espresso.intent.Intents
 import androidx.test.espresso.intent.Intents.intended
 import androidx.test.espresso.intent.Intents.intending
@@ -28,16 +34,11 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import androidx.test.uiautomator.UiDevice
-import java.util.Locale
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue
 import org.hamcrest.CoreMatchers.instanceOf
-import org.hamcrest.CoreMatchers.`is` as Is
 import org.hamcrest.CoreMatchers.not
-import org.hamcrest.Description
-import org.hamcrest.Matcher
 import org.hamcrest.Matchers
-import org.hamcrest.TypeSafeMatcher
 import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Before
@@ -48,9 +49,9 @@ import org.torproject.vpn.ComposeActivity
 import org.torproject.vpn.Constants
 import org.torproject.vpn.MainActivity
 import org.torproject.vpn.R
-import org.torproject.vpn.ui.exitselection.data.ExitNodeAdapter
 import org.torproject.vpn.ui.navigation.Destination
 import org.torproject.vpn.utils.ConnectHelper
+import org.torproject.vpn.utils.Country
 import org.torproject.vpn.utils.CustomInteractions.tryResolve
 import org.torproject.vpn.utils.Json
 import org.torproject.vpn.utils.PreferenceHelper
@@ -68,7 +69,7 @@ class ConnectFragmentTest {
     val localeTestRule = LocaleTestRule()
 
     private var device: UiDevice? = null
-    private lateinit var scenario: ActivityScenario<MainActivity>
+    private var scenario: ActivityScenario<MainActivity>? = null
 
     @Before
     fun setup() {
@@ -79,8 +80,12 @@ class ConnectFragmentTest {
 
     @After
     fun tearDown() {
-        if (::scenario.isInitialized) {
-            scenario.close()
+        try {
+            scenario?.close()
+        } catch (_: Exception) {
+            // We don't really care about it as we are trying to wind down
+        } finally {
+            scenario = null
         }
     }
 
@@ -273,25 +278,21 @@ class ConnectFragmentTest {
     }
 
     @Test
-    fun test09CountrySelection() {
+    @OptIn(ExperimentalTestApi::class)
+    fun test09CountrySelection() = runEmptyComposeUiTest {
+        val country = Country.UNITED_STATES
+
         arrangeMainActivity()
         ConnectHelper.connect(device, false)
 
         onView(withId(R.id.cl_selection_exit_inner)).perform(click())
-        onView(withId(R.id.rv_exit_nodes)).check(matches(isDisplayed()))
         Screengrab.screenshot("exit_selection_all_apps_selected")
 
-        onView(withId(R.id.automatic_container)).perform(click())
+        onNode(hasScrollToNodeAction())
+            .performScrollToNode(hasText(country.locale()!!.displayCountry))
 
-        onView(withId(R.id.rv_exit_nodes)).perform(
-            RecyclerViewActions.actionOnHolderItem(
-                Matchers.allOf(
-                    Is(instanceOf(ExitNodeAdapter.ExitNodeCellViewHolder::class.java)),
-                    containsCountryName(Locale.US)
-                ),
-                click()
-            )
-        )
+        onNodeWithText(country.locale()!!.displayCountry)
+            .performClick()
 
         Screengrab.screenshot("exit_selection_US_selected")
         pressBack()
@@ -306,7 +307,7 @@ class ConnectFragmentTest {
             matches(
                 Matchers.allOf(
                     isCompletelyDisplayed(),
-                    withContentDescription("us")
+                    withContentDescription(country.locale()!!.displayCountry)
                 )
             ),
             3
@@ -316,24 +317,8 @@ class ConnectFragmentTest {
 
         assertEquals(
             "selected exit country should be the United States",
-            "us",
-            PreferenceHelper(ApplicationProvider.getApplicationContext()).exitNodeCountry
+            country.code,
+            PreferenceHelper(ApplicationProvider.getApplicationContext()).exitNodeCountry.code
         )
-    }
-
-    private fun containsCountryName(
-        locale: Locale
-    ): Matcher<ExitNodeAdapter.ExitNodeCellViewHolder> {
-        return object : TypeSafeMatcher<ExitNodeAdapter.ExitNodeCellViewHolder>() {
-            override fun matchesSafely(
-                customHolder: ExitNodeAdapter.ExitNodeCellViewHolder
-            ): Boolean {
-                return locale.displayCountry == customHolder.binding.tvTitle.text
-            }
-
-            override fun describeTo(description: Description) {
-                description.appendText("item with Locale ${locale.displayCountry} found")
-            }
-        }
     }
 }
