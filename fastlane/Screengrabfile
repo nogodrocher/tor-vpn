@@ -7,21 +7,9 @@ tests_apk_path("app/build/outputs/apk/androidTest/debug/app-debug-androidTest.ap
 
 locales(["en-US"])
 use_tests_in_classes([
-  "org.torproject.vpn.ui.home.ConnectFragmentTest#prepareTestsClearPreferences",
-  "org.torproject.vpn.ui.home.ConnectFragmentTest#experimentalDialog",
-  "org.torproject.vpn.ui.home.ConnectFragmentTest#initialState",
-  "org.torproject.vpn.ui.home.ConnectFragmentTest#connect",
-  "org.torproject.vpn.ui.home.ConnectFragmentTest#disconnect",
-  "org.torproject.vpn.ui.home.ConnectFragmentTest#captureExitLocation",
-  "org.torproject.vpn.ui.home.ConnectFragmentTest#captureAutomaticExitReverted",
-  "org.torproject.vpn.ui.home.ConnectFragmentTest#captureConnectionError",
-  "org.torproject.vpn.ui.home.ConnectFragmentTest#capturePrivateDnsError",
-  "org.torproject.vpn.ui.home.ConnectFragmentTest#capturePrivateDnsSnackbar",
+  "org.torproject.vpn.ui.home.ConnectFragmentTest",
   "org.torproject.vpn.ui.approuting.AppNavigationScreenshotsTest",
-  "org.torproject.vpn.ui.help.HelpFragmentTest#testHelpNavigation",
-  "org.torproject.vpn.ui.help.HelpFragmentTest#testHelpNavigationFAQ",
-  "org.torproject.vpn.ui.help.HelpFragmentTest#testHelpNavigationReportBug",
-  "org.torproject.vpn.ui.help.HelpFragmentTest#testHelpNavigationContactReport",
+  "org.torproject.vpn.ui.help.HelpFragmentTest",
   "org.torproject.vpn.ui.configure.ConfigureScreenshotsTest",
   "org.torproject.vpn.ui.configure.ConfigureDocumentsScreenshotsTest",
   "org.torproject.vpn.ui.configure.BridgeScreenshotsTest"

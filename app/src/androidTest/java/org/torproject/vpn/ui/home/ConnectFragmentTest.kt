@@ -1,9 +1,14 @@
 package org.torproject.vpn.ui.home
 
+import android.Manifest
 import android.app.Activity
 import android.app.Instrumentation
 import android.content.ComponentName
+import android.content.pm.PackageManager
+import android.net.VpnService
+import android.os.Build
 import androidx.appcompat.widget.AppCompatImageButton
+import androidx.core.content.ContextCompat
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onView
@@ -28,6 +33,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.UiObject
+import androidx.test.uiautomator.UiSelector
 import java.util.Locale
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue
@@ -55,6 +62,7 @@ import org.torproject.vpn.utils.CustomInteractions.tryResolve
 import org.torproject.vpn.utils.Json
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.vpn.ConnectionState
+import org.torproject.vpn.vpn.VpnServiceCommand
 import org.torproject.vpn.vpn.VpnStatusObservable
 import tools.fastlane.screengrab.Screengrab
 import tools.fastlane.screengrab.UiAutomatorScreenshotStrategy
@@ -79,6 +87,15 @@ class ConnectFragmentTest {
 
     @After
     fun tearDown() {
+        if (VpnStatusObservable.isVPNActive()) {
+            VpnServiceCommand.stopVpn(ApplicationProvider.getApplicationContext())
+            var tries = 0
+            while (VpnStatusObservable.statusLiveData.value != ConnectionState.DISCONNECTED &&
+                tries++ < 150
+            ) {
+                Thread.sleep(100)
+            }
+        }
         if (::scenario.isInitialized) {
             scenario.close()
         }
@@ -102,7 +119,7 @@ class ConnectFragmentTest {
         )
 
         tryResolve(onView(withId(R.id.content_container)), matches(isDisplayed()))
-        Screengrab.screenshot("connect_fragment_experimental_hint")
+        Screengrab.screenshot("01-connect-initial")
         onView(withId(R.id.btn_start_testing)).perform(click())
 
         tryResolve(onView(withId(R.id.tv_connect_action_btn)), matches(isCompletelyDisplayed()))
@@ -123,7 +140,7 @@ class ConnectFragmentTest {
         onView(withId(R.id.tv_connect_action_btn)).check(matches(withText(R.string.action_connect)))
         onView(withId(R.id.cl_apps_card)).check(matches(isCompletelyDisplayed()))
         onView(withId(R.id.cl_connection_card)).check(matches(isCompletelyDisplayed()))
-        Screengrab.screenshot("connect_fragment_initial_state")
+        Screengrab.screenshot("02-connect-disconnected")
     }
 
     @Test
@@ -176,7 +193,6 @@ class ConnectFragmentTest {
                 )
             )
         )
-        Screengrab.screenshot("connection_settings")
 
         onView(
             Matchers.allOf(
@@ -193,7 +209,47 @@ class ConnectFragmentTest {
     fun test05Connect() {
         arrangeMainActivity()
 
-        ConnectHelper.connect(device, true)
+        // determine required permissions
+        var needsNotificationPermission = false
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(
+                    ApplicationProvider.getApplicationContext(),
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                needsNotificationPermission = true
+            }
+        }
+        val needsVpnPermission =
+            VpnService.prepare(ApplicationProvider.getApplicationContext()) != null
+
+        // start VPN
+        onView(withId(R.id.tv_connect_action_btn)).perform(click())
+
+        if (needsNotificationPermission) {
+            // handle Notification permission dialog
+            val okButton: UiObject = device!!.findObject(UiSelector().text("Allow"))
+            okButton.waitForExists(5_000)
+            Screengrab.screenshot("45-notification-permission")
+            okButton.click()
+        }
+
+        if (needsVpnPermission) {
+            // handle VPN permission dialog
+            val okButton = device!!.findObject(
+                UiSelector().packageName("com.android.vpndialogs").resourceId("android:id/button1")
+            )
+            okButton.waitForExists(5_000)
+            Screengrab.screenshot("46-vpn-consent")
+            okButton.click()
+        }
+
+        tryResolve(
+            onView(withId(R.id.toolbar)),
+            matches(hasDescendant(withText(R.string.state_connected))),
+            120
+        )
+        Screengrab.screenshot("24-connected-stats-wait-until")
     }
 
     @Test
@@ -218,7 +274,6 @@ class ConnectFragmentTest {
         onView(
             withId(R.id.toolbar)
         ).check(matches(hasDescendant(withText(R.string.state_connected))))
-        Screengrab.screenshot("connect_fragment_reinitialized_connected_state")
     }
 
     @Test
@@ -236,7 +291,7 @@ class ConnectFragmentTest {
         assertFalse("VPN should be inactive after disconnect", VpnStatusObservable.isVPNActive())
         onView(withId(R.id.cl_apps_card)).check(matches(not(isDisplayed())))
         onView(withId(R.id.cl_connection_card)).check(matches(not(isDisplayed())))
-        Screengrab.screenshot("connect_fragment_disconnected_state")
+        Screengrab.screenshot("20-connect-disconnected")
     }
 
     @Test
@@ -269,7 +324,6 @@ class ConnectFragmentTest {
         ).check(matches(hasDescendant(withText(R.string.state_disconnected))))
         onView(withId(R.id.cl_apps_card)).check(matches(not(isDisplayed())))
         onView(withId(R.id.cl_connection_card)).check(matches(not(isDisplayed())))
-        Screengrab.screenshot("connect_fragment_reinitialized_disconnected_state")
     }
 
     @Test
@@ -279,7 +333,7 @@ class ConnectFragmentTest {
 
         onView(withId(R.id.cl_selection_exit_inner)).perform(click())
         onView(withId(R.id.rv_exit_nodes)).check(matches(isDisplayed()))
-        Screengrab.screenshot("exit_selection_all_apps_selected")
+        Screengrab.screenshot("07-exit-location")
 
         onView(withId(R.id.automatic_container)).perform(click())
 
@@ -293,7 +347,7 @@ class ConnectFragmentTest {
             )
         )
 
-        Screengrab.screenshot("exit_selection_US_selected")
+        Screengrab.screenshot("30-exit-location-us-selected")
         pressBack()
 
         tryResolve(
@@ -312,13 +366,101 @@ class ConnectFragmentTest {
             3
         )
 
-        Screengrab.screenshot("connect_fragment_US_selected")
+        Screengrab.screenshot("31-connect-us-selected")
 
         assertEquals(
             "selected exit country should be the United States",
             "us",
             PreferenceHelper(ApplicationProvider.getApplicationContext()).exitNodeCountry
         )
+    }
+
+    @Test
+    fun test10CaptureAutomaticExitReverted() {
+        arrangeMainActivity()
+        ConnectHelper.connect(device, false)
+
+        onView(withId(R.id.cl_selection_exit_inner)).perform(click())
+        onView(withId(R.id.rv_exit_nodes)).check(matches(isDisplayed()))
+
+        onView(withId(R.id.rv_exit_nodes)).perform(
+            RecyclerViewActions.actionOnHolderItem(
+                Matchers.allOf(
+                    Is(instanceOf(ExitNodeAdapter.ExitNodeCellViewHolder::class.java)),
+                    containsCountryName(Locale.US)
+                ),
+                click()
+            )
+        )
+        onView(withId(R.id.automatic_container)).perform(click())
+        Screengrab.screenshot("53-exit-location-automatic")
+        pressBack()
+
+        tryResolve(
+            onView(withId(R.id.cl_selection_exit_inner)),
+            matches(isCompletelyDisplayed()),
+            3
+        )
+        // in automatic mode the flag (imageView6) is GONE because
+        // getFlagByCountryCode() returns null for the empty country code
+        tryResolve(
+            onView(withId(R.id.imageView6)),
+            matches(not(isDisplayed())),
+            3
+        )
+        Screengrab.screenshot("54-connect-automatic-exit")
+    }
+
+    @Test
+    fun test11CaptureConnectionError() {
+        arrangeMainActivity()
+        tryResolve(onView(withId(R.id.tv_connect_action_btn)), matches(isCompletelyDisplayed()))
+
+        VpnStatusObservable.update(ConnectionState.CONNECTION_ERROR)
+        tryResolve(onView(withId(R.id.include_error)), matches(isDisplayed()))
+        Screengrab.screenshot("28-connect-connection-error")
+    }
+
+    @Test
+    fun test12CapturePrivateDnsError() {
+        try {
+            setPrivateDnsHostnameMode(true)
+            arrangeMainActivity()
+
+            tryResolve(onView(withId(R.id.tv_connect_action_btn)), matches(isDisplayed()))
+            tryResolve(onView(withId(R.id.error_dns)), matches(isDisplayed()))
+            Screengrab.screenshot("29-connect-private-dns-error")
+        } finally {
+            setPrivateDnsHostnameMode(false)
+        }
+    }
+
+    @Test
+    fun test13CapturePrivateDnsSnackbar() {
+        try {
+            setPrivateDnsHostnameMode(true)
+            arrangeMainActivity()
+            tryResolve(onView(withId(R.id.error_dns)), matches(isDisplayed()))
+
+            setPrivateDnsHostnameMode(false)
+            VpnStatusObservable.update(ConnectionState.INIT)
+            tryResolve(onView(withText(R.string.error_private_dns_hint)), matches(isDisplayed()), 5)
+            Screengrab.screenshot("29b-connect-private-dns-snackbar")
+        } finally {
+            setPrivateDnsHostnameMode(false)
+        }
+    }
+
+    private fun setPrivateDnsHostnameMode(enabled: Boolean) {
+        if (enabled) {
+            device!!.executeShellCommand("settings put global private_dns_mode hostname")
+            device!!.executeShellCommand(
+                "settings put global private_dns_specifier screenshot.test.invalid"
+            )
+        } else {
+            device!!.executeShellCommand("settings put global private_dns_mode opportunistic")
+            device!!.executeShellCommand("settings delete global private_dns_specifier")
+        }
     }
 
     private fun containsCountryName(

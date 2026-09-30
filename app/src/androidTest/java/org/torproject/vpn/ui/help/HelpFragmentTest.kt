@@ -87,7 +87,7 @@ class HelpFragmentTest {
         onView(withText(R.string.help_description_wip)).check(matches(isDisplayed()))
         onView(withText(R.string.help_description_bug_report)).check(matches(isDisplayed()))
 
-        Screengrab.screenshot("help")
+        Screengrab.screenshot("04-help")
     }
 
     @Test
@@ -96,14 +96,14 @@ class HelpFragmentTest {
         onView(withId(R.id.ll_faq_container)).check(matches(isDisplayed()))
         onView(withId(R.id.ll_faq_container)).perform(click())
         onView(withId(R.id.wv_help)).check(matches(isCompletelyDisplayed()))
-        Screengrab.screenshot("support-docs")
+        Screengrab.screenshot("13-support-docs")
     }
 
     @Test
     fun testHelpNavigationReportBug() {
         openReportBugBottomSheet()
 
-        Screengrab.screenshot("report-bug-sheet")
+        Screengrab.screenshot("14-report-bug-sheet")
     }
 
     @Test
@@ -143,7 +143,7 @@ class HelpFragmentTest {
     @Test
     fun testHelpNavigationContactReport() {
         openContactSupportBottomSheet()
-        Screengrab.screenshot("contact-support-sheet")
+        Screengrab.screenshot("15-contact-support-sheet")
     }
 
     private fun openReportBugBottomSheet() {
