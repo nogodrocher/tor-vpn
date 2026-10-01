@@ -90,7 +90,10 @@ class AppManager(private val context: Context) {
                     } else {
                         packageManager.getPackageInfo(packageName, flags)
                     }
-                    mapToApp(packageInfo)?.let { app -> appDao.insert(listOf(app)) }
+                    val launcherPackages = getInstalledLauncherPackages()
+                    mapToApp(packageInfo, launcherPackages)?.let { app ->
+                        appDao.insert(listOf(app))
+                    }
                 } catch (e: PackageManager.NameNotFoundException) {
                     Log.w(TAG, "Package not found: $packageName", e)
                 }
@@ -113,7 +116,8 @@ class AppManager(private val context: Context) {
             packageManager.getInstalledPackages(flags)
         }
 
-        val apps = packages.mapNotNull { packageInfo -> mapToApp(packageInfo) }
+        val launcherPackages = getInstalledLauncherPackages()
+        val apps = packages.mapNotNull { packageInfo -> mapToApp(packageInfo, launcherPackages) }
         val existingPackages = appDao.packages().toSet()
         val packagesToDelete = existingPackages - apps.map { it.packageName }.toSet()
 
@@ -200,10 +204,29 @@ class AppManager(private val context: Context) {
         return browserPackageNames
     }
 
-    private fun mapToApp(packageInfo: PackageInfo): App? {
+    private fun getInstalledLauncherPackages(): Set<String> {
+        val launcherIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        val resolveInfos = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.queryIntentActivities(
+                launcherIntent,
+                PackageManager.ResolveInfoFlags.of(0)
+            )
+        } else {
+            packageManager.queryIntentActivities(launcherIntent, 0)
+        }
+        return resolveInfos.mapTo(HashSet()) { it.activityInfo.packageName }
+    }
+
+    private fun mapToApp(
+        packageInfo: PackageInfo,
+        launcherPackages: Set<String> = getInstalledLauncherPackages()
+    ): App? {
         if (packageInfo.packageName == context.packageName) return null
         if (packageInfo.requestedPermissions?.contains(INTERNET) != true) return null
         val applicationInfo = packageInfo.applicationInfo ?: return null
+        val hasLauncher = launcherPackages.contains(packageInfo.packageName)
+        val isSystem = isSystemApp(packageInfo)
+
         return App(
             packageName = packageInfo.packageName,
             name = applicationInfo.loadLabel(packageManager).toString(),
@@ -211,7 +234,8 @@ class AppManager(private val context: Context) {
             category = when {
                 isValidTorPoweredApp(packageInfo.packageName) -> Category.TOR
                 browserPackages.contains(packageInfo.packageName) -> Category.BROWSER
-                isSystemApp(packageInfo) -> Category.SYSTEM
+                hasLauncher -> Category.OTHER
+                isSystem -> Category.SYSTEM
                 else -> Category.OTHER
             },
             isRoutingEnabled = true
