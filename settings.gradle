@@ -5,14 +5,64 @@ pluginManagement {
         mavenCentral()
     }
 }
-/* replaced by old allprojects block in root build.gradle
 dependencyResolutionManagement {
+    def localProperties = new Properties()
+    def localPropertiesFile = new File(rootDir, "local.properties")
+    if (localPropertiesFile.exists()) {
+        localPropertiesFile.withInputStream { inputStream ->
+            localProperties.load(inputStream)
+        }
+    }
+
+    def hasCIJobToken = System.getenv("CI_JOB_TOKEN") != null
+    def hasLocalMaven = System.getenv("ENFORCE_LOCAL_MAVEN") == "1"
+    def hasGitLabPrivateToken = localProperties.getProperty("gitLabPrivateToken") != null
+
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
         mavenCentral()
+
+        // Include onionmasq from available maven repos
+        if (hasGitLabPrivateToken && !hasLocalMaven) {
+            maven {
+                url = uri("https://gitlab.torproject.org/api/v4/projects/1192/packages/maven")
+                name = "GitLab Private"
+                credentials(HttpHeaderCredentials) {
+                    name = "Private-Token"
+                    value = localProperties.getProperty("gitLabPrivateToken")
+                }
+                authentication {
+                    header(HttpHeaderAuthentication)
+                }
+                content {
+                    includeModule("org.torproject", "onionmasq")
+                }
+            }
+        } else if (hasCIJobToken && !hasLocalMaven) {
+            maven {
+                url = uri("https://gitlab.torproject.org/api/v4/projects/1192/packages/maven")
+                name = "GitLab CI"
+                credentials(HttpHeaderCredentials) {
+                    name = "Job-Token"
+                    value = System.getenv("CI_JOB_TOKEN")
+                }
+                authentication {
+                    header(HttpHeaderAuthentication)
+                }
+                content {
+                    includeModule("org.torproject", "onionmasq")
+                }
+            }
+        } else {
+            println("WARNING: Including onionmasq from local maven repository!")
+            mavenLocal {
+                content {
+                    includeModule("org.torproject", "onionmasq")
+                }
+            }
+        }
     }
 }
-*/
 rootProject.name = "Tor VPN"
 include ':app'
