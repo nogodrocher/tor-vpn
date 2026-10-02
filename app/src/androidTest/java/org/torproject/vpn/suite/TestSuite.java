@@ -5,6 +5,7 @@ import androidx.test.filters.LargeTest;
 import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 import org.torproject.vpn.ui.approuting.AppRoutingFragmentTest;
+import org.torproject.vpn.ui.workflow.BridgeBotTest;
 import org.torproject.vpn.ui.help.HelpFragmentTest;
 import org.torproject.vpn.ui.home.ConnectFragmentTest;
 
@@ -12,6 +13,7 @@ import org.torproject.vpn.ui.home.ConnectFragmentTest;
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
         ConnectFragmentTest.class,
+        BridgeBotTest.class,
         AppRoutingFragmentTest.class,
         HelpFragmentTest.class
 })
