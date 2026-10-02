@@ -58,7 +58,7 @@ interface AppDao {
                 WHEN INSTR(LOWER(name), LOWER(:query)) = 1 THEN 1
                 ELSE 2
             END ASC,
-            name ASC
+            name COLLATE NOCASE ASC
     """
     )
     fun search(query: String): PagingSource<Int, App>
