@@ -10,6 +10,8 @@ import org.torproject.vpn.ui.approuting.data.AppQueryReceiver
 import org.torproject.vpn.utils.PreferenceHelper
 
 class TorApplication : Application() {
+    val dependencies by lazy { Dependencies(this) }
+
     override fun onCreate() {
         super.onCreate()
         PreferenceHelper(this).runMigrationsIfRequired()

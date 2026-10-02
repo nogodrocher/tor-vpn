@@ -1,11 +1,15 @@
 package org.torproject.vpn.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import org.torproject.vpn.Dependencies
 import org.torproject.vpn.ui.about.AboutScreen
 import org.torproject.vpn.ui.appdetail.AppDetailScreen
 import org.torproject.vpn.ui.approuting.AppRoutingScreen
@@ -19,7 +23,11 @@ import org.torproject.vpn.ui.iconsetting.IconSettingScreen
  * @param onCloseRequest Callback to close app when there are no more screens left in backstack
  */
 @Composable
-fun NavDisplay(startDestination: Destination, onCloseRequest: () -> Unit) {
+fun NavDisplay(
+    startDestination: Destination,
+    onCloseRequest: () -> Unit,
+    dependencies: Dependencies
+) {
     val backstack = rememberNavBackStack(startDestination)
 
     fun onNavigateUp() = if (backstack.size > 1) backstack.removeLastOrNull() else onCloseRequest()
@@ -33,8 +41,13 @@ fun NavDisplay(startDestination: Destination, onCloseRequest: () -> Unit) {
         ),
         entryProvider = entryProvider {
             entry<Destination.AppDetail> { destination ->
+                val viewModel = viewModel(key = destination.packageName) {
+                    dependencies.appDetailViewModel(destination.packageName)
+                }
+                val state by viewModel.state.collectAsStateWithLifecycle()
                 AppDetailScreen(
-                    packageName = destination.packageName,
+                    state = state,
+                    onEvent = viewModel::onEvent,
                     onNavigateUp = ::onNavigateUp
                 )
             }

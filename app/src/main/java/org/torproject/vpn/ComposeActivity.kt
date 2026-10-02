@@ -16,6 +16,7 @@ import org.torproject.vpn.utils.Json
  * Activity to host compose-related UI components
  */
 class ComposeActivity : ComponentActivity() {
+    private val dependencies by lazy { (applicationContext as TorApplication).dependencies }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,7 +32,8 @@ class ComposeActivity : ComponentActivity() {
                     startDestination = Json.decodeFromString<Destination>(
                         intent.getStringExtra(Constants.INTENT_SCREEN_KEY)!!
                     ),
-                    onCloseRequest = ::finish
+                    onCloseRequest = ::finish,
+                    dependencies = dependencies
                 )
             }
         }

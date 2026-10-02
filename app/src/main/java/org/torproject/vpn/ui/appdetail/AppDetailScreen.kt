@@ -29,7 +29,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,11 +46,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.repeatOnLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.launch
 import org.torproject.onionmasq.circuit.CircuitCountryCodes
@@ -74,53 +68,38 @@ import org.torproject.vpn.ui.theme.spacingSizeUltraSmall
 import org.torproject.vpn.ui.theme.widthDivider
 import org.torproject.vpn.utils.getIconForPackage
 import org.torproject.vpn.utils.getLaunchIntent
-import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.DataUsage
-import org.torproject.vpn.vpn.VpnStatusObservable
 
 private const val TAG = "AppDetailScreen"
 
 @Composable
 fun AppDetailScreen(
-    packageName: String,
-    onNavigateUp: () -> Unit = {},
-    viewModel: AppDetailViewModel = viewModel(
-        key = packageName,
-        factory = AppDetailViewModel.factory(packageName)
-    )
+    state: AppDetailViewModel.State,
+    onEvent: (AppDetailViewModel.Event) -> Unit,
+    onNavigateUp: () -> Unit = {}
 ) {
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
-
-    LaunchedEffect(key1 = lifecycleOwner, key2 = packageName) {
-        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            viewModel.onDataUsage()
-        }
-    }
-
-    val app by viewModel.app.collectAsStateWithLifecycle()
-    val circuits by viewModel.circuits.collectAsStateWithLifecycle()
-    val dataUsage by viewModel.dataUsage.collectAsStateWithLifecycle()
-    val connectionState by VpnStatusObservable.statusLiveData.collectAsStateWithLifecycle()
-
     val coroutineScope = rememberCoroutineScope()
     val snackBarHostState = remember { SnackbarHostState() }
 
-    when {
-        app != null -> {
+    when (val app = state.app) {
+        null -> ContainedLoadingIndicator()
+        else -> {
             ScreenContent(
-                app = app!!,
-                dataUsage = dataUsage,
-                circuits = circuits,
+                app = app,
+                dataUsage = state.dataUsage,
+                circuits = state.circuits,
                 snackBarHostState = snackBarHostState,
-                isVPNActive = connectionState == ConnectionState.CONNECTED,
+                isVPNActive = state.isVPNActive,
                 onNavigateUp = onNavigateUp,
-                onRoutingToggled = { enabled -> viewModel.updateRouting(enabled) },
+                onRoutingToggled = { enabled ->
+                    onEvent(AppDetailViewModel.Event.UpdateRouting(enabled))
+                },
                 onOpenApp = {
                     try {
-                        context.startActivity(getLaunchIntent(context, packageName))
+                        context.startActivity(getLaunchIntent(context, app.packageName))
                     } catch (exception: Exception) {
-                        Log.e(TAG, "Failed to launch $packageName", exception)
+                        Log.e(TAG, "Failed to launch ${app.packageName}", exception)
                         coroutineScope.launch {
                             @SuppressLint("LocalContextGetResourceValueCall")
                             snackBarHostState.showSnackbar(
@@ -129,11 +108,11 @@ fun AppDetailScreen(
                         }
                     }
                 },
-                onRefreshCircuit = { viewModel.refreshCircuit() }
+                onRefreshCircuit = {
+                    onEvent(AppDetailViewModel.Event.RefreshCircuit)
+                }
             )
         }
-
-        else -> ContainedLoadingIndicator()
     }
 }
 

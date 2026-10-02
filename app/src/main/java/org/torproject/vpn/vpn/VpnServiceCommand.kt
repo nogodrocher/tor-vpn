@@ -23,7 +23,16 @@ object VpnServiceCommand {
         return null
     }
 
-    fun startVpn(context: Context?) {
+    /**
+     * Starts the Tor VPN service.
+     *
+     * @param context Android context used to schedule the service work.
+     * @param onlyIfActive If `true`, work will only be scheduled if the VPN is currently active.
+     */
+    fun startVpn(context: Context?, onlyIfActive: Boolean = false) {
+        if (onlyIfActive && !VpnStatusObservable.isVPNActive()) {
+            return
+        }
         launchTorVpnServiceWithAction(context, ACTION_START_VPN)
     }
 
