@@ -14,15 +14,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.composable.ExitListItem
 import org.torproject.vpn.ui.composable.TopAppBar
@@ -33,24 +30,10 @@ import org.torproject.vpn.ui.theme.spacingSizeVerySmall
 import org.torproject.vpn.utils.Country
 
 @Composable
-fun ExitSelectionScreen(onNavigateUp: () -> Unit, viewModel: ExitSelectionViewModel = viewModel()) {
-    val currentExit by viewModel.currentExit.collectAsStateWithLifecycle()
-    val availableExits by viewModel.availableExits.collectAsStateWithLifecycle()
-
-    ScreenContent(
-        currentExit = currentExit,
-        availableExits = availableExits,
-        onNavigateUp = onNavigateUp,
-        onExitChanged = { country -> viewModel.setExit(country) }
-    )
-}
-
-@Composable
-fun ScreenContent(
-    onNavigateUp: () -> Unit = {},
-    currentExit: Country = Country.RANDOM,
-    availableExits: List<Country> = Country.entries,
-    onExitChanged: (country: Country) -> Unit = {}
+fun ExitSelectionScreen(
+    state: ExitSelectionViewModel.State,
+    onEvent: (ExitSelectionViewModel.Event) -> Unit,
+    onNavigateUp: () -> Unit = {}
 ) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
     val layoutDirection = LocalLayoutDirection.current
@@ -88,11 +71,11 @@ fun ScreenContent(
                 )
             }
 
-            items(items = availableExits, key = { it.code }) { country ->
+            items(items = state.availableExits, key = { it.code }) { country ->
                 ExitListItem(
                     country = country,
-                    isSelected = country == currentExit,
-                    onClick = { onExitChanged(country) }
+                    isSelected = country == state.currentExit,
+                    onClick = { onEvent(ExitSelectionViewModel.Event.SelectExit(country)) }
                 )
 
                 HorizontalDivider(
@@ -107,5 +90,17 @@ fun ScreenContent(
 @Preview
 @Composable
 private fun ExitSelectionScreenPreview() {
-    ScreenContent()
+    ExitSelectionScreen(
+        state = ExitSelectionViewModel.State(
+            currentExit = Country.GERMANY,
+            availableExits = listOf(
+                Country.RANDOM,
+                Country.GERMANY,
+                Country.JAPAN,
+                Country.UNITED_STATES,
+                Country.FRANCE
+            )
+        ),
+        onEvent = {}
+    )
 }

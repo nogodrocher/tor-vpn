@@ -91,7 +91,15 @@ fun NavDisplay(
             }
 
             entry<Destination.ExitSelection> {
-                ExitSelectionScreen(onNavigateUp = ::onNavigateUp)
+                val viewModel = viewModel {
+                    appContainer.exitSelectionViewModel()
+                }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                ExitSelectionScreen(
+                    state = state,
+                    onEvent = viewModel::onEvent,
+                    onNavigateUp = ::onNavigateUp
+                )
             }
         }
     )
