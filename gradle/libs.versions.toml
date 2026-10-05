@@ -82,6 +82,7 @@ screengrab = { module = "tools.fastlane:screengrab", version = "2.1.1" }
 
 # Test
 junit = { module = "junit:junit", version = "4.13.2" }
+mockk = { module = "io.mockk:mockk", version = "1.14.5" }
 androidx-test-truth = { module = "androidx.test.ext:truth", version = "1.7.0" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinCoroutines" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinCoroutines"}
@@ -141,7 +142,8 @@ androidTest = [
 
 test = [
     'junit',
-    'androidx-test-truth'
+    'androidx-test-truth',
+    'mockk'
 ]
 
 ui = [
