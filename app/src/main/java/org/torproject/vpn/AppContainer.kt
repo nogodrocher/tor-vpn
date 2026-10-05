@@ -6,6 +6,7 @@ import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.Dispatchers
 import org.torproject.vpn.ui.appdetail.model.AppDetailViewModel
 import org.torproject.vpn.ui.approuting.data.AppManager
+import org.torproject.vpn.ui.approuting.model.AppRoutingViewModel
 import org.torproject.vpn.utils.AppLauncher
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.vpn.VpnServiceCommand
@@ -34,6 +35,11 @@ class AppContainer(
         appManager = appManager,
         packageName = packageName,
         appLauncher = appLauncher,
+        startVpn = { VpnServiceCommand.startVpn(app, onlyIfActive = true) }
+    )
+
+    fun appRoutingViewModel() = AppRoutingViewModel(
+        appManager = appManager,
         startVpn = { VpnServiceCommand.startVpn(app, onlyIfActive = true) }
     )
 }

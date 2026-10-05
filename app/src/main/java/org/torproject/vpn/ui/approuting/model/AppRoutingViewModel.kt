@@ -1,19 +1,22 @@
 package org.torproject.vpn.ui.approuting.model
 
-import android.app.Application
 import android.util.Log
-import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.runtime.snapshotFlow
-import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.application
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.cachedIn
 import androidx.paging.filter
 import androidx.paging.insertSeparators
-import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.torproject.onionmasq.OnionMasq
 import org.torproject.onionmasq.errors.ProxyStoppedException
@@ -22,27 +25,58 @@ import org.torproject.vpn.database.app.Category
 import org.torproject.vpn.paging.PagingItem
 import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.distinctPagedFlow
-import org.torproject.vpn.vpn.VpnServiceCommand
+import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.VpnStatusObservable
 
-class AppRoutingViewModel(application: Application) : AndroidViewModel(application) {
-
-    private val appManager = AppManager(application)
+class AppRoutingViewModel(
+    private val appManager: AppManager,
+    private val startVpn: () -> Unit
+) : ViewModel() {
 
     private val TAG = AppRoutingViewModel::class.java.simpleName
 
-    val categoryExpansionState: Map<Category, Boolean>
-        field = mutableStateMapOf<Category, Boolean>().apply {
-            putAll(Category.entries.associateWith { it.isExpandedByDefault })
+    private val _state = MutableStateFlow(State())
+    val state: StateFlow<State> = _state.asStateFlow()
+
+    private val events = MutableSharedFlow<Event>(extraBufferCapacity = 1)
+
+    init {
+        viewModelScope.launch {
+            appManager.categoryCount.collect { count ->
+                _state.update { it.copy(categoryCount = count) }
+            }
         }
-    private val categoryExpansionFlow = snapshotFlow { categoryExpansionState.toMap() }
+        viewModelScope.launch {
+            appManager.globalRouting.collect { routing ->
+                _state.update { it.copy(isProtectAllAppsEnabled = routing.isProtectingAllApps) }
+            }
+        }
+        viewModelScope.launch {
+            VpnStatusObservable.statusLiveData.collect { connectionState ->
+                _state.update {
+                    it.copy(isVPNActive = connectionState == ConnectionState.CONNECTED)
+                }
+            }
+        }
 
-    val categoryCount = appManager.categoryCount
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyMap())
+        events.filterIsInstance<Event.ProtectAllApps>()
+            .onEach { protectAllApps(it.enabled) }
+            .launchIn(viewModelScope)
 
-    val isProtectAllAppsEnabled = appManager.globalRouting.map { routing ->
-        routing.isProtectingAllApps
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), true)
+        events.filterIsInstance<Event.UpdateRouting>()
+            .onEach { updateRouting(it.packageName, it.enabled) }
+            .launchIn(viewModelScope)
+
+        events.filterIsInstance<Event.RefreshCircuits>()
+            .onEach { refreshCircuits() }
+            .launchIn(viewModelScope)
+
+        events.filterIsInstance<Event.UpdateExpansionState>()
+            .onEach { updateExpansionState(it.category, it.isExpanded) }
+            .launchIn(viewModelScope)
+    }
+
+    fun onEvent(event: Event) = events.tryEmit(event)
 
     val torApps = distinctPagedFlow { appManager.pagedTorApps }
         .cachedIn(viewModelScope)
@@ -55,29 +89,27 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
             }
         }
         .cachedIn(viewModelScope)
-        .combine(categoryExpansionFlow) { pagingData, expansionMap ->
+        .combine(
+            state.map { it.categoryExpansionState }.distinctUntilChanged()
+        ) { pagingData, expansionMap ->
             pagingData.filter { pagingItem ->
                 if (pagingItem !is App) return@filter true
                 !pagingItem.category.canExpand || expansionMap.getValue(pagingItem.category)
             }
         }
 
-    fun protectAllApps(enabled: Boolean) {
-        viewModelScope.launch {
-            appManager.protectAllApps(enabled)
+    private suspend fun protectAllApps(enabled: Boolean) {
+        appManager.protectAllApps(enabled)
+    }
+
+    private suspend fun updateRouting(packageName: String, enabled: Boolean) {
+        appManager.protectApp(enabled, packageName)
+        if (VpnStatusObservable.isVPNActive()) {
+            startVpn()
         }
     }
 
-    fun updateRouting(packageName: String, enabled: Boolean) {
-        viewModelScope.launch {
-            appManager.protectApp(enabled, packageName)
-            if (VpnStatusObservable.isVPNActive()) {
-                VpnServiceCommand.startVpn(application)
-            }
-        }
-    }
-
-    fun refreshCircuits() {
+    private fun refreshCircuits() {
         try {
             OnionMasq.refreshCircuits()
         } catch (exception: ProxyStoppedException) {
@@ -85,7 +117,27 @@ class AppRoutingViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
-    fun updateExpansionState(category: Category, isExpanded: Boolean) {
-        categoryExpansionState[category] = isExpanded
+    private fun updateExpansionState(category: Category, isExpanded: Boolean) {
+        _state.update { state ->
+            state.copy(
+                categoryExpansionState = state.categoryExpansionState + (category to isExpanded)
+            )
+        }
+    }
+
+    data class State(
+        val categoryCount: Map<Category, Int> = emptyMap(),
+        val isProtectAllAppsEnabled: Boolean = true,
+        val isVPNActive: Boolean = false,
+        val categoryExpansionState: Map<Category, Boolean> = Category.entries.associateWith {
+            it.isExpandedByDefault
+        }
+    )
+
+    sealed interface Event {
+        data class ProtectAllApps(val enabled: Boolean) : Event
+        data class UpdateRouting(val packageName: String, val enabled: Boolean) : Event
+        data object RefreshCircuits : Event
+        data class UpdateExpansionState(val category: Category, val isExpanded: Boolean) : Event
     }
 }

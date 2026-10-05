@@ -9,6 +9,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import androidx.paging.compose.collectAsLazyPagingItems
 import org.torproject.vpn.AppContainer
 import org.torproject.vpn.ui.about.AboutScreen
 import org.torproject.vpn.ui.appdetail.AppDetailScreen
@@ -53,7 +54,17 @@ fun NavDisplay(
             }
 
             entry<Destination.AppRouting> {
+                val viewModel = viewModel {
+                    appContainer.appRoutingViewModel()
+                }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                val nonTorApps = viewModel.nonTorApps.collectAsLazyPagingItems()
+                val torApps = viewModel.torApps.collectAsLazyPagingItems()
                 AppRoutingScreen(
+                    state = state,
+                    nonTorApps = nonTorApps,
+                    torApps = torApps,
+                    onEvent = viewModel::onEvent,
                     onNavigateUp = ::onNavigateUp,
                     onNavigateToSearch = { backstack.add(Destination.AppSearch) },
                     onNavigateToAppDetail = { packageName ->

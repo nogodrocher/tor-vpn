@@ -31,8 +31,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.LoadState
 import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
@@ -58,39 +56,36 @@ import org.torproject.vpn.ui.preview.AppPreviewProvider
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.heightProtectHeader
 import org.torproject.vpn.ui.theme.spacingSizeVerySmall
-import org.torproject.vpn.vpn.ConnectionState
-import org.torproject.vpn.vpn.VpnStatusObservable
 
 @Composable
 fun AppRoutingScreen(
+    state: AppRoutingViewModel.State,
+    nonTorApps: LazyPagingItems<PagingItem>,
+    torApps: LazyPagingItems<App>,
+    onEvent: (AppRoutingViewModel.Event) -> Unit,
     onNavigateUp: () -> Unit,
     onNavigateToAppDetail: (packageName: String) -> Unit,
-    onNavigateToSearch: () -> Unit,
-    viewModel: AppRoutingViewModel = viewModel()
+    onNavigateToSearch: () -> Unit
 ) {
-    val nonTorApps = viewModel.nonTorApps.collectAsLazyPagingItems()
-    val torApps = viewModel.torApps.collectAsLazyPagingItems()
-    val categoryCount by viewModel.categoryCount.collectAsStateWithLifecycle()
-    val isProtectAllAppsEnabled by viewModel.isProtectAllAppsEnabled.collectAsStateWithLifecycle()
-    val connectionState by VpnStatusObservable.statusLiveData.collectAsStateWithLifecycle()
-
     ScreenContent(
         nonTorApps = nonTorApps,
         torApps = torApps,
-        categoryCount = categoryCount,
-        isProtectAllAppsEnabled = isProtectAllAppsEnabled,
-        onProtectAllAppsToggled = { enabled -> viewModel.protectAllApps(enabled) },
+        categoryCount = state.categoryCount,
+        isProtectAllAppsEnabled = state.isProtectAllAppsEnabled,
+        onProtectAllAppsToggled = { enabled ->
+            onEvent(AppRoutingViewModel.Event.ProtectAllApps(enabled))
+        },
         onNavigateUp = onNavigateUp,
         onNavigateToAppDetail = onNavigateToAppDetail,
         onNavigateToSearch = onNavigateToSearch,
-        isVPNActive = connectionState == ConnectionState.CONNECTED,
-        isCategoryExpanded = { category -> viewModel.categoryExpansionState.getValue(category) },
-        onRefreshCircuits = { viewModel.refreshCircuits() },
+        isVPNActive = state.isVPNActive,
+        isCategoryExpanded = { category -> state.categoryExpansionState.getValue(category) },
+        onRefreshCircuits = { onEvent(AppRoutingViewModel.Event.RefreshCircuits) },
         onUpdateRoutingStatus = { packageName, enabled ->
-            viewModel.updateRouting(packageName, enabled)
+            onEvent(AppRoutingViewModel.Event.UpdateRouting(packageName, enabled))
         },
         onExpandCategory = { category, expanded ->
-            viewModel.updateExpansionState(category, expanded)
+            onEvent(AppRoutingViewModel.Event.UpdateExpansionState(category, expanded))
         }
     )
 }
