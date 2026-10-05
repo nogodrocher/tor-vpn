@@ -87,7 +87,15 @@ fun NavDisplay(
             }
 
             entry<Destination.IconSetting> {
-                IconSettingScreen(onNavigateUp = ::onNavigateUp)
+                val viewModel = viewModel {
+                    appContainer.iconSettingViewModel()
+                }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                IconSettingScreen(
+                    state = state,
+                    onEvent = viewModel::onEvent,
+                    onNavigateUp = ::onNavigateUp
+                )
             }
 
             entry<Destination.ExitSelection> {

@@ -8,8 +8,10 @@ import org.torproject.vpn.ui.appdetail.model.AppDetailViewModel
 import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.ui.approuting.model.AppRoutingViewModel
 import org.torproject.vpn.ui.exitselection.model.ExitSelectionViewModel
+import org.torproject.vpn.ui.iconsetting.model.IconSettingViewModel
 import org.torproject.vpn.utils.AppLauncher
 import org.torproject.vpn.utils.PreferenceHelper
+import org.torproject.vpn.utils.SetLauncherIcon
 import org.torproject.vpn.vpn.VpnServiceCommand
 
 class AppContainer(
@@ -32,6 +34,13 @@ class AppContainer(
 
     val preferenceHelper by lazy { PreferenceHelper(app) }
 
+    val setLauncherIcon by lazy {
+        SetLauncherIcon(
+            application = app,
+            preferenceHelper = preferenceHelper
+        )
+    }
+
     fun appDetailViewModel(packageName: String) = AppDetailViewModel(
         appManager = appManager,
         packageName = packageName,
@@ -45,4 +54,9 @@ class AppContainer(
     )
 
     fun exitSelectionViewModel() = ExitSelectionViewModel(preferenceHelper)
+
+    fun iconSettingViewModel() = IconSettingViewModel(
+        preferenceHelper = preferenceHelper,
+        setLauncherIcon = setLauncherIcon::invoke
+    )
 }
