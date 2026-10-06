@@ -1,7 +1,5 @@
 package org.torproject.vpn.ui.appdetail
 
-import android.annotation.SuppressLint
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,13 +30,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -47,7 +43,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import kotlin.uuid.Uuid
-import kotlinx.coroutines.launch
 import org.torproject.onionmasq.circuit.CircuitCountryCodes
 import org.torproject.vpn.R
 import org.torproject.vpn.database.app.App
@@ -67,7 +62,6 @@ import org.torproject.vpn.ui.theme.spacingSizeNormal
 import org.torproject.vpn.ui.theme.spacingSizeUltraSmall
 import org.torproject.vpn.ui.theme.widthDivider
 import org.torproject.vpn.utils.getIconForPackage
-import org.torproject.vpn.utils.getLaunchIntent
 import org.torproject.vpn.vpn.DataUsage
 
 private const val TAG = "AppDetailScreen"
@@ -78,8 +72,6 @@ fun AppDetailScreen(
     onEvent: (AppDetailViewModel.Event) -> Unit,
     onNavigateUp: () -> Unit = {}
 ) {
-    val context = LocalContext.current
-    val coroutineScope = rememberCoroutineScope()
     val snackBarHostState = remember { SnackbarHostState() }
 
     when (val app = state.app) {
@@ -91,23 +83,12 @@ fun AppDetailScreen(
                 circuits = state.circuits,
                 snackBarHostState = snackBarHostState,
                 isVPNActive = state.isVPNActive,
+                canOpenApp = state.canOpenApp,
                 onNavigateUp = onNavigateUp,
                 onRoutingToggled = { enabled ->
                     onEvent(AppDetailViewModel.Event.UpdateRouting(enabled))
                 },
-                onOpenApp = {
-                    try {
-                        context.startActivity(getLaunchIntent(context, app.packageName))
-                    } catch (exception: Exception) {
-                        Log.e(TAG, "Failed to launch ${app.packageName}", exception)
-                        coroutineScope.launch {
-                            @SuppressLint("LocalContextGetResourceValueCall")
-                            snackBarHostState.showSnackbar(
-                                message = context.getString(R.string.error_app_open)
-                            )
-                        }
-                    }
-                },
+                onOpenApp = { onEvent(AppDetailViewModel.Event.OpenApp(app)) },
                 onRefreshCircuit = {
                     onEvent(AppDetailViewModel.Event.RefreshCircuit)
                 }
@@ -124,6 +105,7 @@ fun ScreenContent(
     snackBarHostState: SnackbarHostState = SnackbarHostState(),
     circuits: List<CircuitCountryCodes> = emptyList(),
     isVPNActive: Boolean = false,
+    canOpenApp: Boolean = false,
     onNavigateUp: () -> Unit = {},
     onRoutingToggled: (enabled: Boolean) -> Unit = {},
     onOpenApp: () -> Unit = {},
@@ -192,7 +174,7 @@ fun ScreenContent(
                 ) {
                     TextButton(
                         onClick = onOpenApp,
-                        enabled = getLaunchIntent(LocalContext.current, app.packageName) != null
+                        enabled = canOpenApp
                     ) {
                         Text(
                             text = stringResource(R.string.action_open_app, app.name),

@@ -13,6 +13,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
@@ -32,6 +33,7 @@ import org.torproject.onionmasq.OnionMasq
 import org.torproject.vpn.database.app.App
 import org.torproject.vpn.database.app.Category
 import org.torproject.vpn.ui.approuting.data.AppManager
+import org.torproject.vpn.utils.AppLauncher
 import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.VpnStatusObservable
 
@@ -57,6 +59,10 @@ class AppDetailViewModelTest {
         coEvery { protectApp(any(), any()) } returns Unit
     }
 
+    private val appLauncher = mockk<AppLauncher> {
+        every { canLaunch(any()) } returns true
+    }
+
     private lateinit var viewModel: AppDetailViewModel
 
     @Before
@@ -75,7 +81,8 @@ class AppDetailViewModelTest {
         viewModel = AppDetailViewModel(
             appManager = appManager,
             packageName = packageName,
-            startVpn = { vpnStarted = true }
+            startVpn = { vpnStarted = true },
+            appLauncher = appLauncher
         )
     }
 
@@ -107,10 +114,31 @@ class AppDetailViewModelTest {
     }
 
     @Test
-    fun loadsApp() = runViewModelTest {
+    fun loadsApp_canOpenAppTrue() = runViewModelTest {
+        every { appLauncher.canLaunch(app) } returns true
         appFlow.tryEmit(app)
 
         assertEquals(app, viewModel.state.value.app)
+        assertTrue(viewModel.state.value.canOpenApp)
+    }
+
+    @Test
+    fun loadsApp_canOpenAppFalse() = runViewModelTest {
+        every { appLauncher.canLaunch(app) } returns false
+        appFlow.tryEmit(app)
+
+        assertEquals(app, viewModel.state.value.app)
+        assertFalse(viewModel.state.value.canOpenApp)
+    }
+
+    @Test
+    fun openApp_invokesAppLauncher() = runViewModelTest {
+        coEvery { appLauncher.invoke(app) } returns Unit
+
+        viewModel.onEvent(AppDetailViewModel.Event.OpenApp(app))
+        runCurrent()
+
+        coVerify { appLauncher.invoke(app) }
     }
 
     @Test
@@ -127,14 +155,14 @@ class AppDetailViewModelTest {
         every { OnionMasq.getBytesReceivedForApp(app.uid.toLong()) } returns 100L
         every { OnionMasq.getBytesSentForApp(app.uid.toLong()) } returns 50L
         appFlow.tryEmit(app)
-        advanceTimeBy(1001)
+        advanceTimeBy(1001.milliseconds)
 
         assertEquals(100L, viewModel.state.value.dataUsage.downstreamData)
         assertEquals(50L, viewModel.state.value.dataUsage.upstreamData)
 
         every { OnionMasq.getBytesReceivedForApp(app.uid.toLong()) } returns 300L
         every { OnionMasq.getBytesSentForApp(app.uid.toLong()) } returns 150L
-        advanceTimeBy(1000)
+        advanceTimeBy(1000.milliseconds)
 
         assertEquals(300L, viewModel.state.value.dataUsage.downstreamData)
         assertEquals(150L, viewModel.state.value.dataUsage.upstreamData)

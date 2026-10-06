@@ -121,6 +121,38 @@ class AppDetailScreenTest {
     }
 
     @Test
+    fun openAppAction_canOpenAppTrue_emitsOpenAppEvent() {
+        var receivedEvent: AppDetailViewModel.Event? = null
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val testApp = App(
+            packageName = "org.torproject.torbrowser",
+            name = "Tor Browser",
+            category = Category.TOR,
+            isRoutingEnabled = true,
+            uid = 10002
+        )
+        val state = AppDetailViewModel.State(
+            app = testApp,
+            canOpenApp = true,
+            isVPNActive = true
+        )
+
+        composeTestRule.setContent {
+            AppDetailScreen(
+                state = state,
+                onEvent = { event -> receivedEvent = event }
+            )
+        }
+
+        composeTestRule.onNodeWithText(
+            context.getString(R.string.action_open_app, testApp.name)
+        ).performClick()
+
+        assertTrue(receivedEvent is AppDetailViewModel.Event.OpenApp)
+        assertEquals(testApp, (receivedEvent as AppDetailViewModel.Event.OpenApp).app)
+    }
+
+    @Test
     fun torSupportedApp_refreshMenuButtonNotShown() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val testApp = App(

@@ -19,6 +19,7 @@ import org.torproject.onionmasq.circuit.CircuitCountryCodes
 import org.torproject.onionmasq.errors.ProxyStoppedException
 import org.torproject.vpn.database.app.App
 import org.torproject.vpn.ui.approuting.data.AppManager
+import org.torproject.vpn.utils.AppLauncher
 import org.torproject.vpn.utils.updateDataUsage
 import org.torproject.vpn.vpn.ConnectionState
 import org.torproject.vpn.vpn.DataUsage
@@ -27,7 +28,8 @@ import org.torproject.vpn.vpn.VpnStatusObservable
 class AppDetailViewModel(
     private val appManager: AppManager,
     private val packageName: String,
-    private val startVpn: () -> Unit
+    private val startVpn: () -> Unit,
+    private val appLauncher: AppLauncher
 ) : ViewModel() {
 
     private val TAG = AppDetailViewModel::class.java.simpleName
@@ -40,7 +42,12 @@ class AppDetailViewModel(
     init {
         viewModelScope.launch {
             appManager.getApp(packageName).collect { app ->
-                _state.update { it.copy(app = app) }
+                _state.update {
+                    it.copy(
+                        app = app,
+                        canOpenApp = appLauncher.canLaunch(app)
+                    )
+                }
             }
         }
         viewModelScope.launch {
@@ -71,6 +78,11 @@ class AppDetailViewModel(
             .launchIn(viewModelScope)
 
         events
+            .filterIsInstance<Event.OpenApp>()
+            .onEach { appLauncher.invoke(it.app) }
+            .launchIn(viewModelScope)
+
+        events
             .filterIsInstance<Event.RefreshCircuit>()
             .onEach { refreshCircuit() }
             .launchIn(viewModelScope)
@@ -97,11 +109,13 @@ class AppDetailViewModel(
         val app: App? = null,
         val circuits: List<CircuitCountryCodes> = emptyList(),
         val dataUsage: DataUsage = DataUsage(),
-        val isVPNActive: Boolean = false
+        val isVPNActive: Boolean = false,
+        val canOpenApp: Boolean = false
     )
 
     sealed interface Event {
         data class UpdateRouting(val enabled: Boolean) : Event
+        data class OpenApp(val app: App) : Event
         data object RefreshCircuit : Event
     }
 }
