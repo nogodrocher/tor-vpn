@@ -9,7 +9,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import org.torproject.vpn.Dependencies
+import org.torproject.vpn.AppContainer
 import org.torproject.vpn.ui.about.AboutScreen
 import org.torproject.vpn.ui.appdetail.AppDetailScreen
 import org.torproject.vpn.ui.approuting.AppRoutingScreen
@@ -26,7 +26,7 @@ import org.torproject.vpn.ui.iconsetting.IconSettingScreen
 fun NavDisplay(
     startDestination: Destination,
     onCloseRequest: () -> Unit,
-    dependencies: Dependencies
+    appContainer: AppContainer
 ) {
     val backstack = rememberNavBackStack(startDestination)
 
@@ -42,7 +42,7 @@ fun NavDisplay(
         entryProvider = entryProvider {
             entry<Destination.AppDetail> { destination ->
                 val viewModel = viewModel(key = destination.packageName) {
-                    dependencies.appDetailViewModel(destination.packageName)
+                    appContainer.appDetailViewModel(destination.packageName)
                 }
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 AppDetailScreen(

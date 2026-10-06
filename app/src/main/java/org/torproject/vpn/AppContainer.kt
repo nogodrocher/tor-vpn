@@ -10,7 +10,7 @@ import org.torproject.vpn.utils.AppLauncher
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.vpn.VpnServiceCommand
 
-class Dependencies(
+class AppContainer(
     val app: Application
 ) {
 
