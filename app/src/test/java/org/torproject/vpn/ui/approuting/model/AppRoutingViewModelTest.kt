@@ -133,21 +133,25 @@ class AppRoutingViewModelTest {
     }
 
     @Test
-    fun refreshCircuitsEvent() = runViewModelTest {
+    fun refreshCircuitsEvent_success_refreshesCircuitsOnOnionMasq() = runViewModelTest {
         viewModel.onEvent(AppRoutingViewModel.Event.RefreshCircuits)
         runCurrent()
 
-        verify { OnionMasq.refreshCircuits() }
+        verify(exactly = 1) { OnionMasq.refreshCircuits() }
+        verify(exactly = 0) { Log.e(any(), any(), any()) }
     }
 
     @Test
-    fun refreshCircuitsEvent_proxyStoppedException() = runViewModelTest {
-        every { OnionMasq.refreshCircuits() } throws ProxyStoppedException("Proxy stopped")
+    fun refreshCircuitsEvent_whenProxyStopped_catchesExceptionAndLogsError() = runViewModelTest {
+        val exception = ProxyStoppedException("Proxy stopped")
+        every { OnionMasq.refreshCircuits() } throws exception
 
         viewModel.onEvent(AppRoutingViewModel.Event.RefreshCircuits)
         runCurrent()
 
-        verify { OnionMasq.refreshCircuits() }
+        // Verify that OnionMasq.refreshCircuits() was called, and ProxyStoppedException was caught and logged without crashing
+        verify(exactly = 1) { OnionMasq.refreshCircuits() }
+        verify(exactly = 1) { Log.e("AppRoutingViewModel", "Failed to refresh circuit", exception) }
     }
 
     @Test
