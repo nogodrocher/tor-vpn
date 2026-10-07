@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -54,9 +55,9 @@ import org.torproject.vpn.ui.theme.spacingSizeNormal
 fun BridgeBotScreen(
     state: BridgeBotViewModel.State,
     onEvent: (BridgeBotViewModel.Event) -> Unit = {},
-    onNavigateUp: () -> Unit = {}
+    onNavigateUp: () -> Unit = {},
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
 ) {
-    val snackbarHostState = remember { SnackbarHostState() }
     val errorMessage = state.errorMessage?.let { stringResource(it) }
 
     LaunchedEffect(errorMessage) {
@@ -128,10 +129,12 @@ fun BridgeBotScreen(
                                 MaterialTheme.colorScheme.onSurface
                             },
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(
-                                horizontal = spacingSizeBig,
-                                vertical = spacingSizeNormal
-                            )
+                            modifier = Modifier
+                                .testTag("botMessageText")
+                                .padding(
+                                    horizontal = spacingSizeBig,
+                                    vertical = spacingSizeNormal
+                                )
                         )
                     }
 
