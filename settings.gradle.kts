@@ -1,3 +1,5 @@
+import java.util.Properties
+
 pluginManagement {
     repositories {
         google {
@@ -12,17 +14,18 @@ pluginManagement {
     }
 }
 dependencyResolutionManagement {
-    def localProperties = new Properties()
-    def localPropertiesFile = new File(rootDir, "local.properties")
-    if (localPropertiesFile.exists()) {
-        localPropertiesFile.withInputStream { inputStream ->
-            localProperties.load(inputStream)
+    val localProperties = Properties().also { properties ->
+        val file = File(rootDir, "local.properties")
+        if (file.exists()) {
+            file.inputStream().use { inputStream ->
+                properties.load(inputStream)
+            }
         }
     }
 
-    def hasCIJobToken = System.getenv("CI_JOB_TOKEN") != null
-    def hasLocalMaven = System.getenv("ENFORCE_LOCAL_MAVEN") == "1"
-    def hasGitLabPrivateToken = localProperties.getProperty("gitLabPrivateToken") != null
+    val hasCIJobToken = System.getenv("CI_JOB_TOKEN") != null
+    val hasLocalMaven = System.getenv("ENFORCE_LOCAL_MAVEN") == "1"
+    val hasGitLabPrivateToken = localProperties.getProperty("gitLabPrivateToken") != null
 
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
@@ -34,12 +37,12 @@ dependencyResolutionManagement {
             maven {
                 url = uri("https://gitlab.torproject.org/api/v4/projects/1192/packages/maven")
                 name = "GitLab Private"
-                credentials(HttpHeaderCredentials) {
+                credentials(HttpHeaderCredentials::class.java) {
                     name = "Private-Token"
                     value = localProperties.getProperty("gitLabPrivateToken")
                 }
                 authentication {
-                    header(HttpHeaderAuthentication)
+                    register("header", HttpHeaderAuthentication::class.java)
                 }
                 content {
                     includeModule("org.torproject", "onionmasq")
@@ -49,12 +52,12 @@ dependencyResolutionManagement {
             maven {
                 url = uri("https://gitlab.torproject.org/api/v4/projects/1192/packages/maven")
                 name = "GitLab CI"
-                credentials(HttpHeaderCredentials) {
+                credentials(HttpHeaderCredentials::class.java) {
                     name = "Job-Token"
                     value = System.getenv("CI_JOB_TOKEN")
                 }
                 authentication {
-                    header(HttpHeaderAuthentication)
+                    register("header", HttpHeaderAuthentication::class.java)
                 }
                 content {
                     includeModule("org.torproject", "onionmasq")
@@ -71,4 +74,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "Tor VPN"
-include ':app'
+include(":app")
