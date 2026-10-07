@@ -6,7 +6,6 @@ import android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH
 import android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL
 import android.speech.RecognizerIntent.EXTRA_RESULTS
 import android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
-import android.speech.SpeechRecognizer
 import android.view.View
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -18,9 +17,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.text.input.clearText
-import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExpandedFullScreenContainedSearchBar
 import androidx.compose.material3.Icon
@@ -40,12 +37,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -54,15 +48,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.paging.LoadState
 import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.collectLatest
 import org.torproject.vpn.R
 import org.torproject.vpn.database.app.App
 import org.torproject.vpn.database.app.Category
@@ -75,49 +67,36 @@ import org.torproject.vpn.ui.preview.ThemePreviewProvider
 
 @Composable
 fun AppSearchScreen(
+    state: AppSearchViewModel.State,
+    queryState: TextFieldState,
+    searchResults: LazyPagingItems<App>,
+    onEvent: (AppSearchViewModel.Event) -> Unit,
     onNavigateUp: () -> Unit,
-    onNavigateToAppDetail: (packageName: String) -> Unit,
-    viewModel: AppSearchViewModel = viewModel()
+    onNavigateToAppDetail: (packageName: String) -> Unit
 ) {
-    val searchResults = viewModel.searchResults.collectAsLazyPagingItems()
-    val searchQueries by viewModel.searchQueries.collectAsStateWithLifecycle()
-
     // Search results are shown in a BasicEdgeToEdgeDialog which for some reason tries to guess
     // status and navigation bar colors from this composition local instead of calling standard APIs
     CompositionLocalProvider(LocalContentColor provides Color.White) {
         ScreenContent(
-            onNavigateUp = onNavigateUp,
+            state = state,
+            queryState = queryState,
             searchResults = searchResults,
-            searchQueries = searchQueries,
-            onSearch = { query -> viewModel.search(query) },
-            onNavigateToAppDetail = onNavigateToAppDetail,
-            onSaveSearchQuery = { query -> viewModel.saveSearchQuery(query) },
-            onClearSearchQueries = { viewModel.clearSearchQueries() },
-            onUpdateRoutingStatus = { packageName, enabled ->
-                viewModel.updateRouting(packageName, enabled)
-            }
+            onEvent = onEvent,
+            onNavigateUp = onNavigateUp,
+            onNavigateToAppDetail = onNavigateToAppDetail
         )
     }
 }
 
 @Composable
 fun ScreenContent(
-    onNavigateUp: () -> Unit = {},
-    initialQuery: String = "",
+    state: AppSearchViewModel.State,
+    queryState: TextFieldState,
     searchResults: LazyPagingItems<App> = emptyPagingItems(),
-    searchQueries: List<String> = emptyList(),
-    onSearch: (String) -> Unit = {},
-    onNavigateToAppDetail: (packageName: String) -> Unit = {},
-    onUpdateRoutingStatus: (packageName: String, enabled: Boolean) -> Unit = { _, _ -> },
-    onSaveSearchQuery: (query: String) -> Unit = {},
-    onClearSearchQueries: () -> Unit = {},
-    isPreview: Boolean = LocalInspectionMode.current,
-    isSpeechRecognitionAvailable: Boolean = when {
-        isPreview -> true
-        else -> SpeechRecognizer.isRecognitionAvailable(LocalContext.current)
-    }
+    onEvent: (AppSearchViewModel.Event) -> Unit = {},
+    onNavigateUp: () -> Unit = {},
+    onNavigateToAppDetail: (packageName: String) -> Unit = {}
 ) {
-    val textFieldState = rememberTextFieldState(initialText = initialQuery)
     val searchBarState = rememberContainedSearchBarState(
         initialValue = SearchBarValue.Expanded,
         animationSpecForCollapse = snap()
@@ -126,21 +105,13 @@ fun ScreenContent(
     // For clearing focus when search button is tapped
     var view: View? by remember { mutableStateOf(null) }
 
-    LaunchedEffect(key1 = textFieldState) {
-        snapshotFlow { textFieldState.text.toString() }
-            .collectLatest { query -> onSearch(query) }
-    }
-
     LaunchedEffect(key1 = searchBarState.targetValue) {
         if (searchBarState.targetValue == SearchBarValue.Collapsed) onNavigateUp()
     }
 
-    fun onRequestSearch(rawQuery: String) {
-        val query = rawQuery.trim()
-        textFieldState.setTextAndPlaceCursorAtEnd(query)
+    fun onRequestSearch(query: String) {
         view?.clearFocus()
-        onSearch(rawQuery)
-        onSaveSearchQuery(rawQuery)
+        onEvent(AppSearchViewModel.Event.SubmitSearch(query))
     }
 
     val speechLauncher = rememberLauncherForActivityResult(
@@ -166,7 +137,7 @@ fun ScreenContent(
         SearchBarDefaults.InputField(
             colors = appBarWithSearchColors.searchBarColors.inputFieldColors,
             searchBarState = searchBarState,
-            textFieldState = textFieldState,
+            textFieldState = queryState,
             onSearch = { query -> onRequestSearch(query) },
             placeholder = {
                 Text(
@@ -186,15 +157,15 @@ fun ScreenContent(
                 }
             },
             trailingIcon = {
-                if (textFieldState.text.isNotBlank()) {
-                    IconButton(onClick = { textFieldState.clearText() }) {
+                if (queryState.text.isNotBlank()) {
+                    IconButton(onClick = { onEvent(AppSearchViewModel.Event.ClearQuery) }) {
                         Icon(
                             painter = painterResource(R.drawable.ic_x),
                             contentDescription = stringResource(R.string.action_clear)
                         )
                     }
                 } else {
-                    if (isSpeechRecognitionAvailable) {
+                    if (state.isVoiceSearchAvailable) {
                         IconButton(onClick = ::onRequestVoiceSearch) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_mic),
@@ -218,15 +189,15 @@ fun ScreenContent(
         SideEffect { view = currentView }
 
         when {
-            textFieldState.text.isBlank() -> {
+            queryState.text.isBlank() -> {
                 // We aren't searching for anything but have past search queries
-                if (searchQueries.isNotEmpty()) {
+                if (state.recentQueries.isNotEmpty()) {
                     Column(modifier = Modifier.fillMaxSize()) {
                         CategoryHeader(
                             category = stringResource(R.string.category_header_recent)
                         )
 
-                        searchQueries.forEach { query ->
+                        state.recentQueries.forEach { query ->
                             ListItem(
                                 leadingContent = {
                                     Icon(
@@ -250,7 +221,9 @@ fun ScreenContent(
                             modifier = Modifier.fillMaxWidth(),
                             contentAlignment = Alignment.Center
                         ) {
-                            Button(onClick = onClearSearchQueries) {
+                            Button(onClick = {
+                                onEvent(AppSearchViewModel.Event.ClearSearchQueries)
+                            }) {
                                 Text(text = stringResource(R.string.action_clear_all))
                             }
                         }
@@ -260,8 +233,9 @@ fun ScreenContent(
                 }
             }
 
-            else -> {
-                if (searchResults.itemSnapshotList.isEmpty()) {
+            searchResults.itemCount == 0 -> {
+                // Avoid flashing the "no results" state while the first page is still loading
+                if (searchResults.loadState.refresh is LoadState.NotLoading) {
                     // We are searching for something but have no matching results
                     Column(
                         modifier = Modifier.fillMaxSize(),
@@ -288,29 +262,36 @@ fun ScreenContent(
                             overflow = TextOverflow.Ellipsis
                         )
                     }
-                } else {
-                    LazyColumn(modifier = Modifier.fillMaxSize()) {
-                        item {
-                            CategoryHeader(
-                                category = stringResource(R.string.category_header_results)
+                }
+            }
+
+            else -> {
+                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                    item {
+                        CategoryHeader(
+                            category = stringResource(R.string.category_header_results)
+                        )
+                    }
+                    items(
+                        count = searchResults.itemCount,
+                        key = searchResults.itemKey { it.packageName }
+                    ) { index ->
+                        searchResults[index]?.let { app ->
+                            AppListItem(
+                                app = app,
+                                onClick = {
+                                    onEvent(AppSearchViewModel.Event.OpenApp(app.name))
+                                    onNavigateToAppDetail(app.packageName)
+                                },
+                                onRoutingToggled = { enabled ->
+                                    onEvent(
+                                        AppSearchViewModel.Event.UpdateRouting(
+                                            app.packageName,
+                                            enabled
+                                        )
+                                    )
+                                }
                             )
-                        }
-                        items(
-                            count = searchResults.itemCount,
-                            key = searchResults.itemKey { it.packageName }
-                        ) { index ->
-                            searchResults[index]?.let { app ->
-                                AppListItem(
-                                    app = app,
-                                    onClick = {
-                                        onSaveSearchQuery(app.name)
-                                        onNavigateToAppDetail(app.packageName)
-                                    },
-                                    onRoutingToggled = { enabled ->
-                                        onUpdateRoutingStatus(app.packageName, enabled)
-                                    }
-                                )
-                            }
                         }
                     }
                 }
@@ -319,12 +300,17 @@ fun ScreenContent(
     }
 }
 
+private val previewState = AppSearchViewModel.State(isVoiceSearchAvailable = true)
+
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
 private fun AppSearchScreenDefaultPreview() {
     Column(modifier = Modifier.fillMaxSize()) {
-        ScreenContent()
+        ScreenContent(
+            state = previewState,
+            queryState = remember { TextFieldState() }
+        )
     }
 }
 
@@ -341,8 +327,9 @@ private fun AppSearchScreenResultsPreview(@PreviewParameter(AppPreviewProvider::
     val results = MutableStateFlow(PagingData.from(apps)).collectAsLazyPagingItems()
     Column(modifier = Modifier.fillMaxSize()) {
         ScreenContent(
-            searchResults = results,
-            initialQuery = "Tor VPN"
+            state = previewState,
+            queryState = remember { TextFieldState("Tor VPN") },
+            searchResults = results
         )
     }
 }
@@ -353,7 +340,8 @@ private fun AppSearchScreenResultsPreview(@PreviewParameter(AppPreviewProvider::
 private fun AppSearchScreenNoResultsPreview() {
     Column(modifier = Modifier.fillMaxSize()) {
         ScreenContent(
-            initialQuery = "Tor VPN"
+            state = previewState,
+            queryState = remember { TextFieldState("Tor VPN") }
         )
     }
 }
@@ -364,7 +352,8 @@ private fun AppSearchScreenNoResultsPreview() {
 private fun AppSearchScreenSavedQueriesPreview() {
     Column(modifier = Modifier.fillMaxSize()) {
         ScreenContent(
-            searchQueries = listOf("Tor VPN", "Tor Browser")
+            state = previewState.copy(recentQueries = listOf("Tor VPN", "Tor Browser")),
+            queryState = remember { TextFieldState() }
         )
     }
 }

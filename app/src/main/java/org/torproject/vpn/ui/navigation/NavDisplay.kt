@@ -3,6 +3,7 @@ package org.torproject.vpn.ui.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
@@ -74,7 +75,16 @@ fun NavDisplay(
             }
 
             entry<Destination.AppSearch> {
+                val viewModel = viewModel {
+                    appContainer.appSearchViewModel(createSavedStateHandle())
+                }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                val searchResults = viewModel.searchResults.collectAsLazyPagingItems()
                 AppSearchScreen(
+                    state = state,
+                    queryState = viewModel.queryState,
+                    searchResults = searchResults,
+                    onEvent = viewModel::onEvent,
                     onNavigateUp = ::onNavigateUp,
                     onNavigateToAppDetail = { packageName ->
                         backstack.add(Destination.AppDetail(packageName))

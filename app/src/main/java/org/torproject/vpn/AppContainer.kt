@@ -1,12 +1,15 @@
 package org.torproject.vpn
 
 import android.app.Application
+import android.speech.SpeechRecognizer
 import androidx.compose.material3.SnackbarHostState
+import androidx.lifecycle.SavedStateHandle
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.Dispatchers
 import org.torproject.vpn.ui.appdetail.model.AppDetailViewModel
 import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.ui.approuting.model.AppRoutingViewModel
+import org.torproject.vpn.ui.appsearch.model.AppSearchViewModel
 import org.torproject.vpn.ui.exitselection.model.ExitSelectionViewModel
 import org.torproject.vpn.ui.iconsetting.model.IconSettingViewModel
 import org.torproject.vpn.utils.AppLauncher
@@ -58,5 +61,13 @@ class AppContainer(
     fun iconSettingViewModel() = IconSettingViewModel(
         preferenceHelper = preferenceHelper,
         setLauncherIcon = setLauncherIcon::invoke
+    )
+
+    fun appSearchViewModel(savedStateHandle: SavedStateHandle) = AppSearchViewModel(
+        appManager = appManager,
+        preferenceHelper = preferenceHelper,
+        startVpn = { VpnServiceCommand.startVpn(app, onlyIfActive = true) },
+        isVoiceSearchAvailable = SpeechRecognizer.isRecognitionAvailable(app),
+        savedStateHandle = savedStateHandle
     )
 }
