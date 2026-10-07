@@ -6,5 +6,6 @@ package org.torproject.vpn.ui.bridgebot.model
 enum class BotState {
     IDLE,
     FETCHING,
-    SUCCESS
+    SUCCESS,
+    ERROR
 }

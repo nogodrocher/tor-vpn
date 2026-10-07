@@ -1,56 +1,139 @@
 package org.torproject.vpn.ui.bridgebot.model
 
-import android.app.Application
 import android.util.Log
-import androidx.lifecycle.AndroidViewModel
+import androidx.annotation.StringRes
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import org.torproject.onionmasq.logging.LogObservable
-import org.torproject.vpn.circumvention.CircumventionApiManager
-import org.torproject.vpn.circumvention.SettingsRequest
+import org.torproject.vpn.R
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
+import org.torproject.vpn.vpn.GetBridgeLines
 
-class BridgeBotViewModel(application: Application) : AndroidViewModel(application) {
+class BridgeBotViewModel(
+    private val preferenceHelper: PreferenceHelper,
+    private val getBridgeLines: GetBridgeLines
+) : ViewModel() {
 
     private val TAG: String = BridgeBotViewModel::class.java.simpleName
 
-    private val preferenceHelper = PreferenceHelper(application)
-    private val circumventionApiManager = CircumventionApiManager()
+    private val _state = MutableStateFlow(State())
+    val state: StateFlow<State> = _state.asStateFlow()
 
-    val botState: StateFlow<BotState>
-        field = MutableStateFlow(BotState.IDLE)
+    private val events = MutableSharedFlow<Event>(extraBufferCapacity = 1)
+    private var fetchJob: Job? = null
 
-    val bridges: StateFlow<List<String>>
-        field = MutableStateFlow(emptyList())
+    init {
+        events.filterIsInstance<Event.RequestBridges>()
+            .onEach { requestBridges() }
+            .launchIn(viewModelScope)
 
-    fun requestBridges() {
-        botState.value = BotState.FETCHING
-        circumventionApiManager.getDefaults(
-            request = SettingsRequest(null, listOf("obfs4")),
-            onResult = { response ->
-                bridges.value = response?.settings
-                    ?.filter { it.bridges.source == "bridgedb" }
-                    ?.map { it.bridges }
-                    ?.flatMap { it.bridge_strings ?: emptyList() } ?: emptyList()
-                when {
-                    bridges.value.isEmpty() -> TODO()
-                    else -> botState.value = BotState.SUCCESS
-                }
-            },
-            onError = { error ->
-                Log.e(TAG, "Error fetching bridges", error)
-                LogObservable.getInstance().addLog("Error fetching bridges: ${error.message}")
-                botState.value = BotState.IDLE
-            }
-        )
+        events.filterIsInstance<Event.CancelRequest>()
+            .onEach { cancelRequest() }
+            .launchIn(viewModelScope)
+
+        events.filterIsInstance<Event.SaveBridges>()
+            .onEach { saveBridges() }
+            .launchIn(viewModelScope)
+
+        events.filterIsInstance<Event.ClearErrorMessage>()
+            .onEach { clearErrorMessage() }
+            .launchIn(viewModelScope)
     }
 
-    fun saveBridges() {
-        preferenceHelper.bridgeLines = bridges.value
+    fun onEvent(event: Event) = events.tryEmit(event)
+
+    private fun requestBridges() {
+        if (_state.value.botState == BotState.FETCHING) return
+        _state.update {
+            it.copy(
+                botState = BotState.FETCHING,
+                errorMessage = null
+            )
+        }
+
+        fetchJob?.cancel()
+        fetchJob = viewModelScope.launch {
+            try {
+                val fetchedBridges = getBridgeLines()
+                if (fetchedBridges.isEmpty()) {
+                    _state.update {
+                        it.copy(
+                            bridges = emptyList(),
+                            errorMessage = R.string.error_no_bridges_found,
+                            botState = BotState.ERROR
+                        )
+                    }
+                } else {
+                    _state.update {
+                        it.copy(
+                            bridges = fetchedBridges,
+                            botState = BotState.SUCCESS
+                        )
+                    }
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Log.e(TAG, "Error fetching bridges: ${error.message}", error)
+                LogObservable.getInstance().addLog("Error fetching bridges: ${error.message}")
+                _state.update {
+                    it.copy(
+                        errorMessage = R.string.error_fetching_bridges,
+                        botState = BotState.ERROR
+                    )
+                }
+            }
+        }
+    }
+
+    private fun cancelRequest() {
+        fetchJob?.cancel()
+        fetchJob = null
+        _state.update {
+            it.copy(
+                botState = BotState.IDLE,
+                errorMessage = null
+            )
+        }
+    }
+
+    private fun saveBridges() {
+        val bridgesList = _state.value.bridges
+        preferenceHelper.bridgeLines = bridgesList
         preferenceHelper.bridgeType = when {
-            bridges.value.isEmpty() -> BridgeType.None
+            bridgesList.isEmpty() -> BridgeType.None
             else -> BridgeType.Manual
         }
+    }
+
+    private fun clearErrorMessage() {
+        _state.update {
+            it.copy(errorMessage = null)
+        }
+    }
+
+    data class State(
+        val botState: BotState = BotState.IDLE,
+        val bridges: List<String> = emptyList(),
+        @StringRes val errorMessage: Int? = null
+    )
+
+    sealed interface Event {
+        data object RequestBridges : Event
+        data object CancelRequest : Event
+        data object SaveBridges : Event
+        data object ClearErrorMessage : Event
     }
 }

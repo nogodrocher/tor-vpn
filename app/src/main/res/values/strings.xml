@@ -192,6 +192,8 @@
     <string name="bridge_bot">Bridge Bot</string>
     <string name="bot_msg_welcome">Welcome, weary traveler</string>
     <string name="bot_msg_results">Here are your bridges</string>
+    <string name="error_fetching_bridges">Error fetching bridges</string>
+    <string name="error_no_bridges_found">No bridges found</string>
     <string name="start_again">Start again</string>
     <string name="use_bridges">Save bridges</string>
     <string name="change">Change</string>

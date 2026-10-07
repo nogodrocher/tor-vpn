@@ -10,11 +10,13 @@ import org.torproject.vpn.ui.appdetail.model.AppDetailViewModel
 import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.ui.approuting.model.AppRoutingViewModel
 import org.torproject.vpn.ui.appsearch.model.AppSearchViewModel
+import org.torproject.vpn.ui.bridgebot.model.BridgeBotViewModel
 import org.torproject.vpn.ui.exitselection.model.ExitSelectionViewModel
 import org.torproject.vpn.ui.iconsetting.model.IconSettingViewModel
 import org.torproject.vpn.utils.AppLauncher
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.SetLauncherIcon
+import org.torproject.vpn.vpn.GetBridgeLines
 import org.torproject.vpn.vpn.VpnServiceCommand
 
 class AppContainer(
@@ -24,6 +26,8 @@ class AppContainer(
     var backgroundContext: CoroutineContext = Dispatchers.IO
 
     val snackBarHostState by lazy { SnackbarHostState() }
+
+    val getBridgeLines by lazy { GetBridgeLines() }
 
     val appLauncher by lazy {
         AppLauncher(
@@ -69,5 +73,10 @@ class AppContainer(
         startVpn = { VpnServiceCommand.startVpn(app, onlyIfActive = true) },
         isVoiceSearchAvailable = SpeechRecognizer.isRecognitionAvailable(app),
         savedStateHandle = savedStateHandle
+    )
+
+    fun bridgeBotViewModel() = BridgeBotViewModel(
+        preferenceHelper = preferenceHelper,
+        getBridgeLines = getBridgeLines
     )
 }

@@ -44,7 +44,15 @@ fun NavDisplay(
         ),
         entryProvider = entryProvider {
             entry<Destination.BridgeBot> {
-                BridgeBotScreen(onNavigateUp = ::onNavigateUp)
+                val viewModel = viewModel {
+                    appContainer.bridgeBotViewModel()
+                }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                BridgeBotScreen(
+                    state = state,
+                    onEvent = viewModel::onEvent,
+                    onNavigateUp = ::onNavigateUp
+                )
             }
 
             entry<Destination.AppDetail> { destination ->

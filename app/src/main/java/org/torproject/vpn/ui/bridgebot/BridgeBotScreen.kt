@@ -4,13 +4,21 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -19,19 +27,19 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import androidx.compose.ui.util.fastForEach
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.ui.unit.dp
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.bridgebot.model.BotState
 import org.torproject.vpn.ui.bridgebot.model.BridgeBotViewModel
@@ -40,41 +48,27 @@ import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.ui.theme.bridgeBotIconSize
 import org.torproject.vpn.ui.theme.heightProgressIndicator
 import org.torproject.vpn.ui.theme.spacingSizeBig
-import org.torproject.vpn.ui.theme.spacingSizeLarge
 import org.torproject.vpn.ui.theme.spacingSizeNormal
-import org.torproject.vpn.ui.theme.spacingSizeUltra
-import org.torproject.vpn.ui.theme.spacingSizeVerySmall
 
 @Composable
-fun BridgeBotScreen(onNavigateUp: () -> Unit, viewModel: BridgeBotViewModel = viewModel()) {
-    val botState by viewModel.botState.collectAsStateWithLifecycle()
-    val bridges by viewModel.bridges.collectAsStateWithLifecycle()
-
-    val coroutineScope = rememberCoroutineScope()
-    val snackBarHostState = remember { SnackbarHostState() }
-
-    ScreenContent(
-        onNavigateUp = onNavigateUp,
-        botState = botState,
-        bridges = bridges,
-        onRequestBridges = { viewModel.requestBridges() },
-        onSaveBridges = { viewModel.saveBridges() }
-    )
-}
-
-@Composable
-fun ScreenContent(
-    onNavigateUp: () -> Unit = {},
-    botState: BotState = BotState.IDLE,
-    bridges: List<String> = emptyList(),
-    snackBarHostState: SnackbarHostState = SnackbarHostState(),
-    onRequestBridges: () -> Unit = {},
-    onCancelRequest: () -> Unit = {},
-    onSaveBridges: () -> Unit = {}
+fun BridgeBotScreen(
+    state: BridgeBotViewModel.State,
+    onEvent: (BridgeBotViewModel.Event) -> Unit = {},
+    onNavigateUp: () -> Unit = {}
 ) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    val errorMessage = state.errorMessage?.let { stringResource(it) }
+
+    LaunchedEffect(errorMessage) {
+        errorMessage?.let { message ->
+            snackbarHostState.showSnackbar(message)
+            onEvent(BridgeBotViewModel.Event.ClearErrorMessage)
+        }
+    }
+
     Scaffold(
         snackbarHost = {
-            SnackbarHost(hostState = snackBarHostState)
+            SnackbarHost(hostState = snackbarHostState)
         },
         topBar = {
             TopAppBar(
@@ -86,11 +80,12 @@ fun ScreenContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues),
+                .padding(paddingValues)
+                .navigationBarsPadding(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            if (botState == BotState.FETCHING) {
+            if (state.botState == BotState.FETCHING) {
                 LinearProgressIndicator(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -108,87 +103,85 @@ fun ScreenContent(
                 ),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                when (botState) {
-                    BotState.IDLE, BotState.FETCHING -> {
+                when (state.botState) {
+                    BotState.IDLE, BotState.FETCHING, BotState.ERROR -> {
                         Image(
-                            modifier = Modifier.requiredSize(bridgeBotIconSize),
+                            modifier = Modifier
+                                .requiredSize(bridgeBotIconSize)
+                                .padding(vertical = spacingSizeNormal),
                             painter = painterResource(R.drawable.ic_bridge_bot),
                             contentDescription = null
                         )
 
                         Text(
-                            text = when (botState) {
+                            text = when (state.botState) {
                                 BotState.IDLE -> stringResource(R.string.bot_msg_welcome)
                                 BotState.FETCHING -> stringResource(R.string.fetching_bridges)
+                                BotState.ERROR -> stringResource(
+                                    state.errorMessage ?: R.string.error_fetching_bridges
+                                )
                             },
-                            style = MaterialTheme.typography.bodyMedium
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = if (state.botState == BotState.ERROR) {
+                                MaterialTheme.colorScheme.error
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.padding(
+                                horizontal = spacingSizeBig,
+                                vertical = spacingSizeNormal
+                            )
                         )
                     }
 
-                    else -> {
-                        Card(modifier = Modifier.padding(horizontal = spacingSizeUltra)) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(
-                                        top = spacingSizeBig,
-                                        start = spacingSizeBig,
-                                        end = spacingSizeBig,
-                                        bottom = spacingSizeLarge
-                                    ),
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.new_bridges_result),
-                                    style = MaterialTheme.typography.headlineSmall,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-
-                                bridges.fastForEach { bridge ->
-                                    Text(
-                                        text = bridge,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
+                    BotState.SUCCESS -> {
+                        BridgeResultCard(
+                            bridges = state.bridges,
+                            onSaveBridges = {
+                                onEvent(BridgeBotViewModel.Event.SaveBridges)
+                                onNavigateUp()
                             }
-                        }
+                        )
                     }
                 }
             }
 
             Box(
                 modifier = Modifier.padding(
-                    horizontal = spacingSizeNormal,
-                    vertical = spacingSizeVerySmall
+                    horizontal = spacingSizeBig,
+                    vertical = spacingSizeBig
                 )
             ) {
-                when (botState) {
-                    BotState.IDLE -> {
+                when (state.botState) {
+                    BotState.IDLE, BotState.ERROR -> {
                         Button(
-                            modifier = Modifier.fillMaxWidth(),
-                            onClick = onRequestBridges
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp),
+                            shape = CircleShape,
+                            onClick = { onEvent(BridgeBotViewModel.Event.RequestBridges) }
                         ) {
                             Text(
                                 text = stringResource(R.string.new_bridges),
-                                style = MaterialTheme.typography.bodyLarge,
+                                style = MaterialTheme.typography.labelLarge,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
 
-                    else -> {
+                    BotState.FETCHING, BotState.SUCCESS -> {
                         FilledTonalButton(
-                            modifier = Modifier.fillMaxWidth(),
-                            onClick = onCancelRequest
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp),
+                            shape = CircleShape,
+                            onClick = { onEvent(BridgeBotViewModel.Event.CancelRequest) }
                         ) {
                             Text(
                                 text = stringResource(R.string.action_cancel),
-                                style = MaterialTheme.typography.bodyLarge,
+                                style = MaterialTheme.typography.labelLarge,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -200,29 +193,123 @@ fun ScreenContent(
     }
 }
 
+@Composable
+private fun BridgeResultCard(
+    bridges: List<String>,
+    onSaveBridges: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = spacingSizeNormal),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    horizontal = spacingSizeBig,
+                    vertical = spacingSizeBig
+                ),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Image(
+                painter = painterResource(R.drawable.ic_bridge),
+                contentDescription = null,
+                colorFilter = ColorFilter.tint(Color(0xFF85BBF8))
+            )
+
+            Text(
+                text = stringResource(R.string.bot_msg_results),
+                style = MaterialTheme.typography.headlineSmall,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(bottom = spacingSizeNormal)
+            )
+
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 200.dp)
+                    .padding(bottom = spacingSizeNormal)
+            ) {
+                items(items = bridges, key = { it }) { bridge ->
+                    Text(
+                        text = bridge,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 6.dp)
+                    )
+                }
+            }
+
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.CenterEnd
+            ) {
+                Button(
+                    onClick = onSaveBridges,
+                    contentPadding = PaddingValues(
+                        horizontal = spacingSizeNormal,
+                        vertical = 16.dp
+                    )
+                ) {
+                    Text(
+                        text = stringResource(R.string.use_bridges),
+                        style = MaterialTheme.typography.labelLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+        }
+    }
+}
+
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
 private fun BridgeBotScreenPreviewIdle() {
-    ScreenContent()
+    BridgeBotScreen(state = BridgeBotViewModel.State())
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
 private fun BridgeBotScreenPreviewFetching() {
-    ScreenContent(botState = BotState.FETCHING)
+    BridgeBotScreen(state = BridgeBotViewModel.State(botState = BotState.FETCHING))
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview
 @Composable
 private fun BridgeBotScreenPreviewSuccess() {
-    ScreenContent(
-        botState = BotState.SUCCESS,
-        bridges = listOf(
-            "obfs4 192.168.1.105 E63C75D8CA27794B034D18163C80A4DC7C9621B6 cert=e3b0c442 iat-mode=0",
-            "obfs4 203.0.113.195 FBA329BA4F5FE648456C3A28BBAA3C7EBD118E08 cert=da39a3e iat-mode=0"
+    BridgeBotScreen(
+        state = BridgeBotViewModel.State(
+            botState = BotState.SUCCESS,
+            bridges = listOf(
+                "obfs4 192.168.1.105 E63C75D8CA27794B034D18163C80A4DC7C9621B6 cert=e3b0c442 iat-mode=0",
+                "obfs4 203.0.113.195 FBA329BA4F5FE648456C3A28BBAA3C7EBD118E08 cert=da39a3e iat-mode=0"
+            )
+        )
+    )
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@Preview
+@Composable
+private fun BridgeBotScreenPreviewError() {
+    BridgeBotScreen(
+        state = BridgeBotViewModel.State(
+            botState = BotState.ERROR,
+            errorMessage = R.string.error_fetching_bridges
         )
     )
 }
