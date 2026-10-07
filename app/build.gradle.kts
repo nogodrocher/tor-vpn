@@ -14,9 +14,6 @@ plugins {
 kotlin {
     compilerOptions {
         jvmToolchain(21)
-        freeCompilerArgs.addAll(
-            "-Xexplicit-backing-fields"
-        )
         optIn.addAll(
             "androidx.compose.material3.ExperimentalMaterial3Api",
             "androidx.compose.material3.ExperimentalMaterial3ExpressiveApi"
