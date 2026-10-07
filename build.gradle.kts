@@ -15,7 +15,3 @@ plugins {
     alias(libs.plugins.jlleitschuh.ktlint) apply false
     alias(libs.plugins.androidx.safeargs) apply false
 }
-
-tasks.register<Delete>("clean") {
-    delete(rootProject.layout.buildDirectory)
-}
