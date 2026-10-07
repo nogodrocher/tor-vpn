@@ -136,8 +136,6 @@ dependencies {
     debugImplementation(libs.bundles.debug)
     "stagingImplementation"(libs.bundles.staging)
     releaseImplementation(libs.bundles.release)
-    //tried this, still not sure we require this so commented for time being.
-    /*    implementation("androidx.datastore:datastore-preferences:1.0.0")*/
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))
