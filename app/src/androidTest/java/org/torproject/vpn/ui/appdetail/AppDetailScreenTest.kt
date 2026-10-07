@@ -238,7 +238,9 @@ class AppDetailScreenTest {
             )
         }
 
+        waitForIdle()
         onNodeWithText(getString(R.string.action_protect_this_app)).performClick()
+        waitForIdle()
 
         assertTrue(receivedEvent is AppDetailViewModel.Event.UpdateRouting)
         assertEquals(false, (receivedEvent as AppDetailViewModel.Event.UpdateRouting).enabled)
