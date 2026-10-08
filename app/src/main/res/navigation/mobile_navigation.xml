@@ -106,26 +106,10 @@
         tools:layout="@layout/fragment_logging" />
 
     <fragment
-        android:id="@+id/bridgelinesFragment"
-        android:name="org.torproject.vpn.ui.bridgesettings.BridgeLinesFragment"
-        android:label="BridgeLinesFragment"
-        tools:layout="@layout/fragment_bridgelines">
-    </fragment>
-
-
-    <fragment
         android:id="@+id/bridgeSettingsFragment"
         android:name="org.torproject.vpn.ui.bridgesettings.BridgeSettingsFragment"
         android:label="BridgeSettingsFragment"
         tools:layout="@layout/fragment_bridgesettings">
-        <action
-            android:id="@+id/action_navigation_bridgeSettings_to_bridgeLines"
-            app:destination="@+id/bridgelinesFragment"
-            app:enterAnim="@anim/fade_in"
-            app:popEnterAnim="@anim/fade_in"
-            app:exitAnim="@anim/fade_out"
-            app:popExitAnim="@anim/fade_out"
-            />
     </fragment>
 
     <fragment

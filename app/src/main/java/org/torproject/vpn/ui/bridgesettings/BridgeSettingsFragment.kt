@@ -21,7 +21,6 @@ import org.torproject.vpn.ui.navigation.Destination
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyDefaultContainerSharedElementTransition
 import org.torproject.vpn.utils.applyInsetsToViewPadding
-import org.torproject.vpn.utils.navigateSafe
 import org.torproject.vpn.utils.setStatusBarColor
 
 class BridgeSettingsFragment :
@@ -108,7 +107,7 @@ class BridgeSettingsFragment :
     }
 
     override fun onManualBridgeSelectionClicked(v: View) {
-        findNavController().navigateSafe(R.id.action_navigation_bridgeSettings_to_bridgeLines)
+        requireContext().navigateTo(Destination.BridgeLines)
     }
 
     override fun onTorBridgeBotClicked(v: View) {

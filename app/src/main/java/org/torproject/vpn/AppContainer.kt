@@ -11,6 +11,7 @@ import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.ui.approuting.model.AppRoutingViewModel
 import org.torproject.vpn.ui.appsearch.model.AppSearchViewModel
 import org.torproject.vpn.ui.bridgebot.model.BridgeBotViewModel
+import org.torproject.vpn.ui.bridgesettings.addbridges.model.BridgeLinesViewModel
 import org.torproject.vpn.ui.exitselection.model.ExitSelectionViewModel
 import org.torproject.vpn.ui.iconsetting.model.IconSettingViewModel
 import org.torproject.vpn.utils.AppLauncher
@@ -78,5 +79,10 @@ class AppContainer(
     fun bridgeBotViewModel() = BridgeBotViewModel(
         preferenceHelper = preferenceHelper,
         getBridgeLines = getBridgeLines
+    )
+
+    fun bridgeLinesViewModel() = BridgeLinesViewModel(
+        preferenceHelper = preferenceHelper,
+        startVpn = { VpnServiceCommand.startVpn(app, onlyIfActive = true) }
     )
 }
