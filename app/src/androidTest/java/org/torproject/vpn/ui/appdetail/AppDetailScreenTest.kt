@@ -105,6 +105,8 @@ class AppDetailScreenTest {
             )
         }
 
+        waitForIdle()
+
         onNodeWithText(getString(R.string.tor_powered_app)).assertIsDisplayed()
         onNodeWithText(getString(R.string.action_open_app, testApp.name)).assertIsDisplayed()
     }

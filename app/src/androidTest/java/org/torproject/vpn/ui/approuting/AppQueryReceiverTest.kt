@@ -70,7 +70,7 @@ class AppQueryReceiverTest {
     @Test
     fun testOnReceive_packageRemoved() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        val packageName = context.packageName
+        val packageName = "com.example.testapp"
         val intent = Intent(Intent.ACTION_PACKAGE_REMOVED).apply {
             data = Uri.parse("package:$packageName")
         }
