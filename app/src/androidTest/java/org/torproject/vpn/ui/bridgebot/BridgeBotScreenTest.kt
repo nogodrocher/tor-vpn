@@ -190,7 +190,9 @@ class BridgeBotScreenTest {
             )
         }
 
+        waitForIdle()
         onNodeWithText(getString(R.string.action_try_again)).performClick()
+        waitForIdle()
 
         assertEquals(BridgeBotViewModel.Event.RequestBridges, receivedEvent)
     }
