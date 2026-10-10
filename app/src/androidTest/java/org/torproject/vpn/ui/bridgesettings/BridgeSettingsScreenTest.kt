@@ -1,0 +1,197 @@
+package org.torproject.vpn.ui.bridgesettings
+
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.v2.runComposeUiTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.torproject.vpn.R
+import org.torproject.vpn.ui.bridgesettings.model.BridgeSettingsViewModel
+import org.torproject.vpn.utils.GetAppDrawable
+import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
+import org.torproject.vpn.utils.getString
+
+@OptIn(ExperimentalTestApi::class)
+class BridgeSettingsScreenTest {
+
+    @Test
+    fun initialState_rendersTitleAndBridgeOptions() = runComposeUiTest {
+        val state = BridgeSettingsViewModel.State(
+            bridgeType = BridgeType.None
+        )
+
+        setContent {
+            BridgeSettingsScreen(
+                state = state,
+                onEvent = {}
+            )
+        }
+
+        onNodeWithText(getString(R.string.bridges)).assertIsDisplayed()
+        onNodeWithText(getString(R.string.use_a_bridge_info)).assertIsDisplayed()
+        onNodeWithText(getString(R.string.bridge_option_no_bridge)).assertIsDisplayed()
+        onNodeWithText(getString(R.string.obfs4_built_in)).assertIsDisplayed()
+        onNodeWithText(getString(R.string.snowflake)).assertIsDisplayed()
+        onNodeWithText(getString(R.string.add_new_bridge)).assertIsDisplayed()
+    }
+
+    @Test
+    fun navigateUp_clicksBackButton_triggersCallback() = runComposeUiTest {
+        var navigatedUp = false
+        val state = BridgeSettingsViewModel.State()
+
+        setContent {
+            BridgeSettingsScreen(
+                state = state,
+                onEvent = {},
+                onNavigateUp = { navigatedUp = true }
+            )
+        }
+
+        onNodeWithContentDescription(getString(R.string.accessibility_back_button)).performClick()
+
+        assertTrue(navigatedUp)
+    }
+
+    @Test
+    fun selectBridgeTypeOptions_clickEmitsCorrespondingEvent() = runComposeUiTest {
+        val events = mutableListOf<BridgeSettingsViewModel.Event>()
+        val state = BridgeSettingsViewModel.State(bridgeType = BridgeType.None)
+
+        setContent {
+            BridgeSettingsScreen(
+                state = state,
+                onEvent = { events.add(it) }
+            )
+        }
+
+        onNodeWithText(getString(R.string.bridge_option_no_bridge)).performClick()
+        onNodeWithText(getString(R.string.obfs4_built_in)).performClick()
+        onNodeWithText(getString(R.string.snowflake)).performClick()
+
+        assertEquals(
+            listOf(
+                BridgeSettingsViewModel.Event.SelectBridgeType(BridgeType.None),
+                BridgeSettingsViewModel.Event.SelectBridgeType(BridgeType.Obfs4),
+                BridgeSettingsViewModel.Event.SelectBridgeType(BridgeType.Snowflake)
+            ),
+            events
+        )
+    }
+
+    @Test
+    fun addNewBridgeEntry_clickTriggersNavigation() = runComposeUiTest {
+        var navigated = false
+        val state = BridgeSettingsViewModel.State(
+            bridgeType = BridgeType.None,
+            bridgeLines = emptyList()
+        )
+
+        setContent {
+            BridgeSettingsScreen(
+                state = state,
+                onEvent = {},
+                onNavigateToBridgeLines = { navigated = true }
+            )
+        }
+
+        onNodeWithText(getString(R.string.add_new_bridge)).performClick()
+
+        assertTrue(navigated)
+    }
+
+    @Test
+    fun manualOption_clickEditAndRow_triggersNavigationAndEvent() = runComposeUiTest {
+        var navigated = false
+        var receivedEvent: BridgeSettingsViewModel.Event? = null
+        val state = BridgeSettingsViewModel.State(
+            bridgeType = BridgeType.Manual,
+            bridgeLines = listOf("obfs4 192.0.2.1:443 1234567890abcdef cert=abc iat-mode=0")
+        )
+
+        setContent {
+            BridgeSettingsScreen(
+                state = state,
+                onEvent = { receivedEvent = it },
+                onNavigateToBridgeLines = { navigated = true }
+            )
+        }
+
+        onNodeWithText(getString(R.string.added_by_you)).assertIsDisplayed()
+        onNodeWithContentDescription("Edit").performClick()
+        assertTrue(navigated)
+
+        onNodeWithText(getString(R.string.added_by_you)).performClick()
+        assertEquals(
+            BridgeSettingsViewModel.Event.SelectBridgeType(BridgeType.Manual),
+            receivedEvent
+        )
+    }
+
+    @Test
+    fun botAndAppDrawablesItems_click_triggersCallbacksAndEmitsEvents() = runComposeUiTest {
+        var navigatedToBot = false
+        val events = mutableListOf<BridgeSettingsViewModel.Event>()
+        val state = BridgeSettingsViewModel.State(
+            appDrawables = listOf(
+                GetAppDrawable.AppType.Email to null,
+                GetAppDrawable.AppType.WebBrowser to null,
+                GetAppDrawable.AppType.Telegram to null
+            )
+        )
+
+        setContent {
+            BridgeSettingsScreen(
+                state = state,
+                onEvent = { events.add(it) },
+                onNavigateToBridgeBot = { navigatedToBot = true }
+            )
+        }
+
+        onNodeWithText(getString(R.string.bridge_bot)).performClick()
+        assertTrue(navigatedToBot)
+
+        onNodeWithText(getString(R.string.email_providers)).performClick()
+        onNodeWithText(getString(R.string.web)).performClick()
+        onNodeWithText(getString(R.string.telegram)).performClick()
+
+        assertEquals(
+            listOf(
+                BridgeSettingsViewModel.Event.OpenEmailBot,
+                BridgeSettingsViewModel.Event.OpenWebBot,
+                BridgeSettingsViewModel.Event.OpenTelegramBot
+            ),
+            events
+        )
+    }
+
+    @Test
+    fun bridgesAddedSnackbar_clicksConnect_emitsStartVpnAndResetEvents() = runComposeUiTest {
+        val events = mutableListOf<BridgeSettingsViewModel.Event>()
+        val state = BridgeSettingsViewModel.State(
+            showBridgesAddedSnackbar = true
+        )
+
+        setContent {
+            BridgeSettingsScreen(
+                state = state,
+                onEvent = { events.add(it) }
+            )
+        }
+
+        onNodeWithText(getString(R.string.bridges_added)).assertIsDisplayed()
+        onNodeWithText(getString(R.string.action_connect)).performClick()
+
+        assertEquals(
+            listOf(
+                BridgeSettingsViewModel.Event.StartVpn,
+                BridgeSettingsViewModel.Event.ResetBridgesAddedSnackbar
+            ),
+            events
+        )
+    }
+}
