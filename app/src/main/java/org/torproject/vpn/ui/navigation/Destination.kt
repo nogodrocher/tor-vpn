@@ -32,4 +32,7 @@ sealed interface Destination : NavKey {
 
     @Serializable
     data object BridgeLines : Destination
+
+    @Serializable
+    data object BridgeSettings : Destination
 }

@@ -118,7 +118,7 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
     }
 
     override fun onBridgeSettingsClicked(v: View) {
-        findNavController().navigateSafe(R.id.action_configureFragment_to_bridgeSettingsFragment)
+        requireContext().navigateTo(Destination.BridgeSettings)
     }
 
     override fun onAlwaysOnClicked(v: View) {

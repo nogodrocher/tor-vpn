@@ -21,7 +21,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.flow.combine
@@ -222,16 +221,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
                                 requireContext().navigateTo(Destination.AppRouting)
                             }
                             ACTION_CONNECTION -> {
-                                val shared = FragmentNavigatorExtras(
-                                    binding.includeStats.clConnectionCard to
-                                        "connection_container_transform"
-                                )
-                                findNavController().navigate(
-                                    R.id.action_navigation_connect_to_BridgesSettingsFragment,
-                                    null,
-                                    null,
-                                    shared
-                                )
+                                requireContext().navigateTo(Destination.BridgeSettings)
                             }
                             else -> {
                                 // other cases of navigation.

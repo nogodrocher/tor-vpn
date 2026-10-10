@@ -145,6 +145,20 @@ fun NavDisplay(
                     onNavigateUp = ::onNavigateUp
                 )
             }
+
+            entry<Destination.BridgeSettings> {
+                val viewModel = viewModel {
+                    appContainer.bridgeSettingsViewModel()
+                }
+                val state by viewModel.state.collectAsStateWithLifecycle()
+                org.torproject.vpn.ui.bridgesettings.BridgeSettingsScreen(
+                    state = state,
+                    onEvent = viewModel::onEvent,
+                    onNavigateUp = ::onNavigateUp,
+                    onNavigateToBridgeBot = {},
+                    onNavigateToBridgeLines = { backstack.add(Destination.BridgeLines) }
+                )
+            }
         }
     )
 }
