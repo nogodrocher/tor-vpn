@@ -23,12 +23,8 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -55,22 +51,9 @@ import org.torproject.vpn.ui.theme.spacingSizeNormal
 fun BridgeBotScreen(
     state: BridgeBotViewModel.State,
     onEvent: (BridgeBotViewModel.Event) -> Unit = {},
-    onNavigateUp: () -> Unit = {},
-    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
+    onNavigateUp: () -> Unit = {}
 ) {
-    val errorMessage = state.errorMessage?.let { stringResource(it) }
-
-    LaunchedEffect(errorMessage) {
-        errorMessage?.let { message ->
-            snackbarHostState.showSnackbar(message)
-            onEvent(BridgeBotViewModel.Event.ClearErrorMessage)
-        }
-    }
-
     Scaffold(
-        snackbarHost = {
-            SnackbarHost(hostState = snackbarHostState)
-        },
         topBar = {
             TopAppBar(
                 title = stringResource(R.string.bridge_bot),
@@ -110,7 +93,13 @@ fun BridgeBotScreen(
                             modifier = Modifier
                                 .requiredSize(bridgeBotIconSize)
                                 .padding(vertical = spacingSizeNormal),
-                            painter = painterResource(R.drawable.ic_bridge_bot),
+                            painter = painterResource(
+                                if (state.botState == BotState.ERROR) {
+                                    R.drawable.bridge_bot_error_icon
+                                } else {
+                                    R.drawable.ic_bridge_bot
+                                }
+                            ),
                             contentDescription = null
                         )
 
@@ -157,7 +146,7 @@ fun BridgeBotScreen(
                 )
             ) {
                 when (state.botState) {
-                    BotState.IDLE, BotState.ERROR -> {
+                    BotState.IDLE -> {
                         Button(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -167,6 +156,23 @@ fun BridgeBotScreen(
                         ) {
                             Text(
                                 text = stringResource(R.string.new_bridges),
+                                style = MaterialTheme.typography.labelLarge,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+
+                    BotState.ERROR -> {
+                        Button(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp),
+                            shape = CircleShape,
+                            onClick = { onEvent(BridgeBotViewModel.Event.RequestBridges) }
+                        ) {
+                            Text(
+                                text = stringResource(R.string.action_try_again),
                                 style = MaterialTheme.typography.labelLarge,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis

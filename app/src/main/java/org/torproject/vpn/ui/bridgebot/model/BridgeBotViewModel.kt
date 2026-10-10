@@ -46,10 +46,6 @@ class BridgeBotViewModel(
         events.filterIsInstance<Event.SaveBridges>()
             .onEach { saveBridges() }
             .launchIn(viewModelScope)
-
-        events.filterIsInstance<Event.ClearErrorMessage>()
-            .onEach { clearErrorMessage() }
-            .launchIn(viewModelScope)
     }
 
     fun onEvent(event: Event) = events.tryEmit(event)
@@ -118,12 +114,6 @@ class BridgeBotViewModel(
         }
     }
 
-    private fun clearErrorMessage() {
-        _state.update {
-            it.copy(errorMessage = null)
-        }
-    }
-
     data class State(
         val botState: BotState = BotState.IDLE,
         val bridges: List<String> = emptyList(),
@@ -134,6 +124,5 @@ class BridgeBotViewModel(
         data object RequestBridges : Event
         data object CancelRequest : Event
         data object SaveBridges : Event
-        data object ClearErrorMessage : Event
     }
 }

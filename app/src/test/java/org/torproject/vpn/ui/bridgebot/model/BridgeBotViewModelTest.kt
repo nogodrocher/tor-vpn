@@ -140,18 +140,4 @@ class BridgeBotViewModelTest {
         verify { preferenceHelper.bridgeLines = emptyList() }
         verify { preferenceHelper.bridgeType = BridgeType.None }
     }
-
-    @Test
-    fun clearErrorMessage_clearsMessage() = runTest(dispatcher) {
-        coEvery { getBridgeLines() } throws IOException("Error")
-        viewModel.onEvent(BridgeBotViewModel.Event.RequestBridges)
-        runCurrent()
-
-        assertEquals(R.string.error_fetching_bridges, viewModel.state.value.errorMessage)
-
-        viewModel.onEvent(BridgeBotViewModel.Event.ClearErrorMessage)
-        runCurrent()
-
-        assertNull(viewModel.state.value.errorMessage)
-    }
 }

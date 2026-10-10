@@ -1,6 +1,5 @@
 package org.torproject.vpn.ui.bridgebot
 
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
@@ -149,7 +148,9 @@ class BridgeBotScreenTest {
             )
         }
 
+        waitForIdle()
         onNodeWithText(getString(R.string.action_cancel)).performClick()
+        waitForIdle()
 
         assertEquals(BridgeBotViewModel.Event.CancelRequest, receivedEvent)
     }
@@ -171,29 +172,25 @@ class BridgeBotScreenTest {
         onNodeWithTag(
             "botMessageText"
         ).assertTextEquals(getString(R.string.error_fetching_bridges)).assertIsDisplayed()
-        onNodeWithText(getString(R.string.new_bridges)).assertIsDisplayed()
+        onNodeWithText(getString(R.string.action_try_again)).assertIsDisplayed()
     }
 
     @Test
-    fun errorState_clickNewBridges_emitsRequestBridgesEvent() = runComposeUiTest {
+    fun errorState_clickTryAgain_emitsRequestBridgesEvent() = runComposeUiTest {
         var receivedEvent: BridgeBotViewModel.Event? = null
         val state = BridgeBotViewModel.State(
             botState = BotState.ERROR,
             errorMessage = R.string.error_fetching_bridges
         )
-        val snackbarHostState = SnackbarHostState()
 
         setContent {
             BridgeBotScreen(
                 state = state,
-                onEvent = { event -> receivedEvent = event },
-                snackbarHostState = snackbarHostState
+                onEvent = { event -> receivedEvent = event }
             )
         }
 
-        snackbarHostState.currentSnackbarData?.dismiss()
-
-        onNodeWithText(getString(R.string.new_bridges)).performClick()
+        onNodeWithText(getString(R.string.action_try_again)).performClick()
 
         assertEquals(BridgeBotViewModel.Event.RequestBridges, receivedEvent)
     }
