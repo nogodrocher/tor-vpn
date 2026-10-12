@@ -38,20 +38,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-    signingConfigs {
-        register("release") {
-            if (System.getenv("ANDROID_KEY_STOREFILE") != null &&
-                System.getenv("ANDROID_KEYSTORE_PASSWORD") != null &&
-                System.getenv("ANDROID_KEY_ALIAS") != null &&
-                System.getenv("ANDROID_KEYSTORE_PASSWORD") != null
-            ) {
-                storeFile = file(System.getenv("ANDROID_KEY_STOREFILE"))
-                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("ANDROID_KEY_ALIAS")
-                keyPassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
-            }
-        }
-    }
 
     buildTypes {
         release {
@@ -60,9 +46,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            if ("main" == System.getenv("CI_DEFAULT_BRANCH")) {
-                signingConfig = signingConfigs.getByName("release")
-            }
         }
         register("staging") {
             initWith(buildTypes.getByName("release"))
