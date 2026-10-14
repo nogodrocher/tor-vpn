@@ -1,19 +1,30 @@
 package org.torproject.vpn.ui.bridgesettings.addbridges
 
+import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -29,15 +40,20 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -52,6 +68,7 @@ import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.utils.getBridgeTypeLabelRes
 import org.torproject.vpn.utils.isValidBridgeLine
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BridgeLinesScreen(
     state: BridgeLinesViewModel.State,
@@ -60,6 +77,18 @@ fun BridgeLinesScreen(
 ) {
     val snackBarHostState = remember { SnackbarHostState() }
     val duplicateMessage = stringResource(R.string.duplicate_addresses)
+    val isKeyboardVisible = WindowInsets.imeAnimationTarget.getBottom(LocalDensity.current) > 0
+    val collapseTopBar = isKeyboardVisible &&
+        LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+
+    // Landscape + keyboard leaves little vertical room: collapse the top bar to give it to the
+    // input, and let it scroll back in (enterAlways) so Save stays reachable. Otherwise pinned
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(canScroll = { collapseTopBar })
+
+    LaunchedEffect(collapseTopBar) {
+        scrollBehavior.state.heightOffset =
+            if (collapseTopBar) scrollBehavior.state.heightOffsetLimit else 0f
+    }
 
     LaunchedEffect(state.showDuplicateSnackbar) {
         if (state.showDuplicateSnackbar) {
@@ -76,6 +105,7 @@ fun BridgeLinesScreen(
     }
 
     Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         snackbarHost = {
             SnackbarHost(
                 hostState = snackBarHostState,
@@ -87,6 +117,7 @@ fun BridgeLinesScreen(
                 title = stringResource(R.string.add_bridge),
                 navigationIcon = painterResource(R.drawable.ic_x),
                 onNavigateUp = onNavigateUp,
+                scrollBehavior = scrollBehavior,
                 actions = {
                     TextButton(
                         onClick = { onEvent(BridgeLinesViewModel.Event.Save) },
@@ -103,111 +134,164 @@ fun BridgeLinesScreen(
     ) { paddingValues ->
         Column(
             modifier = Modifier
-                .padding(paddingValues)
                 .fillMaxSize()
-                .padding(dimensionResource(R.dimen.default_padding)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.default_padding))
+                .padding(paddingValues)
+                .consumeWindowInsets(paddingValues)
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 8.dp, top = 16.dp, end = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
                 text = stringResource(R.string.bridge_address_dialog_description),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.compact_padding))
+                modifier = Modifier.padding(horizontal = 8.dp)
             )
 
             BridgeTypeRow(
-                selectedTypeLabelRes = null,
                 onTypeSelected = { },
                 modifier = Modifier.padding(horizontal = 8.dp)
             )
 
-            val borderColor = if (state.hasError) {
-                MaterialTheme.colorScheme.error
-            } else {
-                MaterialTheme.colorScheme.outline
-            }
+            BridgeLinesInput(
+                state = state,
+                alignInputToBottom = collapseTopBar,
+                onEvent = onEvent
+            )
+        }
+    }
+}
 
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = dimensionResource(R.dimen.compact_padding))
+@Composable
+private fun BridgeLinesInput(
+    state: BridgeLinesViewModel.State,
+    alignInputToBottom: Boolean,
+    onEvent: (BridgeLinesViewModel.Event) -> Unit
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isFocused by interactionSource.collectIsFocusedAsState()
+    val bringIntoViewRequester = remember { BringIntoViewRequester() }
+    val chipsScrollState = rememberScrollState()
+
+    var inputHeight by remember { mutableIntStateOf(0) }
+
+    // Show the newest chip, which is added at the end of the list
+    LaunchedEffect(state.bridgeLines.lastOrNull()) {
+        chipsScrollState.animateScrollTo(chipsScrollState.maxValue)
+    }
+
+    // Keep the helper text above the keyboard when the keyboard or the field changes size
+    val imeBottom = WindowInsets.ime.getBottom(LocalDensity.current)
+    LaunchedEffect(isFocused, inputHeight, imeBottom) {
+        if (isFocused) {
+            bringIntoViewRequester.bringIntoView()
+        }
+    }
+
+    val borderColor = when {
+        state.hasError -> MaterialTheme.colorScheme.error
+        isFocused -> MaterialTheme.colorScheme.primary
+        else -> MaterialTheme.colorScheme.outline
+    }
+
+    BasicTextField(
+        value = state.currentInputText,
+        onValueChange = {
+            onEvent(BridgeLinesViewModel.Event.UpdateInputText(it))
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp),
+        interactionSource = interactionSource,
+        textStyle = MaterialTheme.typography.bodyMedium.copy(
+            color = MaterialTheme.colorScheme.onSurface
+        ),
+        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+        decorationBox = { innerTextField ->
+            Column(
+                modifier = Modifier.onSizeChanged { inputHeight = it.height },
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Box(
-                    modifier = Modifier
-                        .padding(top = 10.dp)
-                        .fillMaxWidth()
-                        .border(
-                            border = BorderStroke(1.dp, borderColor),
-                            shape = RoundedCornerShape(12.dp)
-                        )
-                        .padding(12.dp)
-                ) {
+                Box {
                     Column(
                         modifier = Modifier
+                            .padding(top = 10.dp)
                             .fillMaxWidth()
-                            .heightIn(min = 150.dp, max = 300.dp)
-                            .verticalScroll(rememberScrollState()),
+                            .heightIn(min = 150.dp, max = 200.dp)
+                            .border(
+                                border = BorderStroke(1.dp, borderColor),
+                                shape = RoundedCornerShape(12.dp)
+                            )
+                            .padding(12.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        for (line in state.bridgeLines) {
-                            BridgeLineChip(
-                                line = line,
-                                onClick = {
-                                    onEvent(BridgeLinesViewModel.Event.EditBridgeLine(line))
-                                },
-                                onCloseClick = {
-                                    onEvent(BridgeLinesViewModel.Event.RemoveBridgeLine(line))
+                        if (state.bridgeLines.isNotEmpty()) {
+                            // Chips take the space left by the input line and scroll once they
+                            // reach the max height. Filling that space pushes the input to the bottom
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f, fill = alignInputToBottom)
+                                    .verticalScroll(chipsScrollState),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                for (line in state.bridgeLines) {
+                                    BridgeLineChip(
+                                        line = line,
+                                        onClick = {
+                                            onEvent(BridgeLinesViewModel.Event.EditBridgeLine(line))
+                                        },
+                                        onCloseClick = {
+                                            onEvent(
+                                                BridgeLinesViewModel.Event.RemoveBridgeLine(line)
+                                            )
+                                        }
+                                    )
                                 }
-                            )
+                            }
+                        } else if (alignInputToBottom) {
+                            Spacer(modifier = Modifier.weight(1f))
                         }
 
-                        BasicTextField(
-                            value = state.currentInputText,
-                            onValueChange = {
-                                onEvent(BridgeLinesViewModel.Event.UpdateInputText(it))
+                        Box(modifier = Modifier.fillMaxWidth()) {
+                            innerTextField()
+                        }
+                    }
+
+                    Surface(
+                        modifier = Modifier.padding(start = 16.dp),
+                        shape = RoundedCornerShape(4.dp),
+                        color = MaterialTheme.colorScheme.surface
+                    ) {
+                        Text(
+                            text = stringResource(R.string.bridge_addresses),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (state.hasError) {
+                                MaterialTheme.colorScheme.error
+                            } else {
+                                MaterialTheme.colorScheme.primary
                             },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 64.dp),
-                            textStyle = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface
-                            ),
-                            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary)
+                            modifier = Modifier.padding(horizontal = 4.dp)
                         )
                     }
                 }
 
-                Surface(
+                Text(
+                    text = getHelperText(state.helperText),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (state.hasError) {
+                        MaterialTheme.colorScheme.error
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    // The bottom padding is part of the requested area, so it keeps a gap above the keyboard
                     modifier = Modifier
-                        .padding(start = 16.dp),
-                    shape = RoundedCornerShape(4.dp),
-                    color = MaterialTheme.colorScheme.surface
-                ) {
-                    Text(
-                        text = stringResource(R.string.bridge_addresses),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (state.hasError) {
-                            MaterialTheme.colorScheme.error
-                        } else {
-                            MaterialTheme.colorScheme.primary
-                        },
-                        modifier = Modifier.padding(horizontal = 4.dp)
-                    )
-                }
+                        .bringIntoViewRequester(bringIntoViewRequester)
+                        .padding(bottom = 16.dp)
+                )
             }
-
-            Text(
-                text = getHelperText(state.helperText),
-                style = MaterialTheme.typography.bodySmall,
-                color = if (state.hasError) {
-                    MaterialTheme.colorScheme.error
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                },
-                modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.compact_padding))
-            )
         }
-    }
+    )
 }
 
 @Composable
@@ -241,7 +325,6 @@ private fun getHelperText(helperText: BridgeLinesViewModel.HelperText): String {
 fun BridgeTypeRow(
     onTypeSelected: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    selectedTypeLabelRes: Int? = null,
     typeLabels: List<Int> = listOf(
         R.string.snowflake_label,
         R.string.obfs4_label,
@@ -259,7 +342,7 @@ fun BridgeTypeRow(
 
         typeLabels.forEach { labelRes ->
             FilterChip(
-                selected = selectedTypeLabelRes == labelRes,
+                selected = false,
                 onClick = { onTypeSelected(labelRes) },
                 label = { Text(text = stringResource(labelRes)) },
                 colors = chipColors
@@ -271,27 +354,21 @@ fun BridgeTypeRow(
 @Composable
 private fun BridgeLineChip(line: String, onClick: () -> Unit, onCloseClick: () -> Unit) {
     val isValid = line.isValidBridgeLine()
-    val backgroundColor = MaterialTheme.colorScheme.surfaceContainer
-    val contentColor = MaterialTheme.colorScheme.onSurface
 
     Surface(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(8.dp),
-        color = backgroundColor
+        color = MaterialTheme.colorScheme.surfaceContainer
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = line,
                 style = MaterialTheme.typography.bodySmall,
-                color = contentColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
@@ -301,19 +378,17 @@ private fun BridgeLineChip(line: String, onClick: () -> Unit, onCloseClick: () -
                 onClick = onCloseClick,
                 modifier = Modifier.size(24.dp)
             ) {
-                if (isValid) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_x),
-                        contentDescription = stringResource(R.string.remove_bridge),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                } else {
-                    Icon(
-                        painter = painterResource(R.drawable.warning_circle_fill),
-                        contentDescription = stringResource(R.string.remove_bridge),
-                        tint = MaterialTheme.colorScheme.error
-                    )
-                }
+                Icon(
+                    painter = painterResource(
+                        if (isValid) R.drawable.ic_x else R.drawable.warning_circle_fill
+                    ),
+                    contentDescription = stringResource(R.string.remove_bridge),
+                    tint = if (isValid) {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    } else {
+                        MaterialTheme.colorScheme.error
+                    }
+                )
             }
         }
     }
