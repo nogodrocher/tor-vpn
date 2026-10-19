@@ -19,7 +19,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
-import org.torproject.vpn.utils.GetAppDrawable
+import org.torproject.vpn.utils.GetBridgeBotAppDrawable
 import org.torproject.vpn.utils.NavigateURI
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
@@ -31,7 +31,7 @@ class BridgeSettingsViewModelTest {
     private val dispatcher = UnconfinedTestDispatcher()
 
     private val preferenceHelper = mockk<PreferenceHelper>(relaxed = true)
-    private val getAppDrawable = mockk<GetAppDrawable>(relaxed = true)
+    private val getBridgeBotAppDrawable = mockk<GetBridgeBotAppDrawable>(relaxed = true)
     private val navigateURI = mockk<NavigateURI>(relaxed = true)
 
     private var listenerSlot = slot<SharedPreferences.OnSharedPreferenceChangeListener>()
@@ -45,14 +45,14 @@ class BridgeSettingsViewModelTest {
 
         every { preferenceHelper.bridgeType } returns BridgeType.None
         every { preferenceHelper.bridgeLines } returns emptyList()
-        every { getAppDrawable() } returns emptyList()
+        every { getBridgeBotAppDrawable() } returns emptyList()
         every { preferenceHelper.registerListener(capture(listenerSlot)) } returns Unit
 
         mockkObject(VpnStatusObservable)
 
         viewModel = BridgeSettingsViewModel(
             preferenceHelper = preferenceHelper,
-            getAppDrawable = getAppDrawable,
+            getBridgeBotAppDrawable = getBridgeBotAppDrawable,
             startVpn = { vpnStarted = true },
             navigateURI = navigateURI
         )
@@ -134,14 +134,14 @@ class BridgeSettingsViewModelTest {
 
     @Test
     fun botEvents_triggersNavigateURI() = runTest(dispatcher) {
-        viewModel.onEvent(BridgeSettingsViewModel.Event.OpenEmailBot)
-        verify { navigateURI(BridgeSettingsViewModel.EMAIL_BOT_URI) }
+        viewModel.onEvent(BridgeSettingsViewModel.Event.OpenBot(BridgeBotType.Email))
+        verify { navigateURI(BridgeBotType.Email.uri) }
 
-        viewModel.onEvent(BridgeSettingsViewModel.Event.OpenWebBot)
-        verify { navigateURI(BridgeSettingsViewModel.WEB_BOT_URI) }
+        viewModel.onEvent(BridgeSettingsViewModel.Event.OpenBot(BridgeBotType.WebBrowser))
+        verify { navigateURI(BridgeBotType.WebBrowser.uri) }
 
-        viewModel.onEvent(BridgeSettingsViewModel.Event.OpenTelegramBot)
-        verify { navigateURI(BridgeSettingsViewModel.TELEGRAM_BOT_URI) }
+        viewModel.onEvent(BridgeSettingsViewModel.Event.OpenBot(BridgeBotType.Telegram))
+        verify { navigateURI(BridgeBotType.Telegram.uri) }
     }
 
     @Test

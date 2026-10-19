@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
-import org.torproject.vpn.utils.GetAppDrawable
+import org.torproject.vpn.utils.GetBridgeBotAppDrawable
 import org.torproject.vpn.utils.NavigateURI
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
@@ -20,7 +20,7 @@ import org.torproject.vpn.vpn.VpnStatusObservable
 
 class BridgeSettingsViewModel(
     private val preferenceHelper: PreferenceHelper,
-    private val getAppDrawable: GetAppDrawable,
+    private val getBridgeBotAppDrawable: GetBridgeBotAppDrawable,
     private val startVpn: () -> Unit,
     private val navigateURI: NavigateURI
 ) : ViewModel() {
@@ -29,7 +29,7 @@ class BridgeSettingsViewModel(
         State(
             bridgeType = preferenceHelper.bridgeType,
             bridgeLines = preferenceHelper.bridgeLines.toList(),
-            appDrawables = getAppDrawable()
+            appDrawables = getBridgeBotAppDrawable()
         )
     )
     val state: StateFlow<State> = _state.asStateFlow()
@@ -59,7 +59,6 @@ class BridgeSettingsViewModel(
 
     init {
         preferenceHelper.registerListener(preferenceChangeListener)
-
         events
             .filterIsInstance<Event.SelectBridgeType>()
             .onEach {
@@ -69,18 +68,8 @@ class BridgeSettingsViewModel(
             .launchIn(viewModelScope)
 
         events
-            .filterIsInstance<Event.OpenEmailBot>()
-            .onEach { navigateURI(EMAIL_BOT_URI) }
-            .launchIn(viewModelScope)
-
-        events
-            .filterIsInstance<Event.OpenWebBot>()
-            .onEach { navigateURI(WEB_BOT_URI) }
-            .launchIn(viewModelScope)
-
-        events
-            .filterIsInstance<Event.OpenTelegramBot>()
-            .onEach { navigateURI(TELEGRAM_BOT_URI) }
+            .filterIsInstance<Event.OpenBot>()
+            .onEach { navigateURI(it.botType.uri) }
             .launchIn(viewModelScope)
 
         events
@@ -119,16 +108,10 @@ class BridgeSettingsViewModel(
         }
     }
 
-    companion object {
-        const val TELEGRAM_BOT_URI = "tg://resolve?domain=GetBridgesBot"
-        const val EMAIL_BOT_URI = "mailto:bridges@torproject.org"
-        const val WEB_BOT_URI = "https://bridges.torproject.org"
-    }
-
     data class State(
         val bridgeType: BridgeType = BridgeType.None,
         val bridgeLines: List<String> = emptyList(),
-        val appDrawables: List<Pair<GetAppDrawable.AppType, Drawable?>> = emptyList(),
+        val appDrawables: List<Pair<BridgeBotType, Drawable?>> = emptyList(),
         val showBridgesAddedSnackbar: Boolean = false
     ) {
         val isManualOptionVisible: Boolean
@@ -140,9 +123,7 @@ class BridgeSettingsViewModel(
 
     sealed interface Event {
         data class SelectBridgeType(val bridgeType: BridgeType) : Event
-        data object OpenEmailBot : Event
-        data object OpenWebBot : Event
-        data object OpenTelegramBot : Event
+        data class OpenBot(val botType: BridgeBotType) : Event
         data object DismissBridgesAddedSnackbar : Event
         data object ResetBridgesAddedSnackbar : Event
         data object StartVpn : Event

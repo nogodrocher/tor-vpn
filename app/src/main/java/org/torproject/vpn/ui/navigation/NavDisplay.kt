@@ -155,7 +155,9 @@ fun NavDisplay(
                     state = state,
                     onEvent = viewModel::onEvent,
                     onNavigateUp = ::onNavigateUp,
-                    onNavigateToBridgeBot = {},
+                    onNavigateToBridgeBot = {
+                        backstack.add(Destination.BridgeBot)
+                    },
                     onNavigateToBridgeLines = { backstack.add(Destination.BridgeLines) }
                 )
             }

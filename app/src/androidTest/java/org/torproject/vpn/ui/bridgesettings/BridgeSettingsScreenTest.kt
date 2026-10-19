@@ -10,8 +10,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.torproject.vpn.R
+import org.torproject.vpn.ui.bridgesettings.model.BridgeBotType
 import org.torproject.vpn.ui.bridgesettings.model.BridgeSettingsViewModel
-import org.torproject.vpn.utils.GetAppDrawable
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.getString
 
@@ -138,9 +138,9 @@ class BridgeSettingsScreenTest {
         val events = mutableListOf<BridgeSettingsViewModel.Event>()
         val state = BridgeSettingsViewModel.State(
             appDrawables = listOf(
-                GetAppDrawable.AppType.Email to null,
-                GetAppDrawable.AppType.WebBrowser to null,
-                GetAppDrawable.AppType.Telegram to null
+                BridgeBotType.Email to null,
+                BridgeBotType.WebBrowser to null,
+                BridgeBotType.Telegram to null
             )
         )
 
@@ -161,9 +161,9 @@ class BridgeSettingsScreenTest {
 
         assertEquals(
             listOf(
-                BridgeSettingsViewModel.Event.OpenEmailBot,
-                BridgeSettingsViewModel.Event.OpenWebBot,
-                BridgeSettingsViewModel.Event.OpenTelegramBot
+                BridgeSettingsViewModel.Event.OpenBot(BridgeBotType.Email),
+                BridgeSettingsViewModel.Event.OpenBot(BridgeBotType.WebBrowser),
+                BridgeSettingsViewModel.Event.OpenBot(BridgeBotType.Telegram)
             ),
             events
         )

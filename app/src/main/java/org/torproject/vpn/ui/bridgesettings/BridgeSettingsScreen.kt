@@ -45,10 +45,10 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import org.torproject.vpn.R
+import org.torproject.vpn.ui.bridgesettings.model.BridgeBotType
 import org.torproject.vpn.ui.bridgesettings.model.BridgeSettingsViewModel
 import org.torproject.vpn.ui.composable.TopAppBar
 import org.torproject.vpn.ui.preview.ThemePreviewProvider
-import org.torproject.vpn.utils.GetAppDrawable
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.bridgeType
 import org.torproject.vpn.utils.getBridgeTypeLabelRes
@@ -211,24 +211,14 @@ fun BridgeSettingsScreen(
                 onClick = onNavigateToBridgeBot
             )
 
-            state.appDrawables.forEach { (appType, drawable) ->
-                val title = when (appType) {
-                    GetAppDrawable.AppType.Email -> stringResource(R.string.email_providers)
-                    GetAppDrawable.AppType.WebBrowser -> stringResource(R.string.web)
-                    GetAppDrawable.AppType.Telegram -> stringResource(R.string.telegram)
-                }
-                val subtitle = when (appType) {
-                    GetAppDrawable.AppType.Email -> "bridges@torproject.org"
-                    GetAppDrawable.AppType.WebBrowser -> "bridges.torproject.org"
-                    GetAppDrawable.AppType.Telegram -> stringResource(
+            state.appDrawables.forEach { (botType, drawable) ->
+                val title = stringResource(botType.titleRes)
+                val subtitle = when (botType) {
+                    BridgeBotType.Telegram -> stringResource(
                         R.string.telegram_bot_subtitle,
-                        "@GetBridgesBot"
+                        botType.handle
                     )
-                }
-                val event = when (appType) {
-                    GetAppDrawable.AppType.Email -> BridgeSettingsViewModel.Event.OpenEmailBot
-                    GetAppDrawable.AppType.WebBrowser -> BridgeSettingsViewModel.Event.OpenWebBot
-                    GetAppDrawable.AppType.Telegram -> BridgeSettingsViewModel.Event.OpenTelegramBot
+                    else -> botType.handle
                 }
                 val painter = remember(drawable) {
                     drawable?.toBitmap(96, 96)?.asImageBitmap()?.let { BitmapPainter(it) }
@@ -239,7 +229,7 @@ fun BridgeSettingsScreen(
                     subtitle = subtitle,
                     leadingIcon = painter,
                     isExternal = true,
-                    onClick = { onEvent(event) }
+                    onClick = { onEvent(BridgeSettingsViewModel.Event.OpenBot(botType)) }
                 )
             }
             Spacer(modifier = Modifier.padding(8.dp))

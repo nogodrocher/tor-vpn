@@ -16,7 +16,7 @@ import org.torproject.vpn.ui.bridgesettings.model.BridgeSettingsViewModel
 import org.torproject.vpn.ui.exitselection.model.ExitSelectionViewModel
 import org.torproject.vpn.ui.iconsetting.model.IconSettingViewModel
 import org.torproject.vpn.utils.AppLauncher
-import org.torproject.vpn.utils.GetAppDrawable
+import org.torproject.vpn.utils.GetBridgeBotAppDrawable
 import org.torproject.vpn.utils.NavigateURI
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.SetLauncherIcon
@@ -44,7 +44,7 @@ class AppContainer(
     val appManager by lazy { AppManager(app) }
 
     val preferenceHelper by lazy { PreferenceHelper(app) }
-    val getAppDrawable by lazy { GetAppDrawable(app) }
+    val getBridgeBotAppDrawable by lazy { GetBridgeBotAppDrawable(app) }
     val navigateURI by lazy { NavigateURI(app) }
 
     val setLauncherIcon by lazy {
@@ -93,7 +93,7 @@ class AppContainer(
 
     fun bridgeSettingsViewModel() = BridgeSettingsViewModel(
         preferenceHelper = preferenceHelper,
-        getAppDrawable = getAppDrawable,
+        getBridgeBotAppDrawable = getBridgeBotAppDrawable,
         startVpn = { VpnServiceCommand.startVpn(app) },
         navigateURI = navigateURI
     )
