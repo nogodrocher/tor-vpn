@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -78,8 +77,8 @@ fun BridgeLinesScreen(
     val snackBarHostState = remember { SnackbarHostState() }
     val duplicateMessage = stringResource(R.string.duplicate_addresses)
     val isKeyboardVisible = WindowInsets.imeAnimationTarget.getBottom(LocalDensity.current) > 0
-    val collapseTopBar = isKeyboardVisible &&
-        LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val collapseTopBar = isKeyboardVisible && isLandscape
 
     // Landscape + keyboard leaves little vertical room: collapse the top bar to give it to the
     // input, and let it scroll back in (enterAlways) so Save stays reachable. Otherwise pinned
@@ -156,7 +155,7 @@ fun BridgeLinesScreen(
 
             BridgeLinesInput(
                 state = state,
-                alignInputToBottom = collapseTopBar,
+                isLandscape = isLandscape,
                 onEvent = onEvent
             )
         }
@@ -166,7 +165,7 @@ fun BridgeLinesScreen(
 @Composable
 private fun BridgeLinesInput(
     state: BridgeLinesViewModel.State,
-    alignInputToBottom: Boolean,
+    isLandscape: Boolean,
     onEvent: (BridgeLinesViewModel.Event) -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -175,6 +174,9 @@ private fun BridgeLinesInput(
     val chipsScrollState = rememberScrollState()
 
     var inputHeight by remember { mutableIntStateOf(0) }
+
+    // Landscape has little vertical room, so the field starts compact and grows with its content
+    val minFieldHeight = if (isLandscape) 64.dp else 150.dp
 
     // Show the newest chip, which is added at the end of the list
     LaunchedEffect(state.bridgeLines.lastOrNull()) {
@@ -218,7 +220,7 @@ private fun BridgeLinesInput(
                         modifier = Modifier
                             .padding(top = 10.dp)
                             .fillMaxWidth()
-                            .heightIn(min = 150.dp, max = 200.dp)
+                            .heightIn(min = minFieldHeight, max = 200.dp)
                             .border(
                                 border = BorderStroke(1.dp, borderColor),
                                 shape = RoundedCornerShape(12.dp)
@@ -228,10 +230,10 @@ private fun BridgeLinesInput(
                     ) {
                         if (state.bridgeLines.isNotEmpty()) {
                             // Chips take the space left by the input line and scroll once they
-                            // reach the max height. Filling that space pushes the input to the bottom
+                            // reach the max height
                             Column(
                                 modifier = Modifier
-                                    .weight(1f, fill = alignInputToBottom)
+                                    .weight(1f, fill = false)
                                     .verticalScroll(chipsScrollState),
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
@@ -249,8 +251,6 @@ private fun BridgeLinesInput(
                                     )
                                 }
                             }
-                        } else if (alignInputToBottom) {
-                            Spacer(modifier = Modifier.weight(1f))
                         }
 
                         Box(modifier = Modifier.fillMaxWidth()) {
