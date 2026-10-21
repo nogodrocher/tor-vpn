@@ -150,7 +150,6 @@
     <string name="about_description">Узнайте больше о Tor VPN</string>
     <string name="about_description_long">Tor VPN — новое приложение от %1$s, разработчиков Tor, браузера Tor и Tails — самых сильных в мире инструментов для обеспечения конфиденциальности и свободы в Интернете.</string>
     <string name="no_internet">Нет интернета</string>
-    <string name="app_routing_system_apps">Системные приложения</string>
     <string name="exit_location_safest">Высший</string>
     <string name="up_content_description">Загрузить</string>
     <string name="down_content_description">Скачать</string>

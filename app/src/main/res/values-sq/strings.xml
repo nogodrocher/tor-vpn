@@ -152,7 +152,6 @@
     <string name="down_content_description">Shkarkim</string>
     <string name="exit_location_safest">Më e sigurta</string>
     <string name="app_routing_hide_apps">Fshih aplikacione %1$s</string>
-    <string name="app_routing_system_apps">Aplikacione sistemi</string>
     <string name="app_routing_show_apps">Shfaq aplikacione %1$s</string>
     <string name="app_icon">Ikonë aplikacioni</string>
     <string name="connect_automatically_description">Lidhu vetvetiu me Rrjetin Tor, kur bëhet nisja</string>

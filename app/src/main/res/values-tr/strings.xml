@@ -150,7 +150,6 @@
     <string name="no_internet">İnternet yok</string>
     <string name="up_content_description">Yükleme</string>
     <string name="down_content_description">İndirme</string>
-    <string name="app_routing_system_apps">Sistem uygulamaları</string>
     <string name="exit_location_safest">En güvenli</string>
     <string name="app_routing_show_apps">%1$s uygulamayı görüntüle</string>
     <string name="app_routing_hide_apps">%1$s uygulamayı gizle</string>

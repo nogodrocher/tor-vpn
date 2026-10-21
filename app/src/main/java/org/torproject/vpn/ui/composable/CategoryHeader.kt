@@ -84,7 +84,7 @@ private fun CategoryHeaderPreviewDefault() {
 @Composable
 private fun CategoryHeaderPreviewExpanded() {
     CategoryHeader(
-        category = stringResource(R.string.app_routing_system_apps),
+        category = stringResource(R.string.app_routing_background_apps),
         canExpand = true,
         listSize = 150
     )

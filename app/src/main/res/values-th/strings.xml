@@ -79,7 +79,6 @@
     <string name="app_routing_other_apps">แอปอื่นๆ</string>
     <string name="action_start">เริ่ม VPN</string>
     <string name="app_routing_tor_apps">ขับเคลื่อนโดย Tor</string>
-    <string name="app_routing_system_apps">แอประบบ</string>
     <string name="notification_channel_description">แสดงการอัปเดตเกี่ยวกับ TorVPN</string>
     <string name="guide_bullet_text_2">นี่เป็นแอปเวอร์ชันก่อนวางจำหน่าย และไม่ปลอดภัยสำหรับการใช้ในกิจกรรมที่มีความละเอียดอ่อน</string>
     <string name="connect_automatically_description">เชื่อมต่อกับเครือข่าย Tor โดยอัตโนมัติเมื่อเปิดใช้งาน</string>

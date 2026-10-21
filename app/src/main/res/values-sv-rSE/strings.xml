@@ -77,7 +77,6 @@
     <string name="tor_logs_description">Visa och kopiera dina Tor-loggar</string>
     <string name="up_content_description">Uppladdning</string>
     <string name="down_content_description">Ladda ned</string>
-    <string name="app_routing_system_apps">Systemappar</string>
     <string name="exit_location_safest">Säkrast</string>
     <string name="apps_description">Välj appar som ska dirigeras genom Tor</string>
     <string name="app_routing_hide_apps">Dölj %1$s appar</string>

@@ -153,7 +153,6 @@
     <string name="exit_location_safest">Il più sicuro</string>
     <string name="down_content_description">Download</string>
     <string name="up_content_description">Upload</string>
-    <string name="app_routing_system_apps">Applicazioni di sistema</string>
     <string name="app_routing_show_apps">Mostra %1$s app</string>
     <string name="open_source_licenses">Licenze codice sorgente aperto</string>
     <string name="app_icon">Icona app</string>

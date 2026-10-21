@@ -16,7 +16,7 @@ enum class Category(
     BROWSER(localizedTitle = R.string.app_routing_browsers),
     OTHER(localizedTitle = R.string.app_routing_other_apps),
     SYSTEM(
-        localizedTitle = R.string.app_routing_system_apps,
+        localizedTitle = R.string.app_routing_background_apps,
         canExpand = true,
         isExpandedByDefault = false
     );

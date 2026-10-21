@@ -148,7 +148,6 @@
     <string name="no_internet">Δεν υπάρχει σύνδεση στο διαδίκτυο</string>
     <string name="bug_tor_forum">Στο φόρουμ του Tor</string>
     <string name="up_content_description">Ανέβασμα</string>
-    <string name="app_routing_system_apps">Εφαρμογές συστήματος</string>
     <string name="exit_location_safest">Ασφαλέστατο</string>
     <string name="down_content_description">Λήψη</string>
     <string name="app_routing_show_apps">Εμφάνιση %1$s εφαρμογών</string>

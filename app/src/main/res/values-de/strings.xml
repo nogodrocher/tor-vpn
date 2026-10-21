@@ -151,7 +151,6 @@
     <string name="up_content_description">Hochladen</string>
     <string name="current_state">Aktueller Status:</string>
     <string name="down_content_description">Herunterladen</string>
-    <string name="app_routing_system_apps">Systemanwendungen</string>
     <string name="exit_location_safest">Am sichersten</string>
     <string name="app_routing_show_apps">Zeige %1$s Anwendungen</string>
     <string name="app_routing_hide_apps">Verstecke %1$s Anwendungen</string>

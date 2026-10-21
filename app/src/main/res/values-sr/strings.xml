@@ -154,7 +154,6 @@
     <string name="exit_location_safest">Најсигурније</string>
     <string name="app_routing_show_apps">Прикажи %1$s апликације</string>
     <string name="app_routing_hide_apps">Сакриј %1$s апликације</string>
-    <string name="app_routing_system_apps">Системске апликације</string>
     <string name="advanced">Napredno</string>
     <string name="privacy_policy">Политика приватности</string>
     <string name="open_source_licenses">Лиценце отвореног кода</string>

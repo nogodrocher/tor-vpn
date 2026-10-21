@@ -128,7 +128,6 @@
     <string name="app_routing_show_apps">Näytä %1$s sovellusta</string>
     <string name="about_description">Lisätietoja Tor VPN:stä</string>
     <string name="app_routing_hide_apps">Piilota %1$s sovellusta</string>
-    <string name="app_routing_system_apps">Järjestelmäsovellukset</string>
     <string name="open_source_licenses">Avoimen lähdekoodin lisenssit</string>
     <string name="app_icon">Sovelluskuvake</string>
     <string name="connect_automatically">Yhdistä automaattisesti</string>

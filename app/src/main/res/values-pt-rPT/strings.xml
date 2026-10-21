@@ -69,7 +69,6 @@
     <string name="idle_toolbar_title">Tor VPN</string>
     <string name="up_content_description">Enviar</string>
     <string name="down_content_description">Transferir</string>
-    <string name="app_routing_system_apps">Aplicações do sistema</string>
     <string name="exit_location_safest">A Mais Segura</string>
     <string name="privacy_policy">Política de privacidade</string>
     <string name="advanced">Avançado</string>

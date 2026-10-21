@@ -149,7 +149,6 @@
     <string name="label_some_protected">Niektoré chránené</string>
     <string name="quickstart">Automatické pripojenie</string>
     <string name="no_internet">Žiadny internet</string>
-    <string name="app_routing_system_apps">Systémové aplikácie</string>
     <string name="up_content_description">Nahrávanie</string>
     <string name="down_content_description">Sťahovanie</string>
     <string name="exit_location_safest">Najbezpečnejšie</string>

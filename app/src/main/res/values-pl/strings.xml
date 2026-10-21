@@ -154,7 +154,6 @@
     <string name="up_content_description">Prześlij</string>
     <string name="down_content_description">Pobierz</string>
     <string name="app_routing_show_apps">Pokaż aplikacje: %1$s</string>
-    <string name="app_routing_system_apps">Aplikacje systemowe</string>
     <string name="app_routing_hide_apps">Ukryj aplikacje: %1$s</string>
     <string name="exit_location_safest">Najbezpieczniejszy</string>
     <string name="privacy_policy">Polityka prywatności</string>

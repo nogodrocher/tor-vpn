@@ -86,7 +86,6 @@
     <string name="action_stop">VPN leállítása</string>
     <string name="action_refresh_circuits">Áramkörök frissítése</string>
     <string name="app_routing_tor_apps">Tor-motoros appok</string>
-    <string name="app_routing_system_apps">Rendszer appok</string>
     <string name="notification_channel_name">Tor VPN értesítések</string>
     <string name="apps_description_all_protected">Minden app védett</string>
     <string name="always_on_vpn_description">Android rendszerbeállítások megnyitása</string>

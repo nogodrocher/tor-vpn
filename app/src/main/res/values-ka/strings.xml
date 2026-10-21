@@ -106,7 +106,6 @@
     <string name="app_routing_tor_apps">Tor-ით მომუშავე პროგრამები</string>
     <string name="bridge_address_description">ჩასვით ნაცნობი ხიდის მისამართები</string>
     <string name="get_new_bridges">სხვა ხიდების მოძიება</string>
-    <string name="app_routing_system_apps">სისტემური პროგრამები</string>
     <string name="action_reload_circuits">წრედების კვლავ ჩატვირთვა</string>
     <string name="notification_channel_description">რა განახლებებითაა Tor VPN.</string>
     <string name="always_on_vpn">ყოველთვის ჩართ. VPN</string>

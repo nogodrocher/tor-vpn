@@ -53,7 +53,6 @@
     <string name="last_updated">Oppdatert</string>
     <string name="tor_project">Tor-prosjektet</string>
     <string name="circuits">Kretser</string>
-    <string name="app_routing_system_apps">Systemprogrammer</string>
     <string name="exit_location_safest">Tryggest</string>
     <string name="up_content_description">Last opp</string>
     <string name="down_content_description">Last ned</string>

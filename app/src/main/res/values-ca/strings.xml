@@ -148,7 +148,6 @@
     <string name="about_description">Més informació sobre la VPN de Tor</string>
     <string name="about_description_long">La VPN de Tor és una nova aplicació creada per %1$s, desenvolupadors de Tor, del Navegador Tor i del Tails, les eines més potents del món per a la privadesa i la llibertat en línia.</string>
     <string name="no_internet">Sense Internet</string>
-    <string name="app_routing_system_apps">Aplicacions del sistema</string>
     <string name="exit_location_safest">Màxima seguretat</string>
     <string name="up_content_description">Puja</string>
     <string name="down_content_description">Baixa</string>

@@ -154,7 +154,6 @@
     <string name="up_content_description">Subir</string>
     <string name="exit_location_safest">El más seguro</string>
     <string name="app_routing_hide_apps">Ocultar %1$s aplicaciones</string>
-    <string name="app_routing_system_apps">Aplicaciones del sistema</string>
     <string name="app_routing_show_apps">Mostrar %1$s aplicaciones</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="open_source_licenses">Licencias de código abierto</string>

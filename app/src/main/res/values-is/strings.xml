@@ -160,7 +160,6 @@
     <string name="no_internet">Engin internettenging</string>
     <string name="no_bridge">Ekki að nota brýr</string>
     <string name="connect_automatically">Tengjast sjálfkrafa</string>
-    <string name="app_routing_system_apps">Kerfisforrit</string>
     <string name="app_routing_hide_apps">Fela %1$s forrit</string>
     <string name="the_internet">Internetið</string>
     <string name="app_routing_show_apps">Birta %1$s forrit</string>

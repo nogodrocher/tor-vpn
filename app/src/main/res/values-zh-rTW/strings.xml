@@ -150,7 +150,6 @@
     <string name="about_description_long">Tor VPN 是由 %1$s 推出的新應用程式。這個團隊也開發了 Tor、Tails 與 Tor 瀏覽器，這些都是全球最強大的線上隱私與自由工具。</string>
     <string name="tor_project">Tor 專案</string>
     <string name="no_internet">無網際網路</string>
-    <string name="app_routing_system_apps">系統應用程式</string>
     <string name="exit_location_safest">最安全</string>
     <string name="up_content_description">上傳</string>
     <string name="down_content_description">下載</string>

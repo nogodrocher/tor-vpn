@@ -153,7 +153,6 @@
     <string name="down_content_description">Завантажити</string>
     <string name="up_content_description">Вивантажити</string>
     <string name="current_state">Поточний стан:</string>
-    <string name="app_routing_system_apps">Системні програми</string>
     <string name="app_routing_show_apps">Показати %1$s застосунків</string>
     <string name="exit_location_safest">Найбезпечніший</string>
     <string name="app_routing_hide_apps">Сховати %1$s застосунків</string>

@@ -150,7 +150,6 @@
     <string name="current_state">現在の状態:</string>
     <string name="up_content_description">アップロード</string>
     <string name="down_content_description">ダウンロード</string>
-    <string name="app_routing_system_apps">システムアプリ</string>
     <string name="app_routing_show_apps">%1$s 個のアプリを表示</string>
     <string name="app_routing_hide_apps">%1$s 個のアプリを非表示</string>
     <string name="exit_location_safest">最も安全</string>

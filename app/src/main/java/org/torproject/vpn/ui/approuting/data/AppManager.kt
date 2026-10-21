@@ -4,11 +4,13 @@ import android.Manifest.permission.INTERNET
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.content.pm.LauncherApps
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.content.pm.Signature
 import android.os.Build
+import android.os.Process
 import android.util.Log
 import androidx.core.net.toUri
 import androidx.paging.PagingSource
@@ -90,7 +92,10 @@ class AppManager(private val context: Context) {
                     } else {
                         packageManager.getPackageInfo(packageName, flags)
                     }
-                    mapToApp(packageInfo)?.let { app -> appDao.insert(listOf(app)) }
+                    val launcherPackages = getLauncherPackages(packageName)
+                    mapToApp(packageInfo, launcherPackages)?.let { app ->
+                        appDao.insert(listOf(app))
+                    }
                 } catch (e: PackageManager.NameNotFoundException) {
                     Log.w(TAG, "Package not found: $packageName", e)
                 }
@@ -113,7 +118,8 @@ class AppManager(private val context: Context) {
             packageManager.getInstalledPackages(flags)
         }
 
-        val apps = packages.mapNotNull { packageInfo -> mapToApp(packageInfo) }
+        val launcherPackages = getLauncherPackages()
+        val apps = packages.mapNotNull { packageInfo -> mapToApp(packageInfo, launcherPackages) }
         val existingPackages = appDao.packages().toSet()
         val packagesToDelete = existingPackages - apps.map { it.packageName }.toSet()
 
@@ -179,6 +185,26 @@ class AppManager(private val context: Context) {
             (flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
     }
 
+    /**
+     * Packages with a launcher icon, or null if unknown.
+     */
+    private fun getLauncherPackages(packageName: String? = null): Set<String>? {
+        val launcherApps = context.getSystemService(LauncherApps::class.java) ?: return null
+        val activities = try {
+            launcherApps.getActivityList(packageName, Process.myUserHandle())
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Failed to query launcher activities", e)
+            return null
+        }
+
+        val packages = activities
+            .filterNot { it.componentName.className == SYNTHETIC_APP_DETAILS_ACTIVITY }
+            .mapTo(HashSet()) { it.componentName.packageName }
+
+        // An empty full scan means the query failed.
+        return if (packageName == null && packages.isEmpty()) null else packages
+    }
+
     private fun getInstalledBrowserPackages(): List<String> {
         val queryBrowsersIntent = Intent()
             .setAction(Intent.ACTION_VIEW)
@@ -200,20 +226,21 @@ class AppManager(private val context: Context) {
         return browserPackageNames
     }
 
-    private fun mapToApp(packageInfo: PackageInfo): App? {
+    private fun mapToApp(packageInfo: PackageInfo, launcherPackages: Set<String>?): App? {
         if (packageInfo.packageName == context.packageName) return null
         if (packageInfo.requestedPermissions?.contains(INTERNET) != true) return null
         val applicationInfo = packageInfo.applicationInfo ?: return null
+
         return App(
             packageName = packageInfo.packageName,
             name = applicationInfo.loadLabel(packageManager).toString(),
             uid = applicationInfo.uid,
-            category = when {
-                isValidTorPoweredApp(packageInfo.packageName) -> Category.TOR
-                browserPackages.contains(packageInfo.packageName) -> Category.BROWSER
-                isSystemApp(packageInfo) -> Category.SYSTEM
-                else -> Category.OTHER
-            },
+            category = classify(
+                isTorPoweredApp = isValidTorPoweredApp(packageInfo.packageName),
+                isBrowser = browserPackages.contains(packageInfo.packageName),
+                hasLauncherActivity = launcherPackages?.contains(packageInfo.packageName),
+                isSystemApp = isSystemApp(packageInfo)
+            ),
             isRoutingEnabled = true
         )
     }
@@ -237,6 +264,27 @@ class AppManager(private val context: Context) {
     }
 
     companion object {
+        // Stand-in LauncherApps returns for apps without a launcher icon (Android 10+)
+        private const val SYNTHETIC_APP_DETAILS_ACTIVITY = "android.app.AppDetailsActivity"
+
+        /**
+         * Apps without a launcher icon go to [Category.SYSTEM], even without FLAG_SYSTEM.
+         * Falls back to [isSystemApp] when [hasLauncherActivity] is unknown.
+         */
+        internal fun classify(
+            isTorPoweredApp: Boolean,
+            isBrowser: Boolean,
+            hasLauncherActivity: Boolean?,
+            isSystemApp: Boolean
+        ): Category = when {
+            isTorPoweredApp -> Category.TOR
+            isBrowser -> Category.BROWSER
+            hasLauncherActivity == true -> Category.OTHER
+            hasLauncherActivity == false -> Category.SYSTEM
+            isSystemApp -> Category.SYSTEM
+            else -> Category.OTHER
+        }
+
         private val TOR_POWERED_APP_PACKAGE_NAMES: Map<String, List<String>> = hashMapOf(
             // cwtch
             Pair(

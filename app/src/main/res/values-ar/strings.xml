@@ -156,7 +156,6 @@
     <string name="get_new_bridges_description">بما أن عناوين الجسور غير عمومية، ستحتاج إلى طلب واحد من مشروع تور.</string>
     <string name="use_bridges">احفظ الجسور</string>
     <string name="exit_location_safest">آمن للغاية</string>
-    <string name="app_routing_system_apps">تطبيقات النظام</string>
     <string name="app_routing_show_apps">أظهِر %1$s تطبيقا</string>
     <string name="app_routing_hide_apps">أخفِ %1$s تطبيقا</string>
     <string name="advanced">متقدم</string>

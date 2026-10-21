@@ -152,7 +152,6 @@
     <string name="current_state">当前状态：</string>
     <string name="app_routing_hide_apps">隐藏 %1$s 个应用</string>
     <string name="exit_location_safest">最安全</string>
-    <string name="app_routing_system_apps">系统应用</string>
     <string name="app_routing_show_apps">显示 %1$s 个应用</string>
     <string name="advanced">高级</string>
     <string name="privacy_policy">隐私政策</string>
