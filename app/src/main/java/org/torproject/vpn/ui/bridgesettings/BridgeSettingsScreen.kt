@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.fastForEach
 import androidx.core.graphics.drawable.toBitmap
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.bridgesettings.model.BridgeBotType
@@ -211,7 +212,7 @@ fun BridgeSettingsScreen(
                 onClick = onNavigateToBridgeBot
             )
 
-            state.appDrawables.forEach { (botType, drawable) ->
+            state.appDrawables.fastForEach { (botType, drawable) ->
                 val title = stringResource(botType.titleRes)
                 val subtitle = when (botType) {
                     BridgeBotType.Telegram -> stringResource(
@@ -341,6 +342,7 @@ private fun EntryCardItem(
             ) {
                 if (leadingIcon != null) {
                     Icon(
+                        modifier = Modifier.size(32.dp),
                         painter = leadingIcon,
                         contentDescription = null,
                         tint = Color.Unspecified
