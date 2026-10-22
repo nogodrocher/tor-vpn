@@ -9,7 +9,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -21,7 +20,6 @@ import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.vpn.VpnStatusObservable
 
-@OptIn(ExperimentalCoroutinesApi::class)
 class BridgeLinesViewModelTest {
 
     private val dispatcher = UnconfinedTestDispatcher()
@@ -126,6 +124,36 @@ class BridgeLinesViewModelTest {
         verify { preferenceHelper.bridgeLines = emptyList() }
         verify { preferenceHelper.bridgeType = BridgeType.None }
         assertTrue(viewModel.state.value.isSaveSuccess)
+    }
+
+    @Test
+    fun saveEnabled_allBridgesRemoved_staysEnabledToClearSavedBridges() = runTest(dispatcher) {
+        viewModel.onEvent(BridgeLinesViewModel.Event.RemoveBridgeLine(validBridge))
+
+        assertTrue(viewModel.state.value.isSaveEnabled)
+    }
+
+    @Test
+    fun saveEnabled_noSavedBridges_disabledUntilInputOrBridgeAdded() = runTest(dispatcher) {
+        every { preferenceHelper.bridgeLines } returns emptyList()
+        val viewModel = BridgeLinesViewModel(preferenceHelper = preferenceHelper, startVpn = {})
+
+        assertFalse(viewModel.state.value.isSaveEnabled)
+
+        viewModel.onEvent(BridgeLinesViewModel.Event.UpdateInputText("   "))
+        assertFalse(viewModel.state.value.isSaveEnabled)
+
+        viewModel.onEvent(BridgeLinesViewModel.Event.UpdateInputText("obfs4"))
+        assertTrue(viewModel.state.value.isSaveEnabled)
+
+        viewModel.onEvent(BridgeLinesViewModel.Event.UpdateInputText(""))
+        assertFalse(viewModel.state.value.isSaveEnabled)
+
+        viewModel.onEvent(BridgeLinesViewModel.Event.AddBridgeLine(validBridge))
+        assertTrue(viewModel.state.value.isSaveEnabled)
+
+        viewModel.onEvent(BridgeLinesViewModel.Event.RemoveBridgeLine(validBridge))
+        assertFalse(viewModel.state.value.isSaveEnabled)
     }
 
     @Test

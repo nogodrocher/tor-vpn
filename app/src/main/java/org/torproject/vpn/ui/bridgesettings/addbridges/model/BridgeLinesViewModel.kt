@@ -22,7 +22,9 @@ class BridgeLinesViewModel(
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(
-        State(bridgeLines = preferenceHelper.bridgeLines.distinct())
+        preferenceHelper.bridgeLines.distinct().let { savedLines ->
+            State(bridgeLines = savedLines, hasSavedBridges = savedLines.isNotEmpty())
+        }
     )
     val state: StateFlow<State> = _state.asStateFlow()
 
@@ -171,8 +173,7 @@ class BridgeLinesViewModel(
             currentState.copy(
                 bridgeLines = lines,
                 helperText = helperText,
-                hasError = hasError,
-                isSaveEnabled = !hasError
+                hasError = hasError
             )
         }
     }
@@ -212,10 +213,15 @@ class BridgeLinesViewModel(
         val currentInputText: String = "",
         val helperText: HelperText = HelperText.Empty,
         val hasError: Boolean = false,
-        val isSaveEnabled: Boolean = true,
+        val hasSavedBridges: Boolean = false,
         val showDuplicateSnackbar: Boolean = false,
         val isSaveSuccess: Boolean = false
-    )
+    ) {
+        // Saving an empty list clears the saved bridges, so it is only allowed when there are some
+        val isSaveEnabled: Boolean
+            get() = !hasError &&
+                (bridgeLines.isNotEmpty() || currentInputText.isNotBlank() || hasSavedBridges)
+    }
 
     sealed interface Event {
         data class UpdateInputText(val text: String) : Event

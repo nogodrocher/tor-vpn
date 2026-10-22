@@ -9,7 +9,6 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -44,10 +43,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
@@ -60,6 +64,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.flow.drop
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.bridgesettings.addbridges.model.BridgeLinesViewModel
 import org.torproject.vpn.ui.composable.TopAppBar
@@ -67,7 +72,6 @@ import org.torproject.vpn.ui.preview.ThemePreviewProvider
 import org.torproject.vpn.utils.getBridgeTypeLabelRes
 import org.torproject.vpn.utils.isValidBridgeLine
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BridgeLinesScreen(
     state: BridgeLinesViewModel.State,
@@ -162,18 +166,36 @@ fun BridgeLinesScreen(
     }
 }
 
+/**
+ * Input field for entering and managing bridge lines.
+ *
+ * Uses [BasicTextField] instead of [androidx.compose.material3.OutlinedTextField] because the container
+ * requires a custom layout that hosts both a scrollable list of parsed bridge line chips ([BridgeLineChip])
+ * and the active text input within a single outlined box.
+ */
 @Composable
 private fun BridgeLinesInput(
     state: BridgeLinesViewModel.State,
     isLandscape: Boolean,
     onEvent: (BridgeLinesViewModel.Event) -> Unit
 ) {
+    val focusRequester = remember { FocusRequester() }
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
     val chipsScrollState = rememberScrollState()
 
+    var wasFocused by rememberSaveable { mutableStateOf(false) }
     var inputHeight by remember { mutableIntStateOf(0) }
+
+    // Restore focus if the input was focused before rotation, then keep the saved state in sync.
+    // The initial unfocused value is skipped so it does not overwrite the restored state
+    LaunchedEffect(Unit) {
+        if (wasFocused) {
+            focusRequester.requestFocus()
+        }
+        snapshotFlow { isFocused }.drop(1).collect { wasFocused = it }
+    }
 
     // Landscape has little vertical room, so the field starts compact and grows with its content
     val minFieldHeight = if (isLandscape) 64.dp else 150.dp
@@ -204,6 +226,7 @@ private fun BridgeLinesInput(
         },
         modifier = Modifier
             .fillMaxWidth()
+            .focusRequester(focusRequester)
             .padding(horizontal = 8.dp),
         interactionSource = interactionSource,
         textStyle = MaterialTheme.typography.bodyMedium.copy(
@@ -218,15 +241,15 @@ private fun BridgeLinesInput(
                 Box {
                     Column(
                         modifier = Modifier
-                            .padding(top = 10.dp)
+                            .padding(top = 8.dp)
                             .fillMaxWidth()
                             .heightIn(min = minFieldHeight, max = 200.dp)
                             .border(
                                 border = BorderStroke(1.dp, borderColor),
-                                shape = RoundedCornerShape(12.dp)
+                                shape = RoundedCornerShape(8.dp)
                             )
                             .padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         if (state.bridgeLines.isNotEmpty()) {
                             // Chips take the space left by the input line and scroll once they
@@ -234,8 +257,7 @@ private fun BridgeLinesInput(
                             Column(
                                 modifier = Modifier
                                     .weight(1f, fill = false)
-                                    .verticalScroll(chipsScrollState),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    .verticalScroll(chipsScrollState)
                             ) {
                                 for (line in state.bridgeLines) {
                                     BridgeLineChip(
@@ -358,13 +380,12 @@ private fun BridgeLineChip(line: String, onClick: () -> Unit, onCloseClick: () -
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(8.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer
+            .clickable(onClick = onClick)
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier.padding(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
                 text = line,
@@ -380,7 +401,7 @@ private fun BridgeLineChip(line: String, onClick: () -> Unit, onCloseClick: () -
             ) {
                 Icon(
                     painter = painterResource(
-                        if (isValid) R.drawable.ic_x else R.drawable.warning_circle_fill
+                        if (isValid) R.drawable.ic_x_circle else R.drawable.warning_circle_fill
                     ),
                     contentDescription = stringResource(R.string.remove_bridge),
                     tint = if (isValid) {
@@ -429,8 +450,7 @@ private fun BridgeLinesScreenErrorPreview() {
                 "invalid_bridge_line"
             ),
             helperText = BridgeLinesViewModel.HelperText.InvalidBridges(1, 2),
-            hasError = true,
-            isSaveEnabled = false
+            hasError = true
         )
     )
 }

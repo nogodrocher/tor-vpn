@@ -1,7 +1,7 @@
 package org.torproject.vpn.ui.bridgesettings.addbridges
 
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -15,7 +15,6 @@ import org.torproject.vpn.R
 import org.torproject.vpn.ui.bridgesettings.addbridges.model.BridgeLinesViewModel
 import org.torproject.vpn.utils.getString
 
-@OptIn(ExperimentalTestApi::class)
 class BridgeLinesScreenTest {
 
     @Test
@@ -103,7 +102,7 @@ class BridgeLinesScreenTest {
         var receivedEvent: BridgeLinesViewModel.Event? = null
         val state = BridgeLinesViewModel.State(
             bridgeLines = emptyList(),
-            isSaveEnabled = true
+            hasSavedBridges = true
         )
 
         setContent {
@@ -116,6 +115,29 @@ class BridgeLinesScreenTest {
         onNodeWithText(getString(R.string.action_save)).performClick()
 
         assertEquals(BridgeLinesViewModel.Event.Save, receivedEvent)
+    }
+
+    @Test
+    fun emptyState_withoutSavedBridges_disablesSaveButton() = runComposeUiTest {
+        setContent {
+            BridgeLinesScreen(state = BridgeLinesViewModel.State())
+        }
+
+        onNodeWithText(getString(R.string.action_save)).assertIsNotEnabled()
+    }
+
+    @Test
+    fun invalidBridgeLine_disablesSaveButton() = runComposeUiTest {
+        val state = BridgeLinesViewModel.State(
+            bridgeLines = listOf("invalid_bridge_format"),
+            hasError = true
+        )
+
+        setContent {
+            BridgeLinesScreen(state = state)
+        }
+
+        onNodeWithText(getString(R.string.action_save)).assertIsNotEnabled()
     }
 
     @Test
