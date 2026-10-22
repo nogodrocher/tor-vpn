@@ -121,8 +121,9 @@ dependencies {
     testImplementation(libs.bundles.test)
 
     debugImplementation(libs.bundles.debug)
-    "stagingImplementation"(libs.bundles.staging)
-    releaseImplementation(libs.bundles.release)
+
+    // Onionmasq
+    implementation(libs.torproject.onionmasq)
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))
