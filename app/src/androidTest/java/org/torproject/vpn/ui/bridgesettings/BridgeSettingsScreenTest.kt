@@ -1,6 +1,5 @@
 package org.torproject.vpn.ui.bridgesettings
 
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -15,7 +14,6 @@ import org.torproject.vpn.ui.bridgesettings.model.BridgeSettingsViewModel
 import org.torproject.vpn.utils.PreferenceHelper.Companion.BridgeType
 import org.torproject.vpn.utils.getString
 
-@OptIn(ExperimentalTestApi::class)
 class BridgeSettingsScreenTest {
 
     @Test
