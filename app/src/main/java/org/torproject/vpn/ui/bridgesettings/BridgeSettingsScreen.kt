@@ -2,13 +2,11 @@ package org.torproject.vpn.ui.bridgesettings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -18,13 +16,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -116,8 +114,7 @@ fun BridgeSettingsScreen(
                 selected = state.bridgeType == BridgeType.None,
                 onClick = {
                     onEvent(BridgeSettingsViewModel.Event.SelectBridgeType(BridgeType.None))
-                },
-                modifier = Modifier.padding(vertical = 8.dp)
+                }
             )
 
             // obfs4
@@ -127,8 +124,7 @@ fun BridgeSettingsScreen(
                 selected = state.bridgeType == BridgeType.Obfs4,
                 onClick = {
                     onEvent(BridgeSettingsViewModel.Event.SelectBridgeType(BridgeType.Obfs4))
-                },
-                modifier = Modifier.padding(vertical = 8.dp)
+                }
             )
 
             // Snowflake
@@ -138,8 +134,7 @@ fun BridgeSettingsScreen(
                 selected = state.bridgeType == BridgeType.Snowflake,
                 onClick = {
                     onEvent(BridgeSettingsViewModel.Event.SelectBridgeType(BridgeType.Snowflake))
-                },
-                modifier = Modifier.padding(vertical = 8.dp)
+                }
             )
 
             // Manual / Added by you
@@ -193,14 +188,14 @@ fun BridgeSettingsScreen(
                 text = stringResource(R.string.get_new_bridges),
 
                 style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 overflow = TextOverflow.Ellipsis,
                 color = MaterialTheme.colorScheme.primary
             )
 
             Text(
                 text = stringResource(R.string.get_new_bridges_description),
-                modifier = Modifier.padding(horizontal = 16.dp),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 style = MaterialTheme.typography.bodyMedium
             )
 
@@ -249,70 +244,59 @@ private fun BridgeOptionItem(
     onClick: () -> Unit,
     onEditClick: () -> Unit = {}
 ) {
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-    ) {
-        Row(
-            modifier = Modifier
-                .padding(vertical = 6.dp)
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Row(
-                modifier = Modifier.weight(1f),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                if (leadingIcon != null) {
-                    Icon(
-                        painter = leadingIcon,
-                        contentDescription = null,
-                        modifier = Modifier
-                            .padding(12.dp)
-                            .size(24.dp),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                } else {
-                    RadioButton(
-                        selected = selected,
-                        onClick = onClick
-                    )
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleSmall,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            if (showEditIcon) {
-                Box(
+    ListItem(
+        modifier = modifier.clickable(onClick = onClick),
+        leadingContent = {
+            if (leadingIcon != null) {
+                Icon(
+                    painter = leadingIcon,
+                    contentDescription = null,
                     modifier = Modifier
-                        .height(32.dp)
-                        .width(2.dp)
-                        .background(MaterialTheme.colorScheme.onSurfaceVariant)
+                        .size(24.dp)
                 )
-                IconButton(onClick = onEditClick) {
-                    Icon(
-                        painter = painterResource(R.drawable.pencil),
-                        contentDescription = stringResource(R.string.edit_bridges),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+            } else {
+                RadioButton(
+                    modifier = Modifier.size(24.dp),
+                    selected = selected,
+                    onClick = null
+                )
+            }
+        },
+        content = {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        },
+        supportingContent = {
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        },
+        trailingContent = {
+            if (showEditIcon) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .width(2.dp)
+                            .background(MaterialTheme.colorScheme.onSurfaceVariant)
                     )
+                    IconButton(onClick = onEditClick) {
+                        Icon(
+                            painter = painterResource(R.drawable.pencil),
+                            contentDescription = stringResource(R.string.edit_bridges),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
         }
-    }
+    )
 }
 
 @Composable
@@ -323,22 +307,12 @@ private fun EntryCardItem(
     isExternal: Boolean = false,
     onClick: () -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Row(
-            modifier = Modifier.weight(1f),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
+    ListItem(
+        modifier = Modifier.clickable(onClick = onClick),
+        leadingContent = {
             if (leadingIcon != null) {
                 Icon(
-                    modifier = Modifier.size(32.dp),
+                    modifier = Modifier.size(40.dp),
                     painter = leadingIcon,
                     contentDescription = null,
                     tint = Color.Unspecified
@@ -346,37 +320,39 @@ private fun EntryCardItem(
             } else {
                 Box(
                     modifier = Modifier
-                        .size(32.dp)
+                        .size(40.dp)
                         .background(
                             color = MaterialTheme.colorScheme.primary,
                             shape = CircleShape
                         )
                 )
             }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = title,
-
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = subtitle,
-
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
+        },
+        overlineContent = {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        },
+        content = {
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
+        trailingContent = {
+            if (isExternal) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_arrow_up_right),
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
-        if (isExternal) {
-            Icon(
-                painter = painterResource(R.drawable.ic_arrow_up_right),
-                contentDescription = null,
-                modifier = Modifier.size(20.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
+    )
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
