@@ -17,6 +17,7 @@ import org.torproject.vpn.ui.appdetail.AppDetailScreen
 import org.torproject.vpn.ui.approuting.AppRoutingScreen
 import org.torproject.vpn.ui.appsearch.AppSearchScreen
 import org.torproject.vpn.ui.bridgebot.BridgeBotScreen
+import org.torproject.vpn.ui.bridgesettings.BridgeSettingsScreen
 import org.torproject.vpn.ui.bridgesettings.addbridges.BridgeLinesScreen
 import org.torproject.vpn.ui.exitselection.ExitSelectionScreen
 import org.torproject.vpn.ui.iconsetting.IconSettingScreen
@@ -151,7 +152,7 @@ fun NavDisplay(
                     appContainer.bridgeSettingsViewModel()
                 }
                 val state by viewModel.state.collectAsStateWithLifecycle()
-                org.torproject.vpn.ui.bridgesettings.BridgeSettingsScreen(
+                BridgeSettingsScreen(
                     state = state,
                     onEvent = viewModel::onEvent,
                     onNavigateUp = ::onNavigateUp,

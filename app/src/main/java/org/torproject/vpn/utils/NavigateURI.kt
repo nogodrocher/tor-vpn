@@ -16,8 +16,8 @@ class NavigateURI(private val context: Context) {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             context.startActivity(intent)
-        } catch (e: ActivityNotFoundException) {
-            LogObservable.getInstance().addLog("No handler found: ${e.message}")
+        } catch (exception: ActivityNotFoundException) {
+            LogObservable.getInstance().addLog("No handler found: ${exception.message}")
             // TODO: message should be more generic
             Toast.makeText(
                 context,
