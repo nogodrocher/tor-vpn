@@ -9,6 +9,7 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
@@ -471,6 +472,24 @@ fun setupFragmentContainerInsets(
 /**
  * Loads icon for the given package as bitmap
  */
+fun getIconBitmapForPackage(packageName: String, context: Context): Bitmap {
+    return try {
+        val packageInfo = context.packageManager.getPackageInfo(packageName, 0)
+        val icon = packageInfo.applicationInfo!!.loadIcon(context.packageManager)
+        if (icon.intrinsicWidth > 0 && icon.intrinsicHeight > 0) {
+            icon.toBitmap(96, 96)
+        } else {
+            context.packageManager.defaultActivityIcon.toBitmap(96, 96)
+        }
+    } catch (exception: Exception) {
+        Log.e(TAG, "Failed to get icon for package!", exception)
+        context.packageManager.defaultActivityIcon.toBitmap(96, 96)
+    }
+}
+
+/**
+ * Loads icon for the given package as ImageBitmap
+ */
 @Composable
 fun getIconForPackage(
     packageName: String,
@@ -483,18 +502,7 @@ fun getIconForPackage(
         }.asImageBitmap()
     }
 
-    return try {
-        val packageInfo = context.packageManager.getPackageInfo(packageName, 0)
-        val icon = packageInfo.applicationInfo!!.loadIcon(context.packageManager)
-        if (icon.intrinsicWidth > 0 && icon.intrinsicHeight > 0) {
-            icon.toBitmap(96, 96)
-        } else {
-            context.packageManager.defaultActivityIcon.toBitmap(96, 96)
-        }
-    } catch (exception: Exception) {
-        Log.e(TAG, "Failed to get icon for package!", exception)
-        context.packageManager.defaultActivityIcon.toBitmap(96, 96)
-    }.asImageBitmap()
+    return getIconBitmapForPackage(packageName, context).asImageBitmap()
 }
 
 /**
