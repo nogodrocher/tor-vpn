@@ -115,6 +115,7 @@ class AppSearchScreenTest {
             )
         }
 
+        waitForIdle()
         onNodeWithText(
             getString(R.string.action_clear_all)
         ).performClick()

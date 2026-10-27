@@ -122,7 +122,8 @@ class BridgeSettingsScreenTest {
         }
 
         onNodeWithText(getString(R.string.added_by_you)).assertIsDisplayed()
-        onNodeWithContentDescription("Edit").performClick()
+        waitForIdle()
+        onNodeWithContentDescription(getString(R.string.edit_bridges)).performClick()
         assertTrue(navigated)
 
         onNodeWithText(getString(R.string.added_by_you)).performClick()
