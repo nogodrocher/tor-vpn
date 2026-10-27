@@ -7,12 +7,16 @@ import org.torproject.vpn.ui.bridgesettings.model.BridgeBotType
 
 class GetBridgeBotAppDrawable(private val context: Context) {
 
-    operator fun invoke(): List<Pair<BridgeBotType, Drawable?>> {
+    operator fun invoke(): List<Pair<BridgeBotType, Drawable>> {
         return listOf(
-            BridgeBotType.Email to getDrawable(BridgeBotType.Email.uri),
-            BridgeBotType.WebBrowser to getDrawable(BridgeBotType.WebBrowser.uri),
-            BridgeBotType.Telegram to getDrawable(BridgeBotType.Telegram.uri)
-        )
+            BridgeBotType.Email,
+            BridgeBotType.WebBrowser,
+            BridgeBotType.Telegram
+        ).mapNotNull { botType ->
+            getDrawable(botType.uri)?.let { drawable ->
+                botType to drawable
+            }
+        }
     }
 
     private fun getDrawable(uri: String): Drawable? {

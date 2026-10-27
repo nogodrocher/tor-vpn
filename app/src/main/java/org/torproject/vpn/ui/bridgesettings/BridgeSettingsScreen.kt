@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -217,7 +216,7 @@ fun BridgeSettingsScreen(
                     else -> botType.handle
                 }
                 val painter = remember(drawable) {
-                    drawable?.toBitmap(96, 96)?.asImageBitmap()?.let { BitmapPainter(it) }
+                    drawable.toBitmap(96, 96).asImageBitmap().let { BitmapPainter(it) }
                 }
 
                 EntryCardItem(
@@ -303,30 +302,19 @@ private fun BridgeOptionItem(
 private fun EntryCardItem(
     title: String,
     subtitle: String,
-    leadingIcon: Painter? = null,
+    leadingIcon: Painter,
     isExternal: Boolean = false,
     onClick: () -> Unit
 ) {
     ListItem(
         modifier = Modifier.clickable(onClick = onClick),
         leadingContent = {
-            if (leadingIcon != null) {
-                Icon(
-                    modifier = Modifier.size(40.dp),
-                    painter = leadingIcon,
-                    contentDescription = null,
-                    tint = Color.Unspecified
-                )
-            } else {
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .background(
-                            color = MaterialTheme.colorScheme.primary,
-                            shape = CircleShape
-                        )
-                )
-            }
+            Icon(
+                modifier = Modifier.size(40.dp),
+                painter = leadingIcon,
+                contentDescription = null,
+                tint = Color.Unspecified
+            )
         },
         overlineContent = {
             Text(

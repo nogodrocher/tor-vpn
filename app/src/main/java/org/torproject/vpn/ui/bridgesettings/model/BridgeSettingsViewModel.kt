@@ -69,7 +69,7 @@ class BridgeSettingsViewModel(
 
         events
             .filterIsInstance<Event.OpenBot>()
-            .onEach { navigateURI(it.botType.uri) }
+            .onEach { navigateURI(it.botType.uri, it.botType.errorMessageRes) }
             .launchIn(viewModelScope)
 
         events
@@ -111,7 +111,7 @@ class BridgeSettingsViewModel(
     data class State(
         val bridgeType: BridgeType = BridgeType.None,
         val bridgeLines: List<String> = emptyList(),
-        val appDrawables: List<Pair<BridgeBotType, Drawable?>> = emptyList(),
+        val appDrawables: List<Pair<BridgeBotType, Drawable>> = emptyList(),
         val showBridgesAddedSnackbar: Boolean = false
     ) {
         val isManualOptionVisible: Boolean

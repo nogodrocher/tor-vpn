@@ -1,6 +1,7 @@
 package org.torproject.vpn.ui.bridgesettings.model
 
 import android.content.SharedPreferences
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
@@ -133,13 +134,15 @@ class BridgeSettingsViewModelTest {
     @Test
     fun botEvents_triggersNavigateURI() = runTest(dispatcher) {
         viewModel.onEvent(BridgeSettingsViewModel.Event.OpenBot(BridgeBotType.Email))
-        verify { navigateURI(BridgeBotType.Email.uri) }
+        coVerify { navigateURI(BridgeBotType.Email.uri, BridgeBotType.Email.errorMessageRes) }
 
         viewModel.onEvent(BridgeSettingsViewModel.Event.OpenBot(BridgeBotType.WebBrowser))
-        verify { navigateURI(BridgeBotType.WebBrowser.uri) }
+        coVerify {
+            navigateURI(BridgeBotType.WebBrowser.uri, BridgeBotType.WebBrowser.errorMessageRes)
+        }
 
         viewModel.onEvent(BridgeSettingsViewModel.Event.OpenBot(BridgeBotType.Telegram))
-        verify { navigateURI(BridgeBotType.Telegram.uri) }
+        coVerify { navigateURI(BridgeBotType.Telegram.uri, BridgeBotType.Telegram.errorMessageRes) }
     }
 
     @Test

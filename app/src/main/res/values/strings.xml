@@ -239,6 +239,8 @@
 
     <string name="accessibility_back_button">Back</string>
     <string name="error_no_email_client">No email client found.</string>
+    <string name="error_no_browser">No web browser found.</string>
+    <string name="error_no_telegram_app">Telegram app not found.</string>
     <string name="error_loading_apps">Couldn\'t load app list</string>
     <string name="error_loading_apps_body">Showing cached results instead. Some apps may be missing or outdated.</string>
     <string name="retry">Retry</string>

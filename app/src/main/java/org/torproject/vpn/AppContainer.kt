@@ -45,7 +45,13 @@ class AppContainer(
 
     val preferenceHelper by lazy { PreferenceHelper(app) }
     val getBridgeBotAppDrawable by lazy { GetBridgeBotAppDrawable(app) }
-    val navigateURI by lazy { NavigateURI(app) }
+    val navigateURI by lazy {
+        NavigateURI(
+            context = app,
+            snackBarHostState = snackBarHostState,
+            backgroundContext = backgroundContext
+        )
+    }
 
     val setLauncherIcon by lazy {
         SetLauncherIcon(

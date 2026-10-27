@@ -1,5 +1,7 @@
 package org.torproject.vpn.ui.bridgesettings
 
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -134,12 +136,13 @@ class BridgeSettingsScreenTest {
     fun botAndAppDrawablesItems_click_triggersCallbacksAndEmitsEvents() = runComposeUiTest {
         var navigatedToBot = false
         val events = mutableListOf<BridgeSettingsViewModel.Event>()
+        val dummyDrawable = ColorDrawable(Color.TRANSPARENT)
         val state = BridgeSettingsViewModel.State(
             appDrawables = listOf(
-                BridgeBotType.Email to null,
-                BridgeBotType.WebBrowser to null,
-                BridgeBotType.Telegram to null
-            )
+                BridgeBotType.Email,
+                BridgeBotType.WebBrowser,
+                BridgeBotType.Telegram
+            ).map { it to dummyDrawable }
         )
 
         setContent {
