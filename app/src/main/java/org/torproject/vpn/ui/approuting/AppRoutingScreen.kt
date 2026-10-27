@@ -106,13 +106,6 @@ fun ScreenContent(
     onExpandCategory: (category: Category, expanded: Boolean) -> Unit = { _, _ -> },
     onNavigateToSearch: () -> Unit = {}
 ) {
-    /*
-     * For some reason paging3 frequently out-of-nowhere invalidates the list which causes
-     * the loading animation to play again even if the keys are same causing a glitching effect.
-     *
-     * Save the initial loading state to make sure we don't replay the loading animation again.
-     */
-    var initialLoad by rememberSaveable { mutableStateOf(true) }
     var shouldShowRefreshDialog by rememberSaveable { mutableStateOf(false) }
     val layoutDirection = LocalLayoutDirection.current
 
@@ -179,7 +172,7 @@ fun ScreenContent(
         }
     ) { paddingValues ->
         when {
-            nonTorApps.loadState.refresh is LoadState.Loading && initialLoad -> {
+            nonTorApps.loadState.refresh is LoadState.Loading && nonTorApps.itemCount == 0 -> {
                 ContainedLoadingIndicator()
             }
 
@@ -196,8 +189,6 @@ fun ScreenContent(
                         bottom = paddingValues.calculateBottomPadding()
                     )
                 ) {
-                    initialLoad = false
-
                     item(key = "ProtectHeader") {
                         ProtectHeader()
                     }

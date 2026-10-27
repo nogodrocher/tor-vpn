@@ -10,9 +10,9 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
@@ -22,7 +22,6 @@ import org.torproject.onionmasq.OnionMasq
 import org.torproject.onionmasq.errors.ProxyStoppedException
 import org.torproject.vpn.database.app.App
 import org.torproject.vpn.database.app.Category
-import org.torproject.vpn.paging.PagingItem
 import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.distinctPagedFlow
 import org.torproject.vpn.vpn.ConnectionState
@@ -81,22 +80,23 @@ class AppRoutingViewModel(
     val torApps = distinctPagedFlow { appManager.pagedTorApps }
         .cachedIn(viewModelScope)
 
-    val nonTorApps = distinctPagedFlow { appManager.pagedNonTorApps }
-        .map { pagingData ->
-            pagingData.insertSeparators<App, PagingItem> { before, after ->
-                if (after == null) return@insertSeparators null
-                if (before?.category != after.category) after.category else null
-            }
+    val nonTorApps = state.map { it.categoryExpansionState }.distinctUntilChanged()
+        .flatMapLatest { expansionMap ->
+            distinctPagedFlow { appManager.pagedNonTorApps }
+                .map { pagingData ->
+                    pagingData
+                        .insertSeparators { before, after ->
+                            if (after == null) return@insertSeparators null
+                            if (before?.category != after.category) after.category else null
+                        }
+                        .filter { pagingItem ->
+                            if (pagingItem !is App) return@filter true
+                            !pagingItem.category.canExpand ||
+                                expansionMap.getValue(pagingItem.category)
+                        }
+                }
         }
         .cachedIn(viewModelScope)
-        .combine(
-            state.map { it.categoryExpansionState }.distinctUntilChanged()
-        ) { pagingData, expansionMap ->
-            pagingData.filter { pagingItem ->
-                if (pagingItem !is App) return@filter true
-                !pagingItem.category.canExpand || expansionMap.getValue(pagingItem.category)
-            }
-        }
 
     private suspend fun protectAllApps(enabled: Boolean) {
         appManager.protectAllApps(enabled)
