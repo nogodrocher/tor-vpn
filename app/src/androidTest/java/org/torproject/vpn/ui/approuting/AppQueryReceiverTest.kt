@@ -45,7 +45,12 @@ class AppQueryReceiverTest {
     @Test
     fun testOnReceive_packageAdded() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        val packageName = context.packageName // Use a real package name that exists on the device
+        val packageName = context.packageManager
+            .getInstalledPackages(android.content.pm.PackageManager.GET_PERMISSIONS)
+            .firstOrNull {
+                it.packageName != context.packageName &&
+                    it.requestedPermissions?.contains(android.Manifest.permission.INTERNET) == true
+            }?.packageName ?: "com.android.settings"
         val intent = Intent(Intent.ACTION_PACKAGE_ADDED).apply {
             data = Uri.parse("package:$packageName")
         }

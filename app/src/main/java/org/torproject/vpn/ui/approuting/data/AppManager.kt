@@ -201,6 +201,7 @@ class AppManager(private val context: Context) {
     }
 
     private fun mapToApp(packageInfo: PackageInfo): App? {
+        if (packageInfo.packageName == context.packageName) return null
         if (packageInfo.requestedPermissions?.contains(INTERNET) != true) return null
         val applicationInfo = packageInfo.applicationInfo ?: return null
         return App(

@@ -58,9 +58,10 @@ class AppManagerTest {
 
     @Test
     fun migrationKeepsAllAppsProtectedWhenProtectAllAppsIsSet() = runTest {
+        val testPackage = getTestPackage()
         preferenceHelper.shouldMigrateProtectedApps = true
         preferenceHelper.protectAllApps = true
-        preferenceHelper.protectedApps = mutableSetOf(context.packageName)
+        preferenceHelper.protectedApps = mutableSetOf(testPackage)
 
         appManager.updateAppDatabase()
 
@@ -82,33 +83,35 @@ class AppManagerTest {
 
     @Test
     fun migrationKeepsOnlySpecificAppsProtected() = runTest {
+        val testPackage = getTestPackage()
         preferenceHelper.shouldMigrateProtectedApps = true
         preferenceHelper.protectAllApps = false
         // pkg.not.installed is not in the database and must be ignored
-        preferenceHelper.protectedApps = mutableSetOf(context.packageName, "pkg.not.installed")
+        preferenceHelper.protectedApps = mutableSetOf(testPackage, "pkg.not.installed")
 
         appManager.updateAppDatabase()
 
         assertTrue(
-            "The app itself must be in the database",
-            appDao.packages().contains(context.packageName)
+            "An installed app must be in the database",
+            appDao.packages().contains(testPackage)
         )
-        assertEquals(setOf(context.packageName), protectedPackages())
+        assertEquals(setOf(testPackage), protectedPackages())
         assertFalse(preferenceHelper.shouldMigrateProtectedApps)
     }
 
     @Test
     fun migrationRunsOnlyOnce() = runTest {
+        val testPackage = getTestPackage()
         preferenceHelper.shouldMigrateProtectedApps = true
         preferenceHelper.protectAllApps = false
         preferenceHelper.protectedApps = mutableSetOf()
         appManager.updateAppDatabase()
 
         // User protects an app after the migration
-        appManager.protectApp(true, context.packageName)
+        appManager.protectApp(true, testPackage)
         appManager.updateAppDatabase()
 
-        assertEquals(setOf(context.packageName), protectedPackages())
+        assertEquals(setOf(testPackage), protectedPackages())
     }
 
     @Test
@@ -121,6 +124,19 @@ class AppManagerTest {
 
         assertEquals(appDao.packages().toSet(), protectedPackages())
     }
+
+    @Test
+    fun appItselfIsNotInAppDatabase() = runTest {
+        appManager.updateAppDatabase()
+
+        assertFalse(
+            "Tor VPN app itself must not be in the database",
+            appDao.packages().contains(context.packageName)
+        )
+    }
+
+    private fun getTestPackage(): String =
+        appDao.packages().firstOrNull { it != context.packageName } ?: "com.example.other"
 
     private fun protectedPackages(): Set<String> =
         appDao.protectedApps().map { it.packageName }.toSet()
