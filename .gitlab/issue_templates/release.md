@@ -28,6 +28,7 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
 - [ ] Update `scripts/onionmasq.hash`
   - update contents of this file to the `onionmasq` tag
   - NOTE: onionmasq.hash is actually a git reference, not specifically a hash
+- [ ] Update the minimum supported rust version if needed in `scripts/msrv.txt`
 - [ ] Update built-in bridges and translations with `scripts/pre_release.sh`
   - run `scripts/pre_release.sh`
   - NOTE: pulling down latest translations from weblate fails (as of December)
