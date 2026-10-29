@@ -75,7 +75,7 @@ if [ -f local.properties ]; then
 fi
 
 # F-Droid contributed second line disable of remote maven repos
-sed -i -e "s/gitlab.torproject.org.*'/maven.google.com'/" build.gradle
+sed -i 's|url = uri("https://gitlab.torproject.org[^"]*")|url = uri("https://maven.google.com")|g' settings.gradle.kts
 
 ./gradlew clean
 
@@ -90,8 +90,8 @@ cp app/build/outputs/bundle/release/app-release.aab build
 if [ -f local.properties.reproducible.pause ]; then
   mv local.properties.reproducible.pause local.properties
 fi
-# restore build.gradle after sed disabled remote repos
-git checkout build.gradle
+# restore settings.gradle.kts after sed disabled remote repos
+git checkout settings.gradle.kts
 
 
 
