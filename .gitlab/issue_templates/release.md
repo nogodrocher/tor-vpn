@@ -20,13 +20,13 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
 
 ### Vpn
 
-- [ ] Update version and version code in `app/build.gradle`
+- [ ] Update version and version code in `app/build.gradle.kts`
   - bump `android.defaultConfig.versionCode` by 1
   - update `android.defaultConfig.versionName` by whatever rules we have here?
 - [ ] Update deps in `gradle/libs.versions.toml`
-  - update `onionmasq-release/version` to match the above `onionmasq` tag
+  - update `onionmasq` under `[versions]` to match the above `onionmasq` `VERSION_NAME` (e.g. `1.10.0Beta`)
 - [ ] Update `scripts/onionmasq.hash`
-  - update contents of this file to the `onionmasq` tag
+  - update contents of this file to the `onionmasq` tag (e.g. `vpn-1.10.0Beta`)
   - NOTE: onionmasq.hash is actually a git reference, not specifically a hash
 - [ ] Update the minimum supported rust version if needed in `scripts/msrv.txt`
 - [ ] Update built-in bridges and translations with `scripts/pre_release.sh`
@@ -36,7 +36,7 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
     - the [work around](https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/scripts/pre_release.sh?ref_type=heads#L25) is to download the json files manually from [weblate](https://hosted.weblate.org/api/components/tor/tor-vpn/translations/) and run `python3 scripts/get-l10n.py deps/translation -f deps/weblate`
 - [ ] Update offline docs
     - Download `artifacts.zip` from https://gitlab.torproject.org/tpo/web/marble/support/-/artifacts from the latest `build` job
-    - run `scripts/update-offline-help.sh` with the `artifacts.zip` as an argument`
+    - run `scripts/update-offline-help.sh` with the `artifacts.zip` as an argument
 - [ ] Create merge-request with above changes
 - [ ] Merge
 
@@ -98,5 +98,4 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
       - Add 4 arch specific stanzas with the new `commit`, `versionName`, and `versionCode` (*note: the versionCode is unique per arch, `versionCode * 10 + archOffset`*)
       - Update `CurrentVersion` and `CurrentVersionCode` at the bottom
       - example: https://gitlab.com/fdroid/fdroiddata/-/commit/e4ad2e359bfa68e281d7590a9cbb0c1f2abc371b
-      - Update `CurrentVersion` and `CurrentVersionCode` at the bottom of the file
     - [ ] Create an MR
