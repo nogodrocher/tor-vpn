@@ -12,6 +12,13 @@ TMPDIR_EXTRACT="$(mktemp -d)"
 
 trap 'rm -rf "$TMPDIR_EXTRACT"' EXIT
 
+# GNU sed takes -i with no argument, BSD/macOS sed requires an (empty) backup suffix
+if sed --version >/dev/null 2>&1; then
+    SED_INPLACE=(sed -i)
+else
+    SED_INPLACE=(sed -i '')
+fi
+
 # Find all */tor-vpn/ paths in the zip (includes root and locale subdirs)
 TORVPN_PATTERNS=$(unzip -l "$ZIP_FILE" | grep '/tor-vpn/' | sed 's/.* public/public/' | sed 's|/tor-vpn/.*|/tor-vpn/*|' | grep -v "Archive: " | sort -u)
 
@@ -52,7 +59,7 @@ ASSET_BASE="file:///android_asset/help/offline"
 
 # Rewrite relative paths in HTML files to absolute WebView paths
 echo "Rewriting asset paths for Android WebView..."
-find "$OFFLINE_DIR" -name '*.html' -exec sed -i '' \
+find "$OFFLINE_DIR" -name '*.html' -exec "${SED_INPLACE[@]}" \
     -e "s|\.\./\(\.\./\)*css/|${ASSET_BASE}/css/|g" \
     -e "s|\.\./\(\.\./\)*fonts/|${ASSET_BASE}/fonts/|g" \
     -e "s|\.\./\(\.\./\)*images/|${ASSET_BASE}/images/|g" \
@@ -64,18 +71,18 @@ find "$OFFLINE_DIR" -name '*.html' -exec sed -i '' \
 
 # Replace first breadcrumb link href with "." (points outside offline content) in some cases
 echo "Replace support link to point to current dir"
-find "$OFFLINE_DIR" -name '*.html' -exec sed -i '' \
+find "$OFFLINE_DIR" -name '*.html' -exec "${SED_INPLACE[@]}" \
     '/<ol class="breadcrumb">/{N;N;s|href="[^"]*"|href="."|;}' \
     {} +
 
 # Replace href="../." with href="." (navigation links pointing outside offline content)
 echo "Fixing parent-dir navigation links..."
-find "$OFFLINE_DIR" -name '*.html' -exec sed -i '' \
+find "$OFFLINE_DIR" -name '*.html' -exec "${SED_INPLACE[@]}" \
     's|href="\.\./\."|href="."|g' \
     {} +
 
 # Rewrite font paths in CSS files
-find "$OFFLINE_DIR/css" -name '*.css' -exec sed -i '' \
+find "$OFFLINE_DIR/css" -name '*.css' -exec "${SED_INPLACE[@]}" \
     -e "s|url(\.\./\(\.\./\)*fonts/|url(${ASSET_BASE}/fonts/|g" \
     {} +
 
