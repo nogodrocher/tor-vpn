@@ -58,7 +58,7 @@ cargo clean
 cd android/OnionmasqAndroid
 ./gradlew clean
 ./gradlew :onionmasq:build
-./gradlew :onionmasq:publishLibraryReleasePublicationToMavenLocal
+./gradlew :onionmasq:publishReleasePublicationToMavenLocal
 cd ../..
 
 cd ../../
