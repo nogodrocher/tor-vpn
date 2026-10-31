@@ -20,23 +20,17 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
 
 ### Vpn
 
-- [ ] Update version and version code in `app/build.gradle.kts`
-  - bump `android.defaultConfig.versionCode` by 1
-  - update `android.defaultConfig.versionName` by whatever rules we have here?
-- [ ] Update deps in `gradle/libs.versions.toml`
-  - update `onionmasq` under `[versions]` to match the above `onionmasq` `VERSION_NAME` (e.g. `1.10.0Beta`)
-- [ ] Update `scripts/onionmasq.hash`
-  - update contents of this file to the `onionmasq` tag (e.g. `vpn-1.10.0Beta`)
-  - NOTE: onionmasq.hash is actually a git reference, not specifically a hash
-- [ ] Update the minimum supported rust version if needed in `scripts/msrv.txt`
-- [ ] Update built-in bridges and translations with `scripts/pre_release.sh`
-  - run `scripts/pre_release.sh`
-  - NOTE: pulling down latest translations from weblate fails (as of December)
+- [ ] Run `scripts/prepare_release.sh <$VERSION_NAME>` (e.g. `1.10.0Beta`, versionName by whatever rules we have here?)
+  - bumps `versionCode` by 1 and sets `versionName` in `app/build.gradle.kts`
+  - sets `onionmasq` in `gradle/libs.versions.toml` and the `onionmasq` tag in `scripts/onionmasq.hash` (pass `--onionmasq-version` if it differs from `$VERSION_NAME`)
+  - syncs `scripts/msrv.txt` with the `rust-version` of onionmasq's `crates/onionmasq-mobile/Cargo.toml`
+  - updates built-in bridges and translations with `scripts/pre_release.sh`
+  - downloads the latest [support site](https://gitlab.torproject.org/tpo/web/marble/support/-/artifacts) `build` artifacts and updates the offline docs with `scripts/update-offline-help.sh`
+  - see `scripts/prepare_release.sh --help` for skipping steps or using a local `artifacts.zip`
+  - NOTE: pulling down latest translations from weblate may fail (as of December)
     - We're using a report from Weblate to identify which of our translations are good
     - the [work around](https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/scripts/pre_release.sh?ref_type=heads#L25) is to download the json files manually from [weblate](https://hosted.weblate.org/api/components/tor/tor-vpn/translations/) and run `python3 scripts/get-l10n.py deps/translation -f deps/weblate`
-- [ ] Update offline docs
-    - Download `artifacts.zip` from https://gitlab.torproject.org/tpo/web/marble/support/-/artifacts from the latest `build` job
-    - run `scripts/update-offline-help.sh` with the `artifacts.zip` as an argument
+- [ ] Check the changes, and add a `CHANGELOG.md` entry if missing
 - [ ] Create merge-request with above changes
 - [ ] Merge
 
