@@ -76,7 +76,7 @@
     <string name="tor_project">مشروع تور</string>
     <string name="about">عن</string>
     <string name="version">الاصدار</string>
-    <string name="last_updated">آخر تحديث</string>
+    <string name="last_updated">مُحدّث</string>
     <string name="email_providers">Gmail أو Riseup</string>
     <string name="kill_switch">مفتاح الإيقاف التام</string>
     <string name="notification_channel_description">اعرض تحديثات تور VPN.</string>
@@ -95,7 +95,7 @@
     <string name="general_description">هيِّء الإعدادات العامة</string>
     <string name="title_guide">هذا التطبيق\nتجريبي للغاية</string>
     <string name="error_detail_message">تور VPN لم يتمكن من الاتصال بشبكة تور.</string>
-    <string name="exit_location_description">أثناء استخدام تور، ستعتقد مواقع الإلكترونية والتطبيقات أنك تتصل من نفس بلد مرحِّل خروجك، وهي القفزة النهائية في كل من مسارات تور الخاصة بك.</string>
+    <string name="exit_location_description">ستعتقد مواقع الإلكترونية والتطبيقات أنك تتصل من نفس بلد مرحِّل خروجك، وهي القفزة النهائية في كل من مسارات تور الخاصة بك.</string>
     <string name="circuit_app_description">المسار إلى %1$s</string>
     <string name="tor_logs_description">اعرض وانسخ سجلات تور الخاصة بك</string>
     <string name="quickstart_description">الاتصال بشبكة تور تلقائيا عند التشغيل</string>
@@ -106,7 +106,7 @@
     <string name="reload_app_circuits">أأُنعش هذا المسار؟</string>
     <string name="action_reload_circuits">أعد تحميل المسارات</string>
     <string name="action_paste_bridges">ألصِق عنوان جسرك هنا</string>
-    <string name="new_bridges_result">إليك جسورك الجديدة:</string>
+    <string name="new_bridges_result">إليك جسورك</string>
     <string name="name_and_icon">الاسم والأيقونة</string>
     <string name="failed_connection_closed">‫%1$s‏-&gt;%2$s: فشل: %3$s‬</string>
     <string name="closed_connection">‫%1$s‏-&gt;%2$s: أُغلِق الاتصال‬</string>
@@ -117,7 +117,7 @@
     <string name="stats_delta">%1$s/ثا</string>
     <string name="reload_app_circuits_description">سيتم إنشاء مسارات جديدة لهذا التطبيق فقط. قد لا تتعرف بعض التطبيقات والمواقع على هويتك نتيجة لذلك، وقد تُسجِّل خروجك من خدماتها.</string>
     <string name="obfs4_description">يُخفي حركة مرورك لتظهر على أنها بيانات عشوائية</string>
-    <string name="fetching_bridges">يجري جلب جسور جديدة لك…</string>
+    <string name="fetching_bridges">يجلب جسورك…</string>
     <string name="failed_connection">‫%1$s‏-&gt;%2$s: فشل الاتصال بـ %3$s:‏ %4$s (التطبيق %5$d)‬</string>
     <string name="bug_gitlab">على GitLab</string>
     <string name="reload_all_circuits_description">سيتم إنشاء مسارات جديدة لجميع تطبيقاتك. قد لا تتعرف بعض التطبيقات والمواقع على هويتك نتيجة لذلك، وقد تُسجِّل خروجك من خدماتها.</string>
@@ -129,9 +129,9 @@
         <item quantity="many">%1$s جسرا</item>
         <item quantity="other">%1$s جسرٍ</item>
     </plurals>
-    <string name="launcher_hint">اختر أيقونة واسما ليتم عرضهما على شاشتك الرئيسة ودرج التطبيقات والإشعارات.</string>
+    <string name="launcher_hint">اختر أيقونة واسمًا ليتم عرضهما على شاشتك الرئيسية ودرج التطبيقات. وستستمر الإشعارات في استخدام الرمز والاسم الافتراضيين.</string>
     <string name="bridge_address_description">الصق عناوين الجسور التي تعرفها بالفعل</string>
-    <string name="about_description_long">لقد طوَّر %1$s تور VPN، الذي هو تطبيق تجريبي للشبكة الافتراضية الخاصة، الذين هم نفس مطوري تور و متصفح تور— أقوى الأدوات في العالم للخصوصية والحرية على الانترنت.</string>
+    <string name="about_description_long">Tor VPN هو تطبيق جديد من تطوير %1$s، مطوري Tor ومتصفح تور وTails — أقوى الأدوات في العالم لحماية الخصوصية والحرية على الإنترنت.</string>
     <string name="bug_tor_forum">على منتدى تور</string>
     <string name="new_bridges">أعطني جسورا جديدة</string>
     <string name="bot_msg_welcome">أهلا بك، أيها المسافر المرهَق</string>
@@ -236,4 +236,10 @@
     <string name="error_private_dns_hint">حُدِّث DNS خاص</string>
     <string name="notification_private_dns_message">لا يدعم تور VPN أسماء مضيفات مزودي خدمة DNS الخاصة.</string>
     <string name="bridge_address_dialog_description">لا يدعم تور VPN أسماء مضيفات مزودي خدمة DNS الخاصة. أضف جسرًا واحدًا أو أكثر مقدمًا من شخص أو مؤسسة موثوق بها. وبالإضافة إلى الجسور القياسية، يدعم تور VPN النواقل القابلة للوصل التالية:</string>
+    <string name="bridges_added">أُضيفت الجسور</string>
+    <string name="edit_bridges">حرِّر الجسور</string>
+    <string name="error_fetching_bridges">حدث خطأ أثناء استرداد الجسور</string>
+    <string name="error_no_bridges_found">لم يُعثر على جسور</string>
+    <string name="error_no_browser">لم يُعثر على متصفح وِب.</string>
+    <string name="error_no_telegram_app">لم يُعثر على تطبيق تيليجرام.</string>
 </resources>

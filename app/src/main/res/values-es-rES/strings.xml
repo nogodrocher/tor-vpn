@@ -62,7 +62,7 @@
     <string name="app_routing_tor_apps">Aplicaciones que funcionan con Tor</string>
     <string name="always_on_vpn_description">Abrir ajustes del sistema de Android</string>
     <string name="guide_bullet_head_1">Informar de errores</string>
-    <string name="title_guide">Este programa es \ntotalmente experimental</string>
+    <string name="title_guide">Este programa es\ntotalmente experimental</string>
     <string name="routed_over_country">Enrutado a través de %1$s</string>
     <string name="guide_got_it">Entendido</string>
     <string name="label_not_protected">Ninguno protegido</string>
@@ -117,7 +117,7 @@
     <string name="general_description">Configurar los ajustes generales</string>
     <string name="appearance">Apariencia</string>
     <string name="name_and_icon">Nombre e icono</string>
-    <string name="launcher_hint">Elige un ícono y un nombre para tu pantalla de inicio, cajón de aplicaciones y notificaciones.</string>
+    <string name="launcher_hint">Elige un ícono y un nombre para tu pantalla de inicio y cajón de aplicaciones. Las notificaciones van a seguir manteniendo el nombre e ícono por defecto.</string>
     <string name="warnings">Avisos</string>
     <string name="new_circuits_warnings_description">Avisar antes de recargar los circuitos.</string>
     <string name="fetching_bridges">Buscando tus puentes nuevos…</string>
@@ -144,10 +144,10 @@
     <string name="change">Cambiar</string>
     <string name="about">Acerca de</string>
     <string name="about_description">Más información sobre la Tor VPN</string>
-    <string name="tor_project">Proyecto Tor</string>
+    <string name="tor_project">el Proyecto Tor</string>
     <string name="version">Versión</string>
-    <string name="last_updated">Última actualización</string>
-    <string name="about_description_long">Tor VPN es una aplicación experimental hecha por los %1$s, desarrolladores de Tor y el Navegador Tor — las herramientas más fuertes del mundo para la privacidad y la libertad en línea.</string>
+    <string name="last_updated">Actualizado</string>
+    <string name="about_description_long">Tor VPN es una nueva aplicación hecha por %1$s, el equipo de desarrrollo de Tor, el Navegador Tor y Tails — las herramientas más fuertes del mundo para la privacidad y la libertad en línea.</string>
     <string name="no_internet">No internet</string>
     <string name="down_content_description">Descargar</string>
     <string name="current_state">Estado actual:</string>
@@ -197,7 +197,7 @@
     <string name="multiple_added_by_you">Puentes múltiples (añadidos por ti)</string>
     <string name="error_no_email_client">No se encontró ningún correo-e de cliente.</string>
     <string name="retry">Reintentar</string>
-    <string name="error_loading_apps">No puede cargar la lista de aplicaciones.</string>
+    <string name="error_loading_apps">No se pudo cargar la lista de aplicaciones.</string>
     <string name="bridge_options">Opciones de puente</string>
     <string name="bridge_option_no_bridge">Sin puentes</string>
     <string name="bridge_option_no_bridge_description">Conectar directamente a la red Tor</string>
@@ -219,6 +219,16 @@
     <string name="error_private_dns_hint">Private DNS actualizado</string>
     <string name="notification_private_dns_message">Tor VPN no usa nombres de dominio de Private DNS.</string>
     <string name="bridges_added">Puentes añadidos</string>
-    <string name="search_hint">Busca apps</string>
+    <string name="search_hint">Buscar aplicaciones</string>
     <string name="search_error_title">Ningún resultado</string>
+    <string name="bridge_address_dialog_description">Agrega uno o más puentes proporcionados por una persona u organización de confianza. Además de los puentes de vainilla, Tor VPN admite los siguientes transportes conectables:</string>
+    <string name="enable">Habilitar</string>
+    <string name="disable">Deshabilitar</string>
+    <string name="action_search">Buscar</string>
+    <string name="action_clear">Borrar</string>
+    <string name="verbose_logs">Registro detallado</string>
+    <string name="error_app_open">No se pudo abrir la aplicación</string>
+    <string name="disable_verbose_logs_description">Desabilitar los registros detallados borrará de manera permanente cualquier registro que haya sido capturado hasta este momento. Esta acción no puede deshacerse.</string>
+    <string name="disable_verbose_logs">¿Deshabilitar y borrar registros detallados?</string>
+    <string name="verbose_logs_settings_description">Incluir detalles extras para resolución de problemas</string>
 </resources>

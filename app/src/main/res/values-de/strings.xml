@@ -44,7 +44,7 @@
     <string name="this_app">Diese App</string>
     <string name="quickstart_description">Beim Start automatisch mit dem Tor Netzwerk verbinden</string>
     <string name="exit_location">Der Ausstiegsort</string>
-    <string name="exit_location_description">Während du Tor nutzt, gehen Websites und Apps davon aus, dass du dich aus demselben Land verbindest wie dein Tor-Ausgangsrelay — dem letzten Knoten deines Tor-Kanals.</string>
+    <string name="exit_location_description">Websites und Apps gehen davon aus, dass die Verbindung aus demselben Land wie das Ausgangsrelais erfolgt, das den letzten Knoten in jedem Tor-Kanal bildet.</string>
     <string name="exit_location_automatic">Zufällig per Kanal</string>
     <string name="kill_switch_description">Blockiert Anwendungen, die sich mit dem Internet verbinden, wenn das Tor-Netzwerk nicht erreicht werden kann</string>
     <string name="error_detail_message">TorVPN konnte sich nicht zum Tor Netzwerk verbinden.</string>
@@ -115,7 +115,7 @@
     <string name="general_description">Konfiguriere allgemeine Einstellungen</string>
     <string name="apps_description">Wähle Anwendungen, die über Tor geleitet werden</string>
     <string name="name_and_icon">Name und Symbol</string>
-    <string name="launcher_hint">Wähle ein Symbol und einen Namen für deinen Startbildschirm, die App-Schublade und die Benachrichtigungen.</string>
+    <string name="launcher_hint">Ein Symbol und einen Namen auswählen, die auf dem Startbildschirm und in der App-Übersicht angezeigt werden sollen. In Benachrichtigungen werden weiterhin das Standardsymbol und der Standardname verwendet.</string>
     <string name="warnings">Warnungen</string>
     <string name="new_circuits_warnings">Neue Warnungen zu Kanälen</string>
     <string name="new_circuits_warnings_description">Warne vor dem Neuladen von Kanälen.</string>
@@ -125,8 +125,8 @@
     <string name="contact_support">Kontaktiere den Support</string>
     <string name="email">E-Mail</string>
     <string name="new_bridges">Ich brauche neue Brücken</string>
-    <string name="fetching_bridges">Hole deine neuen Brücken…</string>
-    <string name="new_bridges_result">Hier sind deine neuen Brücken:</string>
+    <string name="fetching_bridges">Ihre Brücken werden abgerufen…</string>
+    <string name="new_bridges_result">Hier sind Ihre Brücken</string>
     <string name="bridge_bot">Brücken-Bot</string>
     <string name="bot_msg_results">Hier sind deine Brücken</string>
     <string name="whatsapp">WhatsApp</string>
@@ -144,9 +144,9 @@
     <string name="about">Über</string>
     <string name="about_description">Erfahre mehr über Tor-VPN</string>
     <string name="version">Version</string>
-    <string name="last_updated">Zuletzt aktualisiert</string>
-    <string name="about_description_long">Tor-VPN ist eine experimentelle VPN-App von %1$s, den Entwicklern von Tor und dem Tor-Browser — den weltweit stärksten Tools für Privatsphäre und Freiheit im Internet.</string>
-    <string name="tor_project">Tor-Projekt</string>
+    <string name="last_updated">Aktualisiert</string>
+    <string name="about_description_long">Tor-VPN ist eine neue App von %1$s, den Entwicklern von Tor, dem Tor-Browser und Tails – den weltweit stärksten Tools für Privatsphäre und Freiheit im Internet.</string>
+    <string name="tor_project">das Tor-Projekt</string>
     <string name="no_internet">No internet</string>
     <string name="up_content_description">Hochladen</string>
     <string name="current_state">Aktueller Status:</string>
@@ -229,4 +229,9 @@
     <string name="notification_private_dns_message">Tor VPN unterstützt keine Hostnamen von privaten DNS-Anbietern.</string>
     <string name="bridge_address_dialog_description">Füge eine oder mehrere Brücken hinzu, die von einer vertrauenswürdigen Person oder Organisation bereitgestellt werden. Neben den Standard-Brücken unterstützt Tor VPN die folgenden austauschbaren Übertragungsarten:</string>
     <string name="bridges_added">Brücken hinzugefügt</string>
+    <string name="edit_bridges">Brücken bearbeiten</string>
+    <string name="error_fetching_bridges">Fehler beim Abrufen der Brücken</string>
+    <string name="error_no_bridges_found">Es wurden keine Brücken gefunden</string>
+    <string name="error_no_browser">Es wurde kein Webbrowser gefunden.</string>
+    <string name="error_no_telegram_app">Die Telegram-App wurde nicht gefunden.</string>
 </resources>

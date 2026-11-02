@@ -62,7 +62,7 @@
     <string name="reload_all_circuits_description">すべてのアプリに新しい回線が確立されます。その結果、一部のアプリやウェブサイトはあなたを認識できなくなり、そのサービスからログアウトする可能性があります。</string>
     <string name="new_connection_hop">%1$s-&gt;%2$s: トラフィック %3$d: %4$s (%5$s)</string>
     <string name="closed_connection">%1$s-&gt;%2$s: 接続が切断されました</string>
-    <string name="exit_location_description">Tor を使用している間、ウェブサイトやアプリは、あなたが各 Tor 回線の最終ホップである出口リレーと同じ国から接続していると認識します。</string>
+    <string name="exit_location_description">ウェブサイトやアプリは、あなたが各 Tor 回線の最終ホップである出口リレーと同じ国から接続していると認識します。</string>
     <string name="down">受信データ</string>
     <string name="action_configure">設定</string>
     <string name="connect_direct_to_tor">Tor に直接接続する</string>
@@ -113,18 +113,18 @@
     <string name="general">一般</string>
     <string name="general_description">一般的な設定をする</string>
     <string name="name_and_icon">名前とアイコン</string>
-    <string name="launcher_hint">ホーム画面、アプリドロワー、通知で表示されるアイコンと名前を選択します。</string>
+    <string name="launcher_hint">ホーム画面やアプリドロワーで表示されるアイコンと名前を選択します。通知には引き続きデフォルトのアイコンと名前が使用されます。</string>
     <string name="new_circuits_warnings">新しい回線の警告</string>
     <string name="new_circuits_warnings_description">回線を再読み込みする前に警告します。</string>
     <string name="appearance">外観</string>
     <string name="warnings">警告</string>
     <string name="new_bridges">新しいブリッジをください</string>
-    <string name="new_bridges_result">こちらが新しいブリッジです。</string>
+    <string name="new_bridges_result">ブリッジはこちらです。</string>
     <string name="bridge_bot">ブリッジボット</string>
     <string name="bot_msg_welcome">ようこそ</string>
     <string name="bot_msg_results">こちらがあなたのブリッジです</string>
     <string name="start_again">再試行</string>
-    <string name="fetching_bridges">新しいブリッジを取得しています…</string>
+    <string name="fetching_bridges">ブリッジを取得しています…</string>
     <string name="use_bridges">ブリッジを保存</string>
     <string name="signal">Signal</string>
     <string name="report_bug">バグレポート</string>
@@ -143,9 +143,9 @@
     <string name="about">概要</string>
     <string name="about_description">Tor VPN の詳細はこちら</string>
     <string name="version">バージョン</string>
-    <string name="last_updated">最終更新日</string>
+    <string name="last_updated">更新日時</string>
     <string name="tor_project">Tor Project</string>
-    <string name="about_description_long">Tor VPN は、オンラインでのプライバシーと自由のための世界最強のツールである Tor と Tor Browser の開発者である %1$s によって開発された、実験的な VPN アプリです。</string>
+    <string name="about_description_long">Tor VPN は、オンラインでのプライバシーと自由のための世界最強のツールである Tor や Tor Browser、Tails の開発者である %1$s によって開発された新しいアプリです。</string>
     <string name="no_internet">インターネットに接続できません</string>
     <string name="current_state">現在の状態:</string>
     <string name="up_content_description">アップロード</string>
@@ -226,4 +226,10 @@
     <string name="notification_private_dns_message">Tor VPN はプライベート DNS プロバイダーのホスト名をサポートしていません。</string>
     <string name="bridge_address_dialog_description">信頼できる個人または組織から提供されたブリッジを 1 つ以上追加します。バニラブリッジに加え、Tor VPN では以下の Pluggable Transport をサポートしています:</string>
     <string name="error_notification_channel_name">エラーの通知</string>
+    <string name="bridges_added">ブリッジが追加されました</string>
+    <string name="edit_bridges">ブリッジを編集</string>
+    <string name="error_fetching_bridges">ブリッジの取得に失敗しました</string>
+    <string name="error_no_bridges_found">ブリッジが見つかりませんでした</string>
+    <string name="error_no_browser">ウェブブラウザーが見つかりませんでした。</string>
+    <string name="error_no_telegram_app">Telegram アプリが見つかりませんでした。</string>
 </resources>

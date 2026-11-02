@@ -193,8 +193,12 @@
     <string name="start_testing">Start met testen</string>
     <string name="beta_report_bugs">Problemen melden</string>
     <string name="beta_report_bugs_description">Je kunt helpen door eventuele bugs die je tegenkomt te melden aan onze ontwikkelaars.</string>
-    <string name="error_loading_apps">Laden geïnstalleerde apps mislukt. Cache wordt getoond.</string>
+    <string name="error_loading_apps">Laden van geïnstalleerde apps mislukt. Cache wordt getoond</string>
     <string name="duplicate_addresses">Dubbele bruggen verwijderd.</string>
     <string name="error_no_email_client">Geen e-mailapp gevonden.</string>
     <string name="retry">Opnieuw proberen</string>
+    <string name="action_settings">Open instellingen</string>
+    <string name="action_learn">Meer informatie</string>
+    <string name="error_notification_channel_name">Foutmeldingen</string>
+    <string name="error_notification_channel_description">Toont foutmeldingen over Tor VPN</string>
 </resources>

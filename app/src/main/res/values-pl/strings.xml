@@ -25,7 +25,7 @@
     <string name="quickstart">Automatyczne polączenie</string>
     <string name="quickstart_description">Połącz się z siecią Tor automatycznie po uruchomieniu</string>
     <string name="exit_location">Lokalizacja wyjściowa</string>
-    <string name="exit_location_description">Podczas korzystania z sieci Tor witryny internetowe i aplikacje będą uważać, że łączysz się z tego samego kraju, co Twój przekaźnik wyjściowy, który jest ostatnim przeskokiem w każdym z Twoich obwodów sieci Tor.</string>
+    <string name="exit_location_description">Witryny internetowe i aplikacje będą uważać, że łączysz się z tego samego kraju, co Twój przekaźnik wyjściowy, który jest ostatnim przeskokiem w każdym z Twoich obwodów sieci Tor.</string>
     <string name="exit_location_automatic">Losowo na obwód</string>
     <string name="this_browser">Ta przeglądarka</string>
     <string name="this_app">Ta aplikacja</string>
@@ -115,18 +115,18 @@
     <string name="general_description">Skonfiguruj ustawienia ogólne</string>
     <string name="appearance">Wygląd</string>
     <string name="name_and_icon">Nazwa i ikona</string>
-    <string name="launcher_hint">Wybierz ikonę i nazwę, które będą wyświetlane na ekranie głównym, w szufladzie aplikacji i powiadomieniach.</string>
+    <string name="launcher_hint">Wybierz ikonę i nazwę, które będą wyświetlane na ekranie głównym oraz w szufladzie aplikacji. Powiadomienia będą nadal używać domyślnej ikony i nazwy.</string>
     <string name="new_circuits_warnings">Ostrzeżenia o nowych obwodach</string>
     <string name="new_circuits_warnings_description">Ostrzegaj przed ponownym załadowaniem obwodów.</string>
     <string name="apps_description">Wybierz aplikacje, które będą trasowane przez sieć Tor</string>
     <string name="general">Ogólne</string>
     <string name="warnings">Ostrzeżenia</string>
-    <string name="new_bridges_result">Oto nowe mostki:</string>
+    <string name="new_bridges_result">Oto Twoje mostki</string>
     <string name="bridge_bot">Bot mostkowy</string>
     <string name="start_again">Zacznij od nowa</string>
     <string name="use_bridges">Zapisz mostki</string>
     <string name="new_bridges">Daj mi nowe mostki</string>
-    <string name="fetching_bridges">Pobieram nowe mostki…</string>
+    <string name="fetching_bridges">Pobieram Twoje mostki…</string>
     <string name="bot_msg_welcome">Witaj, zmęczony podróżniku</string>
     <string name="bot_msg_results">Oto Twoje mostki</string>
     <string name="signal">Signal</string>
@@ -144,11 +144,11 @@
     <string name="change">Zmień</string>
     <string name="obfs4_bridge">Mostek obfs4</string>
     <string name="version">Wersja</string>
-    <string name="last_updated">Ostatnio zaktualizowana</string>
-    <string name="tor_project">Projekt Tor</string>
+    <string name="last_updated">Zaktualizowano</string>
+    <string name="tor_project">Tor Project</string>
     <string name="about">Informacje</string>
     <string name="about_description">Dowiedz się więcej o Tor VPN</string>
-    <string name="about_description_long">Tor VPN to eksperymentalna aplikacja VPN stworzona przez %1$s, twórców sieci Tor i przeglądarki Tor Browser — najsilniejszych na świecie narzędzi zapewniających prywatność i wolność w Internecie.</string>
+    <string name="about_description_long">Tor VPN to nowa aplikacja stworzona przez %1$s, twórców sieci Tor, Tor Browser i Tails – najlepszych na świecie narzędzi do ochrony prywatności i wolności w sieci.</string>
     <string name="no_internet">Brak internetu</string>
     <string name="current_state">Bieżący stan:</string>
     <string name="up_content_description">Prześlij</string>
@@ -233,4 +233,9 @@
     <string name="notification_private_dns_message">Tor VPN nie obsługuje nazw hostów dostawców prywatnego DNS.</string>
     <string name="bridge_address_dialog_description">Dodaj jeden lub więcej mostków dostarczonych przez zaufaną osobę lub organizację. Oprócz standardowych mostków Tor VPN obsługuje następujące transporty wtykowe:</string>
     <string name="bridges_added">Dodano mostki</string>
+    <string name="edit_bridges">Edytuj mostki</string>
+    <string name="error_fetching_bridges">Błąd podczas pobierania mostków</string>
+    <string name="error_no_bridges_found">Nie znaleziono żadnych mostków</string>
+    <string name="error_no_browser">Nie znaleziono przeglądarki internetowej.</string>
+    <string name="error_no_telegram_app">Nie znaleziono aplikacji Telegram.</string>
 </resources>

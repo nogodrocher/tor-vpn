@@ -123,7 +123,7 @@
     <string name="apps_description">選擇要透過 Tor 路由的應用程式</string>
     <string name="general_description">設定一般設定</string>
     <string name="name_and_icon">名稱和圖標</string>
-    <string name="launcher_hint">選擇要在主螢幕、應用抽屜和通知中顯示的圖示和名稱。</string>
+    <string name="launcher_hint">選擇要在主畫面與應用程式抽屜中顯示的圖示和名稱。通知仍會使用預設的圖示和名稱。</string>
     <string name="new_circuits_warnings">新迴路警告</string>
     <string name="new_circuits_warnings_description">重新加載迴路之前發出警告。</string>
     <string name="new_bridges">給我新的橋接器</string>
@@ -146,8 +146,8 @@
     <string name="about">關於</string>
     <string name="about_description">進一步了解 Tor VPN</string>
     <string name="version">版本</string>
-    <string name="last_updated">最近更新</string>
-    <string name="about_description_long">Tor VPN 是由 %1$s 開發的實驗性 VPN 應用程式，該團隊也是開發 Tor 和 Tor 瀏覽器的同一批人，這些都是全球最強大的線上隱私與自由工具。</string>
+    <string name="last_updated">更新</string>
+    <string name="about_description_long">Tor VPN 是由 %1$s 推出的新應用程式。這個團隊也開發了 Tor、Tails 與 Tor 瀏覽器，這些都是全球最強大的線上隱私與自由工具。</string>
     <string name="tor_project">Tor 專案</string>
     <string name="no_internet">無網際網路</string>
     <string name="app_routing_system_apps">系統應用程式</string>
@@ -207,4 +207,24 @@
     <string name="bridge_options">橋接器選項</string>
     <string name="bridge_option_no_bridge">不使用橋接器</string>
     <string name="bridge_option_no_bridge_description">直接連線到 Tor 網路</string>
+    <string name="action_settings">開啟設定</string>
+    <string name="action_learn">了解更多</string>
+    <string name="search_error_title">沒有符合的結果</string>
+    <string name="search_error_message">嘗試其他搜尋</string>
+    <string name="category_header_recent">最近搜尋</string>
+    <string name="error_notification_channel_name">錯誤通知</string>
+    <string name="action_search">搜尋</string>
+    <string name="action_clear">清除</string>
+    <string name="search_hint">搜尋應用程式</string>
+    <string name="category_header_results">結果</string>
+    <string name="action_clear_all">清除全部</string>
+    <string name="voice_recognition">語音辨識</string>
+    <string name="error_app_open">無法開啟應用程式</string>
+    <string name="error_notification_channel_description">顯示 Tor VPN 的相關錯誤</string>
+    <string name="error_private_dns_title">請變更私人 DNS 設定以連線</string>
+    <string name="error_private_dns_message">Tor VPN 不支援為私人 DNS 指定主機名稱。這樣做會繞過 Tor，並可能讓 DNS 供應商得知您造訪的網站。\n\n請在「設定」中將私人 DNS 設為「自動」或「關閉」。</string>
+    <string name="error_private_dns_hint">已更新私人 DNS</string>
+    <string name="notification_private_dns_message">Tor VPN 不支援私人 DNS 供應商主機名稱。</string>
+    <string name="bridge_address_dialog_description">新增一或多個由您信任的人或組織提供的橋接器。除了一般（vanilla）橋接器外，Tor VPN 也支援下列可插拔傳輸：</string>
+    <string name="bridges_added">已新增橋接器</string>
 </resources>

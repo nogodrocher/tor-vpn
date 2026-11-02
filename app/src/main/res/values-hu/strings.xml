@@ -51,8 +51,8 @@
     <string name="bridge_addresses">Híd címek</string>
     <string name="about">Névjegy</string>
     <string name="version">Verzió</string>
-    <string name="last_updated">Utoljára frissítve</string>
-    <string name="tor_project">Tor Project</string>
+    <string name="last_updated">Frissítve</string>
+    <string name="tor_project">A Tor Projekt</string>
     <string name="whatsapp">WhatsApp</string>
     <string name="bridge_settings">Híd beállítások</string>
     <string name="use_a_bridge_info">A hidak segíthetik a Tor hálózat elérését olyan helyeken, ahol a Tor blokkolt. Attól függően, hogy hol vagy egyik híd jobban működhet, mint egy másik.</string>
@@ -131,7 +131,7 @@
     <string name="connect_direct_to_tor">Kapcsolódás közvetlenül a Tor-hoz</string>
     <string name="routed_over_country">Keresztül route-olva ezen: %1$s</string>
     <string name="exit_location_automatic">Áramkörönként véletlen</string>
-    <string name="exit_location_description">A Tor használata során a weboldalak és appok azt fogják gondolni, hogy abból az országból csatlakozol, mint ahol a kilépési pont van, ami az utolsó ugrás a Tor áramköreidben.</string>
+    <string name="exit_location_description">A weboldalak és appok azt fogják gondolni, hogy abból az országból csatlakozol, mint ahol a kilépési pont van, ami az utolsó ugrás a Tor áramköreidben.</string>
     <string name="tor_powered_app">Tor-motoros app</string>
     <string name="description_independent_tor_powered_app">Ez az app a saját Tor kapcsolatát használja, függetlenül a Tor VPN-tól. A konfiguráció megtekintését és módosítását a %1$s appban lehet megtenni.</string>
     <string name="new_connection">%1$s-&gt;%2$s: ÚJ csatlakozás ide: %3$s (app %4$d)</string>
@@ -146,8 +146,8 @@
     <string name="obfs4_description">A forgalmad véletlen adatnak álcázza</string>
     <string name="snowflake_description">A forgalmad videóhívásnak álcázza</string>
     <string name="new_bridges">Adj nekem új hidakat</string>
-    <string name="fetching_bridges">Az új hídjaidnak a letöltése…</string>
-    <string name="new_bridges_result">Itt vannak az új hidjaid:</string>
+    <string name="fetching_bridges">A hídjaid letöltése…</string>
+    <string name="new_bridges_result">Itt vannak a hidjaid</string>
     <string name="bootstrap_at">Bootstrap ekkor: %1$s</string>
     <string name="view_faq">Tekintsd meg GYIK-unkat</string>
     <string name="view_support_docs">Tekintsd meg a támogató dokumentációt</string>
@@ -157,7 +157,7 @@
     <string name="the_internet">Az internet</string>
     <string name="obfs4_bridge">obfs4 híd</string>
     <string name="about_description">Tudj meg többet a Tor VPN-ről</string>
-    <string name="about_description_long">A Tor VPN egy kísérleti VPN app, ami a(z) %1$s által készült, a Tor és a Tor Böngésző fejlesztői—a világ legerősebb eszköze az adatvédelemért és az online szabadságért.</string>
+    <string name="about_description_long">A Tor VPN egy új app, ami a Tor, a Tor Böngésző és a Tails fejlesztői és %1$s által készült — a világ legerősebb eszköze az adatvédelemért és az online szabadságért.</string>
     <string name="current_state">Aktuális állapot:</string>
     <plurals name="n_invalid_bridges">
         <item quantity="one">Rosszul formázott híd cím a(z) %2$d. sorban</item>
@@ -179,7 +179,7 @@
     <string name="email_bot_subtitle">Email %s</string>
     <string name="web_bot_subtitle">Látogatás %s</string>
     <string name="remove_bridge">Híd cím eltávolítása</string>
-    <string name="launcher_hint">Válassz egy ikont és egy nevet a kezdőképernyőn, a tálcán és az értesítések megjelenítéshez.</string>
+    <string name="launcher_hint">Válassz egy ikont és egy nevet a kezdőképernyőre és a tálcára. Az értesítések továbbra is az alapértelmezett ikont és nevet használják.</string>
     <string name="help_description_wip">A Tor VPN készítése folyamatban, így néhány szolgáltatása lehet nem a vártnak megfelelően működik.</string>
     <string name="bug_gitlab">GitLab-on</string>
     <string name="bug_tor_forum">Tor fórumon</string>
@@ -228,4 +228,10 @@
     <string name="error_private_dns_hint">A privát DNS frissítésre került</string>
     <string name="notification_private_dns_message">A Tor VPN nem támogatja a privád DNS szolgáltató hostneveket.</string>
     <string name="search_error_title">Nincs találat</string>
+    <string name="bridges_added">Hozzáadott hidak</string>
+    <string name="edit_bridges">Hidak szerkesztése</string>
+    <string name="error_fetching_bridges">Hiba a hidak letöltésekor</string>
+    <string name="error_no_bridges_found">Nem találhatók hidak</string>
+    <string name="error_no_browser">Nem található web böngésző.</string>
+    <string name="error_no_telegram_app">A Telegram app nem található.</string>
 </resources>

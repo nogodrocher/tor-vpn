@@ -31,7 +31,7 @@
     <string name="use_a_bridge_info">Cabhraíonn droichid leat teacht ar líonra Tor ó áiteanna ina bhfuil cosc ar Tor. Seans go bhfeidhmeodh droichead amháin níos fearr ná cinn eile, ag brath ar an áit ina bhfuil tú.</string>
     <string name="email">Ríomhphost</string>
     <string name="about">Faoi</string>
-    <string name="tor_project">Tionscadal Tor</string>
+    <string name="tor_project">an Tionscadal Tor</string>
     <string name="signal">Comhartha</string>
     <string name="whatsapp">WhatsApp</string>
     <string name="guide_got_it">Fuair sé</string>
@@ -97,7 +97,7 @@
     <string name="obfs4_description">A chuireann cuma ar do thrácht sonraí randamacha</string>
     <string name="guide_bullet_text_1">Ná déan dearmad aon fhabht a fhaigheann tú a thuairisciú ar ais chuig ár bhforbróirí.</string>
     <string name="guide_bullet_text_2">Is leagan réamhscaoilte den aip é seo, agus níl sé sábháilte le húsáid le haghaidh gníomhaíochtaí íogaire.</string>
-    <string name="exit_location_description">Agus tú ag baint úsáide as Tor, ceapfaidh láithreáin ghréasáin agus aipeanna go bhfuil tú ag nascadh ón tír chéanna le do chuid sealaíochta imeachta, is é sin an leann deiridh i ngach ceann de do chiorcaid Tor.</string>
+    <string name="exit_location_description">Ceapfaidh suíomhanna gréasáin agus aipeanna go bhfuil tú ag nascadh ón tír chéanna le do shealaíocht imeachta — an chéim dheireanach i ngach ceann de do chiorcaid Tor.</string>
     <string name="up">Suas</string>
     <string name="failed_connection_closed">%1$s-&gt; %2$s: THEip: %3$s</string>
     <string name="this_app">Aip seo</string>
@@ -111,9 +111,9 @@
     <string name="reload_all_circuits_description">Bunófar ciorcaid nua do d’aipeanna ar fad. Seans nach n-aithníonn roinnt aipeanna agus suíomhanna Gréasáin thú dá bharr, agus d’fhéadfaidís tú a logáil amach as a gcuid seirbhísí.</string>
     <string name="circuits">Ciorcaid</string>
     <string name="get_new_bridges_description">Toisc nach bhfuil seoltaí droichid poiblí, beidh ort ceann a iarraidh ó Thionscadal Tor.</string>
-    <string name="launcher_hint">Roghnaigh deilbhín agus ainm le taispeáint ar do scáileán baile, ar tharraiceán na n-aipeanna agus ar fhógraí.</string>
+    <string name="launcher_hint">Roghnaigh deilbhín agus ainm a thaispeánfar ar do scáileán baile agus i do dhroár aipeanna. Leanfaidh fógraí de bheith ag úsáid an deilbhín agus an ainm réamhshocraithe.</string>
     <string name="new_circuits_warnings">Rabhadh ciorcaid nua</string>
-    <string name="about_description_long">Is feidhmchlár turgnamhach VPN é Tor VPN a rinne na %1$s, forbróirí Tor agus Brabhsálaí Tor - na huirlisí is láidre ar domhan maidir le príobháideacht agus saoirse ar líne.</string>
+    <string name="about_description_long">Is aip nua í Tor VPN a chruthaigh %1$s — na forbróirí taobh thiar de Tor, Tor Browser agus Tails, na huirlisí is láidre ar domhan le haghaidh príobháideachais agus saoirse ar líne.</string>
     <string name="qs_error">Earráid ceangail</string>
     <plurals name="n_bridges">
         <item quantity="one">%1$s droichead</item>
@@ -123,9 +123,9 @@
         <item quantity="other">%1$s droichid</item>
     </plurals>
     <string name="remove_bridge">Bain seoladh an droichid</string>
-    <string name="new_bridges_result">Seo do dhroichid nua:</string>
+    <string name="new_bridges_result">Seo iad do dhroicheanna</string>
     <string name="new_bridges">Tá droichid nua ag teastáil uaim</string>
-    <string name="fetching_bridges">Do dhroichid nua á bhfáil agat…</string>
+    <string name="fetching_bridges">Ag fáil do dhroichead…</string>
     <string name="action_protect_all_apps">Cosain gach feidhmchlár</string>
     <string name="action_protect_this_app">Cosain an aip seo</string>
     <string name="label_not_protected">Níl aon duine cosanta</string>
@@ -146,7 +146,7 @@
     <string name="exit_location_automatic">Randamach in aghaidh an chiorcaid</string>
     <string name="about_description">Faigh tuilleadh eolais faoi Tor VPN</string>
     <string name="version">Leagan</string>
-    <string name="last_updated">Nuashonraithe is déanaí</string>
+    <string name="last_updated">Nuashonraithe</string>
     <string name="bug_gitlab">Ar GitLab</string>
     <string name="bridge_bot">Cluiche Droichead Bot</string>
     <string name="bot_msg_welcome">Fáilte romhat, a thaistealaí tuirseach</string>
@@ -234,4 +234,10 @@
     <string name="error_private_dns_hint">DNS Príobháideach nuashonraithe</string>
     <string name="notification_private_dns_message">Ní thacaíonn Tor VPN le hainmneacha óstach soláthraithe DNS príobháideacha.</string>
     <string name="bridge_address_dialog_description">Cuir droichead amháin nó níos mó leis arna sholáthar ag duine nó eagraíocht iontaofa. Chomh maith le droichid vanilla, tacaíonn Tor VPN leis na hiompróirí inphlugála seo a leanas:</string>
+    <string name="bridges_added">Droichid curtha leis</string>
+    <string name="edit_bridges">Cuir droichid in eagar</string>
+    <string name="error_fetching_bridges">Earráid agus droichid á bhfáil</string>
+    <string name="error_no_bridges_found">Níor aimsíodh aon droichid</string>
+    <string name="error_no_browser">Níor aimsíodh brabhsálaí gréasáin.</string>
+    <string name="error_no_telegram_app">Níor aimsíodh an aip Telegram.</string>
 </resources>
