@@ -4,6 +4,35 @@
 
 <!-- Key: New; Fixed; Improved; Deprecated; Removed; Security; Other -->
 
+## Beta 10 (1.10.0Beta)
+
+![Jetpack Compose migration release graphic](img/vpn-jetpack-compose.png){width=512px}
+
+Beta 10 (1.10.0Beta) continues Tor VPN's migration to Jetpack Compose, with updated Bridges, Exit location, and App icon screens. This release also fixes several bugs affecting app selection, exit locations, and bridge requests.
+
+### Fixed
+
+* Tor VPN now respects your selected exit location after restarting the app.
+* The Apps screen now remembers your scroll position when returning from an app's details.
+* Apps and app search results are now sorted without distinguishing between uppercase and lowercase names.
+* Tor VPN no longer includes itself in the list of apps that can be protected.
+* Canceling a bridge request now returns you to the request screen instead of leaving the request in progress.
+* Back arrows now point in the correct direction for right-to-left (RTL) languages.
+
+### Improved
+
+* Migrated the Bridges screen (including the screens for adding and requesting bridges), Exit location screen, and App icon screen to [Jetpack Compose](https://developer.android.com/compose), Android's modern UI framework.
+* Improved the layout and keyboard handling when entering bridge addresses, including in landscape orientation.
+* Updated the alternative launcher icons, including their appearance on Android 7.
+* Updated Tor VPN's translations and offline support docs (available in `Help > View support docs`).
+
+### Other
+
+* Updated Tor VPN to the most recent version of onionmasq.
+* Migrated Gradle build scripts to Kotlin and expanded automated tests to support ongoing development.
+
+---
+
 ## Beta 9.1 (1.9.1Beta)
 
 Beta 9.1 (1.9.1Beta) fixes several crashes and bugs reported since Beta 9, including crashes affecting Android 8, 9, and 10.
