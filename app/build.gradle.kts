@@ -36,7 +36,7 @@ android {
         applicationId = "org.torproject.vpn"
         minSdk = 24
         // Android 16 — https://developer.android.com/about/versions/16/behavior-changes-16
-        targetSdk = 36
+        targetSdk = 37
         // base version code, must keep incrementing
         // in productFlavors we multiply by 10 and add abi specific offsets
         // to generate a set of unique versioncodes for our universal and single abi builds
