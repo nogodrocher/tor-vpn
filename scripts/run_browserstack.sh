@@ -79,6 +79,12 @@ fi
 showtitle "Building APKs"
 ./gradlew -q clean assembleDebug assembleDebugAndroidTest
 
+# Fail fast if the onionmasq native library is missing from the APK. Without it the
+# app crashes in Application.onCreate and BrowserStack only reports "Could not start a session".
+if ! unzip -l app/build/outputs/apk/debug/app-universal-debug.apk | grep -q 'lib/.*/libonionmasq_mobile.so'; then
+    quit "app-universal-debug.apk is missing libonionmasq_mobile.so (broken onionmasq AAR?)"
+fi
+
 showtitle "Uploading Debug APK"
 APP_URL=$(curl -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" \
 -X POST "https://api-cloud.browserstack.com/app-automate/espresso/v2/app" \
@@ -139,10 +145,13 @@ for (( attempt=1; attempt<=180; attempt++ )); do
         # Make the curl request and capture the response
         response=$(curl -s -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" -X GET "https://api-cloud.browserstack.com/app-automate/espresso/v2/builds/$BUILD_ID/sessions/$SESSION_ID")
 
-        if echo "$response" | jq -e '.error' > /dev/null 2>&1; then
+        # Errored sessions also carry an `.error` object, so check `.status` first and
+        # treat the response as a fetch error only when it has no status.
+        if ! echo "$response" | jq -e '.status' > /dev/null 2>&1; then
             echo "Error fetching build result for session $SESSION_ID: $response"
+            STILL_ACTIVE="$STILL_ACTIVE $SESSION_ID"
             continue
-        elif echo "$response" | jq -e '.status' > /dev/null 2>&1; then
+        else
             # Stream completed test cases and print status updates
             while IFS="$TAB" read -r test_id status dev class log_url name; do
                 [[ -z "$test_id" ]] && continue
@@ -226,17 +235,16 @@ for (( attempt=1; attempt<=180; attempt++ )); do
                         "[\($dev // "Device")] Test run failed."
                       end
                     ' 2>/dev/null
-                    ((TEST_FAILED++))
+                    TEST_FAILED=$((TEST_FAILED + 1))
                     save_report "$SESSION_ID" "$response"
                     ;;
                 *)
-                    echo "DONE ($STATUS)"
-                    echo "Result: $response"
+                    echo -e "${RED}ERROR (${STATUS})${NC}"
+                    echo "$response" | jq -r '"[\(.device // "Device")] reason: \(.reason // "unknown") - \(.error.message // "no error message")"' 2>/dev/null
+                    TEST_FAILED=$((TEST_FAILED + 1))
                     save_report "$SESSION_ID" "$response"
                     ;;
             esac
-        else
-            echo "Unknown response for session $SESSION_ID: $response"
         fi
     done
 
@@ -245,6 +253,10 @@ for (( attempt=1; attempt<=180; attempt++ )); do
         sleep 10
     fi
 done
+
+if [[ -n "${ACTIVE_SESSIONS// /}" ]]; then
+    quit "Timed out waiting for sessions:$ACTIVE_SESSIONS"
+fi
 
 if [[ $TEST_FAILED -gt 0 ]]; then
     quit "At least one test on $TEST_FAILED device(s) failed."
