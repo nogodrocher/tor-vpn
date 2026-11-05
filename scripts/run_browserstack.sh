@@ -17,15 +17,89 @@ function showtitle {
     echo -e "\n${BOLD}$1 ${NC}"
 }
 
+# Build a JUnit XML file from the session JSON. Used when BrowserStack has no report
+# (e.g. the session is still running when we give up waiting).
+function write_junit_from_json {
+    local response="$1"
+    local report_file="$2"
+    local json_file="${report_file}.json.tmp"
+
+    printf '%s' "$response" > "$json_file"
+    python3 - "$json_file" "$report_file" << 'EOF' || true
+import json
+import sys
+import xml.etree.ElementTree as ET
+
+json_path, xml_path = sys.argv[1], sys.argv[2]
+
+try:
+    with open(json_path, encoding="utf-8") as f:
+        data = json.load(f)
+except Exception as e:
+    print(f"Warning: Cannot parse session JSON: {e}", file=sys.stderr)
+    sys.exit(0)
+
+root = ET.Element("testsuites")
+groups = (data.get("testcases") or {}).get("data") or []
+
+for group in groups:
+    cls = group.get("class") or "Unknown"
+    suite = ET.SubElement(root, "testsuite", name=cls)
+    counts = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
+    for t in group.get("testcases") or []:
+        status = t.get("status") or "unknown"
+        case = ET.SubElement(suite, "testcase", classname=cls, name=t.get("name") or "unknown")
+        log = t.get("instrumentation_log")
+        details = f"Instrumentation log: {log}" if log else None
+        counts["tests"] += 1
+        if status == "passed":
+            pass
+        elif status == "failed":
+            counts["failures"] += 1
+            ET.SubElement(case, "failure", message="failed").text = details
+        elif status in ("error", "timedout"):
+            counts["errors"] += 1
+            ET.SubElement(case, "error", message=status).text = details
+        elif status == "skipped":
+            counts["skipped"] += 1
+            ET.SubElement(case, "skipped")
+        else:
+            counts["skipped"] += 1
+            ET.SubElement(case, "skipped", message=f"Not completed (status: {status}) when the report was generated")
+    for key, value in counts.items():
+        suite.set(key, str(value))
+
+if not groups:
+    # No test case data: record the session-level result so the failure is still visible.
+    status = data.get("status") or "unknown"
+    suite = ET.SubElement(root, "testsuite", name="BrowserStackSession", tests="1", failures="0", errors="0", skipped="0")
+    case = ET.SubElement(suite, "testcase", classname="BrowserStackSession", name="session")
+    if status not in ("passed", "success"):
+        suite.set("errors", "1")
+        reason = data.get("reason") or (data.get("error") or {}).get("message") or "no details"
+        ET.SubElement(case, "error", message=f"Session status: {status}").text = reason
+
+ET.ElementTree(root).write(xml_path, encoding="utf-8", xml_declaration=True)
+EOF
+    rm -f "$json_file"
+}
+
 function save_report {
     local session_id="$1"
     local response="$2"
     local dev_name
-    dev_name=$(echo "$response" | jq -r '.device // "Device"')
+    dev_name=$(echo "$response" | jq -r '.device // "Device"' 2>/dev/null || echo "Device")
     local report_file="reports/${BUILD_ID}-${session_id}.xml"
 
     echo "Fetching report for session $session_id ($dev_name) and saving to $report_file"
-    curl -s -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" -X GET "https://api-cloud.browserstack.com/app-automate/espresso/v2/builds/$BUILD_ID/sessions/$session_id/report" > "$report_file"
+    curl -s -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" -X GET "https://api-cloud.browserstack.com/app-automate/espresso/v2/builds/$BUILD_ID/sessions/$session_id/report" > "$report_file" || true
+
+    # BrowserStack returns a JSON error (not XML) when the report is not ready.
+    if ! python3 -c 'import sys, xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' "$report_file" 2>/dev/null; then
+        echo "BrowserStack report not available for session $session_id; generating it from the session JSON"
+        rm -f "$report_file"
+        write_junit_from_json "$response" "$report_file"
+    fi
 
     if [[ -s "$report_file" ]]; then
         python3 - "$report_file" "$dev_name" << 'EOF'
@@ -64,6 +138,8 @@ EOF
 }
 
 
+# Start clean so CI only uploads and parses reports from this run.
+rm -rf "reports"
 mkdir -p "reports"
 
 if [[ -e secrets.properties ]]; then
@@ -134,10 +210,11 @@ SEEN_TESTS=""
 TEST_FAILED=0
 ACTIVE_SESSIONS="$SESSION_IDS"
 
-# Loop for a maximum of 180 attempts / 30 minutes
-for (( attempt=1; attempt<=180; attempt++ )); do
-    [[ -z "$ACTIVE_SESSIONS" ]] && break
+# Wall-clock limit. Keep it below the GitLab job timeout, else the partial reports are lost.
+TIMEOUT_MINUTES="${BROWSERSTACK_TIMEOUT_MINUTES:-50}"
+DEADLINE=$((SECONDS + TIMEOUT_MINUTES * 60))
 
+while [[ -n "${ACTIVE_SESSIONS//[[:space:]]/}" ]] && (( SECONDS < DEADLINE )); do
     STILL_ACTIVE=""
 
     # Loop through each SESSION_ID
@@ -254,7 +331,16 @@ for (( attempt=1; attempt<=180; attempt++ )); do
     fi
 done
 
-if [[ -n "${ACTIVE_SESSIONS// /}" ]]; then
+if [[ -n "${ACTIVE_SESSIONS//[[:space:]]/}" ]]; then
+    showtitle "Timed out after ${TIMEOUT_MINUTES} minutes; saving partial reports"
+    for SESSION_ID in $ACTIVE_SESSIONS; do
+        response=$(curl -s -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" -X GET "https://api-cloud.browserstack.com/app-automate/espresso/v2/builds/$BUILD_ID/sessions/$SESSION_ID" || true)
+        save_report "$SESSION_ID" "$response"
+    done
+
+    echo "Stopping BrowserStack build $BUILD_ID"
+    curl -s -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" -X POST "https://api-cloud.browserstack.com/app-automate/espresso/v2/builds/$BUILD_ID/stop" > /dev/null || true
+
     quit "Timed out waiting for sessions:$ACTIVE_SESSIONS"
 fi
 

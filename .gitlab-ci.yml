@@ -167,7 +167,7 @@ debugIntegrationTests:
   artifacts:
     when: always
     paths:
-      - reports/
+      - reports/*.xml
     reports:
       junit: reports/*.xml
   rules:
