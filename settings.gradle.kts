@@ -46,6 +46,7 @@ dependencyResolutionManagement {
                 }
                 content {
                     includeModule("org.torproject", "onionmasq")
+                    includeModule("org.torproject.snapshots", "onionmasq")
                 }
             }
         } else if (hasCIJobToken && !hasLocalMaven) {
@@ -61,6 +62,7 @@ dependencyResolutionManagement {
                 }
                 content {
                     includeModule("org.torproject", "onionmasq")
+                    includeModule("org.torproject.snapshots", "onionmasq")
                 }
             }
         } else {

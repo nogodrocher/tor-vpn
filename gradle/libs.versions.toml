@@ -15,7 +15,7 @@ androidxJunit = "1.3.0"
 androidxLifecycle = "2.11.0"
 navigation = "2.10.2"
 navigation3 = "1.2.1"
-onionmasq = "1.10.0Beta"
+onionmasq = "1.10.0Beta-SNAPSHOT"
 retrofit = "3.0.0"
 room = "3.0.3"
 serialization = "1.12.0"
@@ -93,7 +93,7 @@ kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version = "1.9.25"}
 leakcanary-android = { module = "com.android.tools.studio.leakcanary:leakcanary", version.ref = "leakcanary" }
 
 # OnionMasq
-torproject-onionmasq = { module = "org.torproject:onionmasq", version.ref = "onionmasq" }
+torproject-onionmasq = { module = "org.torproject.snapshots:onionmasq", version.ref = "onionmasq" }
 androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "workRuntimeKtx" }
 
 # Room
