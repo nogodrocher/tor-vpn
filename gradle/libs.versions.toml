@@ -19,7 +19,7 @@ onionmasq = "1.10.0Beta"
 retrofit = "3.0.0"
 room = "3.0.3"
 serialization = "1.11.0"
-sqlite = "2.7.0"
+sqlite = "2.7.1"
 workRuntimeKtx = "2.11.2"
 
 [plugins]
