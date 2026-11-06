@@ -27,3 +27,5 @@ local.properties
 /bin/
 /deps/
 secrets.properties
+__pycache__/
+*.pyc
