@@ -14,16 +14,7 @@ object NetworkUtils {
      * Since this is a flaky network operation, we try it 5 times before giving up.
      */
     fun getGeoIPLocale(): String? {
-        var maxTries = 0
-        while (maxTries < 5) {
-            val responseJson = getJsonFromGeoIPService()
-            if (responseJson.has("YourFuckingCountry")) {
-                return responseJson.getString("YourFuckingCountry") as String
-            }
-            maxTries++
-        }
-
-        return null
+        return fetchGeoIPProperty("YourFuckingCountry")
     }
 
     /**
@@ -31,13 +22,26 @@ object NetworkUtils {
      * Since this is a flaky network operation, we try it 5 times before giving up.
      */
     fun getExitIP(): String? {
+        return fetchGeoIPProperty("YourFuckingIPAddress")
+    }
+
+    private fun fetchGeoIPProperty(key: String): String? {
         var maxTries = 0
         while (maxTries < 5) {
             val responseJson = getJsonFromGeoIPService()
-            if (responseJson.has("YourFuckingIPAddress")) {
-                return responseJson.getString("YourFuckingIPAddress") as String
+            val value = responseJson.optString(key).takeIf { it.isNotBlank() }
+            if (value != null) {
+                return value
             }
             maxTries++
+            if (maxTries < 5) {
+                try {
+                    Thread.sleep(1000)
+                } catch (_: InterruptedException) {
+                    Thread.currentThread().interrupt()
+                    break
+                }
+            }
         }
         return null
     }
@@ -51,34 +55,26 @@ object NetworkUtils {
         val response = StringBuilder()
 
         try {
-            val streamReader = InputStreamReader(BufferedInputStream(connection.inputStream))
-            readResponse(streamReader, response)
-        } catch (exception: RuntimeException) {
+            connection.connectTimeout = 10000
+            connection.readTimeout = 10000
+            if (connection.responseCode == HttpsURLConnection.HTTP_OK) {
+                val streamReader = InputStreamReader(BufferedInputStream(connection.inputStream))
+                readResponse(streamReader, response)
+                return JSONObject(response.toString().trim())
+            }
+        } catch (exception: Exception) {
             exception.printStackTrace()
         } finally {
             connection.disconnect()
         }
 
-        return try {
-            JSONObject(response.toString().trim())
-        } catch (exception: java.lang.Exception) {
-            exception.printStackTrace()
-            JSONObject()
-        }
+        return JSONObject()
     }
 
     @Throws(IOException::class)
     private fun readResponse(reader: InputStreamReader, log: StringBuilder?) {
-        val buf = CharArray(10)
-        var read = 0
-        try {
-            while (reader.read(buf).also { read = it } != -1) {
-                log?.append(buf, 0, read)
-            }
-        } catch (e: IOException) {
-            reader.close()
-            throw IOException(e)
+        reader.use {
+            log?.append(it.readText())
         }
-        reader.close()
     }
 }
