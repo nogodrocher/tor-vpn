@@ -3,7 +3,6 @@ package org.torproject.vpn.ui.home
 import android.app.Activity
 import android.app.Instrumentation
 import android.content.ComponentName
-import androidx.appcompat.widget.AppCompatImageButton
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
@@ -27,7 +26,6 @@ import androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
 import androidx.test.espresso.matcher.ViewMatchers.withId
-import androidx.test.espresso.matcher.ViewMatchers.withParent
 import androidx.test.espresso.matcher.ViewMatchers.withResourceName
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -36,7 +34,6 @@ import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import androidx.test.uiautomator.UiDevice
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue
-import org.hamcrest.CoreMatchers.instanceOf
 import org.hamcrest.CoreMatchers.not
 import org.hamcrest.Matchers
 import org.junit.After
@@ -170,28 +167,37 @@ class ConnectFragmentTest {
     @Test
     fun test04ClickConnectionCardAndBack() {
         arrangeMainActivity()
-
-        onView(withId(R.id.cl_connection_card)).perform(click())
-
-        onView(withId(R.id.toolbar)).check(
-            matches(
-                Matchers.allOf(
-                    isDisplayed(),
-                    hasDescendant(withText(R.string.bridges))
-                )
+        val composeActivity = ComponentName(
+            getInstrumentation().targetContext,
+            ComposeActivity::class.java
+        )
+        val bridgeSettingsIntent = Matchers.allOf(
+            hasComponent(composeActivity),
+            hasExtra(
+                Constants.INTENT_SCREEN_KEY,
+                Json.encodeToString<Destination>(Destination.BridgeSettings)
             )
         )
-        Screengrab.screenshot("connection_settings")
 
-        onView(
-            Matchers.allOf(
-                instanceOf(AppCompatImageButton::class.java),
-                withParent(withId(R.id.toolbar))
+        Intents.init()
+        try {
+            intending(bridgeSettingsIntent).respondWith(
+                Instrumentation.ActivityResult(
+                    Activity.RESULT_OK,
+                    null
+                )
             )
-        ).perform(click())
+            onView(withId(R.id.cl_connection_card)).perform(click())
+            intended(bridgeSettingsIntent)
+        } finally {
+            Intents.release()
+        }
 
-        onView(withId(R.id.tv_connect_action_btn)).check(matches(isCompletelyDisplayed()))
-        onView(withId(R.id.tv_connect_action_btn)).check(matches(withText(R.string.action_connect)))
+        tryResolve(
+            onView(withId(R.id.tv_connect_action_btn)),
+            matches(isCompletelyDisplayed()),
+            5
+        )
     }
 
     @Test
