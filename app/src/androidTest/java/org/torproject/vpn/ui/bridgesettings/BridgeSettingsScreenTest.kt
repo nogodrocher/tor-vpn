@@ -30,6 +30,7 @@ class BridgeSettingsScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.bridges)).assertIsDisplayed()
         onNodeWithText(getString(R.string.use_a_bridge_info)).assertIsDisplayed()
@@ -51,6 +52,7 @@ class BridgeSettingsScreenTest {
                 onNavigateUp = { navigatedUp = true }
             )
         }
+        waitForIdle()
 
         onNodeWithContentDescription(getString(R.string.accessibility_back_button)).performClick()
 
@@ -68,6 +70,7 @@ class BridgeSettingsScreenTest {
                 onEvent = { events.add(it) }
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.bridge_option_no_bridge)).performClick()
         onNodeWithText(getString(R.string.obfs4_built_in)).performClick()
@@ -98,6 +101,7 @@ class BridgeSettingsScreenTest {
                 onNavigateToBridgeLines = { navigated = true }
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.add_new_bridge)).performClick()
 
@@ -120,9 +124,9 @@ class BridgeSettingsScreenTest {
                 onNavigateToBridgeLines = { navigated = true }
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.added_by_you)).assertIsDisplayed()
-        waitForIdle()
         onNodeWithContentDescription(getString(R.string.edit_bridges)).performClick()
         assertTrue(navigated)
 
@@ -141,8 +145,7 @@ class BridgeSettingsScreenTest {
         val state = BridgeSettingsViewModel.State(
             appDrawables = listOf(
                 BridgeBotType.Email,
-                BridgeBotType.WebBrowser,
-                BridgeBotType.Telegram
+                BridgeBotType.WebBrowser
             ).map { it to dummyDrawable }
         )
 
@@ -154,22 +157,44 @@ class BridgeSettingsScreenTest {
             )
         }
 
+        waitForIdle()
+
         onNodeWithText(getString(R.string.bridge_bot)).performClick()
         assertTrue(navigatedToBot)
 
-        onNodeWithText(getString(R.string.email_providers)).performClick()
-        onNodeWithText(getString(R.string.web)).performClick()
-        onNodeWithText(getString(R.string.telegram)).performClick()
+        state.appDrawables.forEach { (botType, _) ->
+            onNodeWithText(getString(botType.titleRes)).performClick()
+        }
 
         assertEquals(
-            listOf(
-                BridgeSettingsViewModel.Event.OpenBot(BridgeBotType.Email),
-                BridgeSettingsViewModel.Event.OpenBot(BridgeBotType.WebBrowser),
-                BridgeSettingsViewModel.Event.OpenBot(BridgeBotType.Telegram)
-            ),
+            state.appDrawables.map { BridgeSettingsViewModel.Event.OpenBot(it.first) },
             events
         )
     }
+
+    @Test
+    fun botAndAppDrawablesItems_whenTelegramNotAvailable_telegramItemNotDisplayed() =
+        runComposeUiTest {
+            val dummyDrawable = ColorDrawable(Color.TRANSPARENT)
+            val state = BridgeSettingsViewModel.State(
+                appDrawables = listOf(
+                    BridgeBotType.Email,
+                    BridgeBotType.WebBrowser
+                ).map { it to dummyDrawable }
+            )
+
+            setContent {
+                BridgeSettingsScreen(
+                    state = state,
+                    onEvent = {}
+                )
+            }
+
+            waitForIdle()
+            onNodeWithText(getString(R.string.email_providers)).assertIsDisplayed()
+            onNodeWithText(getString(R.string.web)).assertIsDisplayed()
+            onNodeWithText(getString(R.string.telegram)).assertDoesNotExist()
+        }
 
     @Test
     fun bridgesAddedSnackbar_clicksConnect_emitsStartVpnAndResetEvents() = runComposeUiTest {
@@ -184,6 +209,7 @@ class BridgeSettingsScreenTest {
                 onEvent = { events.add(it) }
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.bridges_added)).assertIsDisplayed()
         onNodeWithText(getString(R.string.action_connect)).performClick()

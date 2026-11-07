@@ -29,6 +29,7 @@ class BridgeBotScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.bridge_bot)).assertIsDisplayed()
         onNodeWithTag(
@@ -48,6 +49,7 @@ class BridgeBotScreenTest {
                 onEvent = { event -> receivedEvent = event }
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.new_bridges)).performClick()
 
@@ -64,6 +66,7 @@ class BridgeBotScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithTag(
             "botMessageText"
@@ -82,6 +85,7 @@ class BridgeBotScreenTest {
                 onEvent = { event -> receivedEvent = event }
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.action_cancel)).performClick()
 
@@ -102,6 +106,8 @@ class BridgeBotScreenTest {
                 onEvent = {}
             )
         }
+
+        waitForIdle()
 
         onNodeWithText(getString(R.string.bot_msg_results)).assertIsDisplayed()
         onNodeWithText("obfs4 1.2.3.4:80 cert=xyz").assertIsDisplayed()
@@ -126,6 +132,8 @@ class BridgeBotScreenTest {
                 onNavigateUp = { navigatedUp = true }
             )
         }
+
+        waitForIdle()
 
         onNodeWithText(getString(R.string.use_bridges)).performClick()
 
@@ -168,6 +176,7 @@ class BridgeBotScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithTag(
             "botMessageText"
@@ -208,6 +217,7 @@ class BridgeBotScreenTest {
                 onNavigateUp = { navigatedUp = true }
             )
         }
+        waitForIdle()
 
         onNodeWithContentDescription(getString(R.string.accessibility_back_button)).performClick()
 

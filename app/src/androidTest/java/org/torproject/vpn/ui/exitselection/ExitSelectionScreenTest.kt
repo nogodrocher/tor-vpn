@@ -33,6 +33,7 @@ class ExitSelectionScreenTest {
                 onNavigateUp = onNavigateUp
             )
         }
+        waitForIdle()
     }
 
     @Test
@@ -136,7 +137,6 @@ class ExitSelectionScreenTest {
             onEvent = { event -> receivedEvent = event }
         )
 
-        waitForIdle()
         onNodeWithText(
             Country.GERMANY.locale()!!.displayCountry
         ).performClick()

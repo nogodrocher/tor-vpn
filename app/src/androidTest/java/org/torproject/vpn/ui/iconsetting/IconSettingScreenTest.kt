@@ -38,6 +38,7 @@ class IconSettingScreenTest {
                 onNavigateUp = onNavigateUp
             )
         }
+        waitForIdle()
     }
 
     @Test

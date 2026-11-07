@@ -30,6 +30,7 @@ class AppDetailScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
     }
 
     @Test
@@ -52,6 +53,7 @@ class AppDetailScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText("Test Application").assertIsDisplayed()
     }
@@ -78,6 +80,7 @@ class AppDetailScreenTest {
                 onNavigateUp = { navigatedUp = true }
             )
         }
+        waitForIdle()
 
         onNodeWithContentDescription(getString(R.string.accessibility_back_button)).performClick()
 
@@ -133,6 +136,7 @@ class AppDetailScreenTest {
                 onEvent = { event -> receivedEvent = event }
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.action_open_app, testApp.name)).performClick()
 
@@ -160,6 +164,7 @@ class AppDetailScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithContentDescription(getString(R.string.action_refresh)).assertDoesNotExist()
     }
@@ -184,6 +189,7 @@ class AppDetailScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.up)).assertIsDisplayed()
         onNodeWithText(getString(R.string.down)).assertIsDisplayed()
@@ -214,6 +220,7 @@ class AppDetailScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.circuits)).assertIsDisplayed()
     }
@@ -269,6 +276,7 @@ class AppDetailScreenTest {
                 onEvent = { event -> receivedEvent = event }
             )
         }
+        waitForIdle()
 
         // Click refresh icon button in top bar menu
         onNodeWithContentDescription(getString(R.string.action_refresh)).performClick()
@@ -304,6 +312,7 @@ class AppDetailScreenTest {
                 onEvent = { event -> receivedEvent = event }
             )
         }
+        waitForIdle()
 
         // Click refresh icon button in top bar menu
         onNodeWithContentDescription(getString(R.string.action_refresh)).performClick()
@@ -335,6 +344,7 @@ class AppDetailScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithContentDescription(getString(R.string.action_refresh)).assertDoesNotExist()
     }

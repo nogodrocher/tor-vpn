@@ -40,6 +40,7 @@ class AppSearchScreenTest {
                 onNavigateToAppDetail = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.search_hint)).assertIsDisplayed()
         onNodeWithContentDescription(
@@ -62,6 +63,7 @@ class AppSearchScreenTest {
                 onNavigateToAppDetail = {}
             )
         }
+        waitForIdle()
 
         onNodeWithContentDescription(
             getString(R.string.accessibility_back_button)
@@ -86,6 +88,7 @@ class AppSearchScreenTest {
                 onNavigateToAppDetail = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText(
             getString(R.string.category_header_recent)
@@ -120,6 +123,8 @@ class AppSearchScreenTest {
             getString(R.string.action_clear_all)
         ).performClick()
 
+        waitForIdle()
+
         assertEquals(AppSearchViewModel.Event.ClearSearchQueries, receivedEvent)
     }
 
@@ -140,6 +145,7 @@ class AppSearchScreenTest {
                 onNavigateToAppDetail = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText("Tor VPN").performClick()
 
@@ -151,6 +157,7 @@ class AppSearchScreenTest {
         setContent {
             TestSearchResultsContainer(initialQuery = "NonExistentApp", apps = emptyList())
         }
+        waitForIdle()
 
         onNodeWithText(
             getString(R.string.search_error_title)
@@ -173,6 +180,7 @@ class AppSearchScreenTest {
         setContent {
             TestSearchResultsContainer(initialQuery = "Tor", apps = listOf(testApp))
         }
+        waitForIdle()
 
         onNodeWithText(
             getString(R.string.category_header_results)
@@ -201,6 +209,8 @@ class AppSearchScreenTest {
             )
         }
 
+        waitForIdle()
+
         onNodeWithText("Tor Browser").performClick()
 
         assertEquals("org.torproject.torbrowser", navigatedPackageName)
@@ -221,6 +231,7 @@ class AppSearchScreenTest {
                 onNavigateToAppDetail = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText(
             getString(R.string.search_hint)
@@ -243,6 +254,7 @@ class AppSearchScreenTest {
                 onNavigateToAppDetail = {}
             )
         }
+        waitForIdle()
 
         onNodeWithContentDescription(
             getString(R.string.action_clear)
@@ -263,6 +275,7 @@ class AppSearchScreenTest {
                 onNavigateToAppDetail = {}
             )
         }
+        waitForIdle()
 
         onNodeWithContentDescription(
             getString(R.string.voice_recognition)

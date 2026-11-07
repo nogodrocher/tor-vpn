@@ -31,6 +31,7 @@ class AppRoutingScreenTest {
                 isVPNActive = false
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.apps)).assertIsDisplayed()
         onNodeWithText(
@@ -47,6 +48,7 @@ class AppRoutingScreenTest {
                 onNavigateUp = { navigatedUp = true }
             )
         }
+        waitForIdle()
 
         onNodeWithContentDescription(
             getString(R.string.accessibility_back_button)
@@ -66,6 +68,7 @@ class AppRoutingScreenTest {
                 isProtectAllAppsEnabled = true
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.apps)).assertIsDisplayed()
         onNodeWithText(

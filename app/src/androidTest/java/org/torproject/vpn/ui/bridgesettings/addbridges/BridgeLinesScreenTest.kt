@@ -30,6 +30,7 @@ class BridgeLinesScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.add_bridge)).assertIsDisplayed()
         onNodeWithText(getString(R.string.bridge_address_dialog_description)).assertIsDisplayed()
@@ -47,6 +48,7 @@ class BridgeLinesScreenTest {
                 onEvent = {}
             ) { navigatedUp = true }
         }
+        waitForIdle()
 
         onNodeWithContentDescription(getString(R.string.accessibility_back_button)).performClick()
 
@@ -68,6 +70,7 @@ class BridgeLinesScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText(bridgeLine).assertIsDisplayed()
     }
@@ -87,6 +90,7 @@ class BridgeLinesScreenTest {
                 onEvent = { event -> receivedEvent = event }
             )
         }
+        waitForIdle()
 
         onNodeWithText(bridgeLine).performClick()
 
@@ -111,6 +115,7 @@ class BridgeLinesScreenTest {
                 onEvent = { event -> receivedEvent = event }
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.action_save)).performClick()
 
@@ -122,6 +127,7 @@ class BridgeLinesScreenTest {
         setContent {
             BridgeLinesScreen(state = BridgeLinesViewModel.State())
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.action_save)).assertIsNotEnabled()
     }
@@ -136,6 +142,7 @@ class BridgeLinesScreenTest {
         setContent {
             BridgeLinesScreen(state = state)
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.action_save)).assertIsNotEnabled()
     }
@@ -155,6 +162,7 @@ class BridgeLinesScreenTest {
                 onEvent = { event -> receivedEvent = event }
             )
         }
+        waitForIdle()
 
         onNodeWithContentDescription(getString(R.string.remove_bridge)).performClick()
 
@@ -178,6 +186,7 @@ class BridgeLinesScreenTest {
                 onEvent = { event -> receivedEvent = event }
             )
         }
+        waitForIdle()
 
         onNode(hasSetTextAction()).performTextInput("obfs4 ")
 
@@ -198,6 +207,7 @@ class BridgeLinesScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText(getString(R.string.snowflake_label)).assertIsDisplayed()
         onNodeWithText(getString(R.string.obfs4_label)).assertIsDisplayed()
@@ -222,6 +232,7 @@ class BridgeLinesScreenTest {
                 }
             ) { navigatedUp = true }
         }
+        waitForIdle()
 
         assertTrue(resetEventEmitted)
         assertTrue(navigatedUp)
@@ -240,6 +251,7 @@ class BridgeLinesScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText("1 $typeLabel", substring = true).assertIsDisplayed()
     }
@@ -256,6 +268,7 @@ class BridgeLinesScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText("2", substring = true).assertIsDisplayed()
     }
@@ -273,6 +286,7 @@ class BridgeLinesScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText("1", substring = true).assertIsDisplayed()
     }
@@ -291,6 +305,7 @@ class BridgeLinesScreenTest {
                 onEvent = {}
             )
         }
+        waitForIdle()
 
         onNodeWithText(invalidBridgeLine).assertIsDisplayed()
         onNodeWithContentDescription(getString(R.string.remove_bridge)).assertIsDisplayed()
