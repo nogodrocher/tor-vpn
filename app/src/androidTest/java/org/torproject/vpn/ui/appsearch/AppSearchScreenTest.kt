@@ -44,7 +44,8 @@ class AppSearchScreenTest {
 
         onNodeWithText(getString(R.string.search_hint)).assertIsDisplayed()
         onNodeWithContentDescription(
-            getString(R.string.accessibility_back_button)
+            getString(R.string.accessibility_back_button),
+            useUnmergedTree = true
         ).assertIsDisplayed()
     }
 
@@ -66,7 +67,8 @@ class AppSearchScreenTest {
         waitForIdle()
 
         onNodeWithContentDescription(
-            getString(R.string.accessibility_back_button)
+            getString(R.string.accessibility_back_button),
+            useUnmergedTree = true
         ).performClick()
 
         assertTrue(navigatedUp)
@@ -257,7 +259,8 @@ class AppSearchScreenTest {
         waitForIdle()
 
         onNodeWithContentDescription(
-            getString(R.string.action_clear)
+            getString(R.string.action_clear),
+            useUnmergedTree = true
         ).performClick()
 
         assertEquals(listOf(AppSearchViewModel.Event.ClearQuery), events)
@@ -278,7 +281,8 @@ class AppSearchScreenTest {
         waitForIdle()
 
         onNodeWithContentDescription(
-            getString(R.string.voice_recognition)
+            getString(R.string.voice_recognition),
+            useUnmergedTree = true
         ).assertIsDisplayed()
     }
 
