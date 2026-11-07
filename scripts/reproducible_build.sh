@@ -74,9 +74,6 @@ if [ -f local.properties ]; then
   mv local.properties local.properties.reproducible.pause
 fi
 
-# F-Droid contributed second line disable of remote maven repos
-sed -i 's|url = uri("https://gitlab.torproject.org[^"]*")|url = uri("https://maven.google.com")|g' settings.gradle.kts
-
 ./gradlew clean
 
 # ensure we're using the local maven repository to fetch the onionmasq artifacts while compiling tor-vpn
