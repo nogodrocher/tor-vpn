@@ -1,8 +1,5 @@
 package org.torproject.vpn.utils
 
-import java.io.BufferedInputStream
-import java.io.IOException
-import java.io.InputStreamReader
 import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 import org.json.JSONObject
@@ -52,15 +49,13 @@ object NetworkUtils {
     private fun getJsonFromGeoIPService(): JSONObject {
         val url = URL("https://wtfismyip.com/json")
         val connection = url.openConnection() as HttpsURLConnection
-        val response = StringBuilder()
 
         try {
             connection.connectTimeout = 10000
             connection.readTimeout = 10000
             if (connection.responseCode == HttpsURLConnection.HTTP_OK) {
-                val streamReader = InputStreamReader(BufferedInputStream(connection.inputStream))
-                readResponse(streamReader, response)
-                return JSONObject(response.toString().trim())
+                val responseText = connection.inputStream.bufferedReader().use { it.readText() }
+                return JSONObject(responseText)
             }
         } catch (exception: Exception) {
             exception.printStackTrace()
@@ -69,12 +64,5 @@ object NetworkUtils {
         }
 
         return JSONObject()
-    }
-
-    @Throws(IOException::class)
-    private fun readResponse(reader: InputStreamReader, log: StringBuilder?) {
-        reader.use {
-            log?.append(it.readText())
-        }
     }
 }
