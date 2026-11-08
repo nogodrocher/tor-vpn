@@ -4,7 +4,7 @@ import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromStream
 
 object NetworkUtils {
 
@@ -13,8 +13,6 @@ object NetworkUtils {
         @SerialName("YourFuckingCountry") val country: String? = null,
         @SerialName("YourFuckingIPAddress") val ipAddress: String? = null
     )
-
-    private val json = Json { ignoreUnknownKeys = true }
 
     /**
      * Attempts to fetch the client's geo location from a public geoIP service.
@@ -64,8 +62,7 @@ object NetworkUtils {
             connection.connectTimeout = 10000
             connection.readTimeout = 10000
             if (connection.responseCode == HttpsURLConnection.HTTP_OK) {
-                val responseText = connection.inputStream.bufferedReader().use { it.readText() }
-                return json.decodeFromString<GeoIPResponse>(responseText)
+                return Json.decodeFromStream<GeoIPResponse>(connection.inputStream)
             }
         } catch (exception: Exception) {
             exception.printStackTrace()
