@@ -1,5 +1,7 @@
 package org.torproject.vpn.ui.workflow
 
+import android.Manifest
+import android.os.Build
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -8,11 +10,13 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
+import androidx.test.rule.GrantPermissionRule
 import androidx.test.uiautomator.UiDevice
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TestRule
 import org.torproject.vpn.MainActivity
 import org.torproject.vpn.R
 import org.torproject.vpn.utils.getString
@@ -22,6 +26,16 @@ class BridgeBotTest {
 
     @get:Rule
     val composeTestRule = createEmptyComposeRule()
+
+    // This test covers the bridge bot flow, not the notification permission dialog
+    // (ConnectFragmentTest covers that). POST_NOTIFICATIONS only exists on API 33+.
+    @get:Rule
+    val notificationPermissionRule: TestRule =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            GrantPermissionRule.grant(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            TestRule { base, _ -> base }
+        }
 
     private var device: UiDevice? = null
     private lateinit var scenario: ActivityScenario<MainActivity>

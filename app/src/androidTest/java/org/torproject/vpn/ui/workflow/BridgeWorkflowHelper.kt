@@ -1,5 +1,6 @@
 package org.torproject.vpn.ui.workflow
 
+import android.os.SystemClock
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.ComposeTestRule
@@ -15,8 +16,12 @@ import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
+import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
 import androidx.test.uiautomator.UiDevice
 import org.hamcrest.CoreMatchers.containsString
+import org.torproject.vpn.ComposeActivity
 import org.torproject.vpn.MainActivity
 import org.torproject.vpn.R
 import org.torproject.vpn.utils.ConnectHelper
@@ -64,6 +69,8 @@ object BridgeWorkflowHelper {
             getString(R.string.accessibility_back_button)
         ).performClick()
 
+        waitForMainActivityReady()
+
         // Connect Screen with custom bridges configured
         tryResolve(
             onView(withId(R.id.cl_connection_card)),
@@ -77,6 +84,34 @@ object BridgeWorkflowHelper {
                 )
             )
         )
+    }
+
+    /**
+     * Waits until [ComposeActivity] is destroyed and [MainActivity] is resumed with window focus.
+     * ComposeActivity is destroyed only after the transition back to MainActivity has finished.
+     */
+    private fun waitForMainActivityReady(timeoutMs: Long = 10_000) {
+        val deadline = SystemClock.uptimeMillis() + timeoutMs
+        while (SystemClock.uptimeMillis() < deadline) {
+            var ready = false
+            getInstrumentation().runOnMainSync {
+                val registry = ActivityLifecycleMonitorRegistry.getInstance()
+                val composeActivityAlive = Stage.entries
+                    .filter { it != Stage.DESTROYED }
+                    .any { stage ->
+                        registry.getActivitiesInStage(stage).any { it is ComposeActivity }
+                    }
+                val mainActivityFocused = registry.getActivitiesInStage(Stage.RESUMED)
+                    .any { it is MainActivity && it.hasWindowFocus() }
+                ready = !composeActivityAlive && mainActivityFocused
+            }
+            if (ready) {
+                getInstrumentation().waitForIdleSync()
+                return
+            }
+            SystemClock.sleep(100)
+        }
+        throw AssertionError("MainActivity not ready for input within ${timeoutMs}ms")
     }
 
     fun reconnect(device: UiDevice?) {
