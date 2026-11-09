@@ -212,7 +212,9 @@ class BridgeSettingsScreenTest {
         waitForIdle()
 
         onNodeWithText(getString(R.string.bridges_added)).assertIsDisplayed()
+        onNodeWithText(getString(R.string.action_connect)).assertIsDisplayed()
         onNodeWithText(getString(R.string.action_connect)).performClick()
+        waitForIdle()
 
         assertEquals(
             listOf(
