@@ -139,6 +139,62 @@ fun OfflineHelpScreen(
                             canGoBack = view.canGoBack()
                         }
 
+                        override fun onPageFinished(view: WebView, url: String) {
+                            super.onPageFinished(view, url)
+                            val js = """
+                                 (function() {
+
+                                     var dropdown =document.getElementById('language-menu-dropdown');
+                                     var button = document.getElementById('language-menu-button');
+                                     if (dropdown) {
+                                         dropdown.style.display = 'none';
+                                     }
+                                     if (button && dropdown) {
+                                         button.onclick = function(e) {
+                                             e.stopPropagation();
+                                             if (dropdown.style.display === 'none' || getComputedStyle(dropdown).display === 'none') {
+                                                 dropdown.style.display = 'block';
+                                             } else {
+                                                 dropdown.style.display = 'none';
+                                             }
+                                         };
+                                         document.onclick = function(e) {
+                                             if (dropdown && !dropdown.contains(e.target) && !button.contains(e.target)) {
+                                                 dropdown.style.display = 'none';
+                                             }
+                                         };
+                                     }
+                                     var langButtons = document.querySelectorAll('#language-menu-dropdown .dropdown-item[lang]');
+                                     langButtons.forEach(function(item) {
+                                         item.onclick = function(e) {
+                                             e.preventDefault();
+                                             e.stopPropagation();
+                                             var targetLang = item.getAttribute('lang');
+                                             var currentUrl = window.location.href;
+                                             var parts = currentUrl.split('/help/offline/');
+                                             if (parts.length < 2) return;
+                                             var pathSegments = parts[1].split('/');
+                                             var locales = ['ar','de','es','fa','ga','hu','id','ja','pl','ru','sv','tr','uk','zh-CN','zh-TW'];
+                                             var relativeSubPath = '';
+                                             if (locales.indexOf(pathSegments[0]) !== -1) {
+                                                 relativeSubPath = pathSegments.slice(1).join('/');
+                                             } else {
+                                                 relativeSubPath = pathSegments.join('/');
+                                             }
+                                             var newUrl = '';
+                                             if (targetLang === 'en') {
+                                                 newUrl = parts[0] + '/help/offline/' + relativeSubPath;
+                                             } else {
+                                                 newUrl = parts[0] + '/help/offline/' + targetLang + '/' + relativeSubPath;
+                                             }
+                                             window.location.href = newUrl;
+                                         };
+                                     });
+                                 })();
+                            """.trimIndent()
+                            view.evaluateJavascript(js, null)
+                        }
+
                         override fun shouldOverrideUrlLoading(
                             view: WebView,
                             request: WebResourceRequest
