@@ -8,11 +8,12 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentBetaInfoBinding
-import org.torproject.vpn.ui.help.OfflineHelpFragment
+import org.torproject.vpn.extensions.navigateTo
+import org.torproject.vpn.ui.help.offline.OfflineHelpPage
+import org.torproject.vpn.ui.navigation.Destination
 import org.torproject.vpn.utils.PreferenceHelper
 import org.torproject.vpn.utils.applyInsetsToGuideLineBottom
 import org.torproject.vpn.utils.applyInsetsToViewPadding
-import org.torproject.vpn.utils.navigateSafe
 import org.torproject.vpn.utils.setStatusBarColor
 
 class BetaInfoFragment :
@@ -66,16 +67,11 @@ class BetaInfoFragment :
     }
 
     override fun onReportBugsClicked() {
-        val bundle = Bundle()
-        bundle.putInt("argHelpPageID", OfflineHelpFragment.HELP_PAGE_BUG_REPORT)
-        findNavController().navigateSafe(
-            R.id.action_navigation_betaInfo_to_OfflineHelpFragment,
-            bundle
-        )
+        requireContext().navigateTo(Destination.OfflineHelp(OfflineHelpPage.BugReport))
     }
 
     override fun onLearnMoreClicked(v: View) {
-        findNavController().navigateSafe(R.id.action_navigation_betaInfo_to_OfflineHelpFragment)
+        requireContext().navigateTo(Destination.OfflineHelp())
     }
 
     override fun onStartTestingClicked(v: View) {

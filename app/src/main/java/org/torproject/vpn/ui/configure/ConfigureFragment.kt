@@ -16,6 +16,7 @@ import org.torproject.vpn.databinding.FragmentConfigureBinding
 import org.torproject.vpn.extensions.navigateTo
 import org.torproject.vpn.ui.base.view.BaseDialogFragment
 import org.torproject.vpn.ui.configure.model.ConfigureFragmentViewModel
+import org.torproject.vpn.ui.help.offline.OfflineHelpPage
 import org.torproject.vpn.ui.navigation.Destination
 import org.torproject.vpn.utils.navigateSafe
 import org.torproject.vpn.utils.setStatusBarColor
@@ -106,11 +107,11 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure), ClickHandler {
     }
 
     override fun onPrivacyPolicyClicked(v: View) {
-        findNavController().navigateSafe(R.id.action_configureFragment_to_PrivacyPolicy)
+        requireContext().navigateTo(Destination.OfflineHelp(OfflineHelpPage.PrivacyPolicy))
     }
 
     override fun onLicencesClicked(v: View) {
-        findNavController().navigateSafe(R.id.action_configureFragment_to_Licenses)
+        requireContext().navigateTo(Destination.OfflineHelp(OfflineHelpPage.Licenses))
     }
 
     override fun onTorLogsClicked(v: View) {

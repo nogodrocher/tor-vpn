@@ -2,6 +2,7 @@ package org.torproject.vpn.ui.navigation
 
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
+import org.torproject.vpn.ui.help.offline.OfflineHelpPage
 
 /**
  * Destinations for navigation in compose
@@ -35,4 +36,7 @@ sealed interface Destination : NavKey {
 
     @Serializable
     data object BridgeSettings : Destination
+
+    @Serializable
+    data class OfflineHelp(val page: OfflineHelpPage = OfflineHelpPage.Default) : Destination
 }

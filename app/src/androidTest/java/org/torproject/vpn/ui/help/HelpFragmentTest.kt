@@ -3,6 +3,9 @@ package org.torproject.vpn.ui.help
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.navigation.fragment.NavHostFragment
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onView
@@ -50,6 +53,9 @@ class HelpFragmentTest {
     @JvmField
     val localeTestRule = LocaleTestRule()
 
+    @get:Rule
+    val composeTestRule = createEmptyComposeRule()
+
     @Before
     fun setup() {
         Screengrab.setDefaultScreenshotStrategy(UiAutomatorScreenshotStrategy())
@@ -95,7 +101,9 @@ class HelpFragmentTest {
         openHelpFragment()
         onView(withId(R.id.ll_faq_container)).check(matches(isDisplayed()))
         onView(withId(R.id.ll_faq_container)).perform(click())
-        onView(withId(R.id.wv_help)).check(matches(isCompletelyDisplayed()))
+
+        val context: Context = ApplicationProvider.getApplicationContext()
+        composeTestRule.onNodeWithText(context.getString(R.string.help)).assertIsDisplayed()
         Screengrab.screenshot("support-docs")
     }
 

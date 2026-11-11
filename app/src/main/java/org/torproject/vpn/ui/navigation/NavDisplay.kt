@@ -20,6 +20,7 @@ import org.torproject.vpn.ui.bridgebot.BridgeBotScreen
 import org.torproject.vpn.ui.bridgesettings.BridgeSettingsScreen
 import org.torproject.vpn.ui.bridgesettings.addbridges.BridgeLinesScreen
 import org.torproject.vpn.ui.exitselection.ExitSelectionScreen
+import org.torproject.vpn.ui.help.offline.OfflineHelpScreen
 import org.torproject.vpn.ui.iconsetting.IconSettingScreen
 
 /**
@@ -160,6 +161,13 @@ fun NavDisplay(
                         backstack.add(Destination.BridgeBot)
                     },
                     onNavigateToBridgeLines = { backstack.add(Destination.BridgeLines) }
+                )
+            }
+
+            entry<Destination.OfflineHelp> { destination ->
+                OfflineHelpScreen(
+                    page = destination.page,
+                    onNavigateUp = ::onNavigateUp
                 )
             }
         }

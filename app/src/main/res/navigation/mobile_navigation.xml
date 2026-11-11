@@ -26,34 +26,6 @@
             app:popEnterAnim="@anim/slide_in_left"
             app:popExitAnim="@anim/slide_out_right"
             />
-        <action
-            android:id="@+id/action_configureFragment_to_Licenses"
-            app:destination="@id/offlineHelpFragment"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right"
-            >
-            <argument
-                android:name="argHelpPageID"
-                app:argType="integer"
-                android:defaultValue="2"
-                />
-        </action>
-        <action
-            android:id="@+id/action_configureFragment_to_PrivacyPolicy"
-            app:destination="@id/offlineHelpFragment"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right"
-            >
-            <argument
-                android:name="argHelpPageID"
-                app:argType="integer"
-                android:defaultValue="3"
-                />
-        </action>
     </fragment>
 
     <fragment
@@ -79,9 +51,6 @@
             android:id="@+id/action_navigation_connect_to_BridgesSettingsFragment"
             app:destination="@id/bridgeSettingsFragment"
             />
-        <action
-            android:id="@+id/action_navigation_connect_to_offlineHelpFragment"
-            app:destination="@id/offlineHelpFragment" />
     </fragment>
 
     <fragment
@@ -89,15 +58,6 @@
         android:name="org.torproject.vpn.ui.help.HelpFragment"
         android:label="HelpFragment"
         >
-        <action
-            android:id="@+id/action_helpFragment_to_offlineHelpFragment"
-            app:destination="@+id/offlineHelpFragment"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right"
-            />
-
     </fragment>
     <fragment
         android:id="@+id/loggingFragment"
@@ -113,30 +73,10 @@
     </fragment>
 
     <fragment
-        android:id="@+id/offlineHelpFragment"
-        android:name="org.torproject.vpn.ui.help.OfflineHelpFragment"
-        android:label="OfflineHelpFragment"
-        tools:layout="@layout/fragment_offline_help">
-        <argument
-            android:name="argHelpPageID"
-            app:argType="integer"
-            android:defaultValue="0"
-            />
-    </fragment>
-
-    <fragment
         android:id="@+id/betaInfoFragment"
         android:name="org.torproject.vpn.ui.betainfo.BetaInfoFragment"
         android:label="BetaInfoFragment"
         tools:layout="@layout/fragment_beta_info">
-        <action
-            android:id="@+id/action_navigation_betaInfo_to_OfflineHelpFragment"
-            app:destination="@+id/offlineHelpFragment"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right"
-            />
     </fragment>
 
 </navigation>

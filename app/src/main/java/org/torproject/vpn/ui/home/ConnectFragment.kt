@@ -31,7 +31,7 @@ import org.torproject.vpn.MainActivity.Companion.KEY_ACTION
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentConnectBinding
 import org.torproject.vpn.extensions.navigateTo
-import org.torproject.vpn.ui.help.OfflineHelpFragment
+import org.torproject.vpn.ui.help.offline.OfflineHelpPage
 import org.torproject.vpn.ui.home.model.ACTION_APPS
 import org.torproject.vpn.ui.home.model.ACTION_CONNECTION
 import org.torproject.vpn.ui.home.model.ACTION_EXIT_NODE_SELECTION
@@ -255,11 +255,7 @@ class ConnectFragment : Fragment(), SharedPreferences.OnSharedPreferenceChangeLi
         }
 
         binding.errorDns?.buttonLearn?.setOnClickListener {
-            findNavController().navigate(
-                ConnectFragmentDirections.actionNavigationConnectToOfflineHelpFragment(
-                    OfflineHelpFragment.HELP_PAGE_PRIVATE_DNS
-                )
-            )
+            requireContext().navigateTo(Destination.OfflineHelp(OfflineHelpPage.PrivateDns))
         }
     }
 

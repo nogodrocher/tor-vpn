@@ -7,12 +7,12 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import androidx.navigation.fragment.findNavController
 import com.google.android.material.appbar.AppBarLayout
 import org.torproject.vpn.MainActivityViewModel
 import org.torproject.vpn.R
 import org.torproject.vpn.databinding.FragmentHelpBinding
-import org.torproject.vpn.utils.navigateSafe
+import org.torproject.vpn.extensions.navigateTo
+import org.torproject.vpn.ui.navigation.Destination
 import org.torproject.vpn.utils.setStatusBarColor
 
 class HelpFragment : Fragment(R.layout.fragment_help), ClickHandler {
@@ -76,7 +76,7 @@ class HelpFragment : Fragment(R.layout.fragment_help), ClickHandler {
     }
 
     override fun onOfflineHelpClicked(v: View) {
-        findNavController().navigateSafe(R.id.action_helpFragment_to_offlineHelpFragment)
+        requireContext().navigateTo(Destination.OfflineHelp())
     }
 
     override fun onReportBugClicked(v: View) {
