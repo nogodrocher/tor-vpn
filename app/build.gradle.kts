@@ -95,6 +95,12 @@ android {
         animationsDisabled = true
     }
 
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
     buildFeatures {
         dataBinding = true
         buildConfig = true
