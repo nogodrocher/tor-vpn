@@ -65,35 +65,68 @@ if [[ -z $BROWSER_STACK_USER_NAME || -z $BROWSER_STACK_ACCESS_KEY ]]; then
   quit "Missing environment variables BROWSER_STACK_USER_NAME and BROWSER_STACK_ACCESS_KEY."
 fi
 
-showtitle "Building APKs"
-./gradlew -q clean assembleDebug assembleDebugAndroidTest
+APP_APK="$1"
+TEST_APK="$2"
+
+if [[ -z $APP_APK || -z $TEST_APK ]]; then
+    quit "Usage: $0 <app-apk> <test-apk> [devices-json-array] [number-of-shards]"
+fi
+
+# Determine the BrowserStack device list. It can be overridden via:
+#   1. A third positional argument, or
+#   2. The BROWSERSTACK_DEVICES environment variable.
+# The value must be a JSON array of device strings.
+DEFAULT_DEVICES='["Samsung Galaxy S20-10.0", "Google Pixel 7-13.0", "Google Pixel 11-17.0"]'
+DEVICES="${3:-${BROWSERSTACK_DEVICES:-$DEFAULT_DEVICES}}"
+
+# Optional test sharding for parallel execution on BrowserStack.
+# https://www.browserstack.com/docs/app-automate/espresso/get-started-with-parallel-testing
+SHARDS="${4:-${BROWSERSTACK_SHARDS:-}}"
+if [[ -n $SHARDS ]]; then
+    if ! [[ "$SHARDS" =~ ^[1-9][0-9]*$ ]]; then
+        quit "BROWSERSTACK_SHARDS must be a positive integer (got: $SHARDS)"
+    fi
+    SHARDS_JSON=", \"shards\": {\"numberOfShards\": ${SHARDS}}"
+else
+    SHARDS_JSON=""
+fi
+
+if [[ ! -f $APP_APK ]]; then
+    quit "App APK not found: $APP_APK"
+fi
+
+if [[ ! -f $TEST_APK ]]; then
+    quit "Test APK not found: $TEST_APK"
+fi
 
 # Fail fast if the onionmasq native library is missing from the APK. Without it the
 # app crashes in Application.onCreate and BrowserStack only reports "Could not start a session".
-if ! unzip -l app/build/outputs/apk/debug/app-universal-debug.apk | grep -q 'lib/.*/libonionmasq_mobile.so'; then
-    quit "app-universal-debug.apk is missing libonionmasq_mobile.so (broken onionmasq AAR?)"
+if ! unzip -l "$APP_APK" | grep -q 'lib/.*/libonionmasq_mobile.so'; then
+    quit "$(basename "$APP_APK") is missing libonionmasq_mobile.so (broken onionmasq AAR?)"
 fi
 
-showtitle "Uploading Debug APK"
+showtitle "Uploading App APK"
 APP_URL=$(curl -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" \
 -X POST "https://api-cloud.browserstack.com/app-automate/espresso/v2/app" \
--F "file=@app/build/outputs/apk/debug/app-universal-debug.apk" | jq -r .app_url)
+-F "file=@$APP_APK" | jq -r .app_url)
 echo "$APP_URL"
 
 showtitle "Uploading Test APK"
 TEST_APP_URL=$(curl -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" \
 -X POST "https://api-cloud.browserstack.com/app-automate/espresso/v2/test-suite" \
--F "file=@app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk" | jq -r .test_suite_url)
+-F "file=@$TEST_APK" | jq -r .test_suite_url)
 echo "$TEST_APP_URL"
 
 showtitle "Submit Espresso test"
-BUILD_ID=$(curl -s -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" \
+BUILD_RESPONSE=$(curl -s -u "$BROWSER_STACK_USER_NAME:$BROWSER_STACK_ACCESS_KEY" \
 -X POST "https://api-cloud.browserstack.com/app-automate/espresso/v2/build" \
--d "{\"project\" : \"TorVPN\", \"app\": \"${APP_URL}\", \"testSuite\": \"${TEST_APP_URL}\", \"devices\": [\"Samsung Galaxy S20-10.0\", \"Google Pixel 7-13.0\", \"Google Pixel 11-17.0\"]}" \
--H "Content-Type: application/json" | jq -r .build_id)
+-d "{\"project\" : \"TorVPN\", \"app\": \"${APP_URL}\", \"testSuite\": \"${TEST_APP_URL}\", \"devices\": ${DEVICES}${SHARDS_JSON}}" \
+-H "Content-Type: application/json")
+BUILD_ID=$(echo "$BUILD_RESPONSE" | jq -r .build_id)
 echo "BUILD_ID: $BUILD_ID"
 
-if [[ -z $BUILD_ID ]]; then
+if [[ -z $BUILD_ID || $BUILD_ID == "null" ]]; then
+    echo "$BUILD_RESPONSE"
     quit "Failed to fetch build ID"
 fi
 
