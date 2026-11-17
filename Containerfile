@@ -1,7 +1,7 @@
 FROM containers.torproject.org/tpo/tpa/base-images/debian:trixie
 
 ENV ANDROID_HOME="${PWD}/android-home" \
-    ANDROID_COMPILE_SDK="37.0" \
+    ANDROID_COMPILE_SDK="37.2" \
     ANDROID_BUILD_TOOLS="36.0.0" \
     ANDROID_CLT="13114758" \
     ANDROID_CLT_SHA256="7ec965280a073311c339e571cd5de778b9975026cfcbe79f2b1cdcb1e15317ee" \
