@@ -69,12 +69,6 @@ find "$OFFLINE_DIR" -name '*.html' -exec "${SED_INPLACE[@]}" \
     {} +
 
 
-# Replace first breadcrumb link href with "." (points outside offline content) in some cases
-echo "Replace support link to point to current dir"
-find "$OFFLINE_DIR" -name '*.html' -exec "${SED_INPLACE[@]}" \
-    '/<ol class="breadcrumb">/{N;N;s|href="[^"]*"|href="."|;}' \
-    {} +
-
 # Replace href="../." with href="." (navigation links pointing outside offline content)
 echo "Fixing parent-dir navigation links..."
 find "$OFFLINE_DIR" -name '*.html' -exec "${SED_INPLACE[@]}" \
@@ -85,5 +79,18 @@ find "$OFFLINE_DIR" -name '*.html' -exec "${SED_INPLACE[@]}" \
 find "$OFFLINE_DIR/css" -name '*.css' -exec "${SED_INPLACE[@]}" \
     -e "s|url(\.\./\(\.\./\)*fonts/|url(${ASSET_BASE}/fonts/|g" \
     {} +
+
+# Remove Support breadcrumb (see #599)
+echo "Removing Support breadcrumb..."
+find "$OFFLINE_DIR" -type f -name '*.html' -print0 |
+    xargs -0 perl -0777 -i -pe '
+        s~(<ol class="breadcrumb">\s*)<li\b[^>]*>\s*<a\b[^>]*>\s*Support\s*</a>\s*</li>\s*~$1~s;
+    '
+
+# Remove Edit this page, Give feedback and Permalink
+echo "Removing article action links..."
+find "$OFFLINE_DIR" -name '*.html' -exec perl -0777 -i -pe '
+    s~<div class="nav-link">\s*<a\b(?=[^>]*aria-label="(?:Edit this page|Give feedback|Permalink)")[\s\S]*?</div>\s*~~g;
+' {} \;
 
 echo "Done. Updated offline help files in $OFFLINE_DIR"
