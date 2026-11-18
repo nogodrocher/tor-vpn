@@ -125,9 +125,8 @@ assembleStaging:
   artifacts:
     paths:
       - app/build/outputs/apk/staging/app-universal-staging.apk
+  # Also runs in scheduled pipelines: debugIntegrationTests needs its APKs.
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule"'
-      when: never
     - when: always
 
 # Build the Espresso test APK used by BrowserStack.
@@ -200,7 +199,9 @@ browserstack-tests:
       - reports/*.xml
     reports:
       junit: reports/*.xml
+  # Run only in the nightly schedule or in a pipeline started manually
+  # (GitLab UI "Run pipeline" or "Run schedule").
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "web"'
       when: always
     - when: never
