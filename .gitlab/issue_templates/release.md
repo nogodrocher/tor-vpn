@@ -11,24 +11,11 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
 
 ## Steps
 
-### Onionmasq
-
-- [ ] Update version and version code in `android/OnionmasqAndroid/build.gradle`
-  - bump `VERSION_CODE` by 1
-  - update `VERSION_NAME` according to the `tor-vpn` release, e.g. `1.9.1Beta`
-- [ ] Tag with a matching `vpn-<$VERSION_NAME>`
-
 ### Vpn
 
 - [ ] Update version and version code in `app/build.gradle.kts`
   - bump `android.defaultConfig.versionCode` by 1
   - update `android.defaultConfig.versionName` by whatever rules we have here?
-- [ ] Update deps in `gradle/libs.versions.toml`
-  - update `onionmasq` under `[versions]` to match the above `onionmasq` `VERSION_NAME` (e.g. `1.10.0Beta`)
-- [ ] Update `scripts/onionmasq.hash`
-  - update contents of this file to the `onionmasq` tag (e.g. `vpn-1.10.0Beta`)
-  - NOTE: onionmasq.hash is actually a git reference, not specifically a hash
-- [ ] Update the minimum supported rust version if needed in `scripts/msrv.txt`
 - [ ] Update built-in bridges and translations with `./gradlew :app:prepareForRelease`
 - [ ] Update offline docs
     - Download `artifacts.zip` from https://gitlab.torproject.org/tpo/web/marble/support/-/artifacts from the latest `build` job
@@ -67,7 +54,7 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
 - [ ] Tag vpn: `git tag -sa 1.X.0Beta -m "1.x.0Beta release"` and `git push origin tag 1.x.0Beta`
 - [ ] Checkout latest `vpn` tag (`1.X.0Beta`)
 - [ ] Build VPN on two build machines:
-  - Run `scripts/reproducible_build.sh`
+  - Run `./gradlew :app:assembleRelease :app:bundleRelease`
   - Note: One of these should be run on a tb-build-0x machine and have the results published for the signing step
 - [ ] Ensure matching hashes on reproducible builds from >= 2 builders
 

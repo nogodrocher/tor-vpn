@@ -85,12 +85,8 @@ For now the build and installation steps are as easy as:
     git clone https://gitlab.torproject.org/tpo/applications/vpn.git`
     cd vpn
 ```
-2. create a [personal access token](https://docs.gitlab.com/ee/security/token_overview.html#personal-access-tokens) with the permission `read_api`
-3. configure access to AndroidOnionmasq with one of:
-   * a. use gitlab ci prebuilt: add the line `gitLabPrivateToken=<YOUR_PRIVATE_ACCESS_TOKEN>` to your `local.properties` file in your projects root directory. (Replace <YOUR_PRIVATE_ACCESS_TOKEN> ;))
-   * b. use local build: run `./gradlew :onionmasq:publishLibraryDebugPublicationToMavenLocal` in your local copy of onionmasq/android/OnionmasqAndroid to publish to your local maven repo, default `~/.m2/repository`
-4. Build the app: `./gradlew assembleUniversalDebug`
-5. Install it on your phone: `adb -d install -t app/build/outputs/apk/debug/app-universal-debug.apk`
+2. Build the app: `./gradlew assembleDebug`
+3. Install it on your phone: `adb -d install -t app/build/outputs/apk/debug/app-universal-debug.apk`
 
 Have fun!
 
@@ -101,17 +97,6 @@ To create a reproducible build (Linux only), run:
 ```
 ./scripts/reproducible_build.sh
 ```
-
-By default, the script checks out the onionmasq commit specified in `scripts/onionmasq.hash`. To override it, set the `ONIONMASQ_HASH` environment variable:
-
-```
-ONIONMASQ_HASH=<commit-or-tag> ./scripts/reproducible_build.sh
-```
-
-## Update gitlab maven onionmasq artifacts during development
-If you need to fetch the latest onionmasq library from gitlabs maven repo during the development, you have to clear your gradle cache before you invoke a new build. Gradle will automatically
-fetch the latest version from https://gitlab.torproject.org/tpo/core/onionmasq/-/packages (`main-branch-debug` version, if you're building a debug apk).
-You can have a look at `./scripts/clear_onionmasq_gradle_cache.sh` to get an idea how to remove onionmasq from the gradle cache.
 
 # Instrumentation Testing
 
@@ -149,23 +134,17 @@ The script extracts the help content, copies it to `app/src/main/assets/help/off
 When updating the Android SDK/Build-Tools versions, ensure that the following locations are updated.
 
 1. Tor VPN:
-   * `app/build.gradle`: `compileSdk` (and `targetSdk` if upgrading the target version).
+   * `app/build.gradle.kts`: `compileSdk` (and `targetSdk` if upgrading the target version).
 
 2. Container Build Environment:
    * `Containerfile`:
      - `ANDROID_COMPILE_SDK`: SDK platform version for `tor-vpn`.
      - `ANDROID_BUILD_TOOLS`: Build-tools version for `tor-vpn`.
-     - `ONIONMASQ_ANDROID_COMPILE_SDK`: SDK platform version for `onionmasq`.
-     - `ONIONMASQ_ANDROID_BUILD_TOOLS`: Build-tools version for `onionmasq`.
 
 3. Reproducible Build Script:
    * `scripts/reproducible_fetch_deps.sh`:
-     - `./sdkmanager --install "platforms;android-<version>"` for both `tor-vpn` and `onionmasq` platform versions.
-     - `./sdkmanager --install "build-tools;<version>"` for required build-tools versions.
-
-4. Onionmasq Repository (if upgrading `onionmasq` SDK):
-   * `onionmasq/android/OnionmasqAndroid/build.gradle`: `TARGET_SDK_VERSION` / `COMPILE_SDK_VERSION`.
-   * `onionmasq/Containerfile`: `ANDROID_COMPILE_SDK` and `ANDROID_BUILD_TOOLS`.
+     - `./sdkmanager --install "platforms;android-<version>"` for platform version.
+     - `./sdkmanager --install "build-tools;<version>"` for required build-tools version.
 
 # Before releasing
 
