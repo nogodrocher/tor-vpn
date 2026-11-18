@@ -42,7 +42,7 @@ class AppSearchScreenTest {
         }
         waitForIdle()
 
-        onNodeWithText(getString(R.string.search_hint)).assertIsDisplayed()
+        onNodeWithText(getString(R.string.search_hint), useUnmergedTree = true).assertIsDisplayed()
         onNodeWithContentDescription(
             getString(R.string.accessibility_back_button),
             useUnmergedTree = true
@@ -94,12 +94,14 @@ class AppSearchScreenTest {
         waitForIdle()
 
         onNodeWithText(
-            getString(R.string.category_header_recent)
+            getString(R.string.category_header_recent),
+            useUnmergedTree = true
         ).assertIsDisplayed()
-        onNodeWithText("Tor VPN").assertIsDisplayed()
-        onNodeWithText("Tor Browser").assertIsDisplayed()
+        onNodeWithText("Tor VPN", useUnmergedTree = true).assertIsDisplayed()
+        onNodeWithText("Tor Browser", useUnmergedTree = true).assertIsDisplayed()
         onNodeWithText(
-            getString(R.string.action_clear_all)
+            getString(R.string.action_clear_all),
+            useUnmergedTree = true
         ).assertIsDisplayed()
     }
 
@@ -123,7 +125,8 @@ class AppSearchScreenTest {
 
         waitForIdle()
         onNodeWithText(
-            getString(R.string.action_clear_all)
+            getString(R.string.action_clear_all),
+            useUnmergedTree = true
         ).performClick()
 
         waitForIdle()
@@ -150,7 +153,7 @@ class AppSearchScreenTest {
         }
         waitForIdle()
 
-        onNodeWithText("Tor VPN").performClick()
+        onNodeWithText("Tor VPN", useUnmergedTree = true).performClick()
         waitForIdle()
 
         assertEquals(listOf(AppSearchViewModel.Event.SubmitSearch("Tor VPN")), events)
@@ -164,10 +167,12 @@ class AppSearchScreenTest {
         waitForIdle()
 
         onNodeWithText(
-            getString(R.string.search_error_title)
+            getString(R.string.search_error_title),
+            useUnmergedTree = true
         ).assertIsDisplayed()
         onNodeWithText(
-            getString(R.string.search_error_message)
+            getString(R.string.search_error_message),
+            useUnmergedTree = true
         ).assertIsDisplayed()
     }
 
@@ -187,9 +192,10 @@ class AppSearchScreenTest {
         waitForIdle()
 
         onNodeWithText(
-            getString(R.string.category_header_results)
+            getString(R.string.category_header_results),
+            useUnmergedTree = true
         ).assertIsDisplayed()
-        onNodeWithText("Tor Browser").assertIsDisplayed()
+        onNodeWithText("Tor Browser", useUnmergedTree = true).assertIsDisplayed()
     }
 
     @Test
@@ -215,7 +221,7 @@ class AppSearchScreenTest {
 
         waitForIdle()
 
-        onNodeWithText("Tor Browser").performClick()
+        onNodeWithText("Tor Browser", useUnmergedTree = true).performClick()
         waitForIdle()
 
         assertEquals("org.torproject.torbrowser", navigatedPackageName)

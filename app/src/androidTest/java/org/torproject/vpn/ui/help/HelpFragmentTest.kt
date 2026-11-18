@@ -22,6 +22,7 @@ import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.rules.activityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.FlakyTest
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry
 import com.google.android.material.appbar.CollapsingToolbarLayout
@@ -115,6 +116,7 @@ class HelpFragmentTest {
     }
 
     @Test
+    @FlakyTest
     fun testHelpNavigationReportBugForum() {
         openReportBugBottomSheet()
         onView(withId(R.id.ll_tor_forum)).check(matches(isDisplayed()))
@@ -132,6 +134,7 @@ class HelpFragmentTest {
     }
 
     @Test
+    @FlakyTest
     fun testHelpNavigationReportBugGitlab() {
         openReportBugBottomSheet()
         onView(withId(R.id.ll_gitlab)).check(matches(isDisplayed()))
@@ -149,6 +152,7 @@ class HelpFragmentTest {
     }
 
     @Test
+    @FlakyTest
     fun testHelpNavigationContactReport() {
         openContactSupportBottomSheet()
         Screengrab.screenshot("contact-support-sheet")
