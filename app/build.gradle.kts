@@ -1,4 +1,5 @@
 import com.android.build.api.variant.FilterConfiguration.FilterType
+import task.FetchDefaultBridges
 
 plugins {
     alias(libs.plugins.android.application)
@@ -168,4 +169,10 @@ dependencies {
 
 room3 {
     schemaDirectory("$projectDir/schemas")
+}
+
+tasks.register<FetchDefaultBridges>("fetchDefaultBridges") {
+    group = "tor"
+    description = "Fetches default bridges from Tor Browser to ship in Tor VPN"
+    assetsDir = layout.projectDirectory.dir("src/main/assets/")
 }
