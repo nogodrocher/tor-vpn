@@ -55,6 +55,7 @@ class BridgeSettingsScreenTest {
         waitForIdle()
 
         onNodeWithContentDescription(getString(R.string.accessibility_back_button)).performClick()
+        waitForIdle()
 
         assertTrue(navigatedUp)
     }
@@ -73,8 +74,11 @@ class BridgeSettingsScreenTest {
         waitForIdle()
 
         onNodeWithText(getString(R.string.bridge_option_no_bridge)).performClick()
+        waitForIdle()
         onNodeWithText(getString(R.string.obfs4_built_in)).performClick()
+        waitForIdle()
         onNodeWithText(getString(R.string.snowflake)).performClick()
+        waitForIdle()
 
         assertEquals(
             listOf(
@@ -104,6 +108,7 @@ class BridgeSettingsScreenTest {
         waitForIdle()
 
         onNodeWithText(getString(R.string.add_new_bridge)).performClick()
+        waitForIdle()
 
         assertTrue(navigated)
     }
@@ -128,9 +133,11 @@ class BridgeSettingsScreenTest {
 
         onNodeWithText(getString(R.string.added_by_you)).assertIsDisplayed()
         onNodeWithContentDescription(getString(R.string.edit_bridges)).performClick()
+        waitForIdle()
         assertTrue(navigated)
 
         onNodeWithText(getString(R.string.added_by_you)).performClick()
+        waitForIdle()
         assertEquals(
             BridgeSettingsViewModel.Event.SelectBridgeType(BridgeType.Manual),
             receivedEvent
@@ -160,10 +167,12 @@ class BridgeSettingsScreenTest {
         waitForIdle()
 
         onNodeWithText(getString(R.string.bridge_bot)).performClick()
+        waitForIdle()
         assertTrue(navigatedToBot)
 
         state.appDrawables.forEach { (botType, _) ->
             onNodeWithText(getString(botType.titleRes)).performClick()
+            waitForIdle()
         }
 
         assertEquals(

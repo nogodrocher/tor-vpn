@@ -70,6 +70,7 @@ class AppSearchScreenTest {
             getString(R.string.accessibility_back_button),
             useUnmergedTree = true
         ).performClick()
+        waitForIdle()
 
         assertTrue(navigatedUp)
     }
@@ -150,6 +151,7 @@ class AppSearchScreenTest {
         waitForIdle()
 
         onNodeWithText("Tor VPN").performClick()
+        waitForIdle()
 
         assertEquals(listOf(AppSearchViewModel.Event.SubmitSearch("Tor VPN")), events)
     }
@@ -214,6 +216,7 @@ class AppSearchScreenTest {
         waitForIdle()
 
         onNodeWithText("Tor Browser").performClick()
+        waitForIdle()
 
         assertEquals("org.torproject.torbrowser", navigatedPackageName)
         assertTrue(events.any { it == AppSearchViewModel.Event.OpenApp("Tor Browser") })
@@ -262,6 +265,7 @@ class AppSearchScreenTest {
             getString(R.string.action_clear),
             useUnmergedTree = true
         ).performClick()
+        waitForIdle()
 
         assertEquals(listOf(AppSearchViewModel.Event.ClearQuery), events)
     }

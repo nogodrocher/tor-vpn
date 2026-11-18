@@ -52,6 +52,7 @@ class BridgeBotScreenTest {
         waitForIdle()
 
         onNodeWithText(getString(R.string.new_bridges)).performClick()
+        waitForIdle()
 
         assertEquals(BridgeBotViewModel.Event.RequestBridges, receivedEvent)
     }
@@ -88,6 +89,7 @@ class BridgeBotScreenTest {
         waitForIdle()
 
         onNodeWithText(getString(R.string.action_cancel)).performClick()
+        waitForIdle()
 
         assertEquals(BridgeBotViewModel.Event.CancelRequest, receivedEvent)
     }
@@ -136,6 +138,7 @@ class BridgeBotScreenTest {
         waitForIdle()
 
         onNodeWithText(getString(R.string.use_bridges)).performClick()
+        waitForIdle()
 
         assertEquals(BridgeBotViewModel.Event.SaveBridges, receivedEvent)
         assertTrue(navigatedUp)
@@ -220,6 +223,7 @@ class BridgeBotScreenTest {
         waitForIdle()
 
         onNodeWithContentDescription(getString(R.string.accessibility_back_button)).performClick()
+        waitForIdle()
 
         assertTrue(navigatedUp)
     }

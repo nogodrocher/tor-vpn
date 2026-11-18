@@ -51,6 +51,7 @@ class BridgeLinesScreenTest {
         waitForIdle()
 
         onNodeWithContentDescription(getString(R.string.accessibility_back_button)).performClick()
+        waitForIdle()
 
         assertTrue(navigatedUp)
     }
@@ -93,6 +94,7 @@ class BridgeLinesScreenTest {
         waitForIdle()
 
         onNodeWithText(bridgeLine).performClick()
+        waitForIdle()
 
         assertTrue(receivedEvent is BridgeLinesViewModel.Event.EditBridgeLine)
         assertEquals(
@@ -118,6 +120,7 @@ class BridgeLinesScreenTest {
         waitForIdle()
 
         onNodeWithText(getString(R.string.action_save)).performClick()
+        waitForIdle()
 
         assertEquals(BridgeLinesViewModel.Event.Save, receivedEvent)
     }
@@ -165,6 +168,7 @@ class BridgeLinesScreenTest {
         waitForIdle()
 
         onNodeWithContentDescription(getString(R.string.remove_bridge)).performClick()
+        waitForIdle()
 
         assertTrue(receivedEvent is BridgeLinesViewModel.Event.RemoveBridgeLine)
         assertEquals(

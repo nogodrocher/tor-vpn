@@ -59,6 +59,7 @@ class IconSettingScreenTest {
         onNodeWithContentDescription(
             context.getString(R.string.accessibility_back_button)
         ).performClick()
+        waitForIdle()
 
         assertTrue(navigatedUp)
     }
@@ -89,6 +90,7 @@ class IconSettingScreenTest {
         setTestContent(onEvent = { event -> receivedEvent = event })
 
         onNodeWithText(context.getString(R.string.app_name_weather)).performClick()
+        waitForIdle()
 
         assertTrue(receivedEvent is IconSettingViewModel.Event.SetLauncherIconEvent)
         assertEquals(
@@ -103,6 +105,7 @@ class IconSettingScreenTest {
         setTestContent(onEvent = { event -> receivedEvent = event })
 
         onNodeWithText(context.getString(R.string.app_name_garden)).performClick()
+        waitForIdle()
 
         val event = receivedEvent as? IconSettingViewModel.Event.SetLauncherIconEvent
         assertEquals(LauncherGarden, event?.launcher)
@@ -114,6 +117,7 @@ class IconSettingScreenTest {
         setTestContent(onEvent = { event -> receivedEvent = event })
 
         onNodeWithText(context.getString(R.string.app_name_pingpong)).performClick()
+        waitForIdle()
 
         val event = receivedEvent as? IconSettingViewModel.Event.SetLauncherIconEvent
         assertEquals(LauncherPingPong, event?.launcher)

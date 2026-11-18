@@ -83,6 +83,7 @@ class AppDetailScreenTest {
         waitForIdle()
 
         onNodeWithContentDescription(getString(R.string.accessibility_back_button)).performClick()
+        waitForIdle()
 
         assertTrue(navigatedUp)
     }
@@ -139,6 +140,7 @@ class AppDetailScreenTest {
         waitForIdle()
 
         onNodeWithText(getString(R.string.action_open_app, testApp.name)).performClick()
+        waitForIdle()
 
         assertTrue(receivedEvent is AppDetailViewModel.Event.OpenApp)
         assertEquals(testApp, (receivedEvent as AppDetailViewModel.Event.OpenApp).app)
@@ -280,12 +282,14 @@ class AppDetailScreenTest {
 
         // Click refresh icon button in top bar menu
         onNodeWithContentDescription(getString(R.string.action_refresh)).performClick()
+        waitForIdle()
 
         // Verify refresh confirmation dialog appears
         onNodeWithText(getString(R.string.reload_app_circuits)).assertIsDisplayed()
 
         // Confirm dialog
         onNodeWithText(getString(R.string.action_refresh)).performClick()
+        waitForIdle()
 
         // Verify RefreshCircuit event was emitted
         assertEquals(AppDetailViewModel.Event.RefreshCircuit, receivedEvent)
@@ -316,9 +320,11 @@ class AppDetailScreenTest {
 
         // Click refresh icon button in top bar menu
         onNodeWithContentDescription(getString(R.string.action_refresh)).performClick()
+        waitForIdle()
 
         // Click Cancel in dialog
         onNodeWithText(getString(R.string.action_cancel)).performClick()
+        waitForIdle()
 
         // Verify no event was emitted
         assertNull(receivedEvent)

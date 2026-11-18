@@ -74,6 +74,7 @@ class OfflineHelpScreenTest {
         waitForIdle()
 
         onNodeWithContentDescription(getString(R.string.accessibility_back_button)).performClick()
+        waitForIdle()
 
         assertTrue(navigatedUp)
     }
