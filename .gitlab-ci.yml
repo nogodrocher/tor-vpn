@@ -108,16 +108,14 @@ lintDebug:
       when: never
     - when: always
 
-# Make Project and build the Espresso test APK used by BrowserStack.
-# Both APKs must be built in the same job so Android's auto-generated debug
-# keystore is identical; otherwise BrowserStack reports a signature mismatch.
+# Make Project
 assembleStaging:
   image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
   interruptible: true
   stage: build
   script:
     - curl -s https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer | bash
-    - ./gradlew clean assembleStaging assembleDebugAndroidTest --stacktrace
+    - ./gradlew clean assembleStaging --stacktrace
   artifacts:
     paths:
       - app/build/outputs/
@@ -126,6 +124,22 @@ assembleStaging:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
     - when: always
+
+# Build the Espresso test APK used by BrowserStack.
+assembleDebugAndroidTest:
+  image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
+  interruptible: true
+  stage: build
+  script:
+    - ./gradlew assembleDebugAndroidTest --stacktrace
+  artifacts:
+    paths:
+      - app/build/outputs/apk/androidTest/
+  # Only debugIntegrationTests needs this APK; keep rules in sync with it.
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: always
+    - when: never
 
 # Publish apk
 publish:
@@ -172,6 +186,7 @@ debugIntegrationTests:
   stage: test
   dependencies:
     - assembleStaging
+    - assembleDebugAndroidTest
   script:
     - ./scripts/run_browserstack.sh app/build/outputs/apk/staging/app-universal-staging.apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
   artifacts:

@@ -47,7 +47,24 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        // Shared, public key so the app APK and the androidTest APK are signed
+        // identically even when CI builds them in separate jobs (BrowserStack
+        // rejects mismatched signatures). Never use it for release builds.
+        create("aosp") {
+            // Generated from the AOSP test key:
+            // https://android.googlesource.com/platform/build/+/refs/tags/android-11.0.0_r29/target/product/security/testkey.pk8
+            keyAlias = "testkey"
+            keyPassword = "testkey"
+            storeFile = file("testkey.jks")
+            storePassword = "testkey"
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("aosp")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
@@ -57,7 +74,7 @@ android {
         }
         register("staging") {
             initWith(buildTypes.getByName("release"))
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("aosp")
         }
     }
 
