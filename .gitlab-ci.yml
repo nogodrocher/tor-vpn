@@ -125,7 +125,7 @@ assembleStaging:
   artifacts:
     paths:
       - app/build/outputs/apk/staging/app-universal-staging.apk
-  # Also runs in scheduled pipelines: debugIntegrationTests needs its APKs.
+  # Also runs in scheduled pipelines: `browserstack-tests` needs its APKs.
   rules:
     - when: always
 
@@ -139,11 +139,10 @@ build-android-insrumentation-test:
   artifacts:
     paths:
       - app/build/outputs/apk/androidTest/
-  # Only browserstack-tests needs this APK; keep rules in sync with it.
+  # Also runs in scheduled pipelines: `browserstack-tests` needs its APKs.
+  # Run always to ensure `integration tests` can be built at all times
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-      when: always
-    - when: never
+    - when: always
 
 # Publish apk
 publish:
