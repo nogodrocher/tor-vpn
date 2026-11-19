@@ -72,11 +72,11 @@ if [[ -z $APP_APK || -z $TEST_APK ]]; then
     quit "Usage: $0 <app-apk> <test-apk> [devices-json-array] [number-of-shards]"
 fi
 
-# Determine the BrowserStack device list. It can be overridden via:
+# Determine the BrowserStack device list. It can be set via:
 #   1. A third positional argument, or
-#   2. The BROWSERSTACK_DEVICES environment variable.
+#   2. The BROWSERSTACK_DEVICES environment variable (defined in .gitlab-ci.yml).
 # The value must be a JSON array of device strings.
-DEFAULT_DEVICES='["Samsung Galaxy S20-10.0", "Google Pixel 7-13.0", "Google Pixel 11-17.0"]'
+DEFAULT_DEVICES='["Samsung Galaxy S20-10.0", "Google Pixel 7-13.0", "Google Pixel 8-14.0"]'
 DEVICES="${3:-${BROWSERSTACK_DEVICES:-$DEFAULT_DEVICES}}"
 
 # Optional test sharding for parallel execution on BrowserStack.

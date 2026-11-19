@@ -12,9 +12,9 @@ variables:
   DS_GRADLE_RESOLUTION_POLICY: 'none'
   # default image tag used by jobs unless overridden by rules
   IMAGE_TAG: 'main'
-  # BrowserStack device list used by debugIntegrationTests. Override via CI/CD variables
+  # BrowserStack device list used by browserstack-tests. Override via CI/CD variables
   # when triggering a pipeline (e.g. from the GitLab UI or API).
-  BROWSERSTACK_DEVICES: '["Samsung Galaxy S20-10.0", "Google Pixel 7-13.0", "Google Pixel 11-17.0"]'
+  BROWSERSTACK_DEVICES: '["Samsung Galaxy S20-10.0", "Google Pixel 7-13.0", "Google Pixel 8-14.0"]'
   # Optional number of test shards for BrowserStack parallel testing.
   # https://www.browserstack.com/docs/app-automate/espresso/get-started-with-parallel-testing
   BROWSERSTACK_SHARDS: ''
@@ -126,7 +126,7 @@ assembleStaging:
     - when: always
 
 # Build the Espresso test APK used by BrowserStack.
-assembleDebugAndroidTest:
+build-android-insrumentation-test:
   image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
   interruptible: true
   stage: build
@@ -135,7 +135,7 @@ assembleDebugAndroidTest:
   artifacts:
     paths:
       - app/build/outputs/apk/androidTest/
-  # Only debugIntegrationTests needs this APK; keep rules in sync with it.
+  # Only browserstack-tests needs this APK; keep rules in sync with it.
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       when: always
@@ -164,7 +164,7 @@ publish:
     - 'curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file app/build/outputs/apk/staging/app-universal-staging.apk "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/org.torproject.vpn.testing/${TAG}/tor-vpn-staging.apk"'
 
 # Run all tests, if any fails, interrupt the pipeline(fail it)
-debugTests:
+unit-tests:
   image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
   interruptible: true
   stage: test
@@ -180,13 +180,13 @@ debugTests:
       when: never
     - when: always
 
-debugIntegrationTests:
+browserstack-tests:
   image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
   interruptible: true
   stage: test
   dependencies:
     - assembleStaging
-    - assembleDebugAndroidTest
+    - build-android-insrumentation-test
   script:
     - ./scripts/run_browserstack.sh app/build/outputs/apk/staging/app-universal-staging.apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
   artifacts:
