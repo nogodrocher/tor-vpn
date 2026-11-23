@@ -1,5 +1,4 @@
 # TorVPN
-{:.no_toc}
 
 [![pipeline status](https://gitlab.torproject.org/tpo/applications/vpn/badges/main/pipeline.svg)](https://gitlab.torproject.org/tpo/applications/vpn/-/pipelines?ref=main)
 [![latest release](https://gitlab.torproject.org/tpo/applications/vpn/-/badges/release.svg)](https://gitlab.torproject.org/tpo/applications/vpn/-/releases)
@@ -12,6 +11,8 @@
 [![Browse testing packages](img/badges/apk-testing-package.svg)](https://gitlab.torproject.org/tpo/applications/vpn/-/packages)
 
 *WARNING* This is experimental software, do not rely on it for anything other than testing and development. It may leak information and should not be relied on for anything sensitive!
+
+[[_TOC_]]
 
 # Install debug version
 
