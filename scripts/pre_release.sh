@@ -28,4 +28,4 @@ python3 scripts/get-l10n.py deps/translation
 # python3 scripts/get-l10n.py deps/translation -f deps/weblate
 
 # fetch bridges
-./scripts/fetch_default_bridges.sh
+./gradlew :app:fetchDefaultBridges
