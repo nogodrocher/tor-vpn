@@ -54,7 +54,7 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
 - [ ] Tag vpn: `git tag -sa 1.X.0Beta -m "1.x.0Beta release"` and `git push origin tag 1.x.0Beta`
 - [ ] Checkout latest `vpn` tag (`1.X.0Beta`)
 - [ ] Build VPN on two build machines:
-  - Run `./gradlew :app:assembleRelease :app:bundleRelease`
+  - Run `scripts/reproducible_build.sh`
   - Note: One of these should be run on a tb-build-0x machine and have the results published for the signing step
 - [ ] Ensure matching hashes on reproducible builds from >= 2 builders
 
