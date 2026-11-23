@@ -5,7 +5,7 @@ import Constants.httpClient
 import java.net.URI
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
-import model.Config
+import model.Bridges
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.tasks.OutputDirectory
@@ -31,18 +31,18 @@ abstract class FetchDefaultBridges : DefaultTask() {
             error("[ERROR]: Got HTTP status ${response.statusCode()} while fetching bridges")
         }
 
-        val config = Json.decodeFromString<Config>(response.body())
+        val bridges = Json.decodeFromString<Bridges>(response.body())
         val directory = outputDir.get().also { dir ->
             dir.asFile.mkdirs()
         }
 
-        directory.file(FILE_OBFS4).asFile.writeText(config.bridges.obfs4.joinToString("\n"))
-        directory.file(FILE_SNOWFLAKE).asFile.writeText(config.bridges.snowflake.joinToString("\n"))
+        directory.file(FILE_OBFS4).asFile.writeText(bridges.obfs4.joinToString("\n"))
+        directory.file(FILE_SNOWFLAKE).asFile.writeText(bridges.snowflake.joinToString("\n"))
     }
 
     companion object {
-        private const val URL_CONFIG = "https://gitlab.torproject.org/tpo/applications/" +
-                "tor-browser-build/-/raw/main/projects/tor-expert-bundle/pt_config.json"
+        private const val URL_CONFIG = "https://gitlab.torproject.org/tpo/anti-censorship/" +
+                "rdsys-admin/-/raw/main/conf/builtin.json"
 
         private const val FILE_OBFS4 = "obfs4.txt"
         private const val FILE_SNOWFLAKE = "snowflake.txt"
