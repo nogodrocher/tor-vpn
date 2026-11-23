@@ -1,8 +1,5 @@
 # TorVPN
 
-[![pipeline status](https://gitlab.torproject.org/tpo/applications/vpn/badges/main/pipeline.svg)](https://gitlab.torproject.org/tpo/applications/vpn/-/pipelines?ref=main)
-[![latest release](https://gitlab.torproject.org/tpo/applications/vpn/-/badges/release.svg)](https://gitlab.torproject.org/tpo/applications/vpn/-/releases)
-
 [<img src="img/badges/get-it-on-fdroid.png" alt="Get it on F-Droid" height="60">](https://f-droid.org/packages/org.torproject.vpn/)
 [<img src="img/badges/get-it-on-google-play.png" alt="Get it on Google Play" height="60">](https://play.google.com/store/apps/details?id=org.torproject.vpn)
 
