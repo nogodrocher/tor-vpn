@@ -1,6 +1,16 @@
 # TorVPN
 {:.no_toc}
 
+[![pipeline status](https://gitlab.torproject.org/tpo/applications/vpn/badges/main/pipeline.svg)](https://gitlab.torproject.org/tpo/applications/vpn/-/pipelines?ref=main)
+[![latest release](https://gitlab.torproject.org/tpo/applications/vpn/-/badges/release.svg)](https://gitlab.torproject.org/tpo/applications/vpn/-/releases)
+
+[<img src="img/badges/get-it-on-fdroid.png" alt="Get it on F-Droid" height="60">](https://f-droid.org/packages/org.torproject.vpn/)
+[<img src="img/badges/get-it-on-google-play.png" alt="Get it on Google Play" height="60">](https://play.google.com/store/apps/details?id=org.torproject.vpn)
+
+**Testing builds** (for development, see [Install debug version](#install-debug-version)):
+[![Download the latest CI apk](img/badges/apk-latest-ci-build.svg)](https://gitlab.torproject.org/tpo/applications/vpn/-/jobs/artifacts/main/raw/app/build/outputs/apk/staging/app-universal-staging.apk?job=assembleStaging)
+[![Browse testing packages](img/badges/apk-testing-package.svg)](https://gitlab.torproject.org/tpo/applications/vpn/-/packages)
+
 *WARNING* This is experimental software, do not rely on it for anything other than testing and development. It may leak information and should not be relied on for anything sensitive!
 
 # Install debug version
@@ -9,12 +19,12 @@ A debug version of the app is built in each CI run, you can install it on your p
 
 ## Downloading the apk
 
-You can download the latest successfully built package from the [Gitlab package archive](https://gitlab.torproject.org/tpo/applications/vpn/-/packages). Once you have downloaded the apk, you will need to install it on your phone, please follow the [process for installation on your phone](#install-package-on-phone) to do so.
+You can download the latest successfully built package from the [Gitlab package archive](https://gitlab.torproject.org/tpo/applications/vpn/-/packages). Once you have downloaded the apk, you will need to install it on your phone, please follow the [process for installation on your phone](#install) to do so.
 
-More recent builds can be found in the [pipeline](https://gitlab.torproject.org/tpo/applications/vpn/-/pipelines) as well. Find a passing build and download the artifact. To install:
+The apk from the most recent successful build of `main` can be [downloaded directly](https://gitlab.torproject.org/tpo/applications/vpn/-/jobs/artifacts/main/raw/app/build/outputs/apk/staging/app-universal-staging.apk?job=assembleStaging). Builds of other branches can be found in the [pipeline](https://gitlab.torproject.org/tpo/applications/vpn/-/pipelines). Find a passing build and download the `assembleStaging` artifact. To install:
 
 - Extract the archive
-- Run `adb install app/build/outputs/apk/universal/staging/app-universal-staging.apk`
+- Run `adb install app/build/outputs/apk/staging/app-universal-staging.apk`
 
 ## Install
 
@@ -45,7 +55,7 @@ List of devices attached
 The number on the left will be unique to your device.
 
 ## Install the package
-While in the directory that you unzipped the archive, install the application with `adb install app-debug.apk`.
+From the directory containing the downloaded apk, install the application with `adb install <name-of-the-apk>.apk` (for example `adb install tor-vpn-staging.apk` for a package archive download, or `adb install app-universal-staging.apk` for a CI artifact).
 
 Once you have installed the application, you should be able to find it in your normal list of applications.
 
