@@ -174,5 +174,5 @@ room3 {
 tasks.register<FetchDefaultBridges>("fetchDefaultBridges") {
     group = "tor"
     description = "Fetches default bridges from Tor Browser to ship in Tor VPN"
-    assetsDir = layout.projectDirectory.dir("src/main/assets/")
+    outputDir = layout.projectDirectory.dir("src/main/assets/")
 }

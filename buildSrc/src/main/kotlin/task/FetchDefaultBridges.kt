@@ -3,10 +3,8 @@ package task
 import Constants.Json
 import Constants.httpClient
 import java.net.URI
-import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
-import java.time.Duration
 import model.Config
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
@@ -16,7 +14,7 @@ import org.gradle.api.tasks.TaskAction
 abstract class FetchDefaultBridges : DefaultTask() {
 
     @get:OutputDirectory
-    abstract val assetsDir: DirectoryProperty
+    abstract val outputDir: DirectoryProperty
 
     @TaskAction
     fun fetch() {
@@ -34,7 +32,7 @@ abstract class FetchDefaultBridges : DefaultTask() {
         }
 
         val config = Json.decodeFromString<Config>(response.body())
-        val directory = assetsDir.get().also { dir ->
+        val directory = outputDir.get().also { dir ->
             dir.asFile.mkdirs()
         }
 
