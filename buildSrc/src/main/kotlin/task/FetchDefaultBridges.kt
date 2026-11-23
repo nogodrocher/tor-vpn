@@ -36,8 +36,10 @@ abstract class FetchDefaultBridges : DefaultTask() {
             dir.asFile.mkdirs()
         }
 
-        directory.file(FILE_OBFS4).asFile.writeText(bridges.obfs4.joinToString("\n"))
-        directory.file(FILE_SNOWFLAKE).asFile.writeText(bridges.snowflake.joinToString("\n"))
+        directory.file(FILE_OBFS4).asFile
+            .writeText(bridges.obfs4.joinToString(separator = "\n", postfix = "\n"))
+        directory.file(FILE_SNOWFLAKE).asFile
+            .writeText(bridges.snowflake.joinToString(separator = "\n", postfix = "\n"))
     }
 
     companion object {
