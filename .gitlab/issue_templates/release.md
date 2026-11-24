@@ -29,11 +29,7 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
   - update contents of this file to the `onionmasq` tag (e.g. `vpn-1.10.0Beta`)
   - NOTE: onionmasq.hash is actually a git reference, not specifically a hash
 - [ ] Update the minimum supported rust version if needed in `scripts/msrv.txt`
-- [ ] Update built-in bridges and translations with `scripts/pre_release.sh`
-  - run `scripts/pre_release.sh`
-  - NOTE: pulling down latest translations from weblate fails (as of December)
-    - We're using a report from Weblate to identify which of our translations are good
-    - the [work around](https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/scripts/pre_release.sh?ref_type=heads#L25) is to download the json files manually from [weblate](https://hosted.weblate.org/api/components/tor/tor-vpn/translations/) and run `python3 scripts/get-l10n.py deps/translation -f deps/weblate`
+- [ ] Update built-in bridges and translations with `./gradlew :app:prepareForRelease`
 - [ ] Update offline docs
     - Download `artifacts.zip` from https://gitlab.torproject.org/tpo/web/marble/support/-/artifacts from the latest `build` job
     - run `scripts/update-offline-help.sh` with the `artifacts.zip` as an argument

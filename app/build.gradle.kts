@@ -172,14 +172,20 @@ room3 {
     schemaDirectory("$projectDir/schemas")
 }
 
-tasks.register<FetchDefaultBridges>("fetchDefaultBridges") {
+val fetchDefaultBridges = tasks.register<FetchDefaultBridges>("fetchDefaultBridges") {
     group = "tor"
     description = "Fetches default bridges from rdsys to ship in Tor VPN"
     outputDir = layout.projectDirectory.dir("src/main/assets/")
 }
 
-tasks.register<FetchTranslations>("fetchTranslations") {
+val fetchTranslations = tasks.register<FetchTranslations>("fetchTranslations") {
     group = "tor"
     description = "Fetches translations from translation repo to ship in Tor VPN"
     outputDir = layout.projectDirectory.dir("src/main/res/")
+}
+
+tasks.register("prepareForRelease") {
+    group = "tor"
+    description = "Runs every other task in this group sequentially"
+    dependsOn(fetchTranslations, fetchDefaultBridges)
 }
