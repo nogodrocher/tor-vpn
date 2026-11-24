@@ -70,6 +70,7 @@ dependencyResolutionManagement {
             mavenLocal {
                 content {
                     includeModule("org.torproject", "onionmasq")
+                    includeModule("org.torproject.snapshots", "onionmasq")
                 }
             }
         }
