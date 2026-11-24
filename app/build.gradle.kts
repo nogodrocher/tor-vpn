@@ -1,5 +1,6 @@
 import com.android.build.api.variant.FilterConfiguration.FilterType
 import task.FetchDefaultBridges
+import task.FetchTranslations
 
 plugins {
     alias(libs.plugins.android.application)
@@ -175,4 +176,10 @@ tasks.register<FetchDefaultBridges>("fetchDefaultBridges") {
     group = "tor"
     description = "Fetches default bridges from rdsys to ship in Tor VPN"
     outputDir = layout.projectDirectory.dir("src/main/assets/")
+}
+
+tasks.register<FetchTranslations>("fetchTranslations") {
+    group = "tor"
+    description = "Fetches translations from translation repo to ship in Tor VPN"
+    outputDir = layout.projectDirectory.dir("src/main/res/")
 }
