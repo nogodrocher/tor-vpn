@@ -19,6 +19,10 @@ import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import java.util.regex.Pattern
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 import org.hamcrest.Matchers
 import org.torproject.vpn.R
 import org.torproject.vpn.utils.CustomInteractions.tryResolve
@@ -29,6 +33,46 @@ class ConnectHelper {
 
     companion object {
         fun connect(device: UiDevice?, takeScreenshots: Boolean) {
+            if (VpnStatusObservable.isVPNActive()) {
+                return
+            }
+            startConnecting(device)
+
+            tryResolve(
+                onView(withId(R.id.toolbar)),
+                matches(
+                    Matchers.anyOf(
+                        hasDescendant(withText(R.string.state_connecting)),
+                        hasDescendant(withText(R.string.state_connected))
+                    )
+                ),
+                5
+            )
+
+            val isStillConnecting = runCatching {
+                onView(withId(R.id.tv_connect_action_btn)).check(
+                    matches(withText(R.string.action_cancel))
+                )
+            }.isSuccess
+            if (takeScreenshots && isStillConnecting) {
+                Screengrab.screenshot("connect_fragment_connecting_state")
+            }
+
+            tryResolve(
+                onView(withId(R.id.toolbar)),
+                matches(hasDescendant(withText(R.string.state_connected))),
+                120
+            )
+            if (takeScreenshots) {
+                Screengrab.screenshot("connect_fragment_connected_state")
+            }
+        }
+
+        /**
+         * Clicks connect, handles the permission dialogs, and returns once the VPN is active.
+         * Does not wait for bootstrapping, so it also works offline.
+         */
+        fun startConnecting(device: UiDevice?) {
             if (VpnStatusObservable.isVPNActive()) {
                 return
             }
@@ -66,40 +110,20 @@ class ConnectHelper {
                 clickDialogButton(device!!, VPN_DIALOG_OK_BUTTON, "VPN permission")
             }
 
-            tryResolve(
-                onView(withId(R.id.toolbar)),
-                matches(
-                    Matchers.anyOf(
-                        hasDescendant(withText(R.string.state_connecting)),
-                        hasDescendant(withText(R.string.state_connected))
-                    )
-                ),
-                5
-            )
-
-            val isStillConnecting = runCatching {
-                onView(withId(R.id.tv_connect_action_btn)).check(
-                    matches(withText(R.string.action_cancel))
+            // Check the service state, not the toolbar: offline it shows "No internet".
+            if (!waitFor(VPN_START_TIMEOUT) { VpnStatusObservable.isVPNActive() }) {
+                throw AssertionError(
+                    "VPN did not start within $VPN_START_TIMEOUT, state: " +
+                        VpnStatusObservable.statusLiveData.value
                 )
-            }.isSuccess
-            if (takeScreenshots && isStillConnecting) {
-                Screengrab.screenshot("connect_fragment_connecting_state")
-            }
-
-            tryResolve(
-                onView(withId(R.id.toolbar)),
-                matches(hasDescendant(withText(R.string.state_connected))),
-                120
-            )
-            if (takeScreenshots) {
-                Screengrab.screenshot("connect_fragment_connected_state")
             }
         }
 
         private const val CLICK_ATTEMPTS = 3
-        private const val CLICK_EFFECT_TIMEOUT_MS = 5_000L
-        private const val DIALOG_TIMEOUT_MS = 10_000L
-        private const val POLL_INTERVAL_MS = 100L
+        private val CLICK_EFFECT_TIMEOUT = 5.seconds
+        private val DIALOG_TIMEOUT = 10.seconds
+        private val VPN_START_TIMEOUT = 10.seconds
+        private val POLL_INTERVAL = 100.milliseconds
 
         // The resource package stays "com.android.permissioncontroller" even on GMS images,
         // where the app package is "com.google.android.permissioncontroller".
@@ -121,9 +145,12 @@ class ConnectHelper {
                 onView(withId(R.id.tv_connect_action_btn)).perform(click())
 
                 val handled = if (expectedDialog != null) {
-                    device!!.wait(Until.hasObject(expectedDialog), CLICK_EFFECT_TIMEOUT_MS)
+                    device!!.wait(
+                        Until.hasObject(expectedDialog),
+                        CLICK_EFFECT_TIMEOUT.inWholeMilliseconds
+                    )
                 } else {
-                    waitFor(CLICK_EFFECT_TIMEOUT_MS) {
+                    waitFor(CLICK_EFFECT_TIMEOUT) {
                         VpnStatusObservable.statusLiveData.value != stateBeforeClick
                     }
                 }
@@ -138,21 +165,22 @@ class ConnectHelper {
         }
 
         private fun clickDialogButton(device: UiDevice, selector: BySelector, name: String) {
-            val button = device.wait(Until.findObject(selector), DIALOG_TIMEOUT_MS)
-                ?: throw AssertionError("$name dialog did not appear within ${DIALOG_TIMEOUT_MS}ms")
+            val timeoutMs = DIALOG_TIMEOUT.inWholeMilliseconds
+            val button = device.wait(Until.findObject(selector), timeoutMs)
+                ?: throw AssertionError("$name dialog did not appear within $DIALOG_TIMEOUT")
             button.click()
-            if (!device.wait(Until.gone(selector), DIALOG_TIMEOUT_MS)) {
+            if (!device.wait(Until.gone(selector), timeoutMs)) {
                 throw AssertionError("$name dialog did not close after clicking the button")
             }
         }
 
-        private fun waitFor(timeoutMs: Long, condition: () -> Boolean): Boolean {
-            val deadline = SystemClock.uptimeMillis() + timeoutMs
-            while (SystemClock.uptimeMillis() < deadline) {
+        private fun waitFor(timeout: Duration, condition: () -> Boolean): Boolean {
+            val deadline = TimeSource.Monotonic.markNow() + timeout
+            while (deadline.hasNotPassedNow()) {
                 if (condition()) {
                     return true
                 }
-                SystemClock.sleep(POLL_INTERVAL_MS)
+                SystemClock.sleep(POLL_INTERVAL.inWholeMilliseconds)
             }
             return condition()
         }
