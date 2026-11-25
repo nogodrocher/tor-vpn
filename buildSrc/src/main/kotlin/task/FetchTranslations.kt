@@ -28,25 +28,25 @@ abstract class FetchTranslations : DefaultTask() {
             .filter { translation -> translation.code != "en" }
 
         translations.forEach { translation ->
+            val translationURI = URI("$URL_BASE/${translation.relativePath}")
             val translationDir = File(resDir, "values-${translation.code}")
             val translationFile = File(translationDir, FILE_STRINGS)
 
             if (translationFile.exists()) {
-                downloadTranslation(translation, translationFile)
+                val translationContent = getFile(translationURI)
+                if (translationContent.lines().size >= THRESHOLD_LINE) {
+                    logger.warn("[WARNING]: Updating translation for ${translation.code}")
+                    translationFile.writeText(getFile(translationURI))
+                }
             } else {
                 // New translations must be complete without any failing checks
                 if (translation.translatedPercent == "100.0" && translation.failingStrings == "0") {
+                    logger.warn("[WARNING]: Downloading translation for ${translation.code}")
                     translationDir.mkdirs()
-                    downloadTranslation(translation, translationFile)
+                    translationFile.writeText(getFile(translationURI))
                 }
             }
         }
-    }
-
-    private fun downloadTranslation(translation: Translation, file: File) {
-        logger.warn("[WARNING]: Downloading translation for ${translation.code}")
-        val translationURI = URI("$URL_BASE/${translation.relativePath}")
-        file.writeText(getFile(translationURI))
     }
 
     private fun getFile(uri: URI): String {
@@ -69,5 +69,6 @@ abstract class FetchTranslations : DefaultTask() {
         private const val URL_BASE = "https://gitlab.torproject.org/tpo/translation/-/raw/tor-vpn"
         private const val FILE_CONFIG = "translation_stats.json"
         private const val FILE_STRINGS = "strings.xml"
+        private const val THRESHOLD_LINE = 150
     }
 }
