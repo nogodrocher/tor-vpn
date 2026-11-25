@@ -17,8 +17,8 @@ if ! command -v unzip &>/dev/null; then
   exit 1
 fi
 
-if ! command -v curl &>/dev/null; then
-  echo "Error: curl is required, please install"
+if ! command -v wget &>/dev/null; then
+  echo "Error: wget is required, please install"
   exit 1
 fi
 
@@ -35,16 +35,14 @@ if [ ! -d bin/Android/Sdk ]; then
 
   mkdir -p bin/Android/Sdk/cmdline-tools
   pushd bin/Android/Sdk/cmdline-tools
-  curl "https://dl.google.com/android/repository/${CMDLINE_TOOLS_ZIP}" -o "$CMDLINE_TOOLS_ZIP"
+  wget -O "$CMDLINE_TOOLS_ZIP" "https://dl.google.com/android/repository/${CMDLINE_TOOLS_ZIP}"
   # todo: if no unzip, fails, and further runs thinks the ndk is installed
   unzip -qq "$CMDLINE_TOOLS_ZIP"
   mv cmdline-tools latest
   cd latest/bin
   yes | ./sdkmanager --licenses
-  ./sdkmanager --install "platforms;android-36"
-  ./sdkmanager --install "platforms;android-37.0"
+  ./sdkmanager --install "platforms;android-37.2"
   ./sdkmanager --install "build-tools;36.0.0"
-  ./sdkmanager --install "build-tools;37.0.0"
   popd
 fi
 
