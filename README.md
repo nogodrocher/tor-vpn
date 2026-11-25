@@ -3,10 +3,6 @@
 [<img src="img/badges/get-it-on-fdroid.png" alt="Get it on F-Droid" height="60">](https://f-droid.org/packages/org.torproject.vpn/)
 [<img src="img/badges/get-it-on-google-play.png" alt="Get it on Google Play" height="60">](https://play.google.com/store/apps/details?id=org.torproject.vpn)
 
-**Testing builds** (for development, see [Install debug version](#install-debug-version)):
-[![Download the latest CI apk](img/badges/apk-latest-ci-build.svg)](https://gitlab.torproject.org/tpo/applications/vpn/-/jobs/artifacts/main/raw/app/build/outputs/apk/staging/app-universal-staging.apk?job=assembleStaging)
-[![Browse testing packages](img/badges/apk-testing-package.svg)](https://gitlab.torproject.org/tpo/applications/vpn/-/packages)
-
 *WARNING* This is experimental software, do not rely on it for anything other than testing and development. It may leak information and should not be relied on for anything sensitive!
 
 [[_TOC_]]
