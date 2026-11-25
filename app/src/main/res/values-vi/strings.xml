@@ -192,8 +192,6 @@
     <string name="beta_report_bugs">Báo cáo lỗi</string>
     <string name="beta_report_bugs_description">Bạn có thể giúp bằng cách báo cáo lỗi bạn tìm thấy cho nhà phát triển.</string>
     <string name="error_no_email_client">Không thấy máy khách thư điện tử.</string>
-    <string name="error_loading_apps">Không thể tải danh sách ứng dụng</string>
-    <string name="error_loading_apps_body">Thay vào đó, hiển thị kết quả đã được lưu đệm. Vài ứng dụng có thể thiếu hoặc cũ.</string>
     <string name="retry">Thử lại</string>
     <string name="duplicate_addresses">Các địa chỉ cầu nối trùng lặp bị loại bỏ.</string>
     <string name="enable">Bật lên</string>

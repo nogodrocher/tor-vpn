@@ -209,8 +209,6 @@
     <string name="bridge_option_no_bridge_description">Conexão direta à rede Tor</string>
     <string name="bridges_added">Pontes adicionadas</string>
     <string name="bridge_address_dialog_description">Adicione uma ou mais pontes disponibilizadas por uma pessoa ou organização que você confia. Além de pontes padrão, Tor VPN aceita os seguintes transportes plugáveis:</string>
-    <string name="error_loading_apps">Não foi possível carregar a lista de apps</string>
-    <string name="error_loading_apps_body">Mostrando os resultados de cache. Alguns apps podem não estar listados ou desatualizados.</string>
     <string name="duplicate_addresses">Endereços de ponte duplicados removidos.</string>
     <string name="enable_verbose_logs_description">Registros detalhados podem incluir informação privada, como os endereços dos sites a que você se conectou. Essa informação pode ser útil para identificar questões específicas.</string>
     <string name="disable_verbose_logs_description">Ao desabilitar os registros detalhados vai permanentemente apagar todos os registros que foram feitos até agora. Essa ação não pode ser desfeita.</string>

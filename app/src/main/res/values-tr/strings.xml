@@ -194,10 +194,8 @@
     <string name="error_no_email_client">Bir e-posta istemcisi bulunamadı.</string>
     <string name="bridge_type_added_by_you">%1$s (sizin eklediğiniz)</string>
     <string name="multiple_added_by_you">Bir kaç köprü (sizin eklediğiniz)</string>
-    <string name="error_loading_apps">Uygulama listesi yüklenemedi</string>
     <string name="retry">Yeniden dene</string>
     <string name="duplicate_addresses">Yinelenen köprü adresleri kaldırıldı.</string>
-    <string name="error_loading_apps_body">Onun yerine ön bellekteki sonuçlar gösteriliyor. Bazı uygulamalar eksik veya güncel olmayabilir.</string>
     <string name="enable_verbose_logs_description">Ayrıntılı günlük kayıtlarında, bağlandığınız sitelerin adresleri gibi kişisel bilgiler bulunabilir. Bu bilgiler, belirli sorunları bulmakta yararlı olabilir.</string>
     <string name="enable_verbose_logs">Ayrıntılı günlük kaydı açılsın mı?</string>
     <string name="enable">Aç</string>

@@ -194,10 +194,8 @@
     </plurals>
     <string name="bridge_type_added_by_you">%1$s (tillagd av dig)</string>
     <string name="multiple_added_by_you">Flera bryggor (tillagda av dig)</string>
-    <string name="error_loading_apps">Det gick inte att läsa in applistan</string>
     <string name="retry">Försök igen</string>
     <string name="duplicate_addresses">Dubbletta bryggadresser har tagits bort.</string>
-    <string name="error_loading_apps_body">Cachade resultat visas i stället. Vissa appar kan saknas eller vara inaktuella.</string>
     <string name="enable_verbose_logs_description">Detaljerade loggar kan innehålla privat information, till exempel adresser till webbplatser som du har anslutit till. De kan vara användbara för att felsöka specifika problem.</string>
     <string name="enable_verbose_logs">Aktivera detaljerade loggar?</string>
     <string name="enable">Aktivera</string>

@@ -198,7 +198,6 @@
     </plurals>
     <string name="accessibility_back_button">Назад</string>
     <string name="error_no_email_client">Паштовы кліент не знойдзены.</string>
-    <string name="error_loading_apps">Не ўдалося загрузіць усталяваныя праграмы. Паказваюцца кэшаваныя даныя.</string>
     <string name="retry">Паўтарыць</string>
     <string name="duplicate_addresses">Дублікаты адрасоў мастоў выдалены.</string>
 </resources>

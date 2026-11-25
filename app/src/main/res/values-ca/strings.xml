@@ -209,8 +209,6 @@
     <string name="beta_report_bugs_description">Podeu ajudar si notifiqueu qualsevol error que trobeu als nostres desenvolupadors.</string>
     <string name="accessibility_back_button">Enrere</string>
     <string name="error_no_email_client">No s\'ha trobat cap client de correu.</string>
-    <string name="error_loading_apps">No s\'ha pogut carregar la llista d\'aplicacions</string>
-    <string name="error_loading_apps_body">Es mostren els resultats de la memòria cau. Algunes aplicacions podrien no ser-hi, o estar desactualitzades.</string>
     <string name="retry">Torna a provar</string>
     <string name="duplicate_addresses">S\'han suprimit les adreces duplicades.</string>
     <string name="enable_verbose_logs_description">Els registres detallats inclouen informació privada, com ara les adreces dels llocs a què us heu connectat. Això pot ser útil per a diagnosticar errors específics.</string>

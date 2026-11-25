@@ -192,10 +192,8 @@
     <string name="error_no_email_client">找不到電子郵件用戶端。</string>
     <string name="bridge_type_added_by_you">%1$s（由你增加）</string>
     <string name="multiple_added_by_you">多個橋接（由你增加）</string>
-    <string name="error_loading_apps">無法載入應用程式列表</string>
     <string name="retry">重試</string>
     <string name="duplicate_addresses">已移除重複的橋接位址。</string>
-    <string name="error_loading_apps_body">改為顯示快取結果。部分應用程式可能缺失或已過期。</string>
     <string name="enable_verbose_logs_description">詳細記錄可能包含私人資訊，例如您連接過的網址。這有助於診斷具體問題。</string>
     <string name="enable_verbose_logs">啟用詳細記錄？</string>
     <string name="enable">啟用</string>

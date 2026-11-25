@@ -194,12 +194,10 @@
     <string name="bridge_type_added_by_you">%1$s (von dir hinzugefügt)</string>
     <string name="multiple_added_by_you">Mehrere Brücken (von dir hinzugefügt)</string>
     <string name="error_no_email_client">Kein E-Mail-Client gefunden.</string>
-    <string name="error_loading_apps">App-Liste konnte nicht geladen werden</string>
     <string name="retry">Wiederholen</string>
     <string name="duplicate_addresses">Duplizierte Brückenadressen entfernt.</string>
     <string name="enable_verbose_logs">Ausführliche Logs aktivieren?</string>
     <string name="enable">Aktivieren</string>
-    <string name="error_loading_apps_body">Stattdessen werden zwischengespeicherte Ergebnisse angezeigt. Einige Apps fehlen möglicherweise oder sind veraltet.</string>
     <string name="enable_verbose_logs_description">Ausführliche Protokolle können vertrauliche Informationen enthalten, wie beispielsweise die Adressen von Websites, mit denen du dich verbunden hast. Dies kann bei der Diagnose bestimmter Probleme hilfreich sein.</string>
     <string name="disable_verbose_logs_description">Durch das Deaktivieren der ausführlichen Protokollierung werden alle bis zu diesem Zeitpunkt erfassten Protokolle endgültig gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
     <string name="disable_verbose_logs">Ausführliche Protokolle deaktivieren und löschen?</string>

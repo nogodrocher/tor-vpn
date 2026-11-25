@@ -194,10 +194,8 @@
     <string name="bridge_type_added_by_you">%1$s (általad hozzáadva)</string>
     <string name="multiple_added_by_you">Több híd (általad hozzáadva)</string>
     <string name="error_no_email_client">Nem található email kliens.</string>
-    <string name="error_loading_apps">Sikertelen a telepített appok betöltése</string>
     <string name="retry">Újra</string>
     <string name="duplicate_addresses">A duplikált híd címek eltávolításra kerültek.</string>
-    <string name="error_loading_apps_body">Cachelt adat megjelenítése helyette. Néhány app hiányozhat vagy régi.</string>
     <string name="enable_verbose_logs_description">A részletes logok tartalmazhatnak privát információt, mint például a meglátogatott oldalak. Ez hasznos lehet bizonyos hibák feltárásában.</string>
     <string name="enable_verbose_logs">Részletes naplók engedélyezése?</string>
     <string name="enable">Engedélyez</string>

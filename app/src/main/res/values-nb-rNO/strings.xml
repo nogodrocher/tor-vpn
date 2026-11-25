@@ -195,7 +195,6 @@
     <string name="added_by_you">Lagt til av deg</string>
     <string name="error_no_email_client">Ingen e-post-klient ble funnet.</string>
     <string name="retry">Prøv igjen</string>
-    <string name="error_loading_apps">Kunne ikke laste inn applisten</string>
     <string name="enable_verbose_logs">Aktiver detaljerte logger?</string>
     <string name="category_header_recent">Nylige søk</string>
     <string name="voice_recognition">Stemmegjenkjenning</string>
@@ -218,7 +217,6 @@
     <string name="bridge_option_no_bridge_description">Kobler direkte til Tor-nettverket</string>
     <string name="bridges_added">Broer lagt til</string>
     <string name="bridge_address_dialog_description">Legg til en eller flere broer fra en person eller organisasjon du stoler på. I tillegg til de vanlige broene, støtter Tor VPN følgende transportspesifikasjoner:</string>
-    <string name="error_loading_apps_body">Viser mellomlagrede resultater istedenfor. Enkelte apper kan være utelatt eller utdaterte.</string>
     <string name="duplicate_addresses">Broer listet opp mer enn en gang har blitt fjernet.</string>
     <string name="error_private_dns_message">Tor VPN støtter ikke bruk av spesifikke vertnavn til Privat DNS. Dette leder netttrafikken din utenfor Tor og kan avsløre hvilke sider du bruker til DNS-levrandøren din.\n\nI innstillingene dine, sett Privat DNS til Automatisk eller Av.</string>
     <string name="notification_private_dns_message">Tor VPN støtter ikke bruk av vertnavn fra Private DNS-er.</string>

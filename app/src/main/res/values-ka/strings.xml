@@ -194,13 +194,11 @@
     <string name="bridge_type_added_by_you">%1$s (თქვენ მიერ დამატებული)</string>
     <string name="multiple_added_by_you">რამდენიმე ხიდი (თქვენ მიერ დამატებული)</string>
     <string name="error_no_email_client">ელფოსტის პროგრამა არაა.</string>
-    <string name="error_loading_apps">ვერ იტვირთება დაყენებული პროგრამების სია</string>
     <string name="retry">გამეორება</string>
     <string name="duplicate_addresses">ხიდების გამეორებული მისამართები მოცილებულია.</string>
     <string name="bridge_options">ხიდის გამართვა</string>
     <string name="bridge_option_no_bridge">ხიდები არაა</string>
     <string name="bridge_option_no_bridge_description">მიერთდება პირდაპირ Tor-ქსელთან</string>
-    <string name="error_loading_apps_body">გამოჩნდება წინათ მომარაგებული შედეგები. ზოგი შეიძლება აკლდეს ან მოძველებული იყოს.</string>
     <string name="enable">ამოქმედება</string>
     <string name="disable">გათიშვა</string>
     <string name="disable_verbose_logs">გაითიშოს და წაიშალოს დაწვრილებითი აღრიცხვები?</string>

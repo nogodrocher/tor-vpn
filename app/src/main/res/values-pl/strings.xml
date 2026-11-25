@@ -198,10 +198,8 @@
     <string name="bridge_type_added_by_you">%1$s (dodany przez Ciebie)</string>
     <string name="multiple_added_by_you">Wiele mostków (dodanych przez Ciebie)</string>
     <string name="error_no_email_client">Nie znaleziono klienta poczty e-mail.</string>
-    <string name="error_loading_apps">Nie można załadować listy aplikacji</string>
     <string name="retry">Ponów</string>
     <string name="duplicate_addresses">Usunięto zduplikowane adresy mostków.</string>
-    <string name="error_loading_apps_body">Zamiast tego wyświetlane są wyniki z pamięci podręcznej. Niektóre aplikacje mogą być nieaktualne lub ich brakuje.</string>
     <string name="enable_verbose_logs_description">Szczegółowe dzienniki mogą zawierać prywatne informacje, takie jak adresy witryn, z którymi się łączono. Może to być przydatne w diagnozowaniu konkretnych problemów.</string>
     <string name="enable_verbose_logs">Włączyć szczegółowe dzienniki?</string>
     <string name="enable">Włącz</string>

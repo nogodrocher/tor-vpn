@@ -200,10 +200,8 @@
     <string name="bridge_type_added_by_you">%1$s (curtha leis agatsa)</string>
     <string name="multiple_added_by_you">Droichid iolracha (curtha leis agatsa)</string>
     <string name="error_no_email_client">Níor aimsíodh aon chliant ríomhphoist.</string>
-    <string name="error_loading_apps">Níorbh fhéidir liosta na n-aipeanna a lódáil</string>
     <string name="retry">Déan iarracht eile</string>
     <string name="duplicate_addresses">Seoltaí droichid dhúblacha bainte.</string>
-    <string name="error_loading_apps_body">Ag taispeáint torthaí taisceáilte ina ionad. Seans go bhfuil roinnt aipeanna ar iarraidh nó as dáta.</string>
     <string name="enable_verbose_logs_description">D’fhéadfadh faisnéis phríobháideach a bheith i logaí mionsonraithe amhail seoltaí suíomhanna a bhfuil tú ceangailte leo. Is féidir leis seo a bheith úsáideach chun fadhbanna sonracha a dhiagnóisiú.</string>
     <string name="enable_verbose_logs">Cumasaigh logaí foclacha?</string>
     <string name="enable">Cumasaigh</string>

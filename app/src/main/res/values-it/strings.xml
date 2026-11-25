@@ -209,8 +209,6 @@
     <string name="bridge_option_no_bridge_description">Si connette direttamente alla rete Tor</string>
     <string name="bridges_added">Bridge aggiunti</string>
     <string name="bridge_address_dialog_description">Aggiungi uno o più bridge forniti da una persona o organizzazione fidata. Oltre ai bridge standard, Tor VPN supporta i seguenti pluggable transport:</string>
-    <string name="error_loading_apps">Impossibile caricare l\'elenco delle app</string>
-    <string name="error_loading_apps_body">Visualizzazione dei risultati memorizzati nella cache. Alcune app potrebbero mancare o non essere aggiornate.</string>
     <string name="retry">Riprova</string>
     <string name="duplicate_addresses">Indirizzi bridge duplicati rimossi.</string>
     <string name="enable_verbose_logs_description">I log dettagliati possono includere informazioni private come gli indirizzi dei siti a cui ti sei connesso. Questo può essere utile per diagnosticare problemi specifici.</string>

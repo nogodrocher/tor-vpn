@@ -198,7 +198,6 @@
     <string name="beta_report_bugs_description">Môžete pomôcť nahlásením akýchkoľvek chýb, ktoré nájdete, našim vývojárom.</string>
     <string name="accessibility_back_button">Späť</string>
     <string name="error_no_email_client">Nenašiel sa žiadny e-mailový klient.</string>
-    <string name="error_loading_apps">Nepodarilo sa načítať nainštalované aplikácie. Zobrazujú sa údaje z vyrovnávacej pamäte.</string>
     <string name="retry">Skúsiť znova</string>
     <string name="duplicate_addresses">Duplicitné adresy mostíka boli odstránené.</string>
 </resources>

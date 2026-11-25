@@ -197,11 +197,9 @@
     <string name="multiple_added_by_you">Puentes múltiples (añadidos por ti)</string>
     <string name="error_no_email_client">No se encontró ningún correo-e de cliente.</string>
     <string name="retry">Reintentar</string>
-    <string name="error_loading_apps">No se pudo cargar la lista de aplicaciones.</string>
     <string name="bridge_options">Opciones de puente</string>
     <string name="bridge_option_no_bridge">Sin puentes</string>
     <string name="bridge_option_no_bridge_description">Conectar directamente a la red Tor</string>
-    <string name="error_loading_apps_body">Mostrando resultados en caché en su lugar. Es posible que falten algunas aplicaciones o que estén desactualizadas.</string>
     <string name="duplicate_addresses">Se eliminaron las direcciones de puente duplicadas.</string>
     <string name="enable_verbose_logs_description">Los registros detallados pueden incluir información privada, como las direcciones de los sitios a los que se ha conectado. Esto puede ser útil para diagnosticar problemas específicos.</string>
     <string name="enable_verbose_logs">¿Habilitar registros detallados?</string>

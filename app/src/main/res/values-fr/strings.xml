@@ -191,7 +191,6 @@
     <string name="bridge_option_no_bridge">Aucun bridge</string>
     <string name="bridge_option_no_bridge_description">Se connecte directement au réseau Tor</string>
     <string name="bridge_type_added_by_you">%1$s (ajouté par vous)</string>
-    <string name="error_loading_apps">Impossible de charger la liste d\'applications</string>
     <string name="retry">Réessayer</string>
     <string name="enable_verbose_logs">Activer les journaux détaillés ?</string>
     <string name="enable">Activer</string>
@@ -202,7 +201,6 @@
     <string name="error_app_open">Impossible d\'ouvrir l\'application</string>
     <string name="bridge_options">Options de bridge</string>
     <string name="multiple_added_by_you">Ponts multiples (ajoutés par vous)</string>
-    <string name="error_loading_apps_body">Voici les résultats mis en cache à la place. Certaines applications peuvent manquer ou être obsolètes.</string>
     <string name="duplicate_addresses">Les adresses de bridges en double ont été supprimées.</string>
     <string name="enable_verbose_logs_description">Les journaux détaillés peuvent inclure des données personnelles, telles que les adresses des sites que vous avez visités. Cela peut être utile pour diagnostiquer des problèmes particuliers.</string>
     <string name="disable_verbose_logs_description">Désactiver les journaux détaillés supprimera définitivement tous les journaux enregistrés jusqu\'à présent. Cette action est irréversible.</string>

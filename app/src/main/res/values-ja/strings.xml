@@ -192,10 +192,8 @@
     <string name="bridge_type_added_by_you">%1$s (あなたによって追加されました)</string>
     <string name="multiple_added_by_you">複数のブリッジ (あなたによって追加されました)</string>
     <string name="error_no_email_client">メールクライアントが見つかりませんでした。</string>
-    <string name="error_loading_apps">アプリの一覧を読み込めませんでした</string>
     <string name="retry">再試行</string>
     <string name="duplicate_addresses">重複するブリッジアドレスが削除されました。</string>
-    <string name="error_loading_apps_body">代わりにキャッシュされた結果を表示しています。一部のアプリが表示されない、または情報が古い場合があります。</string>
     <string name="enable_verbose_logs_description">詳細ログには、アクセスしたサイトのアドレスなどの個人情報が含まれる可能性があります。これは、特定の問題の診断に役立ちます。</string>
     <string name="enable_verbose_logs">詳細ログを有効にしますか？</string>
     <string name="enable">有効にする</string>

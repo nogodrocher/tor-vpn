@@ -197,7 +197,6 @@
     <string name="verbose_logs">گزارش‌های پرگو</string>
     <string name="beta_risks">شناخت خطرات</string>
     <string name="enable_verbose_logs">به کار انداختن گزارش‌های پرگو؟</string>
-    <string name="error_loading_apps">نتوانست سیاههٔ کاره‌ها را بار کند</string>
     <string name="how_to_report_bugs">چگونگی گزارش مشکل‌ها</string>
     <string name="error_no_email_client">هیچ کارخواه رایانامه‌ای پیدا نشد.</string>
     <string name="duplicate_addresses">نشانی پل تکراری برداشته شد.</string>

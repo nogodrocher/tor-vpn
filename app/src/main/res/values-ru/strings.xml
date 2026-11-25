@@ -201,8 +201,6 @@
     <string name="bridge_options">Варианты мостов</string>
     <string name="bridge_option_no_bridge">Без мостов</string>
     <string name="bridge_option_no_bridge_description">Подключается напрямую к сети Tor</string>
-    <string name="error_loading_apps">Не удалось загрузить список приложений</string>
-    <string name="error_loading_apps_body">Вместо этого отображаются результаты из кэша. Некоторые приложения могут отсутствовать или быть устаревшими.</string>
     <string name="retry">Повторить</string>
     <string name="duplicate_addresses">Удалены повторяющиеся адреса мостов.</string>
     <string name="enable_verbose_logs_description">Подробные логи могут содержать личную информацию, такую как адреса сайтов, к которым вы подключались. Это может быть полезно для диагностики конкретных проблем.</string>

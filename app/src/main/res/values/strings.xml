@@ -241,8 +241,6 @@
     <string name="error_no_email_client">No email client found.</string>
     <string name="error_no_browser">No web browser found.</string>
     <string name="error_no_telegram_app">Telegram app not found.</string>
-    <string name="error_loading_apps">Couldn\'t load app list</string>
-    <string name="error_loading_apps_body">Showing cached results instead. Some apps may be missing or outdated.</string>
     <string name="retry">Retry</string>
     <string name="duplicate_addresses">Duplicate bridge addresses removed.</string>
     <string name="enable_verbose_logs_description">Verbose logs may include private information such as the addresses of sites you have connected to. This can be useful to diagnose specific issues.</string>
