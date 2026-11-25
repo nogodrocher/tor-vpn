@@ -9,20 +9,26 @@
 
 # Install debug version
 
-A debug version of the app is built in each CI run, you can install it on your phone for debugging/development purposes.
+Testing builds of the app are built by the CI. They are meant for testing and development: to just use the app, install it from F-Droid or Google Play instead.
 
 ## Downloading the apk
 
-You can download the latest successfully built package from the [Gitlab package archive](https://gitlab.torproject.org/tpo/applications/vpn/-/packages). Once you have downloaded the apk, you will need to install it on your phone, please follow the [process for installation on your phone](#install) to do so.
+Testing apks are published to the [GitLab package registry](https://gitlab.torproject.org/tpo/applications/vpn/-/packages), under `org.torproject.vpn.testing`:
 
-The apk from the most recent successful build of `main` can be [downloaded directly](https://gitlab.torproject.org/tpo/applications/vpn/-/jobs/artifacts/main/raw/app/build/outputs/apk/staging/app-universal-staging.apk?job=assembleStaging). Builds of other branches can be found in the [pipeline](https://gitlab.torproject.org/tpo/applications/vpn/-/pipelines). Find a passing build and download the `assembleStaging` artifact. To install:
+- **`main`**: the latest build of the `main` branch. It is only updated when the lint, unit and integration tests pass. You can [download the latest `main` apk directly](https://gitlab.torproject.org/api/v4/projects/tpo%2Fapplications%2Fvpn/packages/generic/org.torproject.vpn.testing/main/tor-vpn-staging.apk).
+- **Version numbers** (for example `1.10.0Beta`): the build of each tagged release.
 
-- Extract the archive
-- Run `adb install app/build/outputs/apk/staging/app-universal-staging.apk`
+On a version's page, download the `tor-vpn-staging.apk` file.
 
-## Install
+### Builds of other branches
 
-In order to install this unsigned package, you will need to have the command-line tool `adb` installed on your computer. On a Debian, or Debian-derived machine, you can `sudo apt install adb` to install it. If using something else, [follow a tutorial](https://www.xda-developers.com/install-adb-windows-macos-linux/) to get it installed.
+The CI also builds an apk for every branch and merge request, but these are not published to the package registry. To get one, find a passing pipeline for that branch on the [pipelines page](https://gitlab.torproject.org/tpo/applications/vpn/-/pipelines), download the artifacts of its `assembleStaging` job, and extract the archive. The apk is `app/build/outputs/apk/staging/app-universal-staging.apk`. Job artifacts are deleted after some time, so older builds may not be available.
+
+Once you have the apk, follow the steps below to install it on your phone.
+
+## Install adb
+
+To install the apk, you will need to have the command-line tool [adb](https://developer.android.com/tools/adb) installed on your computer. On a Debian, or Debian-derived machine, you can `sudo apt install adb` to install it. If using something else, [follow the documentation](https://wiki.lineageos.org/adb_fastboot_guide) to get it installed.
 
 ## Enable Developer mode
 On your Android device, you will need to have `Developer Mode` enabled. To do this, you have to follow a little bit of a secret pathway:
@@ -48,8 +54,8 @@ List of devices attached
 
 The number on the left will be unique to your device.
 
-## Install the package
-From the directory containing the downloaded apk, install the application with `adb install <name-of-the-apk>.apk` (for example `adb install tor-vpn-staging.apk` for a package archive download, or `adb install app-universal-staging.apk` for a CI artifact).
+## Install the apk
+From the directory containing the apk, install it with `adb install` followed by the file name: `adb install tor-vpn-staging.apk` for an apk from the package registry, or `adb install app-universal-staging.apk` for one from a branch's CI artifacts.
 
 Once you have installed the application, you should be able to find it in your normal list of applications.
 
