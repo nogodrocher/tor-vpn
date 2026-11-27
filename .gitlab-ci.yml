@@ -10,6 +10,8 @@ variables:
   DOCKER_DRIVER: overlay
   GITLAB_ADVANCED_SAST_ENABLED: 'true'
   DS_GRADLE_RESOLUTION_POLICY: 'none'
+  # Forks can run CI before publishing an image of their own.
+  BUILD_IMAGE_REPOSITORY: 'containers.torproject.org/tpo/applications/vpn'
   # default image tag used by jobs unless overridden by rules
   IMAGE_TAG: 'main'
   # BrowserStack device list used by browserstack-tests. Override via CI/CD variables
@@ -36,13 +38,15 @@ build-container-image-schedule:
     - podman build -t ${CI_REGISTRY_IMAGE}:${TAG} .
     - podman push ${CI_REGISTRY_IMAGE}:${TAG}
   rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_PROJECT_PATH != "tpo/applications/vpn"'
+      when: manual
+      allow_failure: true
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: always
     - when: never
 
 # Build container image for MRs/branches when Containerfile changes
-# set to tag = commit SHA
-# Do not try to push the container when its a merge request event
+# Tag the image with the ref slug. Skip pushing in upstream MR pipelines.
 build-container-image:
   stage: build_image
   image:
@@ -55,8 +59,7 @@ build-container-image:
     - podman build --pull=always -f Containerfile -t ${CI_REGISTRY_IMAGE}:${BRANCH_TAG} .
     # We want branch pipelines (same project) and downstream jobs run in the new
     # image.
-    # Pipelines that run in a forked project push to the fork's registry, and
-    # downstream jobs in the fork use the new image so it is tested
+    # A manually started build in a fork pushes to the fork's registry.
     # MRs that are from forked jobs should run in the target project
     # (merged-results/parent project MR pipelines), but skip push
     - |
@@ -82,7 +85,7 @@ build-container-image:
         echo "Pushing image ${CI_REGISTRY_IMAGE}:${BRANCH_TAG}"
         podman login -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}" "${CI_REGISTRY}"
         podman push "${CI_REGISTRY_IMAGE}:${BRANCH_TAG}"
-        echo "IMAGE_TAG=${BRANCH_TAG}" > image_tag.env
+        printf 'BUILD_IMAGE_REPOSITORY=%s\nIMAGE_TAG=%s\n' "$CI_REGISTRY_IMAGE" "$BRANCH_TAG" > image_tag.env
       else
         echo "Skipping push."
       fi
@@ -90,6 +93,10 @@ build-container-image:
     reports:
       dotenv: image_tag.env
   rules:
+    - if: '$CI_PIPELINE_SOURCE != "schedule" && $CI_PROJECT_PATH != "tpo/applications/vpn"'
+      changes: [ "Containerfile" ]
+      when: manual
+      allow_failure: true
     - if: '$CI_PIPELINE_SOURCE != "schedule"'
       changes: [ "Containerfile" ]
       when: on_success
@@ -98,7 +105,7 @@ build-container-image:
 # Basic android and gradle stuff
 # Check linting
 lintDebug:
-  image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
+  image: "${BUILD_IMAGE_REPOSITORY}:${IMAGE_TAG}"
   interruptible: true
   stage: test
   script:
@@ -110,7 +117,7 @@ lintDebug:
 
 # Make Project
 assembleStaging:
-  image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
+  image: "${BUILD_IMAGE_REPOSITORY}:${IMAGE_TAG}"
   interruptible: true
   stage: build
   script:
@@ -125,7 +132,7 @@ assembleStaging:
 
 # Build the Espresso test APK used by BrowserStack.
 build-android-insrumentation-test:
-  image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
+  image: "${BUILD_IMAGE_REPOSITORY}:${IMAGE_TAG}"
   interruptible: true
   stage: build
   script:
@@ -163,7 +170,7 @@ publish:
 
 # Run all tests, if any fails, interrupt the pipeline(fail it)
 unit-tests:
-  image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
+  image: "${BUILD_IMAGE_REPOSITORY}:${IMAGE_TAG}"
   interruptible: true
   stage: test
   script:
