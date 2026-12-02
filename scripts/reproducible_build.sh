@@ -36,9 +36,3 @@ cp app/build/outputs/bundle/release/app-release.aab build
 if [ -f local.properties.reproducible.pause ]; then
   mv local.properties.reproducible.pause local.properties
 fi
-
-for apk in build/*.apk; do
-    mv $apk $apk.unaligned
-   ./bin/reproducible-apk-tools/zipalign.py --page-size 16 --pad-like-apksigner --replace $apk.unaligned $apk
-   rm $apk.unaligned
- done

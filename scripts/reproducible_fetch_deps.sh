@@ -48,14 +48,5 @@ fi
 
 export ANDROID_HOME=$PWD/bin/Android/Sdk
 
-# zipalign.py recommended by f-droid and incorporated there in https://github.com/f-droid/fdroiddata/blob/master/srclibs/reproducible-apk-tools.yml
-# so we'll use here. It's been archived (and not mainteined) since 2025.05.12, so we'll always get the right / latest version
-if [ ! -d bin/reproducible-apk-tools ]; then
-  echo "Fetching reproducible-apk-tools..."
-  cd bin
-  git clone https://github.com/obfusk/reproducible-apk-tools
-  cd ..
-fi
-
 echo "Env OK for reproducible build!"
 echo ""
