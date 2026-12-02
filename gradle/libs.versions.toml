@@ -18,7 +18,7 @@ navigation3 = "1.2.1"
 onionmasq = "1.10.0Beta-SNAPSHOT"
 retrofit = "3.0.0"
 room = "3.0.3"
-serialization = "1.12.0"
+serialization = "1.13.0"
 sqlite = "2.7.1"
 workRuntimeKtx = "2.12.0"
 
