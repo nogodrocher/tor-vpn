@@ -12,7 +12,7 @@ RUN install -d $ANDROID_HOME && \
     apt-get --quiet update --yes && \
     DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get -y install tzdata && \
     apt-get --quiet install --yes apt-utils wget tar unzip lib32stdc++6 lib32z1 \
-    git openjdk-21-jdk python3 jq
+    git openjdk-21-jdk python3 jq curl
 
 # Get Android sdk
 RUN wget -nv --output-document=$ANDROID_HOME/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_CLT}_latest.zip \
