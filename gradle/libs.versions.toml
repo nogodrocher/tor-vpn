@@ -1,6 +1,6 @@
 [versions]
 androidGradlePlugin = "9.4.0"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 kotlinCoroutines = "1.11.0"
 constraintlayout = "2.2.2"
 composeBom = "2026.09.00"
