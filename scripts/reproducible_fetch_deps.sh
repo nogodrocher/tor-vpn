@@ -22,6 +22,66 @@ if ! command -v wget &>/dev/null; then
   exit 1
 fi
 
+# tor-vpn requires Java 21
+# Check for system Java 21
+SYSTEM_JAVA21=""
+if [ "$OS" = "Darwin" ]; then
+  JAVA21_HOME=$(/usr/libexec/java_home -v 21 2>/dev/null || true)
+  if [ -n "$JAVA21_HOME" ]; then
+    SYSTEM_JAVA21="$JAVA21_HOME"
+  fi
+else
+  if [ -d /usr/lib/jvm/java-21-openjdk-amd64 ]; then
+    SYSTEM_JAVA21="/usr/lib/jvm/java-21-openjdk-amd64"
+  fi
+fi
+
+if [ -n "$SYSTEM_JAVA21" ]; then
+  echo "  System Java 21 found, using!"
+  export PATH="$SYSTEM_JAVA21/bin":$PATH
+  export JAVA_HOME="$SYSTEM_JAVA21"
+else
+  if [ "$OS" = "Darwin" ]; then
+    if [ "$ARCH" = "arm64" ]; then
+      JDK_DIR="jdk-21.0.1"
+      JDK_URL="https://download.java.net/java/GA/jdk21.0.1/415e3f918a1f4062a0074a2794853d0d/12/GPL/openjdk-21.0.1_macos-aarch64_bin.tar.gz"
+      JDK_ARCHIVE="openjdk-21.0.1_macos-aarch64_bin.tar.gz"
+    else
+      JDK_DIR="jdk-21.0.1"
+      JDK_URL="https://download.java.net/java/GA/jdk21.0.1/415e3f918a1f4062a0074a2794853d0d/12/GPL/openjdk-21.0.1_macos-x64_bin.tar.gz"
+      JDK_ARCHIVE="openjdk-21.0.1_macos-x64_bin.tar.gz"
+    fi
+    JDK_INNER="${JDK_DIR}.jdk/Contents/Home"
+  else
+    if [ "$ARCH" = "aarch64" ]; then
+      JDK_DIR="jdk-21.0.1"
+      JDK_URL="https://download.java.net/java/GA/jdk21.0.1/415e3f918a1f4062a0074a2794853d0d/12/GPL/openjdk-21.0.1_linux-aarch64_bin.tar.gz"
+      JDK_ARCHIVE="openjdk-21.0.1_linux-aarch64_bin.tar.gz"
+    else
+      JDK_DIR="jdk-21.0.2"
+      JDK_URL="https://download.java.net/java/GA/jdk21.0.2/f2283984656d49d69e91c558476027ac/13/GPL/openjdk-21.0.2_linux-x64_bin.tar.gz"
+      JDK_ARCHIVE="openjdk-21.0.2_linux-x64_bin.tar.gz"
+    fi
+    JDK_INNER="${JDK_DIR}"
+  fi
+
+  if [ ! -d "bin/${JDK_INNER}/bin/" ]; then
+    echo "  System Java 21 not found, stop script and install via your package manager if you'd prefer to use now, else will download 3rd party JDK..."
+    sleep 3
+    echo "  Java 21 not found, attempting to download..."
+    mkdir -p bin
+    cd bin
+    curl "$JDK_URL" -o "$JDK_ARCHIVE"
+    tar -xzf "$JDK_ARCHIVE"
+    rm "$JDK_ARCHIVE"
+    cd ..
+  fi
+  export PATH="$PWD/bin/${JDK_INNER}/bin/":$PATH
+  export JAVA_HOME="$PWD/bin/${JDK_INNER}"
+fi
+
+echo "  Java 21 OK!"
+
 if [ ! -d bin/Android/Sdk ]; then
   echo "  Android SDK not found. Installing..."
   echo ""
