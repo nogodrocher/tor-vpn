@@ -103,7 +103,7 @@ class VpnNotificationManager(val context: Context) {
             .setWhen(startTime)
             .setContentTitle(stateString)
             .setContentText(dataUsageString)
-            .setTicker(stateString)
+            .setTicker(stateString + dataUsageString)
             .setContentIntent(getContentPendingIntent())
             .addAction(action)
             .setSound(null)
