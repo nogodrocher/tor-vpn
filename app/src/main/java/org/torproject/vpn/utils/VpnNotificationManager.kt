@@ -108,6 +108,7 @@ class VpnNotificationManager(val context: Context) {
             .addAction(action)
             .setSound(null)
             .setOnlyAlertOnce(true)
+            .setOngoing(state == ConnectionState.CONNECTED || state == ConnectionState.CONNECTING)
             .setPriority(NotificationCompat.PRIORITY_LOW)
         notificationManager.notify(NOTIFICATION_ID, notificationBuilder.build())
     }
