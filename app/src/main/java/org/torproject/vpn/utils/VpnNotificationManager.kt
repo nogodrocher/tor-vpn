@@ -52,7 +52,6 @@ class VpnNotificationManager(val context: Context) {
         var action: NotificationCompat.Action? = null
         var stateString: String? = null
         var dataUsageString: String? = null
-        var showChronometer = false
         when (state) {
             ConnectionState.CONNECTING -> {
                 action = NotificationCompat.Action.Builder(
@@ -82,7 +81,6 @@ class VpnNotificationManager(val context: Context) {
                 if (startTime == 0L) {
                     startTime = System.currentTimeMillis()
                 }
-                showChronometer = true
             }
             ConnectionState.CONNECTION_ERROR -> {
                 action = NotificationCompat.Action.Builder(
@@ -103,8 +101,6 @@ class VpnNotificationManager(val context: Context) {
         notificationBuilder
             .setSmallIcon(R.drawable.notification)
             .setWhen(startTime)
-            .setUsesChronometer(showChronometer)
-            .setShowWhen(showChronometer)
             .setContentTitle(stateString)
             .setContentText(dataUsageString)
             .setTicker(stateString)
