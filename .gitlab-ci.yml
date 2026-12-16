@@ -206,66 +206,65 @@ browserstack-tests:
       when: always
     - when: never
 
-update-bridges:
-  image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
+.update-and-open-mr:
+  image: "${BUILD_IMAGE_REPOSITORY}:${IMAGE_TAG}"
   needs: []
   interruptible: true
   stage: update
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "updates" && $CI_PROJECT_PATH == "tpo/applications/vpn" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       when: always
-    - when: manual
+    - if: '$CI_PIPELINE_SOURCE != "schedule" && $CI_PROJECT_PATH == "tpo/applications/vpn" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual
+      allow_failure: true
+    - when: never
+  variables:
+    NAME_ACCOUNT_SERVICE: "vpn-ci-bot" # Override if needed
+    NAME_BRANCH_WORKING: ""   # e.g. automation/bridges
+    UPDATE_COMMAND: ""        # e.g. ./gradlew fetchDefaultBridges
+    COMMIT_MESSAGE: ""        # e.g. Update default bridges
   script: |
-    NAME_BRANCH_WORKING="automation/bridges"
+    set -euo pipefail
 
     git config user.name "VPN CI test bot"
     git config user.email "noreply@torproject.org"
 
-    # Always start from the commit this pipeline runs on, discarding stale local state
-    git switch -C "$NAME_BRANCH_WORKING" "$CI_COMMIT_SHA"
+    git fetch origin "$CI_DEFAULT_BRANCH"
 
-    ./gradlew fetchDefaultBridges
+    if git show-ref --verify --quiet "refs/heads/$NAME_BRANCH_WORKING"; then
+      git switch "$NAME_BRANCH_WORKING"
+      git rebase FETCH_HEAD
+    else
+      git switch -c "$NAME_BRANCH_WORKING" FETCH_HEAD
+    fi
+
+    bash -c "$UPDATE_COMMAND"
 
     if [ -n "$(git status --porcelain)" ]; then
       git add -A
-      git commit -s -m "Update default bridges"
+      git commit -s -m "$COMMIT_MESSAGE"
+    fi
+
+    if ! git diff --quiet "origin/$CI_DEFAULT_BRANCH"; then
       git push --force \
-        "https://vpn-ci-bot:${TOKEN_ACCOUNT_SERVICE}@gitlab.torproject.org/tpo/applications/vpn.git" \
+        "https://${NAME_ACCOUNT_SERVICE}:${TOKEN_ACCOUNT_SERVICE}@gitlab.torproject.org/tpo/applications/vpn.git" \
         "HEAD:refs/heads/${NAME_BRANCH_WORKING}" \
         --push-option=merge_request.create \
         --push-option="merge_request.target=$CI_DEFAULT_BRANCH"
     else
       echo "No changes, skipping push."
     fi
+
+update-bridges:
+  extends: .update-and-open-mr
+  variables:
+    NAME_BRANCH_WORKING: "automation/bridges"
+    UPDATE_COMMAND: "./gradlew fetchDefaultBridges"
+    COMMIT_MESSAGE: "Update default bridges"
 
 update-translations:
-  image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
-  needs: []
-  interruptible: true
-  stage: update
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule"'
-      when: always
-    - when: manual
-  script: |
-    NAME_BRANCH_WORKING="automation/translations"
-
-    git config user.name "VPN CI test bot"
-    git config user.email "noreply@torproject.org"
-
-    # Always start from the commit this pipeline runs on, discarding stale local state
-    git switch -C "$NAME_BRANCH_WORKING" "$CI_COMMIT_SHA"
-
-    ./gradlew fetchTranslations
-
-    if [ -n "$(git status --porcelain)" ]; then
-      git add -A
-      git commit -s -m "Update default translations"
-      git push --force \
-        "https://vpn-ci-bot:${TOKEN_ACCOUNT_SERVICE}@gitlab.torproject.org/tpo/applications/vpn.git" \
-        "HEAD:refs/heads/${NAME_BRANCH_WORKING}" \
-        --push-option=merge_request.create \
-        --push-option="merge_request.target=$CI_DEFAULT_BRANCH"
-    else
-      echo "No changes, skipping push."
-    fi
+  extends: .update-and-open-mr
+  variables:
+    NAME_BRANCH_WORKING: "automation/translations"
+    UPDATE_COMMAND: "./gradlew fetchTranslations"
+    COMMIT_MESSAGE: "Update default translations"
