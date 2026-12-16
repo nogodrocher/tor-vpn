@@ -237,3 +237,35 @@ update-bridges:
     else
       echo "No changes, skipping push."
     fi
+
+update-translations:
+  image: "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
+  needs: []
+  interruptible: true
+  stage: update
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: always
+    - when: manual
+  script: |
+    NAME_BRANCH_WORKING="automation/translations"
+
+    git config user.name "VPN CI test bot"
+    git config user.email "noreply@torproject.org"
+
+    # Always start from the commit this pipeline runs on, discarding stale local state
+    git switch -C "$NAME_BRANCH_WORKING" "$CI_COMMIT_SHA"
+
+    ./gradlew fetchTranslations
+
+    if [ -n "$(git status --porcelain)" ]; then
+      git add -A
+      git commit -s -m "Update default translations"
+      git push --force \
+        "https://vpn-ci-bot:${TOKEN_ACCOUNT_SERVICE}@gitlab.torproject.org/tpo/applications/vpn.git" \
+        "HEAD:refs/heads/${NAME_BRANCH_WORKING}" \
+        --push-option=merge_request.create \
+        --push-option="merge_request.target=$CI_DEFAULT_BRANCH"
+    else
+      echo "No changes, skipping push."
+    fi
