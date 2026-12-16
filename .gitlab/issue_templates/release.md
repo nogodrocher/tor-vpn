@@ -16,7 +16,6 @@ https://gitlab.torproject.org/tpo/applications/vpn/-/blob/main/CHANGELOG.md
 - [ ] Update version and version code in `app/build.gradle.kts`
   - bump `android.defaultConfig.versionCode` by 1
   - update `android.defaultConfig.versionName` by whatever rules we have here?
-- [ ] Update built-in bridges and translations with `./gradlew :app:prepareForRelease`
 - [ ] Update offline docs
     - Download `artifacts.zip` from https://gitlab.torproject.org/tpo/web/marble/support/-/artifacts from the latest `build` job
     - run `scripts/update-offline-help.sh` with the `artifacts.zip` as an argument

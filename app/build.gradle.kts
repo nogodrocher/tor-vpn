@@ -189,9 +189,3 @@ val fetchTranslations = tasks.register<FetchTranslations>("fetchTranslations") {
     description = "Fetches translations from translation repo to ship in Tor VPN"
     outputDir = layout.projectDirectory.dir("src/main/res/")
 }
-
-tasks.register("prepareForRelease") {
-    group = "tor"
-    description = "Runs every other task in this group sequentially"
-    dependsOn(fetchTranslations, fetchDefaultBridges)
-}
