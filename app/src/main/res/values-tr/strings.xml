@@ -112,7 +112,7 @@
     <string name="qs_show_error">Hatayı görüntüle</string>
     <string name="general">Genel</string>
     <string name="appearance">Görünüm</string>
-    <string name="launcher_hint">Giriş ekranınızda ve uygulama çekmecenizde görüntülenecek bir simge ve ad seçin. Bildirimler varsayılan simgeyi ve adı kullanmayı sürdürür.</string>
+    <string name="launcher_hint">Giriş ekranınızda ve uygulama çekmecenizde görüntülenecek bir simge ve ad seçin. Bildirimler öntanımlı simgeyi ve adı kullanmayı sürdürür.</string>
     <string name="warnings">Uyarılar</string>
     <string name="new_circuits_warnings">Yeni devre uyarıları</string>
     <string name="new_circuits_warnings_description">Devreler yeniden yüklenmeden önce uyarı verilsin.</string>
@@ -162,7 +162,7 @@
     <string name="connect_automatically_description">Uygulama başlatıldığında otomatik olarak Tor ağı bağlantısı kurulsun</string>
     <string name="advanced">Gelişmiş</string>
     <string name="about_tor_vpn">Tor VPN hakkında</string>
-    <string name="default_icon_and_name">Varsayılan simge ve ad</string>
+    <string name="default_icon_and_name">Öntanımlı simge ve ad</string>
     <string name="no_bridge">Köprüler kullanılmıyor</string>
     <string name="the_internet">İnternet</string>
     <string name="copied_clipboard">Panoya kopyalandı</string>

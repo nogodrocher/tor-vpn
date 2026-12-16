@@ -132,7 +132,7 @@
     <string name="contact_support">Contacte d\'assistència</string>
     <string name="new_bridges">Necessito ponts nous</string>
     <string name="fetching_bridges">S\'estan buscant nous ponts…</string>
-    <string name="new_bridges_result">Aquí teniu els nous ponts:</string>
+    <string name="new_bridges_result">Aquí teniu els ponts nous</string>
     <string name="help_description_wip">Tor VPN encara es troba en desenvolupament i algunes característiques podrien no funcionar correctament.</string>
     <string name="help_description_bug_report">Si trobeu cap incidència no inclosa en la nostres preguntes freqüents, obriu un informe d\'error o poseu-vos en contacte amb el suport tècnic.</string>
     <string name="bug_tor_forum">Al fòrum de Tor</string>
@@ -229,4 +229,9 @@
     <string name="category_header_recent">Cerques recents</string>
     <string name="voice_recognition">Reconeixement de veu</string>
     <string name="action_clear_all">Esborra-ho tot</string>
+    <string name="edit_bridges">Edita els ponts</string>
+    <string name="error_fetching_bridges">S\'ha produït un error en recuperar els ponts</string>
+    <string name="error_no_bridges_found">No s\'ha trobat cap pont</string>
+    <string name="error_no_browser">No s\'ha trobat cap navegador web.</string>
+    <string name="error_no_telegram_app">No s\'ha trobat l\'aplicació Telegram.</string>
 </resources>

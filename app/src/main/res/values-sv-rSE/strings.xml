@@ -121,7 +121,7 @@
     <string name="refresh_all_circuits">Förnya alla kretsar?</string>
     <string name="new_connection">%1$s-&gt;%2$s: NY anslutning till %3$s (app %4$d)</string>
     <string name="action_reload_circuits">Förnya kretsar</string>
-    <string name="fetching_bridges">Hämtar dina nya broar…</string>
+    <string name="fetching_bridges">Hämtar dina broar…</string>
     <string name="about_description">Ta reda på mer om Tor VPN</string>
     <string name="about_description_long">Tor VPN är en ny app från %1$s, utvecklarna av Tor, Tor Browser och Tails – världens starkaste verktyg för integritet och frihet på nätet.</string>
     <string name="bridge_option_obfs4_built">obfs4 (inbyggd)</string>
@@ -159,7 +159,7 @@
     <string name="bootstrap_at">Anslutningsförlopp: %1$s</string>
     <string name="web_bot_subtitle">Besök %s</string>
     <string name="built_in_bridges">Inbyggda broar</string>
-    <string name="new_bridges_result">Här är dina nya broar:</string>
+    <string name="new_bridges_result">Här är dina broar</string>
     <string name="bug_tor_forum">På Tor-forumet</string>
     <string name="the_internet">Internet</string>
     <string name="new_connection_hop">%1$s-&gt;%2$s: hopp %3$d: %4$s (%5$s)</string>
@@ -227,4 +227,9 @@
     <string name="notification_private_dns_message">Tor VPN stöder inte värdnamn för leverantörer av Privat DNS.</string>
     <string name="bridge_address_dialog_description">Lägg till en eller flera bryggor från en betrodd person eller organisation. Utöver vanliga bryggor stöder Tor VPN följande insticksbara transporter:</string>
     <string name="bridges_added">Bryggor har lagts till</string>
+    <string name="edit_bridges">Redigera broar</string>
+    <string name="error_fetching_bridges">Fel vid hämtning av broar</string>
+    <string name="error_no_bridges_found">Inga broar hittades</string>
+    <string name="error_no_browser">Ingen webbläsare hittades.</string>
+    <string name="error_no_telegram_app">Telegram app hittades inte.</string>
 </resources>

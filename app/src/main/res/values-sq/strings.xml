@@ -48,7 +48,7 @@
     <string name="bridges">Ura</string>
     <string name="closed_connection">%1$s-&gt;%2$s: lidhjen e mbyllur</string>
     <string name="action_stop">Ndale VPN-në</string>
-    <string name="exit_location_description">Kur përdoret Tor, sajtet dhe aplikacionet do të mendojnë se po lidheni nga i njëjti vend me relenë tuaj të daljes, e cila është hopi përfundimtar në secilin nga qarqet tuaj Tor.</string>
+    <string name="exit_location_description">Sajtet dhe aplikacionet do të mendojnë se po lidheni nga i njëjti vend me relenë tuaj të daljes, e cila është hopi përfundimtar në secilin nga qarqet tuaj Tor.</string>
     <string name="add_new_bridge">Shtoni ura të reja</string>
     <string name="obfs4_description">E bën trafikun tuaj të duket si të dhëna kuturu</string>
     <string name="description_independent_tor_powered_app">Ky aplikacion përdor lidhje të vetën Tor, të pavarur nga VPN-ja Tor. Në vend të kësaj, shihni dhe formësoni lidhjen e tij në %1$s.</string>
@@ -78,7 +78,7 @@
     <string name="error_detail_message">Tor VPN s’u lidh dot me rrjetin Tor.</string>
     <string name="circuit_app_description">Qark për %1$s</string>
     <string name="guide_bullet_text_1">Mos harroni t’u njoftoni zhvilluesve tanë çfarëdo të mete që gjeni.</string>
-    <string name="app_routing_tor_apps">Aplikacione të bazuar në Tor</string>
+    <string name="app_routing_tor_apps">Aplikacione me bazë Tor-in</string>
     <string name="action_save">Ruaje</string>
     <string name="new_connection">%1$s-&gt;%2$s: Lidhje e RE me %3$s (aplikacioni %4$d)</string>
     <string name="guide_bullet_head_2">Por mos bëj gjë të rrezikshme</string>
@@ -114,15 +114,15 @@
     <string name="general">Të përgjithshme</string>
     <string name="appearance">Dukje</string>
     <string name="name_and_icon">Emër dhe ikonë</string>
-    <string name="launcher_hint">Zgjidhni një ikonë dhe emër për skenën tuaj të kreut dhe sirtarin e aplikacioneve. Ikona dhe emri parazgjedhje për Tor VPN do të përdoren te njoftimet.</string>
+    <string name="launcher_hint">Zgjidhni një ikonë dhe emër për t’u shfaqur në skenën tuaj të kreut dhe sirtarin e aplikacioneve. Njoftimet do të vazhdojnë të përdorin ikonën dhe emrin parazgjedhje.</string>
     <string name="new_circuits_warnings">Sinjalizime qarqesh të rinj</string>
     <string name="warnings">Sinjalizime</string>
     <string name="new_circuits_warnings_description">Sinjalizo, para se të ringarkosh qarqe.</string>
     <string name="report_bug">Njoftoni një të metë</string>
     <string name="email">Email</string>
     <string name="new_bridges">Më duhen ura të reja</string>
-    <string name="fetching_bridges">Po sillen urat tuaja të reja…</string>
-    <string name="new_bridges_result">Ja urat tuaja të reja:</string>
+    <string name="fetching_bridges">Po sillen urat tuaja…</string>
+    <string name="new_bridges_result">Ja urat tuaja</string>
     <string name="bot_msg_welcome">Mirë se vini, rrugëtar i sfilitur</string>
     <string name="bot_msg_results">Ja urat tuaja</string>
     <string name="bridge_bot">Robot Urash</string>
@@ -140,11 +140,11 @@
     <string name="refresh_all_circuits">Të rifreskohet krejt qarqet?</string>
     <string name="action_refresh">Rifreskoje</string>
     <string name="obfs4_bridge">urë obfs4</string>
-    <string name="last_updated">Përditësuar së fundi më</string>
+    <string name="last_updated">Përditësuar më</string>
     <string name="about">Mbi</string>
     <string name="version">Version</string>
     <string name="tor_project">Projekti Tor</string>
-    <string name="about_description_long">Tor VPN është një aplikacion VPN eksperimental i krijuar nga %1$s, zhvillues të Tor-it dhe të Shfletuesit Tor—mjeteve më të fuqishme në botë për privatësi dhe liri internetore.</string>
+    <string name="about_description_long">Tor VPN është një aplikacion i ri i krijua nga %1$s, zhvillues të Tor-it, Shfletuesit Tor dhe Tails-it — mjeteve më të fuqishme në botë për privatësi dhe liri internetore.</string>
     <string name="about_description">Shihni mër tepër rreth Tor VPN-së</string>
     <string name="no_internet">S’ka internet</string>
     <string name="current_state">Gjendje e tanishme:</string>
@@ -222,4 +222,14 @@
     <string name="error_notification_channel_name">Njoftime gabimesh</string>
     <string name="error_notification_channel_description">Bën shfaqje gabimesh rreth VPN-je Tor</string>
     <string name="error_private_dns_title">Që të lidheni, ndryshoni rregullimet tuaja për DNS Private</string>
+    <string name="error_private_dns_message">VPNja TOR nuk mbulon përdorimin e një strehëemri specifik për DNS Private. Kjo anashkalon Tor-in dhe mund të lërë zbuluar për shërbimin tuaj DNS sajtet që vizitoni.\n\nTe rregullimet, vëreni DNS-në Private si “Automatike”, ose Off.</string>
+    <string name="error_private_dns_hint">U përditësua DNS Private</string>
+    <string name="notification_private_dns_message">VPN-ja Tor s’mbulon strehëemra shërbyesish DNS-sh Private.</string>
+    <string name="bridges_added">U shtuan ura</string>
+    <string name="edit_bridges">Përpunoni ura</string>
+    <string name="bridge_address_dialog_description">Shtoni një ose më tepër ura të dhëna nga një person, ose ent, i besuar. Tej urave parazgjedhje, VPN-ja Tor mbulon transportet vijues të shtueshëm:</string>
+    <string name="error_fetching_bridges">Gabim në sjellje urash</string>
+    <string name="error_no_bridges_found">S’u gjetën ura</string>
+    <string name="error_no_browser">S’u gjet shfletues.</string>
+    <string name="error_no_telegram_app">S’u gjet aplikacion Telegram.</string>
 </resources>

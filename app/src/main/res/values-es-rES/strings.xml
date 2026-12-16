@@ -8,7 +8,7 @@
     <string name="always_on_vpn">VPN siempre activa</string>
     <string name="kill_switch_description">Bloquear la conexión de aplicaciones a internet si no se puede conectar a la red Tor</string>
     <string name="error_detail_message">Tor VPN no se ha podido conectar a la red Tor.</string>
-    <string name="exit_location_description">Mientras usas Tor, los sitios web y las aplicaciones pensarán que te estás conectando desde el mismo país que tu repetidor de salida, que es el salto final en cada uno de tus circuitos Tor.</string>
+    <string name="exit_location_description">Los sitios web y las aplicaciones creerán que te estás conectando desde el mismo país que tu relé de salida, que es el último salto de cada uno de tus circuitos Tor.</string>
     <string name="closed_connection">%1$s-&gt;%2$s: conexión cerrada</string>
     <string name="reload_all_circuits_description">Se establecerán nuevos circuitos para todas tus aplicaciones. Como resultado, algunas aplicaciones y páginas web puede que no te reconozcan y cierren la sesión.</string>
     <string name="guide_bullet_text_1">No olvides reportar cualquier fallo que encuentres a nuestros desarrolladores.</string>
@@ -120,11 +120,11 @@
     <string name="launcher_hint">Elige un ícono y un nombre para tu pantalla de inicio y cajón de aplicaciones. Las notificaciones van a seguir manteniendo el nombre e ícono por defecto.</string>
     <string name="warnings">Avisos</string>
     <string name="new_circuits_warnings_description">Avisar antes de recargar los circuitos.</string>
-    <string name="fetching_bridges">Buscando tus puentes nuevos…</string>
+    <string name="fetching_bridges">Cargando tus puentes…</string>
     <string name="bridge_bot">Bot de puentes</string>
     <string name="use_bridges">Guardar puentes</string>
     <string name="new_bridges">Dame puentes nuevos</string>
-    <string name="new_bridges_result">Aquí están tus puentes nuevos:</string>
+    <string name="new_bridges_result">He aquí tus puentes nuevos:</string>
     <string name="bot_msg_welcome">Bienvenido, viajero cansado</string>
     <string name="bot_msg_results">Aquí están tus puentes</string>
     <string name="start_again">Comenzar de nuevo</string>
@@ -213,7 +213,7 @@
     <string name="error_notification_channel_name">Notificaciones de error</string>
     <string name="error_notification_channel_description">Mostrar errores de Tor VPN</string>
     <string name="error_private_dns_title">Cambia tu configuración de Private DNS para conectar</string>
-    <string name="error_private_dns_message">Tor VPN no usa hostnames específicos para Private DNS. Hacerlo se saltaría la red Tor y revelaría los sitios que visitas a tu proveedor de DNS.\n\nMarca Private DNS como Automático o Desactivado en la configuración.</string>
+    <string name="error_private_dns_message">Tor VPN no usa hostnames específicos para DNS privados. Hacerlo se saltaría la red Tor y revelaría los sitios que visitas a tu proveedor de DNS.\n\nEn la configuración marca \"DNS privado\" como Automático o Desactivado.</string>
     <string name="error_private_dns_hint">Private DNS actualizado</string>
     <string name="notification_private_dns_message">Tor VPN no usa nombres de dominio de Private DNS.</string>
     <string name="bridges_added">Puentes añadidos</string>
@@ -229,4 +229,9 @@
     <string name="disable_verbose_logs_description">Desabilitar los registros detallados borrará de manera permanente cualquier registro que haya sido capturado hasta este momento. Esta acción no puede deshacerse.</string>
     <string name="disable_verbose_logs">¿Deshabilitar y borrar registros detallados?</string>
     <string name="verbose_logs_settings_description">Incluir detalles extras para resolución de problemas</string>
+    <string name="edit_bridges">Edita los puentes</string>
+    <string name="error_fetching_bridges">Error recuperando los puentes</string>
+    <string name="error_no_bridges_found">Puentes no encontrados</string>
+    <string name="error_no_browser">No se encuentra navegador web.</string>
+    <string name="error_no_telegram_app">No se encuentra aplicación de Telegram.</string>
 </resources>

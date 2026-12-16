@@ -9,7 +9,7 @@
     <string name="action_refresh_circuits">重新整理線路</string>
     <string name="exit_location_automatic">每個迴路隨機</string>
     <string name="action_stop">停止VPN</string>
-    <string name="exit_location_description">使用 Tor 時，網站和應用程式會認為您是從與出口中繼相同的國家/地區進行連接的，這是每個 Tor 電路中的最後一跳。</string>
+    <string name="exit_location_description">網站和應用程式會認為您是從出口中繼所在的國家/地區連線，出口中繼是每條 Tor 迴路的最後一個節點。</string>
     <string name="apps_description_all_protected">已代理所有應用程式</string>
     <string name="kill_switch">緊急斷開</string>
     <string name="action_start">啟動VPN</string>
@@ -63,11 +63,11 @@
     <string name="circuits">線路</string>
     <string name="this_app">這個應用程式</string>
     <string name="reload_all_circuits_description">為您的所有應用程式將建立新的線路。 一些應用程式和網站可能無法識別您，並可能將您從其服務中登出。</string>
-    <string name="action_paste_bridges">在這裡貼上你的橋接節點位址</string>
+    <string name="action_paste_bridges">在這裡貼上你的橋接器位址</string>
     <string name="new_connection_hop">%1$s-&gt;%2$s: 跳 %3$d: %4$s (%5$s)</string>
     <string name="closed_connection">%1$s-&gt;%2$s: 關閉連接</string>
     <string name="telegram_bot_subtitle">訊息 %s</string>
-    <string name="add_new_bridge">新增橋接點</string>
+    <string name="add_new_bridge">新增橋接器</string>
     <string name="obfs4_description">讓您的流量看起來像隨機資料</string>
     <string name="description_independent_tor_powered_app">該應用程式使用自己的 Tor 連接，獨立於 Tor VPN。 請改為在 %1$s 中檢視和設定其連線。</string>
     <string name="bridge_settings">橋接設定</string>
@@ -77,13 +77,13 @@
         <item quantity="other">%1$d Incorrectly formatted bridges, first at line %2$d</item>
     </plurals>
     <plurals name="n_bridges">
-        <item quantity="other">%1$s 橋接點已新增</item>
+        <item quantity="other">%1$s 橋接器已新增</item>
     </plurals>
     <string name="connect_direct_to_tor">直接連接到 Tor</string>
-    <string name="remove_bridge">刪除橋地址</string>
-    <string name="bridge_address">輸入橋接點位址</string>
+    <string name="remove_bridge">刪除橋接器位址</string>
+    <string name="bridge_address">輸入橋接器位址</string>
     <string name="ask_bridge_bot">請求橋接器</string>
-    <string name="bridge_addresses">橋接點位址</string>
+    <string name="bridge_addresses">橋接器位址</string>
     <string name="circuit_app_description">%1$s 的迴路</string>
     <string name="bridge_address_description">輸入已知的橋接器位址</string>
     <string name="get_new_bridges">尋找更多橋接器</string>
@@ -94,7 +94,7 @@
     <string name="action_reload_circuits">重載線路</string>
     <string name="web_bot_subtitle">訪問%s</string>
     <string name="built_in_bridges">您的橋接器</string>
-    <string name="use_a_bridge_info">在 Tor 被封鎖的地區，橋接器可用來協助安全地訪問 Tor 網路。依使用者所在的地區來選配合適的橋接中繼。</string>
+    <string name="use_a_bridge_info">在 Tor 被封鎖的地區，橋接器可用來協助安全地訪問 Tor 網路。依使用者所在的地區來選配合適的橋接器。</string>
     <string name="web">網站</string>
     <string name="action_open_app">打開 %1$s</string>
     <string name="this_browser">此瀏覽器</string>
@@ -127,8 +127,8 @@
     <string name="new_circuits_warnings">新迴路警告</string>
     <string name="new_circuits_warnings_description">重新加載迴路之前發出警告。</string>
     <string name="new_bridges">給我新的橋接器</string>
-    <string name="fetching_bridges">正在獲取您的新橋樑…</string>
-    <string name="new_bridges_result">這是您的新橋接：</string>
+    <string name="fetching_bridges">正在取得您的橋接器…</string>
+    <string name="new_bridges_result">這是您的橋接器</string>
     <string name="use_bridges">保存橋接器</string>
     <string name="whatsapp">WhatsApp</string>
     <string name="view_faq">查看我們的常見問題</string>
@@ -165,7 +165,7 @@
     <string name="advanced">進階</string>
     <string name="about_tor_vpn">關於 Tor VPN</string>
     <string name="default_icon_and_name">預設圖示和名稱</string>
-    <string name="no_bridge">不使用網橋</string>
+    <string name="no_bridge">不使用橋接器</string>
     <string name="the_internet">internet</string>
     <string name="copied_clipboard">已複製至剪貼簿</string>
     <string name="add_bridge">新增橋接器</string>
@@ -225,4 +225,9 @@
     <string name="notification_private_dns_message">Tor VPN 不支援私人 DNS 供應商主機名稱。</string>
     <string name="bridge_address_dialog_description">新增一或多個由您信任的人或組織提供的橋接器。除了一般（vanilla）橋接器外，Tor VPN 也支援下列可插拔傳輸：</string>
     <string name="bridges_added">已新增橋接器</string>
+    <string name="edit_bridges">編輯橋接器</string>
+    <string name="error_fetching_bridges">取得橋接器時發生錯誤</string>
+    <string name="error_no_bridges_found">找不到橋接器</string>
+    <string name="error_no_browser">找不到網頁瀏覽器。</string>
+    <string name="error_no_telegram_app">找不到 Telegram 應用程式。</string>
 </resources>

@@ -226,7 +226,7 @@
     <string name="error_notification_channel_name">Powiadomienia o błędach</string>
     <string name="error_notification_channel_description">Pokazuje błędy dotyczące Tor VPN</string>
     <string name="error_private_dns_title">Zmień ustawienia prywatnego DNS, aby się połączyć</string>
-    <string name="error_private_dns_message">Tor VPN nie obsługuje używania konkretnej nazwy hosta dla prywatnego DNS. Omija to sieć Tor i może ujawnić odwiedzane strony dostawcy DNS.\n\nW ustawieniach przełącz prywatny DNS na automatyczny lub wyłączony.</string>
+    <string name="error_private_dns_message">Tor VPN nie obsługuje używania konkretnej nazwy hosta dla prywatnego DNS. Omija to sieć Tor i może ujawnić odwiedzane strony dostawcy DNS.\n\nW ustawieniach przełącz prywatny DNS na automatyczny lub wyłączony.</string>
     <string name="error_private_dns_hint">Zaktualizowano prywatny DNS</string>
     <string name="notification_private_dns_message">Tor VPN nie obsługuje nazw hostów dostawców prywatnego DNS.</string>
     <string name="bridge_address_dialog_description">Dodaj jeden lub więcej mostków dostarczonych przez zaufaną osobę lub organizację. Oprócz standardowych mostków Tor VPN obsługuje następujące transporty wtykowe:</string>

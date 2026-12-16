@@ -13,8 +13,8 @@
     <string name="action_start">شروع VPN</string>
     <string name="action_configure">پیکربندی</string>
     <string name="action_reconnect">اتصال دوباره</string>
-    <string name="action_disconnect">قطع‌شدن</string>
-    <string name="action_try_again">دوباره تلاش کن</string>
+    <string name="action_disconnect">قطع‌کردن</string>
+    <string name="action_try_again">تلاش دوباره</string>
     <string name="action_cancel">لغو</string>
     <string name="state_disconnecting">درحال قطع‌شدن</string>
     <string name="app_routing_browsers">مرورگرها</string>

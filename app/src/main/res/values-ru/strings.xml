@@ -221,7 +221,7 @@
     <string name="error_private_dns_title">Измените настройки частного DNS для подключения</string>
     <string name="error_private_dns_message">Tor VPN не поддерживает использование определённого имени хоста для частного DNS. Это позволяет обойти Tor и может раскрыть вашему DNS-провайдеру информацию о посещаемых вами сайтах.\n\nВ настройках установите для частного DNS значение «Автоматически» или «Отключено».</string>
     <string name="error_private_dns_hint">Частный DNS обновлен</string>
-    <string name="notification_private_dns_message">Tor VPN не поддерживает указание имени хоста провайдера частного DNS.</string>
+    <string name="notification_private_dns_message">Tor VPN не поддерживает имена хостов провайдеров частных DNS.</string>
     <string name="bridges_added">Мосты добавлены</string>
     <string name="bridge_address_dialog_description">Добавьте один или несколько мостов, предоставленных доверенным человеком или организацией. Помимо мостов vanilla Tor VPN поддерживает следующие подключаемые транспорты:</string>
     <string name="error_notification_channel_description">Показывает ошибки Tor VPN</string>

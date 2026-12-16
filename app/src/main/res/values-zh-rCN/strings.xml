@@ -28,7 +28,7 @@
     <string name="action_protect_all_apps">保护所有软件</string>
     <string name="state_connecting">正在连接…</string>
     <string name="apps">应用</string>
-    <string name="exit_location_description">网站和应用认为您的连接来自出口中继所在国家。出口中继指 Tor 线路的最后一个跃点。</string>
+    <string name="exit_location_description">网站和应用会认为您是从与您的出口中继（即 Tor 线路中的最后一个跃点）相同的国家/地区进行连接的。</string>
     <string name="guide_bullet_head_2">请勿进行任何危险操作</string>
     <string name="guide_bullet_text_1">如果发现任何错误，请提交给开发团队。</string>
     <string name="guide_bullet_text_2">这只是预发布版本，用于敏感活动存在安全风险。</string>
@@ -226,8 +226,8 @@
     <string name="bridge_address_dialog_description">添加由可信人员或组织提供的一个或多个网桥。除了普通网桥外，Tor VPN 还支持以下可插拔传输：</string>
     <string name="bridges_added">网桥已添加</string>
     <string name="edit_bridges">编辑网桥</string>
-    <string name="error_fetching_bridges">获取网桥失败</string>
+    <string name="error_fetching_bridges">获取网桥时出错</string>
     <string name="error_no_bridges_found">未找到网桥</string>
-    <string name="error_no_browser">未找到 web 浏览器。</string>
-    <string name="error_no_telegram_app">未找到 Telegram app。</string>
+    <string name="error_no_browser">未找到网络浏览器。</string>
+    <string name="error_no_telegram_app">未找到 Telegram 应用。</string>
 </resources>

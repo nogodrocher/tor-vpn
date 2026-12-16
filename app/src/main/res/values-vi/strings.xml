@@ -9,7 +9,7 @@
     <string name="action_connect">Kết nối</string>
     <string name="action_try_again">Thử lại</string>
     <string name="kill_switch_description">Chặn các app ứng dụng khỏi việc kết nối tới internet nếu như mạng lưới Tor Network không thể truy cập được</string>
-    <string name="exit_location_description">Chế độ tự động lựa chọn ra các rơ-le chuyển tiếp đầu ra exit từ bất cứ đâu trong mạng lưới, không kể đến địa điểm. Điều này giúp bảo vệ sự ẩn danh của bạn thông qua việc ngăn chặn các hoạt động của bạn khỏi bị móc nối, liên kết với nhau.</string>
+    <string name="exit_location_description">Các trang web và ứng dụng sẽ nghĩ bạn đang kết nối từ quốc gia ứng với rơ-le thoát của bạn, vốn là trạm cuối đối với mỗi mạch nối Tor của bạn.</string>
     <string name="reload_all_circuits_description">Các mạch nối mới sẽ được thiết lập cho tất cả các app ứng dụng của bạn. Do đó, một số các app ứng dụng và trang web có thể sẽ không nhận diện ra bạn được, và có thể sẽ đăng xuất bạn ra khỏi các dịch vụ của họ.</string>
     <string name="action_refresh_circuits">Làm mới lại các mạch nối</string>
     <string name="notification_channel_name">Các thông báo Tor VPN</string>
@@ -32,7 +32,7 @@
     <string name="action_start">Khởi chạy VPN</string>
     <string name="action_stop">Dừng VPN</string>
     <string name="action_copy_logs">Sao chép nhật ký log</string>
-    <string name="app_routing_tor_apps">Các app ứng dụng được Tor hỗ trợ vận hành</string>
+    <string name="app_routing_tor_apps">Các ứng dụng được Tor hỗ trợ vận hành</string>
     <string name="tor_logs">Nhật ký Log Tor</string>
     <string name="tor_logs_description">Xem và sao chép các nhật ký log Tor của bạn</string>
     <string name="error_view_logs">Xem nhật ký log Tor</string>
@@ -97,7 +97,7 @@
     <string name="telegram_bot_subtitle">Nhắn tin %s</string>
     <string name="email_bot_subtitle">E-Mail %s</string>
     <string name="new_bridges">Tôi cần các cầu Bridge mới</string>
-    <string name="new_bridges_result">Đây là các cầu Bridge mới của bạn:</string>
+    <string name="new_bridges_result">Đây là các cầu nối của bạn:</string>
     <string name="get_new_bridges_description">Vì các địa chỉ cầu Bridge không được công khai, do đó bạn sẽ cần đề nghị một cái từ dự án Tor Project.</string>
     <string name="email_providers">Gmail hoặc Riseup</string>
     <string name="ask_bridge_bot">Hỏi bridge bot</string>
@@ -118,7 +118,7 @@
     <string name="apps_description">Lựa chọn các App để định tuyến thông qua Tor</string>
     <string name="general_description">Định cấu hình cài đặt chung</string>
     <string name="title_guide">App này mang tính \nthử nghiệm cao</string>
-    <string name="fetching_bridges">Đang lấy cầu Bridge mới của bạn về…</string>
+    <string name="fetching_bridges">Đang lấy cầu nối của bạn…</string>
     <string name="new_circuits_warnings">Các cảnh báo liên quan đến mạch nối circuit mới đây</string>
     <string name="new_circuits_warnings_description">Cảnh báo trước khi tải lại mạch nối circuit.</string>
     <string name="bridge_bot">Bot cung cấp cầu Bridge</string>
@@ -132,7 +132,7 @@
     <plurals name="n_bridges">
         <item quantity="other">%1$s cầu nối</item>
     </plurals>
-    <string name="launcher_hint">Lựa chọn một biểu tượng và tên riêng dành cho ngăn kéo màn hình home screen và app ứng dụng của bạn. Biểu tượng cùng với tên mặc định của VPN Tor sẽ vẫn được sử dụng trong mục thông báo noti.</string>
+    <string name="launcher_hint">Lựa chọn một biểu tượng và tên riêng dành cho ngăn kéo màn hình chính và ứng dụng của bạn. Biểu tượng cùng với tên mặc định của VPN Tor sẽ vẫn được sử dụng trong mục thông báo.</string>
     <string name="view_faq">Xem mục Các câu hỏi thường gặp của chúng tôi</string>
     <string name="help_description_wip">VPN Tor là một sản phẩm còn đang trong giai đoạn phát triển, và một số tính năng có thể sẽ không hoạt động trơn tru như toan tính.</string>
     <string name="help_description_bug_report">Nếu như bạn gặp phải bất kỳ vấn đề nào chưa thể được giải đáp trong mục Các câu hỏi thường gặp của chúng tôi, xin vui lòng mở một báo cáo lỗi bug hoặc liên hệ đội ngũ hỗ trợ.</string>
@@ -142,8 +142,8 @@
     <string name="about">Về</string>
     <string name="about_description">Tìm hiểu thêm về Tor VPN</string>
     <string name="version">Phiên bản</string>
-    <string name="last_updated">Cập nhật gần đây nhất</string>
-    <string name="about_description_long">Tor VPN là một ứng dụng VPN đang trong quá trình thử nghiệm, được thực hiện bởi %1$s, các lập trình viên của Tor và trình duyệt Tor—những công cụ mạnh mẽ nhất trên thế giới cho bảo mật và tự do trực tuyến.</string>
+    <string name="last_updated">Đã cập nhật</string>
+    <string name="about_description_long">Tor VPN là một ứng dụng mới được tạo ra bởi %1$s, nhà phát triển của Tor, Trình duyệt Tor và Tails - công cụ mạnh mẽ nhất thế giới dành cho quyền riêng tư và tự do trực tuyến.</string>
     <string name="tor_project">Tor Project</string>
     <string name="app_routing_system_apps">Ứng dụng hệ thống</string>
     <string name="exit_location_safest">An toàn nhất</string>
@@ -205,4 +205,29 @@
     <string name="bridge_options">Tùy chọn cầu nối</string>
     <string name="bridge_option_no_bridge">Không có cầu nối</string>
     <string name="bridge_option_no_bridge_description">Kết nối trực tiếp tới mạng Tor</string>
+    <string name="action_settings">Mở Cài đặt</string>
+    <string name="action_learn">Tìm hiểu thêm</string>
+    <string name="error_notification_channel_name">Thông báo lỗi</string>
+    <string name="error_notification_channel_description">Hiển thị lỗi về Tor VPN</string>
+    <string name="error_private_dns_title">Thay đổi cài đặt DNS riêng tư của bạn để kết nối</string>
+    <string name="error_private_dns_message">Tor VPN không hỗ trợ sử dụng tên máy chủ cụ thể cho DNS riêng tư. Việc sử dụng nó sẽ bỏ qua Tor và có thể làm lộ các trang web bạn truy cập cho nhà cung cấp DNS của bạn.\n\nTrong Cài đặt, hãy đặt DNS riêng tư thành Tự động hoặc Tắt.</string>
+    <string name="error_private_dns_hint">Đã cập nhật DNS riêng tư</string>
+    <string name="notification_private_dns_message">Tor VPN không hỗ trợ sử dụng tên máy chủ cụ thể cho DNS riêng tư.</string>
+    <string name="bridges_added">Đã thêm cầu nối</string>
+    <string name="edit_bridges">Chỉnh sửa các cầu nối</string>
+    <string name="bridge_address_dialog_description">Thêm một hoặc nhiều cầu nối được cấp phát bởi một cá nhân hoặc tổ chức tin cậy. Ngoài cầu nối tiêu chuẩn, Tor VPN còn hỗ trợ các phương thức truyền tải bổ sung (pluggable transports) sau đây:</string>
+    <string name="error_fetching_bridges">Lỗi khi lấy cầu nối</string>
+    <string name="error_no_bridges_found">Không tìm thấy cầu nối nào</string>
+    <string name="error_no_browser">Không tìm thấy trình duyệt web nào.</string>
+    <string name="error_no_telegram_app">Không tìm thấy ứng dụng Telegram.</string>
+    <string name="error_app_open">Không thể mở ứng dụng</string>
+    <string name="action_search">Tìm kiếm</string>
+    <string name="action_clear">Xóa bỏ</string>
+    <string name="search_hint">Tìm kiếm ứng dụng</string>
+    <string name="search_error_title">Không có kết quả trùng khớp</string>
+    <string name="search_error_message">Thử tìm kiếm khác</string>
+    <string name="category_header_results">Kết quả</string>
+    <string name="category_header_recent">Tìm kiếm gần đây</string>
+    <string name="voice_recognition">Nhận diện giọng nói</string>
+    <string name="action_clear_all">Xóa tất cả</string>
 </resources>
