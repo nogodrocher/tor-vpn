@@ -212,9 +212,9 @@ browserstack-tests:
   interruptible: true
   stage: update
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "updates" && $CI_PROJECT_PATH == "tpo/applications/vpn" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "updates" && $CI_COMMIT_REF_PROTECTED == true'
       when: always
-    - if: '$CI_PIPELINE_SOURCE != "schedule" && $CI_PROJECT_PATH == "tpo/applications/vpn" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE != "schedule" && $CI_COMMIT_REF_PROTECTED == true'
       when: manual
       allow_failure: true
     - when: never
