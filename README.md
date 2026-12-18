@@ -127,7 +127,14 @@ To update the bundled offline help pages, download the `artifacts.zip` from the 
 ./scripts/update-offline-help.sh path/to/artifacts.zip
 ```
 
-The script extracts the help content, copies it to `app/src/main/assets/help/offline/`, and rewrites asset paths for Android WebView compatibility.
+The script:
+
+1. Extracts the `tor-vpn` pages (root and every locale, e.g. `de/tor-vpn/`) and the shared `css`, `fonts`, `images` and `static` assets from the zip.
+2. Replaces the existing copies in `app/src/main/assets/help/offline/`.
+3. Rewrites asset paths to `file:///android_asset/help/offline/...` for Android WebView compatibility.
+4. Runs `scripts/rm-breadcrumbs-support.py` to remove the first breadcrumb item (the link to the support portal, which isn't available offline) and to change `href="../."` links to `href="."`.
+
+To preview the breadcrumb changes without modifying files, run `python3 scripts/rm-breadcrumbs-support.py` from the repository root (without `--apply`).
 
 # Upgrading Android SDK
 

@@ -68,18 +68,10 @@ find "$OFFLINE_DIR" -name '*.html' -exec "${SED_INPLACE[@]}" \
     -e 's|?h=[0-9a-f]*"|"|g' \
     {} +
 
-
-# Replace first breadcrumb link href with "." (points outside offline content) in some cases
-echo "Replace support link to point to current dir"
-find "$OFFLINE_DIR" -name '*.html' -exec "${SED_INPLACE[@]}" \
-    '/<ol class="breadcrumb">/{N;N;s|href="[^"]*"|href="."|;}' \
-    {} +
-
-# Replace href="../." with href="." (navigation links pointing outside offline content)
-echo "Fixing parent-dir navigation links..."
-find "$OFFLINE_DIR" -name '*.html' -exec "${SED_INPLACE[@]}" \
-    's|href="\.\./\."|href="."|g' \
-    {} +
+# Remove the support breadcrumb and fix parent-dir links
+# (replaces the two former sed steps; must run after the tor-vpn trees are copied in)
+echo "Removing support breadcrumb and fixing navigation links..."
+python3 "$REPO_ROOT/scripts/rm-breadcrumbs-support.py" --apply
 
 # Rewrite font paths in CSS files
 find "$OFFLINE_DIR/css" -name '*.css' -exec "${SED_INPLACE[@]}" \
