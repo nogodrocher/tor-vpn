@@ -42,6 +42,8 @@ import org.torproject.onionmasq.events.FailedConnectionEvent
 import org.torproject.onionmasq.events.NewConnectionEvent
 import org.torproject.onionmasq.events.NewDirectoryEvent
 import org.torproject.onionmasq.events.OnionmasqEvent
+import org.torproject.onionmasq.events.UnknownEvent
+import org.torproject.onionmasq.events.VPNetworkLostEvent
 import org.torproject.onionmasq.logging.LogHelper
 import org.torproject.onionmasq.logging.LogObservable
 import org.torproject.vpn.BuildConfig
@@ -243,7 +245,7 @@ class TorVpnService : VpnService() {
     }
 
     private fun createObservers() {
-        observer = Observer<OnionmasqEvent> { event: OnionmasqEvent ->
+        observer = Observer { event: OnionmasqEvent ->
             when (event) {
                 is BootstrapEvent -> {
                     if (event.isReadyForTraffic && event.bootstrapPercent == 100) {
@@ -265,7 +267,7 @@ class TorVpnService : VpnService() {
 
                     var verboseLogContent = ""
                     for ((i, relay) in event.circuit.withIndex()) {
-                        val identity = relay.ed_identity ?: relay.rsa_identity ?: "unknown"
+                        val identity = relay.edIdentity ?: relay.rsaIdentity ?: "unknown"
                         val address =
                             if (relay.addresses.size > 0) relay.addresses[0] else "unknown"
 
@@ -336,6 +338,14 @@ class TorVpnService : VpnService() {
                             getString(R.string.error_private_dns_message)
                         )
                     }
+                }
+
+                is UnknownEvent -> {
+                    LogObservable.getInstance().addLog("Got an unknown event: ${event.rawJson}")
+                }
+
+                VPNetworkLostEvent -> {
+                    LogObservable.getInstance().addLog("VPN network lost")
                 }
             }
         }
