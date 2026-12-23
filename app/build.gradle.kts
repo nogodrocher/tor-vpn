@@ -38,7 +38,7 @@ android {
     defaultConfig {
         applicationId = "org.torproject.vpn"
         minSdk = 24
-        // Android 16 — https://developer.android.com/about/versions/16/behavior-changes-16
+        // Android 17 — https://developer.android.com/about/versions/17/behavior-changes-17
         targetSdk = 37
         // base version code, must keep incrementing
         // in productFlavors we multiply by 10 and add abi specific offsets
