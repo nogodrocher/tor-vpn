@@ -1,0 +1,115 @@
+name: Build APK
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - 'doc/**'
+      - 'img/**'
+      - 'fastlane/**'
+  workflow_dispatch:
+    inputs:
+      abi:
+        description: 'APK ABI variant to upload'
+        required: false
+        default: 'arm64-v8a'
+        type: choice
+        options:
+          - arm64-v8a
+          - universal
+          - all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-debug-apk:
+    name: Build Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TARGET_ABI: ${{ github.event.inputs.abi || 'arm64-v8a' }}
+      ANDROID_COMPILE_SDK: '37.2'
+      ANDROID_BUILD_TOOLS: '36.0.0'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Corretto)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'corretto'
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Cache Android SDK platform and build-tools
+        id: android-sdk-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ env.ANDROID_HOME }}/platforms/android-${{ env.ANDROID_COMPILE_SDK }}
+            ${{ env.ANDROID_HOME }}/build-tools/${{ env.ANDROID_BUILD_TOOLS }}
+          key: android-sdk-${{ runner.os }}-platform-${{ env.ANDROID_COMPILE_SDK }}-bt-${{ env.ANDROID_BUILD_TOOLS }}
+
+      - name: Install required Android SDK components
+        if: steps.android-sdk-cache.outputs.cache-hit != 'true'
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-${ANDROID_COMPILE_SDK}" "build-tools;${ANDROID_BUILD_TOOLS}" "platform-tools"
+
+      - name: Set up Gradle with caching
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-encryption-key: ''
+          cache-read-only: false
+
+      - name: Ensure gradlew is executable
+        run: chmod +x ./gradlew
+
+      - name: Build Debug APK
+        run: |
+          ./gradlew :app:assembleDebug \
+            --parallel \
+            --build-cache \
+            --configuration-cache \
+            --console=plain \
+            --stacktrace \
+            -Dorg.gradle.daemon=true
+
+      - name: Prepare APK artifact
+        run: |
+          mkdir -p out-apks
+          APK_DIR="app/build/outputs/apk/debug"
+          ls -lh "${APK_DIR}"
+          case "${TARGET_ABI}" in
+            arm64-v8a)
+              cp "${APK_DIR}/app-arm64-v8a-debug.apk" out-apks/
+              ;;
+            universal)
+              cp "${APK_DIR}/app-universal-debug.apk" out-apks/
+              ;;
+            all)
+              cp "${APK_DIR}"/*.apk out-apks/
+              ;;
+            *)
+              cp "${APK_DIR}/app-arm64-v8a-debug.apk" out-apks/
+              ;;
+          esac
+          ls -lh out-apks/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tor-vpn-debug-${{ env.TARGET_ABI }}
+          path: out-apks/*.apk
+          if-no-files-found: error
+          retention-days: 14
