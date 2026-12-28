@@ -116,8 +116,7 @@ android {
             "GradleDependency",
             "AndroidGradlePluginVersion",
             "DiscouragedApi",
-            "Typos",
-            "OldTargetApi" // https://gitlab.torproject.org/tpo/applications/vpn/-/work_items/506
+            "Typos"
         )
     }
 }
