@@ -1,6 +1,7 @@
 package org.torproject.vpn
 
 import android.app.Application
+import com.google.android.material.color.DynamicColors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -14,6 +15,7 @@ class TorApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        DynamicColors.applyToActivitiesIfAvailable(this)
         PreferenceHelper(this).runMigrationsIfRequired()
 
         OnionMasq.init(this)
