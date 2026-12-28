@@ -41,7 +41,7 @@ android {
         // Android 17 — https://developer.android.com/about/versions/17/behavior-changes-17
         targetSdk = 37
         // base version code, must keep incrementing
-        // in productFlavors we multiply by 10 and add abi specific offsets
+        // in variant selector we multiply by 10 and add abi specific offsets
         // to generate a set of unique versioncodes for our universal and single abi builds
         versionCode = 25
         versionName = "1.10.0Beta"
@@ -78,8 +78,6 @@ android {
         }
     }
 
-    // We temporarily removed the support for x86 builds until
-    // https://gitlab.torproject.org/tpo/core/onionmasq/-/work_items/191 gets fixed
     splits {
         abi {
             isEnable = true
@@ -127,7 +125,7 @@ android {
 // https://developer.android.com/build/configure-apk-splits#configure-APK-versions
 androidComponents {
     onVariants(selector().all()) { variant ->
-        val abiCodes = mapOf("armeabi-v7a" to 1, "arm64-v8a" to 2, "x86" to 3, "x86_64" to 4)
+        val abiCodes = mapOf("armeabi-v7a" to 1, "arm64-v8a" to 2, "x86_64" to 4)
         variant.outputs.forEach { output ->
             val abi = output.filters.find { it.filterType == FilterType.ABI }?.identifier
             val baseAbiCode = abiCodes[abi] ?: 0
