@@ -48,7 +48,6 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.core.net.toUri
 import java.text.SimpleDateFormat
 import java.util.Date
-import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.Constants
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.composable.TopAppBar
@@ -67,11 +66,11 @@ fun AboutScreen(onNavigateUp: () -> Unit) {
     val context = LocalContext.current
     val versionNameRegex = Regex("""\d+\.\d+\.\d+""")
     val simpleDateFormat = SimpleDateFormat("yyyy/MM/dd", LocalLocale.current.platformLocale)
-    val packageInfo = context.packageManager.getPackageInfo(BuildConfig.APPLICATION_ID, 0)
+    val packageInfo = context.packageManager.getPackageInfo(context.packageName, 0)
 
     ScreenContent(
         onNavigateUp = onNavigateUp,
-        versionName = versionNameRegex.find(BuildConfig.VERSION_NAME)!!.value,
+        versionName = versionNameRegex.find(packageInfo.versionName!!)!!.value,
         lastUpdated = simpleDateFormat.format(Date(packageInfo.lastUpdateTime)),
         onOpenUrl = { url ->
             Intent(Intent.ACTION_VIEW).also { intent ->
@@ -85,7 +84,7 @@ fun AboutScreen(onNavigateUp: () -> Unit) {
 @Composable
 fun ScreenContent(
     onNavigateUp: () -> Unit = {},
-    versionName: String = BuildConfig.VERSION_NAME,
+    versionName: String,
     lastUpdated: String = "",
     onOpenUrl: (url: String) -> Unit = {}
 ) {
@@ -104,7 +103,7 @@ fun ScreenContent(
                 modifier = Modifier
                     .requiredSize(appIconSizeLDPIPlus)
                     .clip(CircleShape),
-                bitmap = getIconForPackage(packageName = BuildConfig.APPLICATION_ID),
+                bitmap = getIconForPackage(packageName = LocalContext.current.packageName),
                 contentDescription = null
             )
 

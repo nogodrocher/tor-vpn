@@ -27,7 +27,6 @@ import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.torproject.onionmasq.ConnectivityHandler
-import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
 import org.torproject.vpn.extensions.observe
 import org.torproject.vpn.ui.approuting.data.AppManager
@@ -271,10 +270,6 @@ class ConnectFragmentViewModel(
 
     private val _connectionHint: MutableLiveData<String> = MutableLiveData(getConnectionString())
     val connectionHint: LiveData<String> = _connectionHint
-
-    // these are static one-time-fetch values on viewModel init. Don't need to be LiveData or StateFlow.
-    val flavor = "Pre-alpha"
-    val version = BuildConfig.VERSION_NAME
 
     private val _action = MutableSharedFlow<Int>(replay = 0)
 

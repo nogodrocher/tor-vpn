@@ -46,7 +46,6 @@ import org.torproject.onionmasq.events.UnknownEvent
 import org.torproject.onionmasq.events.VPNetworkLostEvent
 import org.torproject.onionmasq.logging.LogHelper
 import org.torproject.onionmasq.logging.LogObservable
-import org.torproject.vpn.BuildConfig
 import org.torproject.vpn.R
 import org.torproject.vpn.ui.approuting.data.AppManager
 import org.torproject.vpn.utils.Country
@@ -500,7 +499,7 @@ class TorVpnService : VpnService() {
         if (runBlocking { appManager.globalRouting.first().isProtectingAllApps }) {
             // exclude tor-vpn in case  we use bridges
             if (useBridge) {
-                builder.addDisallowedApplication(BuildConfig.APPLICATION_ID)
+                builder.addDisallowedApplication(packageName)
             }
             return
         }
@@ -513,7 +512,7 @@ class TorVpnService : VpnService() {
             for (app in includedApps) {
                 try {
                     packageManager.getPackageInfo(app.packageName, 0)
-                    if (BuildConfig.APPLICATION_ID == app.packageName && useBridge) {
+                    if (packageName == app.packageName && useBridge) {
                         // always exclude TorVPN in case we use bridges
                         continue
                     }
