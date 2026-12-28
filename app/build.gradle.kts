@@ -114,7 +114,6 @@ android {
             "RtlSymmetry",
             "GradleDependency",
             "AndroidGradlePluginVersion",
-            "DiscouragedApi",
             "Typos"
         )
     }
