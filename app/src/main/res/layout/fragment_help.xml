@@ -28,7 +28,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="?attr/collapsingToolbarLayoutMediumSize"
                 app:title="@string/help"
-                app:contentScrim="@color/surface_container"
+                app:contentScrim="?attr/colorSurfaceContainer"
                 app:toolbarId="@+id/toolbar">
 
                 <com.google.android.material.appbar.MaterialToolbar
@@ -92,7 +92,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="@color/outline"
+                        android:background="?attr/colorOutlineVariant"
                         />
                     <androidx.appcompat.widget.LinearLayoutCompat
                         android:id="@+id/ll_reort_bugs_container"
@@ -111,7 +111,7 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_bug_beetle"
-                            app:tint="@color/on_surface"
+                            app:tint="?attr/colorOnSurface"
                             android:layout_gravity="center_vertical"
                             />
                         <androidx.appcompat.widget.AppCompatTextView
@@ -127,7 +127,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="@color/outline"
+                        android:background="?attr/colorOutlineVariant"
                         />
                     <androidx.appcompat.widget.LinearLayoutCompat
                         android:id="@+id/ll_contact_support_container"

@@ -57,7 +57,7 @@
             android:layout_height="wrap_content"
             android:paddingVertical="@dimen/connection_status_bar_vertical_padding"
             android:paddingHorizontal="@dimen/connection_status_bar_horizontal_padding"
-            android:background="@color/surface"
+            android:background="?attr/colorSurface"
             android:minHeight="?attr/actionBarSize"
             android:theme="?attr/actionBarTheme"
             android:contentDescription="@{viewModel.toolBarTitle}"
@@ -69,7 +69,7 @@
             app:titleCentered="true"
             app:popupTheme="@style/Theme.TorVPN.PopupOverlay"
             app:titleTextAppearance="@style/connection_toolbar_title"
-            app:titleTextColor="@color/on_surface">
+            app:titleTextColor="?attr/colorOnSurface">
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/toolbar_title"
             android:layout_width="match_parent"

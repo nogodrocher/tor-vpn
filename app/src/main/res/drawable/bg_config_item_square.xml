@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">
-        <ripple android:color="@color/surface_container">
+        <ripple android:color="?attr/colorSurfaceContainer">
             <item>
                 <shape>
-                    <solid android:color="@color/surface_container_low" />
+                    <solid android:color="?attr/colorSurfaceContainerLow" />
                 </shape>
             </item>
         </ripple>
